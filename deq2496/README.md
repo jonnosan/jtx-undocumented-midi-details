@@ -1,0 +1,45 @@
+# Behringer DEQ2496 (Ultracurve Pro)
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Behringer (Music Tribe). Two hardware versions: V1 (firmware up to 1.4) and V2 (firmware 2.x) |
+| I2 | Model(s) covered | the DEQ2496 Ultracurve Pro, **V2 hardware** in full; V1 hardware only for its update file (it is a different processor) |
+| I3 | Firmware studied | **2.5** (the last V2 release) read in full; **1.4** (V1) unpacked and identified. All firmware addresses in this folder are for **2.5** |
+| I4 | Units examined | one V2 unit running 2.5, over DIN MIDI on 15 Dec 2026: identify, screen dumps, every menu page, the edit buffer and all 64 preset slots read; all five self-sent streams switched on and off; 144 value parameters written, read back and restored; direct-mode CCs; a preset stored and read back; pink noise as the input for a few seconds |
+| I5 | Findings as of | 15 Dec 2026 |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | Behringer's SysEx implementation document (V1.4) and the manual's chart, both checked against the code and the unit; several differences | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | **the five unknown reply commands named** (self-sent streams), an undocumented "send everything" command, and **the edit buffer's layout mapped**, so every setting can be read back | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | the external bus (flash, both SHARCs), the LCD drive, the peripherals the code uses | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | update format for both hardware versions, the V2 boot stream, and **six power-on key combinations**, including a factory test and a hidden boot-logo editor | [boot-and-firmware.md](boot-and-firmware.md) |
+
+## Main findings
+
+1. **The edit buffer is a full read-back of the unit.** Behringer's document offers no way to read one value; but
+   the reply to "request preset 0" carries every setting, and its byte layout is mapped here for every value
+   parameter [measured 15 Dec 2026]. Any EQ, dynamics, width, delay or bypass setting can be read over MIDI.
+2. **Five self-sent streams**, switched on by writing offset 127 = 1 in a module: meters (`26`), DYN gain reduction
+   (`27`), dynamic-EQ gain reduction (`28`), **the 61-band RTA** (`29`) and the **measured input sample rate**
+   (`2A`) [code; measured 15 Dec 2026]. Prior work had listed these as replies of unknown purpose.
+3. **`62` makes the unit send every parameter as NRPN messages** [code; not tried].
+4. **Replies carry the unit's own channel as the device byte**, not `00`; a channel above 15 silences every reply
+   [code; the first measured].
+5. **A value write (`22`) is ignored unless its channel-mode byte matches the unit's current mode** (dual mono or
+   stereo link) [code; measured]. In stereo link, left offsets set both sides and right offsets are ignored, with
+   exceptions (DEQ timing and frequency, the right-side GEQ CCs) that set the right side alone [measured].
+6. **The NRPN layout differs from the document's chart**: CC 99 is the module, CC 98 the offset, CC 6/38 the value,
+   and CC 38 commits the write [code].
+7. **The flash-write command (`34`) is accepted by the running application**, not only by the boot loader [code].
+8. **Power-on keys**: GEQ+PEQ+DEQ runs a factory hardware test, WIDTH+FBD+DYN the audio tests, PAGE opens a
+   **boot-logo editor** that can send the logo out as a ready-to-flash SysEx file, METER turns off the front LED
+   meter [code].
+9. **V1 and V2 hardware are different machines**: V2 is a Blackfin, V1 an ARM; they share the MIDI protocol but
+   not firmware [code].
+
+## Sources
+
+[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
