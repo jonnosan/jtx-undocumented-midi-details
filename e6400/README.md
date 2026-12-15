@@ -5,7 +5,7 @@
 | I1 | Maker | E-mu Systems (1997–) |
 | I2 | Model(s) covered | the E6400 rack. The E4XT and E-Synth Rack share its main board (AP524) and parts list, and the E4X is the same board with 4 MB of CPU RAM; all run the same Classic EOS, so most of this should apply to them [documented: parts list, schematic; inferred for behaviour]. The Ultra models (E4 Ultra, E6400 Ultra…) are a different board and CPU (ColdFire) and are **not** covered, except where compared |
 | I3 | Firmware studied | **EOS 4.62 for Classic units** (the last Classic OS) and **boot block v2.0a**. All firmware addresses in this folder are for these two builds. EOS 4.10a (Classic) and 4.61 (Ultra) were compared for the SysEx surface |
-| I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (from a power-on video), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–14 Dec 2026; everything tagged "measured" was tried on it |
+| I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (seen at power-on), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–14 Dec 2026; everything tagged "measured" was tried on it |
 | I5 | Findings as of | 15 Dec 2026 |
 
 ## Status

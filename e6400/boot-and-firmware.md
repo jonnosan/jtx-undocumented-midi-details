@@ -49,7 +49,7 @@ or formats a floppy [code].
 
 | ID | Step | What happens | Tag |
 |---|---|---|---|
-| B1 | Power on | latches, MFP and LCD set up; "E-mu boot v2.0a" | code |
+| B1 | Power on | latches, MFP and LCD set up; "E-mu boot v2.0a" | code; measured (seen on the unit's power-on screen, by 15 Dec 2026) |
 | B2 | Keys held at power-on | read once from the scanner. Only the debug-monitor combinations below count; **anything else, ENTER included, is ignored** | code |
 | B3 | Self-tests | Scanner (a K-chip register reads back), Serial (the MIDI SCC answers: reset, write and read back 0xAA), Jack Detect and Floppy (both always pass). Each pass lights another LED. A failure asks to continue: **ENTER continues, EXIT hangs**. In every boot prompt only ENTER and EXIT count | code |
 | B4 | Floppy check | reads sector 0. Only magic `0x12345678` counts; no disk, or a DOS or bank floppy, is ignored. If found: shows the image's name and asks to update the flash (see [Firmware update](#firmware-update)) | code |
@@ -110,7 +110,7 @@ prints the clock and time constant, moves the vector base to 0xFFC000, and runs 
 
 | ID | Question |
 |---|---|
-| Q1 | The boot block was read from a community dump labelled v2.0a whose OS half is byte-identical to the official 4.62; the unit studied shows v2.0a at power-on (seen in a power-on video, not read by us) and its own boot block hasn't been read out |
+| Q1 | The boot block was read from a community dump labelled v2.0a whose OS half is byte-identical to the official 4.62; the unit studied shows v2.0a at power-on (seen on the unit), but its own boot block hasn't been read out, so the two are known to share a version, not proven byte-identical |
 | Q2 | Other boot block versions (earlier Classic units) haven't been compared |
 | Q3 | What Flash Prep's "auxiliary flash" step writes, exactly |
 | Q4 | The EOS 4.10a image studied ends about 84 KB short of its header's length |

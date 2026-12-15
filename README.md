@@ -14,6 +14,7 @@ Every device gets one folder, laid out the same way (see [Device folders](#devic
 | ID | Device | Maker | Firmware studied | CPU | Documented MIDI | Undocumented found | Memory map | Boot / update | Updated |
 |---|---|---|---|---|---|---|---|---|---|
 | D1 | [E6400 (EIV Classic family)](e6400/) | E-mu Systems | EOS 4.62 (Classic), boot v2.0a; 4.10a and 4.61 compared | Motorola 68020 (68C020), 25 MHz, no FPU | yes: E-mu's EOS SysEx Draft #30, EOS 4.0 manual | **remote front panel** (product `7F`: keys, wheel, LEDs, screen dump, lockout, message boxes), remote disk catalogue / load / save, screen read, open-loop preset dump | yes (code-derived, most regions high confidence) | complete boot block; floppy update path and image format | 15 Dec 2026 |
+| D2 | [Orbit 9090 (V1 / V2)](orbit-9090/) | E-mu Systems | OS V2.00 | Motorola 68000 (MC68HC000), 10 MHz | yes: the V2 manual's MIDI specification | **remote front panel** (screen dump, switch press: the Proteus SoundEngine protocol, undocumented for the Orbit), master volume | I/O map from the code; no schematic | reset path, hidden diagnostics menu; updates are EPROM swaps | 15 Dec 2026 |
 
 ## What is never here
 

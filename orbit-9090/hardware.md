@@ -1,0 +1,78 @@
+# Orbit 9090: hardware
+
+No schematic or service manual for the Orbit, Planet Phatt or Carnaval has been found. The chips come from a repair
+shop's photo of an Orbit main board and the manuals; the addresses come from the V2.00 code (a static reading,
+nothing run). The family pattern is the original Proteus's, whose schematics are public (1989: 68000, a 68901 doing
+MIDI, buttons and timers, an LCD on the data bus, two program EPROMs) [documented: Proteus 1 schematics], but the
+Orbit's board is a later design.
+
+## Specifications
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| H1 | CPU | Motorola MC68HC000FN10 (68000, 10 MHz, PLCC) | reported (board photo); code (68000 instruction set) |
+| H2 | Program memory | two 27C2001-type EPROMs (256 KB each; U23 = even/high bytes, U24 = odd/low bytes), 512 KB at address 0, apparently socketed | reported (board photo); code |
+| H3 | RAM | two 32K × 8 SRAMs (64 KB), battery-backed through a DS1210; at the top of the address space (stack 0xFFFFFE) | reported (board photo); code (addresses) |
+| H4 | Sample ROM | 8 MB on a SIMM-style card in an edge connector (CN2); 384 instruments | reported (board photo); documented |
+| H5 | Voices | 32, 16-part multitimbral | documented |
+| H6 | Playback | 16-bit samples at 39 kHz; response 20 Hz–15 kHz | documented |
+| H7 | DACs | six AD1861 (18-bit) | reported |
+| H8 | Outputs | Main L/R unbalanced; Sub 1 and Sub 2 L/R on TRS insert jacks (tip send, ring return into Main); front headphones carry Main only; a sub jack with nothing plugged folds back to Main. Output impedance 1 kΩ | documented |
+| H9 | Display | 2 × 16 character LCD, HD44780-type, backlit; 7 custom characters loaded at boot | code; documented |
+| H10 | Controls | Master, Edit, Enter, two cursor buttons, Beats (Master + Edit chord), data wheel (quadrature), volume knob (ADC) | documented; code |
+| H11 | MIDI | IN (Sharp PC900V opto), OUT, THRU | reported (photo); documented |
+| H12 | Custom chip | AMI "E-mu Rev B" (large QFP beside the CPU): very probably the address decoding and I/O that the Proteus 1 did with a 68901 and logic, which would explain the mixed odd/even register addresses at 0x600000 | reported (photo); inferred (role) |
+
+## Chips
+
+| ID | Part | Role | Address | Tag |
+|---|---|---|---|---|
+| C1 | MC68HC000FN10 | CPU | | reported |
+| C2 | 27C2001 × 2 | OS, even/odd bytes | 0x000000–0x07FFFF | reported; code |
+| C3 | 32K × 8 SRAM × 2 + DS1210 | battery-backed RAM | top of memory (work area seen at 0xFFF040–0xFFF4E6) | reported; code |
+| C4 | AMI "E-mu Rev B" custom | I/O, interrupts, LCD and button interface | registers at 0x600000–0x600116 | reported; code |
+| C5 | HD44780-type LCD | display | 0x600081 command/status, 0x600083 data | code |
+| C6 | sound chips | voices (not identified) | busy regions at 0x800000 and 0xA00000 | inferred |
+
+## Memory map
+
+From the absolute addresses in V2.00 and what the code around them does [code]. RAM addresses are the 24-bit ones the
+code writes as 0xFFFFxxxx.
+
+| ID | Address | Contents | Evidence |
+|---|---|---|---|
+| A1 | 0x000000–0x07FFFF | OS EPROMs; vector table at 0 (reset PC 0x2980) | the vectors |
+| A2 | 0x600081 / 0x600083 | LCD command/status (bit 7 busy) / data; line 2 at display address 0x40 | init sends 38, 0C, 06, 02, 01; routines 0x3012 / 0x3022 |
+| A3 | 0x6000C1 | LED latch (shadow 0xFFF31E), bits set from the panel mode at 0xFFF348 | 0x6E3A |
+| A4 | 0x600102 | button matrix row select, bits 0–1 (shadow 0xFFF4E6) | 0x6AB4 |
+| A5 | 0x600107 | MIDI out data, written in interrupt vector 70 (0x703C) | |
+| A6 | 0x60010D / 0x60010F | interrupt enables / acknowledge (write the bit's mask, e.g. FE, FD, DF): MFP-like, but not a plain 68901 layout | |
+| A7 | 0x600110 | volume knob ADC (word, used >> 5), self-calibrating min/max | 0x6E88 |
+| A8 | 0x600112 | button matrix columns (rows 1–3: 3 + 2 + 2 bits); data wheel quadrature on bits 1–2 | 0x6AB4, 0x684C |
+| A9 | 0x600116 | MIDI in data, read in interrupt vector 71 (0x6F28) | |
+| A10 | 0x800000, 0xA00000 | busy regions, very probably the sound chips | inferred |
+| A11 | 0xFFF040 | MIDI out ring, 512 bytes (indices 0xFFF244 / 0xFFF246) | |
+| A12 | 0xFFF240 | MIDI in ring write index (512-byte ring) | |
+| A13 | 0xFFF27E / 0xFFF280–0xFFF29F / 0xFFF2A0 | cursor position / screen buffer (32 characters, both lines) / copy of what is on the LCD; 0x2EDC sends only changed characters | |
+| A14 | 0xFFF30C, 0xFFF316 | data wheel counts | |
+| A15 | 0xFFFFFE | initial stack | the vectors |
+
+### Interrupts
+
+| ID | Vector | Handler | Does |
+|---|---|---|---|
+| I1 | 65 | 0x2D0A | a slow tick |
+| I2 | 66 | 0x3688 | the fast tick; runs the data-wheel decoder (0x684C, a state table) |
+| I3 | 70 | 0x703C | MIDI out: sends from the out ring |
+| I4 | 71 | 0x6F28 | MIDI in: fills the in ring, handles F8 clock directly |
+
+## Sources
+
+| ID | Source | Used for |
+|---|---|---|
+| Z1 | Repair shop photo of an Orbit 9090 main board ("Digital Circuitry") | CPU, EPROM labels and positions, RAM, battery backup, custom chip, sample ROM card, MIDI opto |
+| Z2 | E-mu, Orbit V2 manual, specifications | voices, playback rate, outputs |
+| Z3 | E-mu, Proteus 1 schematics (rev D, 1989) | the family pattern only |
+| Z4 | OS V2.00, read as 68000 code | every address |
+
+Details in [sources.md](sources.md).
