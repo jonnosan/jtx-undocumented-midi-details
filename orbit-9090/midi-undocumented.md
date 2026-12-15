@@ -17,14 +17,15 @@ for the **Proteus SoundEngine Music Module** (product `04`, a module with no scr
 
 ## Messages
 
-All take the Orbit header `F0 18 0A dd` (or `F0 18 04 dd`), with `dd` the unit's device ID; the handler (0x79EE)
-checks it, then jumps through the command table at 0x7A42 [code].
+All take the Orbit header `F0 18 0A dd` (or `F0 18 04 dd`), with `dd` the unit's device ID exactly (`7F` is not
+accepted); the handler (0x79EE) checks it, then jumps through the command table at 0x7A42. A reply goes out as
+soon as the request's bytes are read and carries the product byte the request used [code].
 
 | ID | Message | Reply / effect | Tag |
 |---|---|---|---|
 | R1 | `F0 18 0A dd 17 F7` | **screen dump**: `F0 18 0A dd 18 <32 characters> <cursor> <LEDs> F7`. Characters run from top left to bottom right (characters 0–7 are the LCD's custom glyphs). Cursor = position 00–1F; any larger value means no cursor. LED byte: bit 0 Master, bit 1 Edit, bits 2–3 Enter (off / on / flashing). Round trip about 16 ms | measured 10 Dec 2026; code |
-| R2 | `F0 18 0A dd 19 0s F7` | **switch press** (press and release, through the current mode's handler, as if pressed): s = 0 Master, 1 Edit, 2 Enter, 3 data wheel −1, 4 Cursor, 5 data wheel +1. No reply; read the screen to see the result | measured 10 Dec 2026 (s = 4); code |
-| R3 | `F0 18 0A dd 14 vv F7` | set the master volume, 0–127 | code |
+| R2 | `F0 18 0A dd 19 0s F7` | **switch press** (press and release, through the current mode's handler, as if pressed): s = 0 Master, 1 Edit, 2 Enter, 3 data wheel −1, 4 Cursor, 5 data wheel +1 (3 and 5 call the current mode's wheel handler with −1 / +1). Other values of s do nothing. No reply; read the screen to see the result | measured 10 Dec 2026 (s = 4); code |
+| R3 | `F0 18 0A dd 14 vv F7` | set the master volume, 0–127: **one raw byte**, not a 14-bit pair, applied through the volume knob's own routine (0x6E88) | code |
 | R4 | `F0 18 0A dd 16 F7` | request the master volume: the reply is a `14` message | code |
 
 Measured on 10 Dec 2026: the screen request returned exactly what the LCD showed; repeated Cursor presses stepped the
@@ -37,6 +38,11 @@ device ID and jumps on the command byte through a 52-entry table (commands `00`�
 followed. Besides the commands in the Orbit manual, only `14`, `16`, `17` and `19` lead anywhere; their behaviour
 matches note 9 of E-mu's Proteus SoundEngine MIDI specification exactly, LED bits included. No Orbit-specific mention
 of them was found online [reported: searched 9 Dec 2026]. The screen dump and Cursor press were then tried on a unit.
+
+The whole image was then read in Ghidra to rule out anything else: every handler in the table, the parameter-number
+decoder (every number it accepts is in the manual), the control-change handler (no RPN or NRPN, no unlisted CC)
+and every writer of the MIDI-out queue. Nothing further is hidden; the code-level details of the documented
+messages are in [midi-documented.md](midi-documented.md), "Where the unit differs" [code].
 
 ### Practical notes
 
@@ -58,4 +64,3 @@ of them was found online [reported: searched 9 Dec 2026]. The screen dump and Cu
 | Q2 | Which of the two physical cursor buttons s = 4 corresponds to |
 | Q3 | R3/R4 (master volume) not tried |
 | Q4 | Whether the V1 firmware has the same commands (only V2.00 was read) |
-| Q5 | Whether device ID `7F` (all) is accepted for these commands |

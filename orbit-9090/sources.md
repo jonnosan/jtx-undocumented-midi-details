@@ -27,6 +27,7 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | ID | Tool | Use |
 |---|---|---|
 | T1 | capstone (68000) and our own Python scripts | a linear disassembly (it loses sync in data areas), string and absolute-address scans |
+| T1a | Ghidra 12.2 with its own 68000 module | the whole image: functions seeded from the vectors and from the jump tables inside the code, cross-references, the C-compiled parts decompiled; the parameter descriptors decoded with a short Python script |
 | T2 | A MIDI interface and a Python script | every "measured" row |
 
 ## Prior art

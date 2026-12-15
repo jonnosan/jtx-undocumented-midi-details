@@ -12,10 +12,10 @@
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete: E-mu's own MIDI specification in the V2 manual | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the SysEx dispatch table read in full: three undocumented commands, the screen dump and switch press tried on a unit | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | I/O map from the code; chips from a board photo; no schematic or service manual found | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the reset path and a hidden diagnostics menu from the code (untried); updates are EPROM swaps | [boot-and-firmware.md](boot-and-firmware.md) |
+| S1 | Documented MIDI | complete: E-mu's own MIDI specification in the V2 manual, plus every documented message's handler read in the code | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | the whole image read: three undocumented commands (the screen dump and switch press tried on a unit); no hidden parameter, RPN or NRPN | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | I/O, both sound chips and the RAM layout from the code; chips from a board photo; no schematic or service manual found | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | the boot (RAM probe, settings check), the factory values, the ROM checksum and the hidden diagnostics menu, from the code (untried); updates are EPROM swaps | [boot-and-firmware.md](boot-and-firmware.md) |
 
 ## Main findings
 
@@ -24,13 +24,25 @@
    wheel one step. The whole Master and Edit menus can be driven from a computer [measured 10 Dec 2026: screen dump and
    Cursor presses]. It is the protocol E-mu documented for the screenless Proteus SoundEngine Music Module (product
    `04`), which the Orbit inherited without it appearing in its own manual [documented for the SoundEngine; code].
-2. **Master volume over SysEx**: `F0 18 0A dd 14 vv F7` sets it, `F0 18 0A dd 16 F7` asks for it [code].
-3. **The Beats screen can't be reached remotely**: only the physical Master + Edit chord opens it, so MIDI Start/Stop
+2. **Master volume over SysEx**: `F0 18 0A dd 14 vv F7` sets it (one raw byte), `F0 18 0A dd 16 F7` asks for it [code].
+3. **Nothing else hidden**: the command table's other 31 slots are ignored, every parameter number the OS accepts is
+   in the manual, there is no RPN or NRPN handling, and the only universal message is the documented MIDI Tuning
+   Standard dump [code].
+4. **Documented messages, more exactly than the manual**: `03` takes any number of parameter/value groups in one
+   message; the preset-dump checksum is not checked; out-of-range values are clamped; with Global Tempo at a BPM,
+   incoming MIDI clock is dropped; Continue and Song Position are ignored [code]. Details in
+   [midi-documented.md](midi-documented.md).
+5. **Beats MIDI Out sends everything on channel 16, and sends pan as CC 16, not CC 10**; the Orbit never sends
+   clock, Start or Stop [code].
+6. **Beats data**: the beat patterns are ROM only; RAM holds each beat's tempo, X-Factor and preset, and 28 Songs
+   whose layout and event codes are decoded. **The OS holds 28 factory Songs** and restores them on a settings
+   reset [code].
+7. **The Beats screen can't be reached remotely**: only the physical Master + Edit chord opens it, so MIDI Start/Stop
    and Song Select for Beats need a hand on the panel first [code].
-4. **A hidden diagnostics menu**, entered by holding two panel buttons at power-on, very probably both cursor buttons.
+8. **A hidden diagnostics menu**, entered by holding two panel buttons at power-on, very probably both cursor buttons.
    Some of its tests wipe user memory [code; untried].
-5. **Nothing else hidden in the SysEx**: the command table's other 31 slots are ignored, and the only universal
-   message handled is the documented MIDI Tuning Standard dump [code].
+9. **Both sound chips located**: a sample-address chip at 0x800000 and a per-voice chip at 0xA00000 in two halves of
+   16 voices [code; roles inferred].
 
 ## Sources
 
