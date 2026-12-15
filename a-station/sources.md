@@ -23,8 +23,9 @@ None of these files are in this repo.
 | ID | Tool | Use |
 |---|---|---|
 | T1 | GNU binutils built for `h8300-elf` (`objdump`) | disassembly |
-| T2 | Our own Python | the decoder |
+| T2 | Our own Python | the decoder, and a checker for every block sum and the start and end messages |
 | T3 | A MIDI interface and scripts | every "measured" row |
+| T4 | Ghidra 12.2 with the H8 processor module from [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (H8/300H, advanced mode) | decompiling the boot, update and key-handling code |
 
 ## Prior art
 

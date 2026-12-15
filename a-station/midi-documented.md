@@ -68,7 +68,7 @@ factory sounds. A received bank needs memory protect off.
 | D4 | Bank select | CC 32 = 1/2/3 then a program change loads from that bank; a program change alone stays in the last bank | measured 7 Dec 2026 |
 | D6 | CC 119 (voice level) | on the init sound 0 and 64 play at the same level, 32 is 30 dB down, 96 and up are silent | measured 6 Dec 2026 |
 | D7 | NRPN 32 / 33 | set the Rx / Tx channel and are stored | measured 5 and 13 Dec 2026 |
-| D8 | NRPN 40 (tuning) | did not change master tuning (sent on two channels; the global dump stayed the same) | measured 14 Dec 2026 |
+| D8 | NRPN 40 (tuning) | a globals dump taken after it still showed the old tuning (sent on two channels). The dump sends the stored globals, which are written only on leaving the mode ([midi-undocumented.md](midi-undocumented.md), X7), so whether the live tuning changed is not settled | measured 14 Dec 2026 (the dump); code (why) |
 | D9 | Clock source coding (OS 2.1.02) | global byte 10: **A = 0**, I = 1 (likely); E, IS, ES presumably 2–4. OS 1.1 coded `i` = 0, `e` = 1, so a reading of 1 means different things on the two OS versions | measured 10 Dec 2026 (A); inferred (rest) |
 | D10 | CC map | every documented CC sets the program byte the manual's table says, and nothing else (68 CCs checked) | measured 10 Dec 2026 |
 | D11 | **CC 121** | does nothing, though listed as received | code |

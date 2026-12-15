@@ -9,7 +9,7 @@ chip photos published by polynominal.com; the addresses from the OS code.
 |---|---|---|---|
 | H1 | Host CPU | **Hitachi H8/300H**: the reset routine sets a 32-bit stack pointer (a 300H-only instruction). Reported as the **HD6413003F (H8/3003, ROM-less)** | code (family); reported (part) |
 | H2 | Sound | a **Motorola DSP56362** | reported |
-| H3 | OS storage | flash (Novation's FAQ); the part isn't identified | reported |
+| H3 | OS storage | flash (Novation's FAQ). Written in **256-byte pages** after the JEDEC unlock `AA→5555, 55→2AAA, A0→5555`, each page loaded in one burst with interrupts off and polled on its last byte: the Atmel AT29C0x0 page-write scheme. The part isn't identified | reported; code (the scheme); inferred (the family) |
 | H4 | Voices | 8; 3 oscillators + noise; 12/24 dB low-pass filter; effects; 12-band vocoder; arpeggiator | documented |
 | H5 | Audio | stereo line outputs, a mono input (Lo/Hi sensitivity, trim −10 to +20 dB), headphones | documented |
 | H6 | Power | 9 V DC, 600 mA | documented |
@@ -24,6 +24,8 @@ chip photos published by polynominal.com; the addresses from the OS code.
 
 ## Memory map
 
+### The image
+
 | ID | Address | Contents | Tag |
 |---|---|---|---|
 | A1 | 0x0000 | vector table: reset → 0x142, every other vector → 0x140 (a bare interrupt return) | code |
@@ -32,10 +34,31 @@ chip photos published by polynominal.com; the addresses from the OS code.
 | A4 | 0x0130 | the SysEx header template `00 20 29 01 40 7F 00 00 11 02 00 00` | code |
 | A5 | 0x0142– | code, then tables to 0xA800 (CC/NRPN map at 0xA4AE; parser tables at 0x9C9A and 0x9CC4) | code |
 | A6 | 0xA800 up | RAM variables | code |
-| A7 | 0xFFFD10–0xFFFF0F | on-chip RAM; stack starts at 0xFFFD10; the MIDI ring at 0xFFFD3E | code |
+| A7 | 0xFFFD10–0xFFFF0F | on-chip RAM; the boot clears it from 0xFFFD10 and puts the stack top at 0xFFFF10; the MIDI ring at 0xFFFD3E | code |
 
 Each entry of the CC/NRPN map at 0xA4AE is a byte offset: 0–127 is a program byte of the current sound (which
 the code reaches at 0xA280), 0xA6 and up a global byte (offset − 0xA6) [code].
+
+### Running
+
+The addresses the code uses once booted. Which chip-select drives which device is inferred: there is no schematic.
+
+| ID | Address | Contents | Tag |
+|---|---|---|---|
+| M1 | 0x000000–0x00A7FF | the running OS, **in RAM** (copied from flash at boot: [boot-and-firmware.md](boot-and-firmware.md), B4–B5) | code; inferred (the remapping) |
+| M2 | 0xA280 | the current sound (128 program bytes) | code |
+| M3 | 0xA326 | the **globals** (20 bytes; 0xA280 + 0xA6, as the CC/NRPN map has it) | code |
+| M4 | 0x200000–0x20FFFF | flash: the **factory OS image**, never written by the OS | code |
+| M5 | 0x210000–0x21FCFF | flash: the **updated OS image** | code |
+| M6 | 0x21FF00 | flash, one 256-byte page: the **stored globals** | code |
+| M7 | 0x21FE00 | flash, one page: a globals page written at every start from RAM before the stored globals are loaded (so very probably the defaults); "reset globals" (0x4440) copies it over 0x21FF00 | code; inferred (defaults) |
+| M8 | 0x21FC00 | flash, one page, used by the MIDI code (0x1F40); not traced | code |
+| M9 | 0x220000 | flash: **factory sound banks**, 100 programs × 128 bytes (0x3200) per bank; 0x43E4 copies a factory bank into a user bank | code |
+| M10 | 0x226400 | flash: the **four user banks** (programs 100–499), 128 bytes per program | code |
+| M11 | 0x239000 | flash: demo data (read when the demo starts) | code |
+| M12 | 0x400000– | RAM: the boot's copy of the OS; an incoming OS is received at 0x410000 | code |
+| M13 | 0x800000– | a few accesses, not traced | code |
+| M14 | 0xFFFFD3 | port: front-panel keys at power-on (bit 3 MODE SELECT, bit 4 DEMO) | code; inferred (which keys) |
 
 ### MIDI input path
 
@@ -48,7 +71,7 @@ the code reaches at 0xA280), 0xA6 and up a global byte (offset − 0xA6) [code].
 
 | ID | Source | Used for |
 |---|---|---|
-| Z1 | OS 2.1.02, decoded and disassembled | every address |
+| Z1 | OS 2.1.02, decoded, disassembled and decompiled | every address |
 | Z2 | polynominal.com's A-Station chip photos | CPU and DSP parts |
 | Z3 | Novation, A-Station User Guide, specifications | H4–H6 |
 

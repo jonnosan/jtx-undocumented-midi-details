@@ -1,6 +1,6 @@
 # A-Station: undocumented MIDI
 
-What OS 2.1.02 does on MIDI input beyond the user guide. **All read from the code; none of it has been tried on a
+What OS 2.1.02 does on MIDI beyond the user guide. **All read from the code; none of it has been tried on a
 unit.** Addresses are for OS 2.1.02.
 
 ## Summary
@@ -12,6 +12,8 @@ unit.** Addresses are for OS 2.1.02.
 | X3 | NRPN 34–37 and 39 store global bytes the manual marks "future" | code |
 | X4 | SysEx product **`41`** accepted as well as `40` | code |
 | X5 | No hidden SysEx: only types `00`–`03` and `40`–`43`; no identity reply | code |
+| X6 | **A panel combination sends the factory OS out of MIDI OUT** as an update file | code |
+| X7 | **The globals dump sends the stored globals, not the live ones**, and the globals are stored only on leaving the mode: an NRPN to a global works at once but doesn't show in a dump | code |
 
 ## Messages
 
@@ -56,13 +58,34 @@ bytes 126, 124 and 71 do in the sound engine is not traced: the engine gets prog
 | S1 | Products | `40` (A-Station) or **`41`**, very probably the K-Station's ID | code; inferred |
 | S2 | Channel | `7F` or the Rx channel | code |
 | S3 | Types | `00`–`03` (sound, program, pair, global; 128 or 256 bytes) and `40`–`43` (their requests). `41`/`42` need bank 1–4 and program < 100; `42` an even program | code |
-| S4 | OS update types | `7D`/`7E`/`7F` are not handled by the OS: the loader takes them | code |
+| S4 | OS update types | `7D`/`7E`/`7F` are not handled by the running OS's parser: the same image's boot code takes them, at power-on with MODE SELECT held ([boot-and-firmware.md](boot-and-firmware.md), K1) | code |
+
+### Sending the factory OS (X6)
+
+**In MIDI TX CH mode (MODE SELECT until the Tx channel LED is lit), hold number buttons 4 and 6 together, without 5**:
+the OS sends the factory image (flash 0x200000) out of MIDI OUT as a complete update file in the format of
+[boot-and-firmware.md](boot-and-firmware.md), U1–U3 [code: 0x3432 tracks buttons 4–6 in that mode only and calls
+the sender at 0x10DC]. It only sends; nothing is written. A recording of it is that unit's factory OS, and its
+version bytes say which OS it is.
+
+The mode numbers in the code: 0 Program, 1 MIDI Rx channel, 2 MIDI Tx channel, 3 Utility, 4 Save; MODE SELECT
+steps down and wraps from 0 to 4 [code]. Panel keys reach the OS as ASCII codes: `0`–`9` the number buttons, `S`
+MODE SELECT, `P` +, `N` −, `D` DEMO [code].
+
+### Live and stored globals (X7)
+
+| ID | Item | Detail | Tag |
+|---|---|---|---|
+| G1 | NRPN 0–47 | CC 98 (number) then CC 6 (value) writes the live value at once; the only gate is the channel | code |
+| G2 | Storing | the globals are written to flash (0x21FF00) **only when MODE SELECT leaves the Rx, Tx or Utility mode**, or when a global dump (type `03`) is received with memory protect off | code |
+| G3 | The globals dump | type `03` (and request `43`) sends the 256-byte **page in flash**, not the live values | code |
+| G4 | So | an NRPN to a global (e.g. 40, master tuning) takes effect but a dump shows the old value until the mode is left with MODE SELECT. This fits the measured D8 in [midi-documented.md](midi-documented.md) | code; inferred (that D8 is this) |
 
 ## How it was found
 
 Novation's OS 2.1.02 update file was decoded into its 43,008-byte program image (see
-[boot-and-firmware.md](boot-and-firmware.md)), then disassembled with GNU binutils built for `h8300-elf`. The
-receive path was followed from the serial interrupt to the parser's tables (one 6-byte entry per status: handler,
+[boot-and-firmware.md](boot-and-firmware.md)), then disassembled with GNU binutils built for `h8300-elf` and decompiled in Ghidra with an H8/300H processor
+module. The receive path was followed from the serial interrupt to the parser's tables (one 6-byte entry per status: handler,
 data bytes, flags), and the CC/NRPN map read off its table. The documented CC column was then checked on the unit
 (68 CCs each set exactly the program byte the manual says), which is good evidence the map was read right.
 
@@ -73,4 +96,5 @@ data bytes, flags), and the CC/NRPN map read off its table. The documented CC co
 | Q1 | What the unit transmits: which CCs/NRPNs the panel sends, and clock out on `IS`/`ES` |
 | Q2 | What program bytes 71, 124 and 126 do |
 | Q3 | Whether product `41` is the K-Station |
-| Q4 | Everything above on a unit (NRPN 104–107 and CC 90 first) |
+| Q4 | Everything above on a unit (NRPN 104–107, CC 90, X6 and X7 first) |
+| Q5 | The other SysEx senders (bank, sound and pair dumps) and the clock-out path |
