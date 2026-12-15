@@ -20,14 +20,16 @@ position in the whole edit-buffer message, counting the opening `F0` as 0.
 Each is switched on by a `22` write of **offset 127 = 1** in its module (0 switches it off; NRPN increment and
 decrement toggle it too), and needs SEND SYSEX on. The firmware's periodic task runs a module's update whenever
 its page is shown **or** its stream is on, so a stream runs whatever page is on screen. Each message is thinned to
-every 5th pass of its task (every 10th for `2A`) [code]. Rates and lengths below were measured on a unit.
+every 5th pass of its task (every 10th for `2A`) [code]. **`26`, `27` and `28` share one throttle counter**, so
+with two of them on, one gets nothing: switch on one at a time [code; measured 15 Dec 2026]. Rates, scales and
+meanings below were measured with test tones through a unit on 15 Dec 2026 unless marked.
 
 | ID | Message | Switched by | Payload after the command byte | Rate | Tag |
 |---|---|---|---|---|---|
-| S1 | `26` meter | module 12 | `06`, then three 14-bit values: **left, right**, and a third that stayed 0 with no measurement mic (presumably the SPL reading). Display units (the bar graph, clamped at 239), not dB | about 9/s | code; measured (pink noise moved left and right together) |
-| S2 | `27` DYN | module 4 | `08`, then eight 7-bit values; read 61 61 0 0 61 61 0 0 with no signal | about 9/s | code; measured (fields not yet named) |
-| S3 | `28` DEQ | module 2 | `04`, then four 7-bit values; read 61 61 0 0 with no signal | about 10/s | code; measured (fields not yet named) |
-| S4 | `29` RTA | module 9 | `40`, then **61 band values** (one byte each, display-scaled to the RTA's range) and three setting bytes | about 8/s | code; measured |
+| S1 | `26` meter | module 12 | `06`, then three 14-bit values: **left, right**, and a third that stayed 0 with no measurement mic (presumably the SPL reading). Display units, about 2.4 per dB, clamped at 239 | about 9/s | code; measured |
+| S2 | `27` DYN | module 4 | `08`, then eight values, left/right pairs: **compressor input level** (about 1 unit per dB, counted down from the top of the bar), **compressor gain reduction** (about 2.7 units per dB), **limiter level**, **limiter gain reduction**; each clamped 0–61 (61 at rest for the level pairs) | about 9/s | measured (the first two pairs); code (the limiter pairs, from the second DSP) |
+| S3 | `28` DEQ | module 2 | `04`, then **the band selected on the DEQ page** (module 2 offset 2: left #1–#3, right #1–#3): its level left and right (about 1 unit per dB, counted down), then its gain change left and right (a cut reads positive, about 1.7 units per dB; signed, ±29, sent as 7 bits) | about 10/s | code; measured (a band-pass band cutting 5.7 dB read 10) |
+| S4 | `29` RTA | module 9 | `40`, then **61 band values** and three bytes (the first is the RTA page's level bar). **The bands only update while the RTA page is shown**; otherwise they read 0. Band k is centred on **20 Hz × 2^(k/6)**; values are **2 units per dB** of the RTA's window (with MAX −20 dB and RANGE 30 dB: value = 2 × (level + 50), clamped 0–60). The RTA watches the input | about 8/s | code; measured |
 | S5 | `2A` sample rate | module 5 | `02`, then a 14-bit value: the **measured input sample rate ÷ 10** (read 9,472–9,727, i.e. about 96 kHz, on an internal 96 kHz clock) | about 5/s | code; measured |
 
 ### Other commands
@@ -37,6 +39,8 @@ every 5th pass of its task (every 10th for `2A`) [code]. Rates and lengths below
 | X1 | `62` | send every parameter of modules 0–7 as NRPNs, through the same path as a panel edit; so it needs SEND CC on and CC mode NRPN. Firmware 2.5 `0x2D2F0` | code |
 | X2 | `20` with preset 0 | replace the edit buffer; every module is re-applied and the screen shows "MIDI: EDIT BUFFER RECEIVED!" | code |
 | X3 | `22` module 127, sent twice | a second select of the same menu steps to its next page, as a second key press does | measured 15 Dec 2026 |
+| X5 | `22` to module 8 (UTIL) | only offsets 0 (page), 1 (contrast) and 2 (a flag) are acted on; **MIDI on/off, channel, the send/receive switches and CC mode cannot be changed over MIDI**, whatever the document's table suggests | code; measured (CC mode stayed DIRECT) |
+| X6 | Program change n | recalls preset n into the live settings (all modules, the title too) | documented; measured |
 | X4 | menu numbers 10 and 13 via module 127 | 10 is the COMPARE action (it swaps edited and stored settings); 13 is the auto-EQ page | code |
 
 The command dispatcher (2.5 `0x2EC56`) handles exactly `01 20 21 22 24 34 60 61 62 76`; every other command byte
@@ -51,17 +55,18 @@ firmware's unpacking code (2.5 `0x2DA8C`) [code].
 
 | ID | Module | Indexes | Layout |
 |---|---|---|---|
-| E1 | 0 GEQ | 10–78 | 10–12 channel, GEQ mode, selected band; **band k (0–30): left at 13 + 2k, right at 14 + 2k**; gain offset left 75, right 76 |
-| E2 | 1 PEQ | 79–185 | 79–81 page, channel, filter number; **5 bytes per filter n (0–9): left at 82 + 5n, right at 132 + 5n**: bandwidth, frequency (2 bytes), gain, then one more (presumably the filter mode) |
-| E3 | 2 DEQ | 186–258 | 186–188 page, channel, band; **11 bytes per band b (0–2): left at 189 + 11b, right at 222 + 11b**: gain, threshold, ratio, attack (2), release (2), one byte (presumably the filter mode), frequency (2), bandwidth |
+| E1 | 0 GEQ | 10–78 | 10 channel, 11 GEQ mode (1 = true response), 12 selected band; **band k (0–30): left at 13 + 2k, right at 14 + 2k**; gain offset left 75, right 76 |
+| E2 | 1 PEQ | 79–185 | 79–81 page, channel, filter number; **5 bytes per filter n (0–9): left at 82 + 5n, right at 132 + 5n**: bandwidth, frequency (2 bytes), gain, filter mode |
+| E3 | 2 DEQ | 186–258 | 186–188 page, channel, band; **11 bytes per band b (0–2): left at 189 + 11b, right at 222 + 11b**: gain, threshold, ratio, attack (2), release (2), filter mode, frequency (2), bandwidth |
 | E4 | 3 WIDTH | 259–271 | in offset order: index = 259 + offset |
-| E5 | 4 DYN | 272–308 | compressor/expander **left at 275, right at 284**: mode, gain, threshold, ratio, attack (2), release (2), knee; **limiter left at 293, right at 299**: hold (2), threshold (2), release (2) |
+| E5 | 4 DYN | 272–308 | 272 page; compressor/expander **left at 275, right at 284**: mode, gain, threshold, ratio, attack (2), release (2), knee; **limiter left at 293, right at 299**: hold (2), threshold (2), release (2) |
 | E6 | 5 I/O | 309–330 | in offset order: index = 309 + offset |
 | E7 | 6 FBD | 331–341 | in offset order: index = 331 + offset |
 | E8 | 7 BYPASS | 342–358 | 342 selected module; then **(left, right) pairs** for GEQ, PEQ, DEQ, DYN, WIDTH, LIMIT (343–354). The bypass relay is not stored |
 | E9 | — | 376 | 2 when the buffer came from read-only preset 0, and a preset stored with 2 there came back locked: presumably the protection state [inferred] |
 
-Values are stored in the units of the document's parameter table (for example DYN threshold 0–60 = 0 to −60 dB,
+Values are stored in the units of the document's parameter table; DEQ band gain 30 is 0 dB and higher values cut,
+about 0.5 dB a step (measured: 42 cut a tone in band by 5.7 dB) (for example DYN threshold 0–60 = 0 to −60 dB,
 WIDTH 0–30 = 0.0 to 3.0). The DYN ratio steps, from the firmware's own label table: 1:1.1, 1.2, 1.4, 1.6, 1.8, 2.0,
 2.5, 3.0, 3.5, 4.0, 5.0, 6.0, 8.0, 10, 20, 100 (indexes 0–15) [code].
 
@@ -75,6 +80,8 @@ WIDTH 0–30 = 0.0 to 3.0). The DYN ratio steps, from the firmware's own label t
 | W4 | FBD's left on/off switch | sets the left side only; the right needs its own write | measured |
 | W5 | PEQ frequency of a filter whose mode is OFF; DEQ band 3's attack, release and frequency; I/O noise gain | **never take** (two values tried each) | measured |
 | W6 | BYPASS module flags (offsets 1–6 left, 7–12 right) | set both sides of the pair | measured |
+| W7 | "channel (dual mono)" selectors | ignored | measured |
+| W8 | DYN mode (left) | reaches the right side **about a second later**; a right-side write can't undo it in stereo link, a preset recall can | measured |
 
 ## How it was found
 
@@ -82,13 +89,12 @@ The 2.5 update file was unpacked (see [boot-and-firmware.md](boot-and-firmware.m
 decompiled whole in Ghidra with a community Blackfin module. The SysEx dispatcher, the outgoing-message header,
 the five stream senders and the setters that set their flags were read; every finding above was then tried on a
 V2 unit running 2.5 over DIN MIDI: one write at a time, each read back through the edit buffer and restored, with
-the whole buffer compared before going on.
+the whole buffer compared before going on. The streams were named by playing test tones (sines at known levels
+and frequencies) through the unit while recording its output and reading the streams.
 
 ## Open questions
 
-- Which of the DYN and DEQ stream values is which (they need programme through the unit with compression active).
+- `62` on a unit with NRPN mode set at the panel.
 - The meter stream's third value with a measurement mic connected.
-- `62` on a unit with NRPN mode on.
-- The selectors (page, filter modes, input, clock, protocol) were not mapped by write-and-read-back; the I/O
-  input value 1 is the pink-noise generator [code; used once].
-- Whether the live settings survive a power cycle without a preset recall.
+- Whether the settings come back after a power cycle on a unit (the code saves them by itself; see
+  [boot-and-firmware.md](boot-and-firmware.md)).

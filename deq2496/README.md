@@ -5,7 +5,7 @@
 | I1 | Maker | Behringer (Music Tribe). Two hardware versions: V1 (firmware up to 1.4) and V2 (firmware 2.x) |
 | I2 | Model(s) covered | the DEQ2496 Ultracurve Pro, **V2 hardware** in full; V1 hardware only for its update file (it is a different processor) |
 | I3 | Firmware studied | **2.5** (the last V2 release) read in full; **1.4** (V1) unpacked and identified. All firmware addresses in this folder are for **2.5** |
-| I4 | Units examined | one V2 unit running 2.5, over DIN MIDI on 15 Dec 2026: identify, screen dumps, every menu page, the edit buffer and all 64 preset slots read; all five self-sent streams switched on and off; 144 value parameters written, read back and restored; direct-mode CCs; a preset stored and read back; pink noise as the input for a few seconds |
+| I4 | Units examined | one V2 unit running 2.5, over DIN MIDI on 15 Dec 2026: identify, screen dumps, every menu page, the edit buffer and all 64 preset slots read; all five self-sent streams switched on and off; value and selector parameters written, read back and restored; direct-mode CCs; a preset stored, read back and recalled; **test tones played through the unit** to name every stream field and measure its compressor and limiter |
 | I5 | Findings as of | 15 Dec 2026 |
 
 ## Status
@@ -22,10 +22,12 @@
 1. **The edit buffer is a full read-back of the unit.** Behringer's document offers no way to read one value; but
    the reply to "request preset 0" carries every setting, and its byte layout is mapped here for every value
    parameter [measured 15 Dec 2026]. Any EQ, dynamics, width, delay or bypass setting can be read over MIDI.
-2. **Five self-sent streams**, switched on by writing offset 127 = 1 in a module: meters (`26`), DYN gain reduction
-   (`27`), dynamic-EQ gain reduction (`28`), **the 61-band RTA** (`29`) and the **measured input sample rate**
-   (`2A`) [code; measured 15 Dec 2026]. Prior work had listed these as replies of unknown purpose.
-3. **`62` makes the unit send every parameter as NRPN messages** [code; not tried].
+2. **Five self-sent streams**, switched on by writing offset 127 = 1 in a module: meters (`26`), compressor and
+   limiter levels and gain reduction (`27`), the selected dynamic-EQ band (`28`), **the 61-band RTA** (`29`, while
+   its page is shown) and the **measured input sample rate** (`2A`), each field named and scaled with test tones
+   [code; measured 15 Dec 2026]. Prior work had listed these as replies of unknown purpose.
+3. **`62` makes the unit send every parameter as NRPN messages** [code], but only in NRPN mode, and **CC mode
+   (like every MIDI switch on the UTILITY page) cannot be changed over MIDI** [code; measured].
 4. **Replies carry the unit's own channel as the device byte**, not `00`; a channel above 15 silences every reply
    [code; the first measured].
 5. **A value write (`22`) is ignored unless its channel-mode byte matches the unit's current mode** (dual mono or
@@ -37,7 +39,8 @@
 8. **Power-on keys**: GEQ+PEQ+DEQ runs a factory hardware test, WIDTH+FBD+DYN the audio tests, PAGE opens a
    **boot-logo editor** that can send the logo out as a ready-to-flash SysEx file, METER turns off the front LED
    meter [code].
-9. **V1 and V2 hardware are different machines**: V2 is a Blackfin, V1 an ARM; they share the MIDI protocol but
+9. **Settings save themselves to flash** a few seconds after a change, so MIDI edits survive power-off [code].
+10. **V1 and V2 hardware are different machines**: V2 is a Blackfin, V1 an ARM; they share the MIDI protocol but
    not firmware [code].
 
 ## Sources

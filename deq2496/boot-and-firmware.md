@@ -28,6 +28,12 @@ application reads the front panel once at start and acts on the **exact** set of
 | K6 | PAGE | a **boot-logo editor**: a rectangular brush sized by the data wheels, moved by the eight module keys; A draws, B erases; MEMORY **sends the logo out over MIDI as a ready-to-send `34` file**; hold COMPARE for Behringer's logo; hold MEMORY to save it and exit | code |
 | K7 | METER | turns off the front-panel LED level meter until the next power-on | code; the effect inferred from the one flag it clears |
 
+**Settings are saved by themselves** [code]: the panel task runs about every 16 ms and, roughly every 300 passes
+(5–6 s, the count restarting at each key press), journals the live settings to flash if any module or the menu has
+changed: the next free 512-byte slot of `0x7C000`–`0x7DFFF`, stamped `CC 54` at its end, a 4 KB half erased when
+full (2.5 `0xBA1C`). Every edit-buffer request saves too; COMPARE and auto-EQ pause it. At power-on the newest
+stamped slot is read back (2.5 `0xB848`). So settings changed over MIDI survive power-off without a preset.
+
 K4 and K5 drive test signals to every output: not something to run with the unit in a signal chain [inferred].
 
 ## Firmware update
