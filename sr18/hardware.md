@@ -1,78 +1,100 @@
 # SR18: hardware
 
-Alesis' service manual is titled "SR-18 (LD32)", P/N 8-31-0183-A [reported]; we haven't seen it. The CPU and storage
-below come from the firmware.
+Alesis' service manual is titled "SR-18 (LD32)", P/N 8-31-0183-A [reported]; we haven't seen it. The CPU, storage
+and memory map below come from the firmware.
 
 ## Specifications
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | CPU | **Analog Devices Blackfin**: 896 `LINK` and 1,264 `UNLINK` frame instructions, 6,497 load-immediate-half words, long calls in the `E3xx` form. The part is reported as an ADSP-BF531 | code (architecture); reported (part) |
+| H1 | CPU | **Analog Devices Blackfin**: 896 `LINK` and 1,264 `UNLINK` frame instructions, 6,497 load-immediate-half words, long calls in the `E3xx` form. Two 16 KB L1 instruction banks at 0xFFA08000 and 0xFFA10000, exactly an ADSP-BF531's; the part is also reported as a BF531 | code (architecture, L1 layout); reported (part) |
 | H2 | Board | "LD32", shared with the Akai XR20; the firmware senses which product it is in | reported (name); code (sensing) |
 | H3 | Storage | three areas, below | code |
 | H4 | Outputs | Main L/R (two TS jacks), Aux L/R (one TRS jack), phones; an instrument input mixed into the output | documented |
-| H5 | MIDI | IN; OUT/THRU on one jack | documented |
-| H6 | Power | 12 V DC 500 mA, **centre-negative** (the rear-panel symbol; the manual doesn't say), or 6 × AA | documented; measured (polarity, from the unit's panel) |
+| H5 | MIDI | IN; one OUT (MIDITHRU merges IN into it) | documented |
+| H6 | Panel | a 6-row key matrix and LEDs, scanned by a timer interrupt; a VALUE dial; two footswitch inputs (inferred, below) | code |
+| H7 | Power | 12 V DC 500 mA, **centre-negative** (the rear-panel symbol; the manual doesn't say), or 6 × AA | documented; measured (polarity, from the unit's panel) |
 
 **The three storage areas** [code]:
 
 | ID | Where | Holds | Driver |
 |---|---|---|---|
-| S1 | Banked parallel flash | **the samples**, plus factory programs, kits and effect presets: sample descriptors (2 bytes per sample, loop index, rate, channels) and a streaming cache with RAM copies of end and loop regions | `drivers\flash.c`, `tables\cache.c` |
-| S2 | Serial (SPI) flash, paged, with a RAM shadow | **the filesystem**: user and preset patterns, songs, setup, user drum sets | `drivers\sflash.c`, `file\sflashcache.c` |
+| S1 | Banked parallel flash | **the samples**, plus factory programs, kits and effect presets: sample descriptors (2 bytes per sample, loop index, rate, channels) and a streaming cache with RAM copies of end and loop regions. Its table header carries the sound ROM's version string, shown on a hidden page at power-on ([boot-and-firmware.md](boot-and-firmware.md)) | `drivers\flash.c`, `tables\cache.c` |
+| S2 | Serial (SPI) flash, paged, with a RAM shadow | **the filesystem**: user patterns, songs, setup, user drum kits and bass programs, in 64-byte blocks over the whole part. The driver knows two sizes: 1 MB (16,384 blocks) and 128 KB (2,048 blocks) | `drivers\sflash.c`, `file\sflashcache.c` |
 | S3 | Application flash | the firmware image (the update file replaces only this) | the boot loader |
 
 So a firmware update should not disturb patterns or sounds: they are on other chips [inferred]. No PCM audio and no
-instrument names are in the image [code].
+instrument names are in the image [code]. Which serial-flash size a unit has is not read from the code; the manual's
+note capacity, about 150,000, fits 1 MB (16,384 × 60 bytes ÷ 6 bytes per note ≈ 164,000) and not 128 KB [inferred].
 
 ## Chips
 
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
-| C1 | Blackfin (ADSP-BF531 reported) | CPU. About 32 KB of the image runs in **L1 instruction SRAM**, two 16 KB banks at 0xFFA08000 and 0xFFA10000 — exactly a BF531's | SPI status register at 0xFFC00508 (the Blackfin's SPI_STAT) | code; reported (part) |
-| C2 | SPI NOR flash | the filesystem (S2) | on SPI | code |
+| C1 | Blackfin (ADSP-BF531 reported) | CPU | UART at 0xFFC00400 (written by one transmit routine, runtime 0x1569C, its init and its TX interrupt); SPI status at 0xFFC00508 (SPI_STAT) | code; reported (part) |
+| C2 | SPI NOR flash | the filesystem (S2); read with opcode `03`, the standard SPI NOR read | on SPI | code |
 | C3 | parallel flash, banked | samples and factory tables (S1) | not placed | code |
-| C4 | product sense | a probe in L1 instruction memory, result stored at 0x42EBE4 (0 = Alesis SR18, else Akai XR20), tested in about 16 places | written at 0x023BC, read at 0x03878 | code |
+| C4 | key matrix | 6 rows: row select written at 0x2030A000, columns read at 0x2030C000; LEDs at 0x20306000. The scan interrupt (runtime 0xFFA0B388) keeps the key state at 0x42EF34 | external bus | code |
+| C5 | product sense | a probe in L1 instruction memory, result stored at 0x42EBE4 (0 = Alesis SR18, else Akai XR20), tested in about 16 places | written at image 0x023BC, read at image 0x03878 | code |
+| C6 | footswitch inputs | two port-F inputs (mask 0xC000, read at runtime 0xFFA08CCC) sampled into the key state at boot and on every scan | GPIO | code (inputs); inferred (that they are the footswitch jacks) |
 
 ## Memory map
 
-The update file loads the image at 0x00020000–0x0006FFD0 (a staging area), but **at run time the sections are
-scattered** by a boot loader that isn't in the file, so the runtime map has to be found section by section [code].
-Switch tables can't tell the code base from a shift of a few bytes; absolute call targets can, and they place it.
+The update file loads 327,632 bytes at 0x00020000–0x0006FFD0, but that is the loader's staging area. **The image is
+a Blackfin BF53x boot stream**: 260 blocks, each a 10-byte header (u32 runtime address, u32 byte count, u16 flag:
+`0x0001` zero-fill with no data following, `0x0010` ignore, `0x8000` final) followed by its data. The blocks tile the
+image exactly and only the last is flagged final, so every runtime address is given by the file itself [code]. The
+boot loader that reads these headers is below 0x20000 and not in the file.
 
-| ID | Section | Image offset | Runtime address | Evidence |
+| ID | Blocks | Runtime | In the image | What |
 |---|---|---|---|---|
-| A0 | Header: 20 bytes of register-initialisation pairs (address, value) | 0x00000–0x00014 | not code | the code base below |
-| A1 | Code (SDRAM) | 0x00014–0x21000 | **image offset − 0x14** | 184 of 230 absolute call targets land on a function prologue (`LINK`) under this, 12 at base 0; stored code pointers 77 against 8 |
-| A2 | Strings and tables (most) | 0x22C00–0x47294 | image offset + 0x3E72AC | 522 of 645 assert pointers resolve exactly |
-| A3 | An earlier string block | 0x21000–0x22C00 | image offset + 0x3E2768 | 120 of the remaining 123 |
-| A4 | Initialised data: the `Property` structs and message-handler list nodes | 0x47294–0x4805E | **unknown**; probably L1 data SRAM (the list nodes' self-pointers suggest image + 0xFF7BFF60), not proven | not A2's delta: under it they would overlap RAM the code uses |
-| A5 | Receive action table | 0x3E160 | 0x42540C | 33 of 33 entries land on code |
-| A6 | L1 instruction SRAM, bank A | 0x4805E–0x4C01C | 0xFFA08000 | 42 of 43 absolute call targets land on a `LINK` |
-| A7 | L1 instruction SRAM, bank B | 0x4C01C–0x4FFD0 | 0xFFA10000 | 49 of 63 (the rest are leaf functions) |
-| A8 | RAM, not in the image: e.g. the `Setup` struct | — | 0x42EE90 | the setup file's read and write functions |
+| A0 | 1, ignore | (0xFF800060, 4 bytes) | 0x0000A | not loaded |
+| A1 | 1 | 0x00004–0x10001 | from 0x00018 (runtime + 0x14) | SDRAM code, first block |
+| A2 | 1 | 0x10002–0x1E9B5 | from 0x10020 (runtime + 0x1E) | SDRAM code, second block |
+| A3 | 188 | 0x400000–0x42F893 | headers 0x1E9D4–0x4777E | SDRAM data and `.bss`: small blocks alternating data and zero-fill; tables 0x40517C–0x420710; most strings (the asserts) 0x425270–0x42E6E2; `.bss` 0x42EB18–0x42F894 |
+| A4 | 67 | 0xFF804000–0xFF807FB3 | headers 0x47788–0x48054 | L1 data SRAM bank A: initialised data — the `Property` structs, the message-bus handler slots, zeroed templates |
+| A5 | 1 | 0xFFA08000–0xFFA0BFB3 | from 0x4805E | L1 instruction SRAM bank A |
+| A6 | 1, final | 0xFFA10000–0xFFA13FB3 | from 0x4C01C | L1 instruction SRAM bank B |
 
-**Code addresses elsewhere in these pages are image offsets**; subtract 0x14 for the runtime address.
+Laid out this way, 3,355 of 3,767 direct call targets and 588 of 704 absolute ones land on a `LINK` (the misses are
+frameless leaf routines such as `memcpy` and the divide helpers), and all 63 property handlers are function entries
+[code].
 
-What the 320 KB image holds [code]:
+**Places in RAM** (runtime) [code]:
+
+| ID | Address | What |
+|---|---|---|
+| R1 | 0x42EE90 | the `Setup` struct, the saved setup's source ([boot-and-firmware.md](boot-and-firmware.md)) |
+| R2 | 0x42F1C0 | the 256-byte MIDI receive ring, filled by the UART interrupt |
+| R3 | 0x401008 | the status → message-type tables of the MIDI parser |
+| R4 | 0x401070 | the parser's 32-state × 16-type transition table |
+| R5 | 0x42540C | the 33-entry switch on the parser state |
+| R6 | 0x42EBFC | the bank (CC 0/32) per channel |
+| R7 | 0xFF804174 | the message bus: 20 handler slots, each a bit mask, a handler and a name; broadcast at 0xFFA09764, register at 0xFFA09834 |
+| R8 | 0x42EF34 | the key state, written only by the scan interrupt |
+| R9 | 0x42EED4, 0x42EED6, 0x42EED7 | the CLOCK IN, MIDITHRU and PROG CHANGE flags the receive path tests |
+| R10 | 0x42EB2C | the flag that would open the hidden effect-edit pages (never written) |
+
+What the 320 KB image holds, by content [code]:
 
 | ID | Image offset | Size | Contents |
 |---|---|---|---|
-| M1 | 0x00014–0x21000 | ~132 KB | application code |
+| M1 | 0x00014–0x21000 | ~132 KB | application code (SDRAM) |
 | M2 | ~0x22000–0x3E000 | ~110 KB | DSP lookup tables (smooth curves), some strings interleaved |
 | M3 | 0x3E000–0x46000 | ~32 KB | strings, mostly asserts; `V1.02` at 0x42AF4 |
-| M4 | 0x46000–0x4805E | ~8 KB | the C library's strings, then initialised data (A4) |
-| M5 | 0x4805E–0x4FFD0 | ~32 KB | code that runs in L1 instruction SRAM (A6, A7) |
+| M4 | 0x46000–0x4805E | ~8 KB | the C library's strings, then the L1 data blocks (A4) |
+| M5 | 0x4805E–0x4FFD0 | ~32 KB | code that runs in L1 instruction SRAM (A5, A6) |
 
-The app never constructs an address in its own staging range (no `.H = 0x2` or `0x6` anywhere), which settles that
-it doesn't relocate itself: the boot loader does [code].
+**Interrupts** [code]: the UART receive interrupt fills R2 and the main loop drains it one byte per pass (runtime
+0x4354), taking real-time bytes out before the parser; a timer interrupt scans the key matrix (C4); the UART
+transmit interrupt drains what 0x1569C queues.
 
 ## Sources
 
 | ID | Source | Used for |
 |---|---|---|
-| Z1 | Firmware V1.02, disassembled and decompiled | everything tagged code |
-| Z2 | Alesis, SR18 Reference Manual | outputs, MIDI, power |
+| Z1 | Firmware V1.02, its boot-stream headers, disassembled and decompiled | everything tagged code |
+| Z2 | Alesis, SR18 Reference Manual | outputs, MIDI, power, the note capacity |
 | Z3 | Reports of the service manual's title and parts list | board name, CPU part |
 
 Details in [sources.md](sources.md).
