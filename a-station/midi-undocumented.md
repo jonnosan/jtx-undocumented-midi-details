@@ -14,6 +14,9 @@ unit.** Addresses are for OS 2.1.02.
 | X5 | No hidden SysEx: only types `00`–`03` and `40`–`43`; no identity reply | code |
 | X6 | **A panel combination sends the factory OS out of MIDI OUT** as an update file | code |
 | X7 | **The globals dump sends the stored globals, not the live ones**, and the globals are stored only on leaving the mode: an NRPN to a global works at once but doesn't show in a dump | code |
+| X8 | **The panel transmits exactly what the unit receives**: each edit goes out as its CC or NRPN (including CC 90, CC 113, NRPN 24–26), only when the value changes; packed parameters as the whole byte | code |
+| X9 | **Local Control off: edits and program selections are sent but not applied** | code |
+| X10 | Globals edited on the panel go out as CC 122 (Local Control) and NRPN 32–47, even with Local Control off; power-up bank, power-up program and memory protect never go out | code |
 
 ## Messages
 
@@ -81,6 +84,36 @@ MODE SELECT, `P` +, `N` −, `D` DEMO [code].
 | G3 | The globals dump | type `03` (and request `43`) sends the 256-byte **page in flash**, not the live values | code |
 | G4 | So | an NRPN to a global (e.g. 40, master tuning) takes effect but a dump shows the old value until the mode is left with MODE SELECT. This fits the measured D8 in [midi-documented.md](midi-documented.md) | code; inferred (that D8 is this) |
 
+## What it transmits (X8–X10)
+
+Every writer of the MIDI-out queue (a 256-byte ring at 0xAB50, filled by 0xF28, emptied by the SCI0 transmit
+interrupt at 0xF6C, which sends a waiting clock byte first) was listed. All channel messages use the **Tx
+channel** (global byte 5) [code].
+
+| ID | Sent | When | Tag |
+|---|---|---|---|
+| T1 | **A CC or NRPN per panel edit** (knob, or a value changed in a keypad menu); an NRPN as CC 98 = number then CC 6 = value (CC 99 never sent) | only when the value differs from the last one sent for that parameter; that memory is cleared whenever a program is loaded, so the first touch of each control after a program change always sends (0x4A54) | code |
+| T2 | **CC 32 = bank (1–4), then the program change** | a program selected on the panel (keypad or ±) | code |
+| T3 | Arpeggiator notes | per the arp's note destination ([midi-documented.md](midi-documented.md), D17) | code |
+| T4 | Clock (F8) | Clock Source `IS` or `ES` only (D18) | code |
+| T5 | SysEx dumps | on a request (`40`–`43`) or from the UTILITY keys (D15). Each data byte is sent as it is, masked to 7 bits (no 8-to-7 packing); the header is a template in the image, so the SysEx channel is always `7F` and the version bytes are the image's | code |
+| T6 | The factory OS | the Tx-mode combination (X6) | code |
+
+Nothing else is ever sent: no pitch bend or pressure, no Start/Stop/Continue/SPP, no Active Sensing, and nothing
+received is passed on [code].
+
+**How an edit becomes a message.** Two tables in the image, 186 entries each, one per edit-buffer offset (program
+bytes 0–127, then 38 bytes of packed-parameter fields kept unpacked for the menus, then the 20 globals) [code]:
+
+| ID | Table | Detail |
+|---|---|---|
+| E1 | 0xA33A, the message | below 0x80 = CC *n*; 0x80 and up = NRPN (*n* − 0x80). For program bytes it is **exactly the inverse of the receive map** at 0xA4AE (checked entry by entry), so every edit goes out on the message that sets it |
+| E2 | 0xA3F4, the kind | 0 = a plain program byte: applied only if Local Control is on, then sent. 1–11 = a field of packed parameter *n*: the field is packed back into its byte and **the whole byte** goes out on that byte's message. 0x7F = a global: always applied and sent. 0xFE / 0xFF = never sent (power-up bank and program, memory protect, and four menu-only fields) |
+
+Recording the panel into a sequencer therefore captures every move as a message the unit takes back; a packed
+parameter replays as its whole byte, so a recorded change to one field also re-sends the others in that byte
+[code; inferred (replay)].
+
 ## How it was found
 
 Novation's OS 2.1.02 update file was decoded into its 43,008-byte program image (see
@@ -89,12 +122,17 @@ module. The receive path was followed from the serial interrupt to the parser's 
 data bytes, flags), and the CC/NRPN map read off its table. The documented CC column was then checked on the unit
 (68 CCs each set exactly the program byte the manual says), which is good evidence the map was read right.
 
+The transmit side was found from the other end: every write to the serial transmit register, then every caller of
+the queue's put routine. Much of the panel code is reached only through jump tables and handler records, which
+Ghidra's auto-analysis doesn't follow; seeding it with every call target from the binutils listing and every code
+pointer in the table area recovered about 5 KB of it, including the edit-to-MIDI path.
+
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | What the unit transmits: which CCs/NRPNs the panel sends, and clock out on `IS`/`ES` |
+| Q1 | The transmit side on a unit: a capture of knob turns, a panel program change and `IS` clock |
 | Q2 | What program bytes 71, 124 and 126 do |
 | Q3 | Whether product `41` is the K-Station |
 | Q4 | Everything above on a unit (NRPN 104–107, CC 90, X6 and X7 first) |
-| Q5 | The other SysEx senders (bank, sound and pair dumps) and the clock-out path |
+| Q5 | Whether one tick of the internal clock is one F8 (24 per beat) |

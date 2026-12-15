@@ -19,8 +19,8 @@ chip photos published by polynominal.com; the addresses from the OS code.
 | ID | Part | Role | Address | Tag |
 |---|---|---|---|---|
 | C1 | H8/3003 | host CPU | on-chip RAM 0xFFFD10–0xFFFF0F | reported (part); code (RAM) |
-| C2 | H8 SCI0 | MIDI in | receive interrupt at 0xE7E | code |
-| C3 | DSP56362 | sound engine | not traced | reported |
+| C2 | H8 SCI0 | MIDI in and out | receive interrupt at 0xE7E, transmit interrupt at 0xF6C (transmit data register 0xFFFFB3) | code |
+| C3 | DSP56362 | sound engine | not traced. The OS image's bytes 0x786C–0x890A are data, not H8 code (24-bit-looking words): possibly the DSP's program or tables | reported; code (data); inferred (what it is) |
 
 ## Memory map
 
@@ -66,6 +66,14 @@ The addresses the code uses once booted. Which chip-select drives which device i
 |---|---|---|---|
 | R1 | Interrupt | SCI0 receive (0xE7E) puts bytes into a 256-byte ring at 0xFFFD3E; **clock (F8) is handled in the interrupt itself** (0x1D9A) | code |
 | R2 | Parser | the main loop (0x1FAE) feeds a table-driven parser (0x225E): one 6-byte entry per status (handler, data bytes, flags) at 0x9C9A (8x–Ex) and 0x9CC4 (F0–FF) | code |
+
+### MIDI output path
+
+| ID | Step | Detail | Tag |
+|---|---|---|---|
+| O1 | Queue | a 256-byte ring at 0xAB50 (write index 0xAB4C, read index 0xAB4E); the put routine (0xF28) waits while the ring is full | code |
+| O2 | Interrupt | the SCI0 transmit interrupt (0xF6C) sends the next byte, or a waiting clock byte (F8, flagged at 0xFFFE73 by 0xF10) ahead of the queue; it switches itself off when the ring is empty | code |
+| O3 | Senders | panel edits 0x4A54 (through 0x204A), program change 0x2076, arp notes 0x1FF2 / 0x1FDC, clock 0x1CD6, SysEx dumps 0x2B1A–0x2C3E, the factory-OS sender 0x10DC–0x125A. No other code writes the queue | code |
 
 ## Sources
 
