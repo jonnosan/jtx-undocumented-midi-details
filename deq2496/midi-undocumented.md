@@ -36,7 +36,7 @@ meanings below were measured with test tones through a unit on 15 Dec 2026 unles
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| X1 | `62` | send every parameter of modules 0–7 as NRPNs, through the same path as a panel edit; so it needs SEND CC on and CC mode NRPN. Firmware 2.5 `0x2D2F0` | code |
+| X1 | `62` | send every parameter as NRPNs (CC 99 module, CC 98 offset, CC 6/38 value) through the same path as a panel edit, so it needs SEND CC on and CC mode NRPN: about 300 values covering **all thirteen modules 0–12**, UTIL, RTA, MEM and METER included. In this dump **PEQ frequency is numbered one offset per filter** (23–32 left, 33–42 right), not two apart as `22` writes take it. Firmware 2.5 `0x2D2F0` | code; measured 15 Dec 2026 |
 | X2 | `20` with preset 0 | replace the edit buffer; every module is re-applied and the screen shows "MIDI: EDIT BUFFER RECEIVED!" | code |
 | X3 | `22` module 127, sent twice | a second select of the same menu steps to its next page, as a second key press does | measured 15 Dec 2026 |
 | X5 | `22` to module 8 (UTIL) | only offsets 0 (page), 1 (contrast) and 2 (a flag) are acted on; **MIDI on/off, channel, the send/receive switches and CC mode cannot be changed over MIDI**, whatever the document's table suggests | code; measured (CC mode stayed DIRECT) |
@@ -94,7 +94,6 @@ and frequencies) through the unit while recording its output and reading the str
 
 ## Open questions
 
-- `62` on a unit with NRPN mode set at the panel.
 - The meter stream's third value with a measurement mic connected.
-- Whether the settings come back after a power cycle on a unit (the code saves them by itself; see
-  [boot-and-firmware.md](boot-and-firmware.md)).
+- The remaining I/O and FBD selectors were not each written and read back (their modules are stored in offset
+  order, so their positions follow).

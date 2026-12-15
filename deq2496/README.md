@@ -5,7 +5,7 @@
 | I1 | Maker | Behringer (Music Tribe). Two hardware versions: V1 (firmware up to 1.4) and V2 (firmware 2.x) |
 | I2 | Model(s) covered | the DEQ2496 Ultracurve Pro, **V2 hardware** in full; V1 hardware only for its update file (it is a different processor) |
 | I3 | Firmware studied | **2.5** (the last V2 release) read in full; **1.4** (V1) unpacked and identified. All firmware addresses in this folder are for **2.5** |
-| I4 | Units examined | one V2 unit running 2.5, over DIN MIDI on 15 Dec 2026: identify, screen dumps, every menu page, the edit buffer and all 64 preset slots read; all five self-sent streams switched on and off; value and selector parameters written, read back and restored; direct-mode CCs; a preset stored, read back and recalled; **test tones played through the unit** to name every stream field and measure its compressor and limiter |
+| I4 | Units examined | one V2 unit running 2.5, over DIN MIDI on 15 Dec 2026: identify, screen dumps, every menu page, the edit buffer and all 64 preset slots read; all five self-sent streams switched on and off; value and selector parameters written, read back and restored; direct-mode CCs; a preset stored, read back and recalled; **test tones played through the unit** to name every stream field and measure its compressor and limiter; a power cycle under a steady tone; the power-on logo editor; `62` in NRPN mode |
 | I5 | Findings as of | 15 Dec 2026 |
 
 ## Status
@@ -26,8 +26,9 @@
    limiter levels and gain reduction (`27`), the selected dynamic-EQ band (`28`), **the 61-band RTA** (`29`, while
    its page is shown) and the **measured input sample rate** (`2A`), each field named and scaled with test tones
    [code; measured 15 Dec 2026]. Prior work had listed these as replies of unknown purpose.
-3. **`62` makes the unit send every parameter as NRPN messages** [code], but only in NRPN mode, and **CC mode
-   (like every MIDI switch on the UTILITY page) cannot be changed over MIDI** [code; measured].
+3. **`62` makes the unit send every parameter as NRPN messages**, all thirteen modules including those the edit
+   buffer lacks, about 300 values [code; measured 15 Dec 2026]. It needs CC mode NRPN, which (like every MIDI switch
+   on the UTILITY page) can only be set at the panel [code; measured].
 4. **Replies carry the unit's own channel as the device byte**, not `00`; a channel above 15 silences every reply
    [code; the first measured].
 5. **A value write (`22`) is ignored unless its channel-mode byte matches the unit's current mode** (dual mono or
@@ -37,9 +38,10 @@
    and CC 38 commits the write [code].
 7. **The flash-write command (`34`) is accepted by the running application**, not only by the boot loader [code].
 8. **Power-on keys**: GEQ+PEQ+DEQ runs a factory hardware test, WIDTH+FBD+DYN the audio tests, PAGE opens a
-   **boot-logo editor** that can send the logo out as a ready-to-flash SysEx file, METER turns off the front LED
-   meter [code].
-9. **Settings save themselves to flash** a few seconds after a change, so MIDI edits survive power-off [code].
+   **boot-logo editor** that sends the logo out as a ready-to-flash SysEx file (a logo backup from the unit itself),
+   METER turns off the front LED meter [code; the logo editor and its dump measured].
+9. **Settings save themselves to flash** a few seconds after a change, so MIDI edits survive power-off [code;
+   measured]. Power-cycling the unit in a signal chain costs a 2–3 ms gap and no click [measured].
 10. **V1 and V2 hardware are different machines**: V2 is a Blackfin, V1 an ARM; they share the MIDI protocol but
    not firmware [code].
 

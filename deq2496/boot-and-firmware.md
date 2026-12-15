@@ -25,14 +25,20 @@ application reads the front panel once at start and acts on the **exact** set of
 | K3 | COMPARE + MEMORY | asks to clear all presets; yes rewrites the boot logo to Behringer's own, erases all presets, then the settings | code |
 | K4 | GEQ + PEQ + DEQ | **factory test**: LCD contrast trimmer adjustment, LED check, every button and knob, then self-tests (MIDI I/O, DSP access, DSP memory, DSP DMA, the 44.1/88.2 and 48/96 kHz clocks, word clock), then the audio tests | code |
 | K5 | WIDTH + FBD + DYN | the **audio tests** alone: digital-zero noise floor, 1 kHz level and THD+N, analog mute on the aux output, relay bypass, main and RTA inputs at 96 kHz, both digital inputs, phantom power (with a test adapter) | code |
-| K6 | PAGE | a **boot-logo editor**: a rectangular brush sized by the data wheels, moved by the eight module keys; A draws, B erases; MEMORY **sends the logo out over MIDI as a ready-to-send `34` file**; hold COMPARE for Behringer's logo; hold MEMORY to save it and exit | code |
+| K6 | PAGE | a **boot-logo editor**: a rectangular brush sized by the data wheels, moved by the eight module keys; A draws, B erases; MEMORY **sends the logo out over MIDI as a ready-to-send `34` file**; hold COMPARE for Behringer's logo; hold MEMORY to save it and exit. The dump: 16 `34` messages (device byte `7F`, the V2 key, valid checksums) for flash block `0x7E000`, the logo first (80 rows of 40 bytes, high bit leftmost) and the text `*ORIGINAL BEHRINGER DEQ2496 STUFF*TZ'02*` after it | code; measured 15 Dec 2026 (editor opened, dump received and decoded) |
 | K7 | METER | turns off the front-panel LED level meter until the next power-on | code; the effect inferred from the one flag it clears |
 
 **Settings are saved by themselves** [code]: the panel task runs about every 16 ms and, roughly every 300 passes
 (5–6 s, the count restarting at each key press), journals the live settings to flash if any module or the menu has
 changed: the next free 512-byte slot of `0x7C000`–`0x7DFFF`, stamped `CC 54` at its end, a 4 KB half erased when
 full (2.5 `0xBA1C`). Every edit-buffer request saves too; COMPARE and auto-EQ pause it. At power-on the newest
-stamped slot is read back (2.5 `0xB848`). So settings changed over MIDI survive power-off without a preset.
+stamped slot is read back (2.5 `0xB848`). So settings changed over MIDI survive power-off without a preset
+[code; measured 15 Dec 2026: settings intact after a power cycle].
+
+**Power cycling in a signal chain** [measured, a steady 1 kHz tone through the unit]: switching off leaves a **3 ms
+gap** (the signal falls by about 50 dB) while the relays change over to the hard bypass, which then passes the
+signal 0.2 dB louder than the processed path; switching on leaves a **2.5 ms gap** as processing takes over again.
+No click either way.
 
 K4 and K5 drive test signals to every output: not something to run with the unit in a signal chain [inferred].
 
