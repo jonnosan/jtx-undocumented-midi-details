@@ -15,6 +15,11 @@ decoded**; this file records what is known and marks the gap.
 - **The ROM 8-bit checksum is 0** — a hand-built EPROM must carry a corrected final byte to pass POST [measured].
 - **The SysEx family frame is carried over from the PCM 90**; the PCM 80's own product id and its full command set
   are still to be decoded [reported; open question].
+- **Remote control is parameter-level, not panel emulation.** The family's decoded command set is all dumps and
+  parameter get/set plus a **display request that returns the LCD as ASCII** (the *screen-read* half of a remote
+  panel) — but it has **no front-panel-key injection**. So you can read the screen and get/set any parameter over
+  SysEx, which drives the unit directly; you cannot emulate button presses the way the E6400 or Orbit let you
+  [reported, from the PCM 90 editor; the PCM 80's own command set is to be confirmed].
 
 ## Messages
 
@@ -73,3 +78,4 @@ Commands seen in the PCM 90 editor (expected but **not confirmed** for the PCM 8
 | Q1 | The PCM 80's own SysEx **product id** (the byte in position N2 that differs from the PCM 90's `08`) |
 | Q2 | The **full command-byte decode** from the V40 code — which of the PCM 90's commands the PCM 80 accepts, and any command Lexicon never documented. The Ghidra project and the 1132-function decompile are kept for this; nothing has been sent to a unit to test it |
 | Q3 | Whether the PCM 80 answers a **display request** with its LCD as ASCII, as the PCM 90 does |
+| Q4 | The parameter-**write** opcodes (the editor sends as well as requests), and a final check that the PCM 80 adds no command the PCM 90 lacks — in particular no front-panel-key injection |
