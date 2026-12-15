@@ -4,24 +4,30 @@
 |---|---|---|
 | I1 | Maker | Alesis (2007–) |
 | I2 | Model(s) covered | the SR18 drum machine. **The Akai XR20 is the same board ("LD32") and very probably the same firmware**: one image carries both identities and picks one from a sensed hardware flag [code] |
-| I3 | Firmware studied | **V1.02** (the only update ever released, 1 Oct 2008; the file is dated 26 July 2008). All firmware addresses in this folder are image offsets in that build (which equal the runtime code addresses) |
-| I4 | Units examined | one SR18, used in the studio from late Nov 2026; **none of the undocumented SysEx has been sent to any unit**, and its firmware version hasn't been read |
-| I5 | Findings as of | 15 Dec 2026 |
+| I3 | Firmware studied | **V1.02** (the only update ever released, 1 Oct 2008; the file is dated 26 July 2008). Firmware addresses here are image offsets in that build. They equal the runtime code addresses for the PC-relative part of the image, but **a second region runs relocated in L1 instruction SRAM** and is reached by absolute address, so not every address here is a runtime one |
+| I4 | Units examined | one SR18. **The undocumented SysEx has now been sent to it and verified** (15 Dec 2026), and its firmware reports **V1.02** in its own backup header, matching the image studied |
+| I5 | Findings as of | 15 Dec 2026 (revised the same day after hardware verification) |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete from the reference manual; the chart is wrong in several places | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the SysEx surface is mapped completely (six command bytes, none documented as bytes; two are an undocumented parameter interface); the **property IDs** those commands take are not yet recovered. All from the code, untried | [midi-undocumented.md](midi-undocumented.md) |
+| S1 | Documented MIDI | complete from the reference manual; the chart is wrong in several places. **Factory defaults measured on a reset unit** — the manual states none | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | the SysEx surface is mapped completely, **the 63 property IDs are recovered**, and the parameter interface is **verified on a unit** | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | CPU confirmed from the code (Blackfin); storage split known; the runtime map only partly (sections scattered by a boot loader that isn't in the file) | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the update file's format decoded (an unusual 7-bit packing); the boot loader itself isn't in the file | [boot-and-firmware.md](boot-and-firmware.md) |
+| S4 | Boot and firmware update | the update file's format decoded; **the backup/restore format solved and used to write a configuration built off line into a unit**; the boot loader itself isn't in the file | [boot-and-firmware.md](boot-and-firmware.md) |
 
 ## Main findings
 
 1. **An undocumented "set any parameter" SysEx command**, `SYX_CMD_CONTROL_BATCH` (`F0 00 00 0E 2D 07 …`), and a
-   streaming variant (`02`), reaching a table of about 63 properties: pads, mixer, envelopes, filter, setup, and the
-   whole reverb, compressor and EQ chain. **Not gated** (the backup commands need RESTORE mode; these don't) [code].
+   streaming variant (`02`), reaching **63 properties whose IDs are now known**: pads, mixer, envelopes, filter,
+   setup, and the whole reverb, compressor and EQ chain. **Not gated** (the backup commands need RESTORE mode;
+   these don't), and **verified on a unit** [measured 15 Dec 2026].
+2. **A configuration can be built off line and restored into the unit** — the backup format is solved, including
+   a cross-block guard byte that silently discards an edited config at the next boot if it is not adjusted
+   [measured 15 Dec 2026].
+3. **Factory defaults measured**, which the manual never gives — including that **Perc ships on channel 10, the
+   same as Drums** [measured 15 Dec 2026].
 2. **It is a debug build**: asserts are compiled in with file, line and expression, which give away the source tree
    (about 70 `.c` files) and the command names. A malformed message may therefore halt the unit with an assert on
    its LCD [code; inferred].

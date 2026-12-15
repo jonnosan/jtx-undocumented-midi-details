@@ -55,3 +55,27 @@ Details in [sources.md](sources.md).
 | D7 | NRPN / RPN | not supported: CC 98 appears nowhere in the image; no data-entry handling | code |
 | D8 | CC receive | no control-change receive handler was found (the dispatch tables are built at run time, so not proven absent) | code |
 | D9 | Setup changes | lost at power-off unless saved (SAVE/COPY + REC) | documented |
+
+## Factory defaults, measured on a reset unit (15 Dec 2026)
+
+The manual states **no defaults** for any of this. These were read off a unit immediately after a factory reset
+(SAVE/COPY + ERASE held at power-on), by striking every pad and capturing what it sent.
+
+| ID | Setting | Factory value | Tag |
+|---|---|---|---|
+| F1 | Transmit enables, all three layers | **OFF** — a factory-fresh unit sends no notes at all until they are switched on | measured 15 Dec 2026 |
+| F2 | Drums MIDI channel | **10** | measured 15 Dec 2026 |
+| F3 | **Perc MIDI channel** | **10 — the same as Drums** | measured 15 Dec 2026 |
+| F4 | Bass MIDI channel | **1** | measured 15 Dec 2026 |
+| F5 | Drums pad map | 36, 38, 37, 42, 44, 46, 48, 47, 41, 49, 51, 53 — **matches the documented default** (N3) | measured 15 Dec 2026 |
+| F6 | Perc pad map | 60, 61, 63, 64, 62, 75, 67, 68, 65, 66, 69, 80 — **matches the documented default** (N3) | measured 15 Dec 2026 |
+| F7 | Pad map order | positions 1–6 are the **bottom** row, 7–12 the top, for both layers | measured 15 Dec 2026 |
+
+- **F3 is worth knowing before anything else.** Perc ships on the drums' channel, with nothing on the panel to
+  warn you, so perc hits arrive indistinguishable from drum hits and a capture looks nonsensical until one layer
+  is moved. Setup page 1 sets each layer's channel separately.
+- **A discrepancy we could not resolve.** The manual gives the Bass map as a **fixed 48–59** (N3). Striking the
+  bass layer's top row on a factory-reset unit produced **40, 42, 44, 46, 49, 51**, and the two bottom corners
+  gave 41 and 50 — which fits neither 48–59 nor the layout of the other two layers. Repeated across two sessions
+  with the same values. We have not established why; the unit was packed away before it could be chased.
+  [measured 15 Dec 2026, **unexplained**]
