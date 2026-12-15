@@ -1,8 +1,8 @@
 # SR18: undocumented MIDI
 
-Everything firmware V1.02 accepts over MIDI beyond the documented dump and restore. Addresses are image offsets in
-V1.02, which are also the runtime code addresses for the PC-relative part of the image — but **not for all of it**
-(see N4 below, and [hardware.md](hardware.md)).
+Everything firmware V1.02 accepts over MIDI beyond the documented dump and restore. Addresses are **image offsets**
+in V1.02. SDRAM code runs at image offset − 0x14, and part of the image runs in L1 instruction SRAM (see
+[hardware.md](hardware.md)).
 
 **Much of this is now verified on a unit** (15 Dec 2026). Facts read from code and later confirmed on hardware are
 tagged `measured`; the rest say `code`.
@@ -51,10 +51,8 @@ The dispatch at 0x13A70 accepts exactly these; any other value resets the parser
 The backup commands go through a dispatcher at 0x0D8EE, and `04`'s handler (0x0D72A) requires the filesystem to be
 in **RESTORE mode**; the two property commands are gated on nothing [code].
 
-**Correction to an earlier version of this page.** It said the one remaining candidate for a request/read was
-`06`, "whose consumer wasn't found". **That was wrong**: the dispatcher branches `< 5` to 0x0D934, `== 5` to
-0x0D864 and `== 6` to a `CALL` of 0x0D790, an ordinary function that decodes the block count. **All six commands
-are consumed, and none of them requests anything** [code].
+**All six commands are consumed, and none of them requests anything**: the dispatcher branches `< 5` to 0x0D934,
+`== 5` to 0x0D864 and `== 6` to a `CALL` of 0x0D790, an ordinary function that decodes the block count [code].
 
 ### `SYX_CMD_CONTROL_BATCH` (`07`) — verified on a unit
 
@@ -77,8 +75,10 @@ with MIDI THRU on, a note sent to MIDI IN is echoed from MIDI OUT. `02 3B 00 00 
 
 ### The property IDs
 
-Recovered from the `Property` structs in the image, not guessed — each struct holds a pointer to its name and its
-`Id` at struct offset 0x0C. **63 IDs, a dense ascending run with one gap:**
+Recovered from the `Property` structs in the image, not guessed — each 24-byte struct holds its **handler** as its
+first word (a runtime address, called by the message dispatcher), a pointer to its name at 0x08, and its `Id` at
+0x0C. 60 of the 63 handler words are function entries; those of `PROGRAM_SOUND`,
+`PROGRAM_MIXLVL` and `PROGRAM_TUNE` are not, and remain unexplained [code]. **63 IDs, a dense ascending run with one gap:**
 
 | ID | Range | Properties |
 |---|---|---|
@@ -102,7 +102,9 @@ told apart by the handler field, a real function address for a property and a sm
 |---|---|---|
 | S1 | **`PROGRAM_MIXDEST` (`0x30`) is the Main/Aux output routing**, and the stored values are **0-based: 0 = Main, 1 = Aux**, where the panel displays 1 and 2 | **measured** 15 Dec 2026 |
 | S2 | `PROGRAM_PAD` (`0x26`) selects which pad the other `PROGRAM_*` writes apply to | **measured** 15 Dec 2026 |
-| S3 | **There is no MIDI-channel property.** `SETUP_MIDI_*` is exactly CLOCKIN, CLOCKOUT, THRU and PGMCHANGE, and no channel property exists anywhere in the image, so the per-layer channels **cannot be set this way** — only from the panel, or through a restore | code |
+| S3 | **There is no MIDI-channel property.** `SETUP_MIDI_*` is exactly CLOCKIN, CLOCKOUT, THRU and PGMCHANGE, and no channel property exists anywhere in the image, so the per-layer channels **cannot be set this way** — only from the panel, or through a restore, whose setup format is now mapped byte by byte ([boot-and-firmware.md](boot-and-firmware.md)) | code |
+| S4 | Each `SETUP_*` property is a get/set on one field of the setup the restore carries: e.g. THRU is setup byte `0x03`, BACKLIGHT `0x53` (0 off … 10 full) | code |
+| S5 | `PROGRAM_MIXDEST`'s handler stores the value as a raw byte with **no range check** | code |
 
 ### What can't be done over MIDI
 
@@ -111,12 +113,13 @@ told apart by the handler field, a real function address for a property and a sm
 | N1 | Read a parameter or memory | no: both property commands are writes with no reply and no address | code |
 | N2 | Get factory patterns, kits or samples out | no. The only outbound bulk path is the backup, which walks the **serial flash** in 64-byte blocks over SPI and skips free blocks: user patterns, songs, setup and user kits. The factory content is on the **parallel flash**, read only by the audio engine's streaming cache | code |
 | N3 | Start a firmware update from the running app | no: `03` is not in the dispatch, so only the boot loader takes update blocks | code |
-| N4 | Trigger the backup dump remotely | **no known way**, and this is a well-supported negative rather than a proof. No command requests it and none of the 63 properties triggers it — but the code that runs the backup is in a region that runs **relocated in L1 instruction SRAM**, reached by absolute address, which a PC-relative search cannot see | code |
+| N4 | Trigger the backup dump remotely | **no known way**, and this is a well-supported negative rather than a proof. No command requests it and none of the 63 properties triggers it. No direct caller of the backup's start or send function was found anywhere, L1 code included; it is probably reached through a pointer in the unplaced data section (hardware.md, A4) | code |
 
 ## How it was found
 
 The V1.02 update file was unpacked (see [boot-and-firmware.md](boot-and-firmware.md)) and disassembled with GNU
-binutils built for `bfin-elf`. The strings came first: this is a debug build, so asserts carry file, line and the
+binutils built for `bfin-elf`, then loaded into Ghidra with a Blackfin module, laid out at its runtime addresses,
+and decompiled. The strings came first: this is a debug build, so asserts carry file, line and the
 expression itself, and they named `SYX_CMD_BACKUP_PACKET`, `SYX_CMD_CONTROL_BATCH` and the handler
 `OnPropetySysEx` (the maker's spelling). The parser, dispatch and handlers were then read from their own entry
 points — a linear sweep desynchronises wherever data sits among the code — so each command byte is the value the
@@ -137,6 +140,13 @@ from the panel. Captures were taken before and after each change and diffed.
 - **Beware a check that cannot fail.** Two different checksum relations on these packets both held perfectly and
   are algebraically the same statement, true of any data whatsoever. It looked exactly like a confirmed
   hypothesis. Which byte was the real checksum had to be settled by behaviour instead.
+- **A checksum cannot see where high bits go.** Moving bit 7 between the bytes of one packed group keeps the sum,
+  and a packer that inverts its unpacker round-trips anyway. Text in the payload, which never carries bit 7, settles
+  the order.
+- **A header can shift the code base by a few bytes**, and "every switch-table entry lands in code" stays true.
+  Counting how many absolute call targets land exactly on a function prologue is the sharper test.
+- **A uniform array makes a wrong data delta look right**: off by a multiple of the record size, it still lands on
+  "a valid struct". Pin it by the array's ends, or by what the code does with the address.
 
 ## Open questions
 
@@ -145,4 +155,4 @@ from the panel. Captures were taken before and after each change and diffed.
 | Q1 | Which pad index is the kick (a test deliberately set all twelve at once, so the index was never isolated) |
 | Q2 | The value range of each property; only `MIXDEST` has been pinned |
 | Q3 | The status → message-type tables of the receive dispatch (built at run time; not found in the image) |
-| Q4 | Mapping the L1-relocated code region, which is what stands between this and the backup and restore internals |
+| Q4 | The runtime address of the initialised-data section holding the `Property` structs (hardware.md, A4), and through it, what starts the backup |

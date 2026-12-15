@@ -22,8 +22,9 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 
 | ID | Tool | Use |
 |---|---|---|
-| T1 | GNU binutils 2.43.1 built for `bfin-elf` (`objdump`) | disassembly. A Ghidra Blackfin module exists (`sualk/ghidra-blackfin`) and would have been the better tool |
-| T2 | Our own Python | the unpacker (checks every block), string extraction, switch-table and assert-pointer scans for the memory map |
+| T1 | GNU binutils 2.43.1 built for `bfin-elf` (`objdump`) | disassembly |
+| T2 | Our own Python | the unpacker (checks every block), string extraction, switch-table and assert-pointer scans for the memory map, the backup decoder and the setup editor |
+| T3 | Ghidra 12.2 with the Blackfin module from [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (a fork of [geepot/ghidra-blackfin](https://github.com/geepot/ghidra-blackfin)) | decompiling, cross-references, and the L1 code; the image laid out at its runtime addresses by a pre-script. Another module exists, [sualk/ghidra-blackfin](https://github.com/sualk/ghidra-blackfin) |
 
 ## Prior art
 
