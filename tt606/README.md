@@ -1,0 +1,39 @@
+# Cyclone Analogic TT-606 "Drum Drone"
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Cyclone Analogic |
+| I2 | Model(s) covered | the TT-606 (an analogue 606-style drum machine). Its sibling the TT-78 runs the same RezOSDrum OS family and uses the same SysEx framing with its own product byte, so parts may apply there [inferred] |
+| I3 | Firmware studied | RezOSDrum v1.0 as running on the unit. **The firmware itself was not read**: everything here comes from the unit's MIDI traffic, Cyclone's editor app (Cyclone Studio 2.0) and its captured sessions |
+| I4 | Units examined | one TT-606, 22–23 Nov 2026 and after: backups taken and restored over MIDI, notes checked by ear |
+| I5 | Findings as of | 15 Dec 2026 |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete from the manual's RezOSDrum v1.0 chart, with one measured correction (RS/CP notes) | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | the backup/restore SysEx protocol decoded and working without Cyclone's app: framing, packing, checksum, connect, TAP unlock, the pattern and track formats | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | **not studied** | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | **not studied** beyond what the manual says | [boot-and-firmware.md](boot-and-firmware.md) |
+
+## Main findings
+
+1. **The whole backup and restore protocol**, run from a script with no Cyclone Studio: connect, request a backup,
+   unlock, stream a restore; 597 of 597 packets acknowledged and the patterns confirmed on the machine
+   [measured Nov 2026].
+2. **The machine's own write protection is TAP held**: a restore is refused unless a button query sees the TAP bit
+   [measured].
+3. **The packet straight after the unlock is dropped** (Cyclone's own app loses pattern 1's fill this way), so a
+   restore should start again from the first packet [measured].
+4. **Track data in a restore is ignored**, even the unit's own unmodified backup; only patterns load [measured].
+5. **The manual has RS and CP swapped**: note 37 plays the clap, 39 the rimshot [measured 22 Nov 2026].
+6. **Backups carry the unit's serial number** in every packet, and a restore checks it; never share a backup file.
+
+The framing, packing and pattern bit map were first worked out by
+[rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools) (MIT); what is ours is the connect and unlock
+sequence, the restore behaviour, the track format and the corrections, each confirmed on a unit.
+
+## Sources
+
+[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
