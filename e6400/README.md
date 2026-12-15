@@ -1,0 +1,42 @@
+# E-mu E6400 (Emulator IV Classic family)
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | E-mu Systems (1997–) |
+| I2 | Model(s) covered | the E6400 rack. The E4XT and E-Synth Rack share its main board (AP524) and parts list, and the E4X is the same board with 4 MB of CPU RAM; all run the same Classic EOS, so most of this should apply to them [documented: parts list, schematic; inferred for behaviour]. The Ultra models (E4 Ultra, E6400 Ultra…) are a different board and CPU (ColdFire) and are **not** covered, except where compared |
+| I3 | Firmware studied | **EOS 4.62 for Classic units** (the last Classic OS) and **boot block v2.0a**. All firmware addresses in this folder are for these two builds. EOS 4.10a (Classic) and 4.61 (Ultra) were compared for the SysEx surface |
+| I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (from a power-on video), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–14 Dec 2026; everything tagged "measured" was tried on it |
+| I5 | Findings as of | 15 Dec 2026 |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete: E-mu's EOS SysEx document checked command by command against the 4.62 receive code | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | the receive dispatchers are mapped completely; the main finds are measured on the unit, the rest read from the code | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | the main chips placed from the code; a few minor regions unknown | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | the boot block read in full (every reachable path); the floppy update and image format known | [boot-and-firmware.md](boot-and-firmware.md) |
+
+## Main findings
+
+1. **A complete remote front panel in stock EOS**, on E-mu product ID `7F` (`F0 18 7F dd …`): press and release any
+   panel button, turn the data wheel, read and set the LEDs, dump the 240×64 screen, lock out the local panel, pop up
+   message boxes, draw soft-key labels. With it the sampler can be driven entirely from a computer [measured, 11 Dec
+   2026: session open, key presses, screen dump, LED read]. It is very probably the protocol of E-mu's "EOS Link"
+   software, which did the same over SCSI [inferred].
+2. **Remote disk commands** on E-mu command bytes `05`–`07` (`F0 18 21 dd 05|06|07 …`): list drives, folders, banks
+   and their contents; load a bank, preset, sample or sequence; **save the RAM bank** to disk; audition from disk
+   [code; also present in 4.10a].
+3. **A second screen read** in the documented editor protocol's command space (`55 00 00 04`), with a settable pause
+   between its ten messages [code].
+4. **Open-loop preset dumps** (`55 0F`): the old-format preset dump with no handshake, for a one-way cable [code].
+5. **A debug monitor in the boot block**, reached by holding cursor keys at power-on, that speaks the GDB remote
+   protocol and can program the OS flash; it needs a serial chip that production boards don't carry, so on a
+   production unit it should just hang [code; not tried].
+6. **Holding Disk at power-on skips the SCSI mount and the auto-load bank** (not in the manual) [code].
+7. **SysEx works over SCSI too** (SMDI message `0200` carries raw MIDI; `F202` carries E-mu SysEx with replies),
+   so everything here should also work from a SCSI initiator [code; untried].
+
+## Sources
+
+[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).

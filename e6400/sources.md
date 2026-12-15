@@ -1,0 +1,51 @@
+# E6400: sources
+
+## Documents
+
+| ID | Title | Version, date | Where from | Used for |
+|---|---|---|---|---|
+| W1 | E-mu, *Remote Preset Editing via MIDI SysEx* | Draft #30, EOS 4.00, 17 Feb 1999, 61 pp. | [deepsonic.ch](https://www.deepsonic.ch/deep/docs_manuals/e-mu_eos_remote_sysex.pdf) | the documented SysEx protocol and parameter IDs |
+| W2 | E-mu, *EOS 4.0 operation manual* | 422 pp.; covers the E6400, E4X, e-64 and the Ultras | [audiofanzine](https://medias.audiofanzine.com/files/e-mu-eos-4-manual-476441.pdf) (byte-identical at [deepsonic.ch](https://www.deepsonic.ch/deep/docs_manuals/e-mu_eos_4.0_manual.pdf)) | MIDI behaviour, MMC, Magic Load, sample dump, diagnostics, OS update |
+| W3 | E-mu, *EOS 4.0 manual addendum* | May 1999, 22 pp. (E-mu's `eos401ma.zip`) | [E-mu's download page, via the Wayback Machine](http://web.archive.org/web/20000829141707id_/http://www.emu.com:80/download/eos401ma.zip) | Resident (CPU) Flash |
+| W4 | E-mu, *EOS technical documents* | 318 pp.: service notes, OS version history, boot ROM and flash notes, parts lists, schematic SK524 "680x" rev C (1 Oct 1997, PDF pages 236–258) | [deepsonic.ch](https://www.deepsonic.ch/deep/docs_manuals/e-mu_eos_technical_documents.pdf) | the whole of [hardware.md](hardware.md); flash requirements; diagnostics |
+| W5 | E-mu, *E-Loader Operation Manual* | Rev. A, 16 pp. | an owner's copy (no public link known) | the OS-over-MIDI procedure (Ultra) |
+| W6 | E-mu, *SysEx specification for the Proteus 2000 family* | v2.2, 2003, 84 pp. | [archive.org](https://archive.org/details/synthmanual-e-mu-proteus-family-sysex-spec) | comparison: the remote front panel and LCD dump other E-mu products document |
+| W7 | E-mu, *Emulator IV operation manual* (FI460) | 1994, 339 pp. | [audiofanzine](https://medias.audiofanzine.com/files/eiv-operation-manual-480432.pdf) | background (the earlier board's output spec) |
+| W8 | MMA, *MIDI 1.0 Detailed Specification* | Sample Dump Standard, MIDI Machine Control, File Dump, Identity Request | MMA / MIDI Association | universal messages |
+| W9 | Sonicstate, "E-mu ships EOS Link software" | 26 Oct 1999 | [sonicstate.com](https://sonicstate.com/news/1999/10/26/e-mu-ships-eos-link-software/) | what EOS Link was |
+
+## Firmware builds read
+
+None of these files are in this repo. Check your own copy against the SHA-256.
+
+| ID | Build | File | Size (bytes) | SHA-256 | Where from |
+|---|---|---|---|---|---|
+| R1 | **EOS 4.62 Classic** (the main subject) | `Emu_EOS_v462_classic_update.zip` (OS floppy, Classic Flash Prep floppy, DOS writers) | 1,116,758 | `a23885962ef65423241ee5f1a24eae696b8f508acf31b7c8ac117ef1c86fb536` | community archive of E-mu's release |
+| R2 | EOS 4.62 Classic OS floppy (inside R1) | `eos462update.img` | 1,474,560 | `cd9f2d925db36313fbe0498c12a6091523b7afbc73da47793bad4b35cc6e8d86` | R1 |
+| R3 | Classic Flash Prep v1.0 floppy (inside R1) | `eos462flashprep.img` | 1,474,560 | `6a6a96f7d06ef8ff04c6f260285b0096c626c242b953ef7d823623d034067fa5` | R1 |
+| R4 | **Full 2 MB Classic flash dump: boot v2.0a + EOS 4.62** (its OS half byte-identical to R2's) | raw SIMM image | 2,097,152 | `36e419044134c20b507c03976f5221aa06eddd9b6c328d4e0f5770224045291e` | an owner's dump, shared in an E-mu owners' group |
+| R5 | EOS 4.10a Classic | `EOS410CL.EXE` | 1,048,331 | `7a8e1510d1f6f4a0d1fef9235a20e8c3ed1e315a3336e2fdd839e28b912f28e2` | [E-mu's download page, via the Wayback Machine](http://web.archive.org/web/20000829141657id_/http://www.emu.com:80/download/EOS410CL.EXE) |
+| R6 | EOS 4.61 (**Ultra**, ColdFire; compared only) | `EOS_V461.EXE` | 1,480,228 | `d7bb4af91d5b15d25162412cdc1c3348042d99ba3d6523a0d5e8bf8f3055eb57` | [E-mu's download page, via the Wayback Machine](http://web.archive.org/web/20010723152804id_/http://www.emu.com:80/download/EOS_V461.EXE) |
+| R7 | Ultra FLASH Prep v1.0 (Ultra boot loader inside; compared only) | `FLASHPRP.EXE` | 1,480,228 | `dafa55d80b9bb2031752d710c51bc07ba89fbb5ca6215c5745f2a5e9dd2ca47b` | [E-mu's download page, via the Wayback Machine](http://web.archive.org/web/20010622011552id_/http://www.emu.com:80/download/FLASHPRP.EXE) |
+| R8 | Ultra "EOS Primary Loader" 01f05 (compared only) | raw loader image | 131,072 | `02003584c53810c3c164acfdd82947b299ce6a9b295ee256ace71865ac21a6b5` | an owner's dump, shared in an E-mu owners' group |
+
+## Tools
+
+| ID | Tool | Use |
+|---|---|---|
+| T1 | Ghidra 12.2, 68020 processor | EOS 4.62 loaded at 0x10000 with the hardware regions as memory blocks (7,056 functions); boot v2.0a loaded at 0 (305 functions) |
+| T2 | Our own Python scripts | unpacking the DOS writers and the Ultra LZ77 format, the absolute-address sweep behind the memory map, the reachability walk of the boot block |
+| T3 | A MIDI interface and a Python script | every "measured" row: messages sent to the unit and replies timed |
+
+## Prior art
+
+| ID | Project | What it covers |
+|---|---|---|
+| Y1 | [lentferj/mpc2emu](https://github.com/lentferj/mpc2emu) | the `.E4B` bank format and the EMU3 disk filesystem, measured against E4XT hardware; builds disk and CD images |
+| Y2 | [lentferj/eosed](https://github.com/lentferj/eosed) | a terminal editor for EOS samplers over the documented SysEx |
+| Y3 | [dagargo/emu3fs](https://github.com/dagargo/emu3fs) | a Linux kernel module that mounts EIII and EIV disks |
+| Y4 | [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta) | an unofficial EOS 4.71 for the **Ultra**, distributed as a patch to your own 4.70 image; documents the Ultra image header, the LZ77 codec and the H-chip filter coefficients |
+| Y5 | [nkrypth/eosflash](https://github.com/nkrypth/eosflash) | a CLI for Classic and Ultra firmware: unpacks E-mu's DOS writers, splits full flash images, writes floppies |
+| Y6 | emu.tools | a web re-implementation of E-mu's E-Loader (OS over MIDI, Ultra) |
+| Y7 | [jake9050/emuCtrlr](https://github.com/jake9050/emuCtrlr) | a Ctrlr editor panel for EOS samplers |
+| Y8 | Dave Rossum, *EMU8000 / AWE32 Programmer's Guide* | the effects chip (documented for the AWE32, not for EOS's use of it) |

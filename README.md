@@ -1,0 +1,61 @@
+# jtx-undocumented-midi-details
+
+What studio hardware does over MIDI beyond what its makers documented, and how the hardware is put together.
+
+Most MIDI gear ships with a MIDI implementation chart and, sometimes, a SysEx document. The firmware usually does more:
+remote front panels, disk and memory commands, diagnostics, a debug monitor left in the boot code. This repo
+records what we find when we read a device's firmware and try the results on a real unit, so that other owners
+and tool writers don't have to repeat the work.
+
+Every device gets one folder, laid out the same way (see [Device folders](#device-folders)).
+
+## Devices
+
+| ID | Device | Maker | Firmware studied | CPU | Documented MIDI | Undocumented found | Memory map | Boot / update | Updated |
+|---|---|---|---|---|---|---|---|---|---|
+| D1 | [E6400 (EIV Classic family)](e6400/) | E-mu Systems | EOS 4.62 (Classic), boot v2.0a; 4.10a and 4.61 compared | Motorola 68020 (68C020), 25 MHz, no FPU | yes: E-mu's EOS SysEx Draft #30, EOS 4.0 manual | **remote front panel** (product `7F`: keys, wheel, LEDs, screen dump, lockout, message boxes), remote disk catalogue / load / save, screen read, open-loop preset dump | yes (code-derived, most regions high confidence) | complete boot block; floppy update path and image format | 15 Dec 2026 |
+
+## What is never here
+
+- **No firmware images**, stock or decoded, and no factory samples or presets. Where we read an image we give its
+  version, size and SHA-256 so you can check your own copy, and a link only when the file came from the maker.
+- **No manual text.** Manufacturers' documents are cited, and their facts restated in our own tables and words.
+- Nothing about any one owner's unit beyond what it showed us (no serial numbers).
+
+## Provenance
+
+Every fact carries one of these tags, in a table column or in brackets after the sentence:
+
+| ID | Tag | Meaning |
+|---|---|---|
+| P1 | **documented** | stated by the maker in a named document (see the device's `sources.md`) |
+| P2 | **code** | read from the firmware; an address is given where it helps (addresses are for the build named in the device's README) |
+| P3 | **measured** | tried on a real unit, with the date |
+| P4 | **inferred** | our conclusion from the above, not checked directly |
+| P5 | **reported** | someone else's finding (a forum, another project), cited |
+
+"Measured" is the one that says a message has actually been sent to a unit. Code-read findings are usually right
+about *what* a handler does and less reliable about *what it is for*.
+
+## Device folders
+
+| ID | File | What it holds |
+|---|---|---|
+| F1 | `README.md` | the device, the firmware studied, the status of each part, the main findings |
+| F2 | `midi-documented.md` | the maker's own MIDI implementation, restated, with where the unit differs from it |
+| F3 | `midi-undocumented.md` | everything found beyond the documents |
+| F4 | `hardware.md` | specifications, chips, memory map, interrupts |
+| F5 | `boot-and-firmware.md` | the boot sequence, power-on key combinations, the update path and image format |
+| F6 | `sources.md` | documents, firmware builds read, tools, prior art |
+
+[`TEMPLATE/`](TEMPLATE/) has the skeletons; `python3 check.py` checks that every device folder follows them.
+
+## How this is made
+
+The research is done in Jonno's home studio: firmware read in Ghidra, findings tried on the studio's own units over
+MIDI. The reverse engineering and the writing are done by Claude (Anthropic's AI model) working in Claude Code
+sessions, directed by Jonno. Treat untagged or "inferred" claims accordingly, and corrections are welcome as issues.
+
+## License
+
+[CC0 1.0](LICENSE): no rights reserved. Use any of it for anything.
