@@ -30,9 +30,10 @@ Host software read (never installed or run):
 
 | ID | Tool | Use |
 |---|---|---|
-| T1 | Ghidra | decompiling the `usctl` functions in R4 and R5 |
-| T2 | Our own Python over Linux `USBDEVFS_CONTROL` | every "measured" control-channel row |
-| T3 | Our own Python | entropy, block comparison with R3, the character-set fit |
+| T1 | Ghidra, with a Blackfin processor module | disassembling the de-substituted image (the application, L1 code and the service modes) and decompiling the `usctl` functions in R4 and R5 |
+| T2 | Blackfin binutils (`bfin-elf` objdump) | reading the case bodies the decompiler gave up on |
+| T3 | Our own Python over Linux `USBDEVFS_CONTROL` | every "measured" control-channel row |
+| T4 | Our own Python | entropy, block comparison with R3, undoing the byte substitution, walking the LDR block chain |
 
 ## Prior art
 
@@ -40,3 +41,4 @@ Host software read (never installed or run):
 |---|---|---|
 | Y1 | Linux US-16x08 mixer driver (W4) | the same control channel for the US-16x08 |
 | Y2 | `guysherman/tascam-util` | the US-4x4: a **different** scheme (plain vendor requests), nothing transfers |
+| Y3 | `aleph-void/Ghidra-Rare` | a prebuilt Ghidra Blackfin processor module (used for T1) |

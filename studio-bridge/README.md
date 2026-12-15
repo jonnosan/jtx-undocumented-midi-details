@@ -1,13 +1,14 @@
 # TASCAM Studio Bridge
 
-**Investigation in progress.** This is what has been found so far; the control channel below is only partly mapped.
+A 24-track SD-card recorder and 24 × 24 USB audio interface. Its firmware (a variant of the Model 24 recorder's)
+was de-substituted and disassembled, so its USB control channel, power-on service modes and memory map are mapped.
 
 | ID | Item | Value |
 |---|---|---|
 | I1 | Maker | TASCAM (TEAC) |
-| I2 | Model(s) covered | the Studio Bridge: a 24-track SD-card recorder and 24 × 24 USB audio interface. It is one of a family (US-16x08, Model 12 / 16 / 24 / 2400) that shares a USB control channel; its firmware is a variant of the Model 24 recorder's |
-| I3 | Firmware studied | the unit runs **V1.00** (build 17, 19 Aug 2024); the official **V1.01** update file (2 Apr 2026) was examined, not installed. The USB control channel was read from TASCAM's own Mac settings-panel app (ModelMixer Settings Panel V2.20) and Update Manager V1.00 |
-| I4 | Units examined | one Studio Bridge on V1.00, probed over USB on 14 Dec 2026 with someone at the unit |
+| I2 | Model(s) covered | the Studio Bridge, one of a family (US-16x08, Model 12 / 16 / 24 / 2400) that shares a USB control channel; its firmware is a `M24R_A` Model 24 recorder variant |
+| I3 | Firmware studied | the unit runs **V1.00** (build 17, 19 Aug 2024); the official **V1.01** image (2 Apr 2026) was de-substituted and disassembled, not installed. The USB control channel was also read from TASCAM's own Mac apps (ModelMixer Settings Panel, Update Manager) |
+| I4 | Units examined | one Studio Bridge on V1.00, probed over USB and at the panel 14–15 Dec 2026 |
 | I5 | Findings as of | 15 Dec 2026 |
 
 ## Status
@@ -15,26 +16,31 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete from the owner's and DAW-control manuals; the chart is wrong about Start/Stop | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | **in progress**: an undocumented USB control channel, its four safe read queries mapped and measured; record-arm state readable; transport and key press not yet found. TEAC's control SysEx is ignored on MIDI IN | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | **partial**: CPU not identified; USB identity and interfaces measured; no memory map | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | update file format partly decoded (header, load addresses, the panel's character set); update path from the manual | [boot-and-firmware.md](boot-and-firmware.md) |
+| S2 | Undocumented MIDI / USB control | the USB vendor channel's command dispatch mapped from the firmware; the virtual key press proven on a unit; no record-arm setter exists | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | CPU is a Blackfin; USB identity and interfaces measured; memory map from the image | [hardware.md](hardware.md) |
+| S4 | Boot and firmware | image format (Blackfin LDR, byte-substituted), memory map, **power-on service combos** and the factory test mode | [boot-and-firmware.md](boot-and-firmware.md) |
 
 ## Main findings
 
-1. **An undocumented USB control channel** (vendor requests `0x1D` out / `0x1E` in on the ordinary USB cable),
-   the same one the Linux kernel's US-16x08 mixer driver uses. Four queries answer on the Studio Bridge: identity
-   and firmware version, sample rate, a per-channel level and arm stream, and **the 24 tracks' record-arm and
-   recording state** [measured 14 Dec 2026].
-2. **The channel can freeze the unit.** Probing beyond those four queries hung it completely, and a MIDI Start left
-   its MIDI OUT shortly before; a power cycle restored it unharmed [measured 14 Dec 2026]. Read the hazard note in
-   [midi-undocumented.md](midi-undocumented.md) before trying anything.
-3. **It does send Start/Stop**, although its MIDI chart says it doesn't: a drum machine on its MIDI OUT starts with
-   its PLAY [measured 26 Nov 2026].
-4. **It ignores TEAC's own control SysEx on MIDI IN** (the Update Manager's `F0 4E 50 23 00 …` wrapping of the same
-   messages) [measured 14 Dec 2026]. USB is the only way in found so far.
-5. **Its USB MIDI port is four cables**, not one: cable 0 is the real MIDI port, 1–3 are DAW control [measured].
-6. **The firmware's text is in the panel's own character set**, not ASCII; a partial map is given
-   [code: the update image].
+1. **An undocumented USB control channel** (vendor requests `1D` out / `1E` in on the ordinary USB cable), the same
+   one the Linux kernel's US-16x08 mixer driver uses. Its command dispatch is **fully mapped from the de-substituted
+   firmware**: each id has a handler or is logged-and-ignored [code].
+2. **A virtual front-panel key press** (command `1C`, a key code → one panel key): transport, MENU, ENTER, F1–F4
+   and the dial — **proven on a unit**. So a computer can drive the transport and the menus [code; measured 15 Dec
+   2026]. But **no key code reaches a track-REC, SHIFT or CLICK key**, and there is **no record-arm setter**, so
+   per-track arming over USB is impossible [code].
+3. **The channel can freeze the unit.** Probing beyond the safe reads hung it completely, and a MIDI Start left its
+   MIDI OUT shortly before; a power cycle restored it unharmed [measured 14 Dec 2026]. Read the hazard note in
+   [midi-undocumented.md](midi-undocumented.md) first.
+4. **The firmware image is obfuscated by a fixed byte-substitution table** (not encryption, not a character set):
+   de-substituted it is an ordinary Blackfin LDR boot stream, which disassembles whole and gives the memory map,
+   the command handler and the service modes [code].
+5. **Power-on key combinations** enter hidden modes: **track 1 + track 2 REC → factory test mode** (a 12-item
+   production-test menu, entered on a unit); **STOP + REW → firmware update**; **STOP + REC + REW → downgrade**
+   [code; test mode measured 15 Dec 2026].
+6. **It is a MIDI master only** — it sends clock/SPP/MTC/transport and acts on no received MIDI (the chart's one
+   error is that it *does* send Start/Stop) [code; documented; measured].
+7. Command `3A` **sets the serial number**, gated by a `TEAC` magic, and writes flash [code].
 
 ## Sources
 

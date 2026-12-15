@@ -1,8 +1,10 @@
 # Studio Bridge: undocumented control (USB, and what MIDI doesn't do)
 
-**In progress.** Nothing in TASCAM's documents describes a way to read or control the recorder from a computer except
-DAW control mode (where the unit is the controller). The firmware has one: a USB vendor channel, shared with the rest
-of TASCAM's mixer/recorder family. This page has what is mapped so far.
+Nothing in TASCAM's documents describes a way to read or control the recorder from a computer except DAW control
+mode (where the unit is the controller). The firmware has one: a **USB vendor channel**, shared with the rest of
+TASCAM's mixer/recorder family. Its command set was first read from TASCAM's own host software, then read again —
+and settled — from the unit's **de-substituted firmware image** (the command task in `..\src\uquest\async_tsk.c`),
+so what each command *does* is now known, not just that it exists.
 
 > **Hazard: this channel can freeze the unit.** On 14 Dec 2026, after about 250 context probes (`61 <block> 62
 > <channel> <parameter as a flag>`, see "Grammar") on top of about 150 sweep messages, the Studio Bridge hung
@@ -15,23 +17,24 @@ of TASCAM's mixer/recorder family. This page has what is mapped so far.
 >
 > **An immediate reply proves nothing**: every probe pass ended with the identity query answering normally, and the
 > freeze came a minute or two later. Probe this channel only with someone at the unit who can power it off, and with
-> anything it could start switched off. The four queries in the summary table were run many times over hours without
-> trouble and are the known-safe set [measured 14 Dec 2026].
+> anything it could start switched off. The four read queries below were run many times over hours without trouble
+> and are the known-safe set [measured 14 Dec 2026].
 
 ## Summary
 
 | ID | Find | Tag |
 |---|---|---|
 | X1 | A **USB vendor control channel** on the ordinary USB cable, working alongside audio and MIDI with no kernel driver detached | measured 14 Dec 2026 |
-| X2 | Four queries answer: **identity** (`31`), **sample rate** (`18`), **per-channel state stream** (`71`, level and arm flags) and **record-arm/recording state** (`3B`) | measured 14 Dec 2026 |
-| X3 | No other id answers a bare request (every id 0x01–0xFF tried except a deny list), and nothing answers inside a block context for parameters 0x41–0x5E | measured 14 Dec 2026 |
-| X4 | The firmware pushes nothing unsolicited: panel changes are not announced, state must be polled | measured 14 Dec 2026 |
-| X5 | TEAC's SysEx wrapping of the same messages is **ignored** on the DIN MIDI IN | measured 14 Dec 2026 |
-| X6 | A **virtual key press** (`1C`/`1D`) exists in TEAC's library; its key codes are unknown and it has not been tried | code (host library) |
+| X2 | Its command dispatch is **fully mapped from the firmware**: every id either has a handler or is logged-and-ignored | code |
+| X3 | The one useful control write is a **virtual front-panel key press** (`1C`): transport, MENU, ENTER, F1–F4 and the dial — proven on a unit | code; measured 15 Dec 2026 |
+| X4 | Four reads answer: **identity** (`31`), **sample rate** (`18`), a **per-channel level/arm stream** (`71`) and the **24 tracks' record-arm state** (`3B`) | measured 14 Dec 2026 |
+| X5 | There is **no record-arm setter** and **no key code for the track-REC, SHIFT or CLICK keys**, so per-track arming over USB is impossible | code |
+| X6 | `3A` is a **set-serial-number** command, gated by a four-byte `TEAC` magic; it writes flash | code |
+| X7 | Over MIDI the unit is **transmit-only** (clock/SPP/MTC/transport out); it acts on no received MIDI except LED/switch/display feedback in DAW control mode | code; documented |
 
 ## Messages
 
-### Transport
+### The transport
 
 | ID | Direction | Setup packet | Use |
 |---|---|---|---|
@@ -40,32 +43,67 @@ of TASCAM's mixer/recorder family. This page has what is mapped so far.
 
 A message is a list of entries `[id][type][payload]` ended by `00 00`. Types: 0 end, 1 flag (no payload), 2 u8,
 3 u16 LE, 4 u32 LE, 5 blob (`[len][bytes]`). Replies carry entry `A1` = 1 when the unit is ready (TASCAM's app waits
-for it before each command) and `12` for debug text [code: host library; measured].
+for it before each command) and `12` for debug text [code; measured].
 
 **The reply queue is a stream, not one answer per question.** A long answer takes many `1E` reads; a sweep that asks
 the next question before draining the last answer credits the leftovers to the wrong id. Drain first [measured].
 
-### Command ids
+### What the firmware does with each command
 
-Read from TEAC's `usctl` library (statically linked into the settings-panel app, with its factory-test source paths
-left in) and the Update Manager's build of it [code: host apps]. The last column is what our unit did.
+Read from the V1.01 image's command task (`async_tsk.c`), which dispatches on each entry's id [code]. The last
+column is what our unit (V1.00) did where it was tried.
 
-| ID | id | Command | On the Studio Bridge, 14 Dec 2026 |
+| ID | id | What the firmware does | On the unit |
 |---|---|---|---|
-| C1 | `31` | query: version, build and identity (replies `32`–`37`) | **answers** |
-| C2 | `32` / `33` | version (u16, 100 = V1.00) / build (u16) | **100 and 17** |
-| C3 | `34`–`37` | product name, build date, build time, signature | **"Studio Bridge", "Aug 19 2024", "20:01:05", "M24R_A"** |
-| C4 | `3B` | record function | **answers: the 24 tracks' arm state** (below) |
-| C5 | `18` / `17` | debug: get / set an internal frequency | **get answers 48000** (the sample rate); set not tried |
-| C6 | `71` / `72` | meter query / data | **answers: a four-block per-channel stream** (below) |
-| C7 | `14` / `15` | auto power save get / set | no reply (a Model 12 feature) |
-| C8 | `38` | serial number get / set | not sent |
-| C9 | `41`–`62` | channel assign, fader, mute, stereo pairing (mixer models) | no reply as bare flags |
-| C10 | `13` | debug: all LEDs on/off | not sent |
-| C11 | **`1C` / `1D`** | **debug: key down / key up**, a virtual front-panel key (u32 key code) | not sent: key codes unknown; no call site in the app's UI, so whether the firmware still implements it is unknown |
-| C12 | `21`–`28` | firmware update and checksum | **never send** |
-| C13 | `A2` | config erase | **never send** |
-| C14 | (Update Manager) | get / put date and time; set serial; set Bluetooth address (other models); the update sequence `setUpdateMode`, `WriteStart`, `DataTransfer`, `DataCheck`, `getstatus`, `getbuf` | ids not read out yet; the update steps are never to be sent |
+| C1 | `18` | reply `18` = the sample rate | **answers 48000** [measured 14 Dec 2026] |
+| C2 | `1C` | **virtual key press** (see below) | **works** [measured 15 Dec 2026] |
+| C3 | `1D` | nothing — the "key up" half is skipped | — |
+| C4 | `21`, `25`, `26` | firmware-update steps (write-start, data transfer) — **never send** | not sent |
+| C5 | `22`, `27` | reply flags for update status | not sent |
+| C6 | `29` | writes a system-reset register and spins: **reboots the unit** — never send | not sent |
+| C7 | `31` | identity reply (`32`–`37`: version, build, product name, date, time, signature) | **answers** [measured 14 Dec 2026] |
+| C8 | `38` | reply `39` = the serial-number string | **answers** [measured 14 Dec 2026] |
+| C9 | `3A` | **set serial number** (below) — never send | not sent |
+| C10 | `3B` | reply `3B` = the 24-byte record-arm blob; **no setter exists** | **answers** [measured 14 Dec 2026] |
+| C11 | `71` | start the per-channel level/arm stream | **answers** [measured 14 Dec 2026] |
+| C12 | every other id | **logged as unknown and ignored** — so `13` (all LEDs), `14`/`15` (power save), `17`, `41`–`62` (the family's mixer commands) and `A2` do nothing in this firmware | no reply [measured 14 Dec 2026] |
+
+### The virtual key press (`1C`)
+
+Command `1C` carries a u32 key code, which the firmware maps through a table to one internal key event posted to
+the UI [code]. So a computer can drive the front panel. The map (V1.01 code; the verified subset was tried on a
+V1.00 unit) [code; measured 15 Dec 2026]:
+
+| ID | Key code | Panel key | Proven |
+|---|---|---|---|
+| P1 | 1 | MENU | yes |
+| P2 | 2 | ENTER | yes |
+| P3 | 6 | PLAY | yes |
+| P4 | 7 | STOP | yes |
+| P5 | 8 | locate to start (◀◀) | yes |
+| P6 | 9 | locate to end (▶▶) | yes |
+| P7 | 10 | REC | yes |
+| P8 | 11 / 12 | dial one step back / forward | partly (the dial moved) |
+| P9 | 26–29 | F1–F4 | yes |
+| P10 | 0, 3–5, 13–25, and any code not above | nothing (NONE) | — |
+
+**What it cannot reach:** the table has **no code that produces a track-REC button, SHIFT or CLICK**. Those keys
+exist in the panel scanner (the factory key test reads all 24 track-REC, 24 INPUT and 24 MON switches), but the
+`1C` table never emits them. Combined with there being no `3B` setter, **per-track record-arming from a computer
+is not possible over this channel** [code]. The ready-made remote-transport route is instead the footswitch jack.
+
+**Driving menus:** because `1C` reaches MENU, ENTER, F-keys and the dial, a computer can navigate the menus, not
+just the transport — e.g. a scripted sequence can switch the unit between **DAW control mode and direct (recorder)
+mode** (that state is one flag set only through the menus; there is no command for it). It is open-loop, since the
+screen cannot be read back over this channel [code].
+
+### `3A`: set the serial number
+
+Command `3A` carries an 11-character string. The firmware requires the first four bytes to be the ASCII magic
+**`TEAC`**; the remaining seven become the unit's serial. It writes them into a 512-byte parameter block (header
+`TASCAM_M`, the serial at offset 0x28 — the same field the `38`→`39` read returns), recomputes the block's
+checksum and **saves it to flash**. A wrong length, a missing payload or the wrong magic each raise an assert and
+change nothing. **Never send it** — it overwrites the unit's stored serial and writes flash [code].
 
 ### `3B`: record-arm and recording state
 
@@ -78,6 +116,8 @@ A 24-byte blob, byte *n*−1 = track *n*, following each track's REC button [mea
 | A3 | `01` | lit | recording |
 
 Steady across repeated reads. It does **not** show the transport: armed tracks stay `02` through play and stop.
+The firmware raises only a reply flag for `3B`; **nothing else in the firmware touches the arm state over USB**,
+so there is no way to set it [code].
 
 ### `71`: the per-channel stream
 
@@ -89,62 +129,53 @@ One `71` query returns about 160 reads' worth of entries: `61 <block>`, then per
 | B1 | 4 | **level**, a linear peak: dBFS = 20·log10(value / 32767) | 0–1 on quiet channels, 29 (−61 dBFS) on idle gear noise, ~11,000–14,000 (about −9 dBFS) with sound in the room |
 | B2 | 6 | an arm flag: 1 on exactly the armed tracks | two tracks armed → those two read 1 |
 | B3 | 7 | a second arm flag, the same | the same |
-| B4 | 3 | all zeros in every reading; by the family's numbering (below) the **computer bus**, expected non-zero while the computer plays audio in | measured (zeros); inferred (meaning) |
+| B4 | 3 | all zeros in every reading; by the family's numbering the **computer bus**, expected non-zero while the computer plays audio in | measured (zeros); inferred (meaning) |
 
-24 channels = the 22 inputs plus the main mix L/R. Blocks 6 and 7 are not the INPUT or MON switches (no block
-flags the tracks whose switches are pressed). TASCAM's app reads only block 4, for its meter bridge.
+24 channels = the 22 inputs plus the main mix L/R. TASCAM's app reads only block 4, for its meter bridge. Block 3
+(USB playback level) is a distinct read on `71`.
 
 ### Grammar
 
-Read from the library's channel setters [code: host library]: a request sets a context, then names a parameter.
+Read from TASCAM's host library's channel setters [code]: a request sets a context, then names a parameter.
 
     61 <block>   62 <channel>   <parameter id> [value]
 
-A parameter sent with a value (type 2) sets it; sent as a bare flag (type 1) it looks like a request, but the
-family's kernel driver uses a trailing bare flag to mean "apply", so **a flag is not proven read-only**.
-
-**What the family adds** (the Linux kernel's TASCAM US-16x08 mixer driver, 2017, reverse-engineered from USB captures
-and independent of TEAC's library) [reported]:
-
-| ID | Fact | Bearing on the Studio Bridge |
-|---|---|---|
-| K1 | The same channel exactly: request `1D`/`40` out, `1E`/`C0` in, the same entry format; its meter query is our `71` | an independent confirmation of the above |
-| K2 | Blocks: 1 output, 2 master, 3 input from the computer bus, 4 input channel | block 4 = level matches; block 3 = computer bus |
-| K3 | Parameter ids run to `B2`: route `41`–`43`, buss out `44`, bypass `45`, EQ `51`–`55`, fader `81`, pan `82`, mute `83`, phase `85`, compressor `91`–`97`, meter request `B1` (reply `B2`) | the Studio Bridge's own replies carry `72`, above the 0x41–0x5E range tried in context; **0x60–0xFF inside a block is untried** |
-| K4 | One read-shaped request never sent here: `62 02 <ch> 61 02 04 B1 01 00 00`, a channel's compressor meter | untried |
-
-These are the family's **mixer** commands (digital faders, mutes, assign on the Model 12/16/24). The Studio Bridge's
-mixer is analogue, which likely explains why none of them answer [inferred].
+The family's **mixer** commands (`41`–`62`: route, fader, pan, mute, EQ, compressor — digital faders on the Model
+12/16/24) ride this grammar. On the Studio Bridge the firmware **logs and ignores them** (C12): the Studio Bridge's
+mixer is analogue, so it has no such parameters [code]. The Linux kernel's TASCAM US-16x08 mixer driver (2017,
+reverse-engineered from USB captures) documents the same channel and grammar for the US-16x08 independently
+[reported], which is where the parameter-id meanings come from.
 
 ### TEAC's control SysEx (ignored)
 
-TASCAM's Update Manager wraps the same messages in SysEx: `F0 4E 50 23 00`, then the message's bits LSB first
-repacked 7 to a byte (bit *i* of the stream is bit `i & 7` of message byte `i >> 3`; output byte *j* carries stream
-bits 7*j* to 7*j*+6), then `F7` [code: Update Manager]. Sent to the Studio Bridge's DIN MIDI IN (proven to arrive: the
-unit forwards its MIDI IN to USB cable 0, where it echoed) and on all four USB MIDI cables, the identity and record
-queries got **no reply** anywhere [measured 14 Dec 2026]. Not tried: with DAW control mode on.
+TASCAM's Update Manager can wrap the same messages in SysEx (`F0 4E 50 23 00`, the message's bytes repacked 7 bits
+to a byte, `F7`) [code: Update Manager]. Sent to the Studio Bridge's DIN MIDI IN (proven to arrive — the unit
+forwards MIDI IN to USB cable 0, where it echoed) and on all four USB MIDI cables, the identity and record queries
+got **no reply** anywhere [measured 14 Dec 2026]. So **USB is the only way into this channel**; the DIN/USB MIDI
+ports do not carry it.
+
+### MIDI is transmit-only
+
+Over MIDI the Studio Bridge sends sync and transport from its own clock and never follows: no clock/SPP/MTC/MMC
+input, no CC or note handling [code; documented — see [midi-documented.md](midi-documented.md)]. The one receive
+path is **DAW control mode**, where per TASCAM's DAW manual it recognises MCU/HUI **LED, switch and display
+feedback** (lighting its buttons and updating its display from the DAW) — documented, not a hidden feature, and it
+still takes no transport or sync even then.
 
 ## How it was found
 
-The channel was read out of TASCAM's ModelMixer Settings Panel for Mac, which links TEAC's internal `usctl`
-factory-test library statically (its `ustest/usctl.c`, `usmsg.c`, `usbdevs.c` source paths remain in the binary);
-Ghidra decompiled every `usctl_*` function. That is how TASCAM's app reads meters and the firmware version. The
-Update Manager's build of the same library added the SysEx wrapping and the extra commands. Each query was then
-tried on the unit over USB; a sweep of every id in the getters' flag shape found the four that answer; a 240-second
-watch of the reply queue (44,228 reads) while the panel was worked showed only the ready status.
-
-No other public work on the Studio Bridge or the Model series was found (searched 14 Dec 2026); the key codes for
-`1C`/`1D` are not public anywhere we could find [reported]. TASCAM's other published control protocols (HS-series
-RS-232C, DA-6400 Telnet and others) are for other product lines.
+The channel was read out of TASCAM's ModelMixer Settings Panel for Mac, which statically links TEAC's internal
+`usctl` factory-test library (its `ustest/usctl.c`, `usmsg.c`, `usbdevs.c` source paths remain in the binary);
+Ghidra decompiled every `usctl_*` function, and the Update Manager's build added the SysEx wrapping and the update
+steps. Each query was then tried on the unit over USB. Later the firmware image itself was de-substituted and
+disassembled, which gave the authoritative command handler, the `1C` key table, the `3A` serial write and the
+absence of any arm setter. No other public work on the Studio Bridge or the Model series was found (searched
+14 Dec 2026).
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Parameters 0x60–0xFF inside each block (K3), with someone at the unit |
-| Q2 | The transport state: no query found yet |
-| Q3 | The virtual key press `1C`/`1D`: is it implemented, and what are the key codes? A read-only watch for debug text (`12`) while pressing keys found nothing |
-| Q4 | A setter for the `3B` blob (arming tracks remotely) |
-| Q5 | Block 3 while the computer plays audio in |
-| Q6 | The date/time get/put ids |
-| Q7 | Whether TEAC's SysEx is parsed with DAW control mode on |
+| Q1 | The event behind key code 98, and the dial codes 11/12 on the unit (one stepped unexpectedly) |
+| Q2 | The host→device USB-MIDI path in full (the manual: passed to DIN OUT, does not control the unit) |
+| Q3 | Building and testing the remote DAW ⇄ direct mode-switch macro on a unit |
