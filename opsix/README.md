@@ -1,0 +1,46 @@
+# Korg opsix
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Korg (2020) |
+| I2 | Model(s) covered | the original opsix (37 keys). The opsix SE, mk II and module run a separate OS file from the same code base, so much of this probably applies to them too [inferred] |
+| I3 | Firmware studied | **OS 3.1.2**, Korg's own update file. Its synth program (`Operator6`, AArch64) was read in Ghidra, and the three panel microcontroller images it carries were decompiled. Addresses in this folder are for that build: `Operator6` addresses as Ghidra shows them, MCU addresses at runtime (flash at `0x08000000`) |
+| I4 | Units examined | **none yet**. Everything here is from Korg's files and documents, read off line. **Nothing below has been tried on a unit** |
+| I5 | Findings as of | 16 Dec 2026 |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete from the owner's manual chart and Korg's two Property Exchange files | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | the SysEx handlers read from the code (one undocumented factory-test message); **an undocumented network API over the USB port**, its whole schema rebuilt from the program | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | platform (Raspberry Pi Compute Module 3, Linux), eMMC partitions, the USB gadget, the three STM32F0 panel MCUs; no schematic | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | update file format, the start-up modes and the **power-on key combinations** (by key-matrix position), USB Boot Mode, the sound-file container | [boot-and-firmware.md](boot-and-firmware.md) |
+
+## Main findings
+
+1. **The opsix is a Linux computer**: a Raspberry Pi Compute Module 3 running Linux 4.14, with the whole synth in
+   one program, `Operator6` [documented: the updater manuals; code].
+2. **Its USB port is a network link as well as USB-MIDI** (CDC NCM by default, RNDIS selectable), and Korg's own
+   updater and librarian control the synth over it, not over MIDI [documented; code].
+3. **An undocumented API on TCP 50000**: Protocol Buffers RPC over ZeroMQ (the rpcz library), bound on every
+   interface, with an event publisher on TCP 50001 and Bonjour type `_korg-synth._tcp` [code].
+4. **The schema is compiled into the program and can be rebuilt exactly**: 216 `.proto` files, nine services.
+   Among them: **get and set any parameter by object path** (not just the 22 with CCs), note on/off and raw MIDI,
+   file read/write, sound-library browse/import/export, undo, randomise [code: the files rebuild with every
+   import and field resolving].
+5. **No authentication is visible**: no request carries a session or client token; `ClientService.Add` only
+   counts clients [code].
+6. **Documented SysEx is MIDI-CI only** (Discovery, Property Exchange) plus the universal messages; the code has one
+   more handler, a **factory-test SysEx** live only while a test page is up [documented; code].
+7. **Power-on key combinations** are decided by panel microcontroller 0: three keys held give USB Boot Mode or one of
+   four factory-test modes. They are known by key-matrix position, not yet by front-panel name [code].
+8. **Hidden pages**: a factory test mode and a Diagnostics page (test signal generator, CPU load and temperature,
+   voice count) [code].
+9. **Sound files decode with the same schema**: the factory file is a container holding 500 programs as full
+   parameter trees [code: decoded].
+10. **Updates carry md5s and no signature** [code].
+
+## Sources
+
+[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
