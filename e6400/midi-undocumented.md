@@ -14,6 +14,7 @@ for EOS 4.62 (Classic). The E-mu manufacturer ID is `18`; `dd` is the unit's dev
 | X5 | `55 77` | re-selects the current sequence when stopped | code |
 | X6 | Product `21` commands `00`–`03` | three empty hooks and a level setting | code |
 | X7 | MIDI over SCSI (SMDI `0200`, E-mu `F202`) | all of the above from a SCSI host | code |
+| X8 | **Sent** on preset select for each external MIDI link: CC 7, CC 10 and controllers A–D | an external module's level, pan and controllers set from the preset | code |
 
 With X1 and the documented editor protocol, stock EOS 4.62 can be operated entirely from a computer: every screen
 can be read and every button pressed. Anything the documented SysEx can't reach (arming a track, sequencer setup
@@ -141,6 +142,14 @@ SCSI SEND/RECEIVE carrying an `SMDI` header, a message ID and a 3-byte length (e
 | S5 | **`0200` MIDI message** | 0xB1464 | up to 512 bytes of raw MIDI fed into the MIDI input ring as if from a port; E-mu `18 7F` and `18 21` SysEx gets the unit's own device ID patched in. So notes, CCs and every message in these files work over SCSI |
 | S6 | `F200`, `F204` | 0xB158E, 0xB1A04 | E-mu extensions (not decoded) |
 | S7 | **`F202`** | 0xB16B8 | E-mu SysEx over SCSI **with the replies returned over SCSI** (explicit cases for Identity and the panel's `51`, `60`, `62`) |
+
+### Sent on preset select: external links
+
+The manual says a MIDI (external) link sends a program change on its channel when the preset is selected, and that
+its fades scale the MIDI volume it sends [documented, W2]. The preset-select code (0xFAB4A) also sends, for every
+external link (a link element whose +0x19 holds its MIDI channel; [file-formats.md](file-formats.md), L7), **CC 7,
+CC 10 and the preset's initial values of controllers A–D** (P7 there). A controller mapped to 0x20 or 0x21 goes out
+as pitch bend or channel pressure instead of a CC [code; untried].
 
 ## How it was found
 

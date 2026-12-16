@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | the E6400 rack. The E4XT and E-Synth Rack share its main board (AP524) and parts list, and the E4X is the same board with 4 MB of CPU RAM; all run the same Classic EOS, so most of this should apply to them [documented: parts list, schematic; inferred for behaviour]. The Ultra models (E4 Ultra, E6400 Ultra…) are a different board and CPU (ColdFire) and are **not** covered, except where compared |
 | I3 | Firmware studied | **EOS 4.62 for Classic units** (the last Classic OS) and **boot block v2.0a**. All firmware addresses in this folder are for these two builds. EOS 4.10a (Classic) and 4.61 (Ultra) were compared for the SysEx surface |
 | I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (seen at power-on), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–14 Dec 2026; everything tagged "measured" was tried on it |
-| I5 | Findings as of | 15 Dec 2026 |
+| I5 | Findings as of | 16 Dec 2026 |
 
 ## Status
 
@@ -16,7 +16,7 @@
 | S2 | Undocumented MIDI | the receive dispatchers are mapped completely; the main finds are measured on the unit, the rest read from the code | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | the main chips placed from the code; a few minor regions unknown | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the boot block read in full (every reachable path); the floppy update and image format known | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | storage mapped; the on-disk bank byte layout open | [file-formats.md](file-formats.md) |
+| S5 | File and filesystem formats | the `.E4B` bank (every chunk 4.62 uses), the EMU3 disk filesystem, EOS and DOS floppies, read from the code and checked against real banks; a few preset and zone bytes that 4.62 never reads, and Resident Flash, open | [file-formats.md](file-formats.md) |
 
 ## Main findings
 
@@ -37,6 +37,11 @@
 6. **Holding Disk at power-on skips the SCSI mount and the auto-load bank** (not in the manual) [code].
 7. **SysEx works over SCSI too** (SMDI message `0200` carries raw MIDI; `F202` carries E-mu SysEx with replies),
    so everything here should also work from a SCSI initiator [code; untried].
+8. **Sample data is big-endian on floppies and little-endian on SCSI disks**: the bank code is byte-order blind and
+   only the floppy transfer leaves words unswapped, so a bank copied unchanged between the two plays noise. Also
+   from the code: a bank's `TOC1` is trusted on load, the master setup (`EMSt`/`EMS0`) is ignored by 4.62, all 24
+   patch cords are live (SysEx reaches 18), and EOS floppies use a non-PC format gap ([file-formats.md](file-formats.md))
+   [code; untested on a unit].
 
 ## Sources
 

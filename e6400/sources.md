@@ -13,6 +13,10 @@
 | W7 | E-mu, *Emulator IV operation manual* (FI460) | 1994, 339 pp. | [audiofanzine](https://medias.audiofanzine.com/files/eiv-operation-manual-480432.pdf) | background (the earlier board's output spec) |
 | W8 | MMA, *MIDI 1.0 Detailed Specification* | Sample Dump Standard, MIDI Machine Control, File Dump, Identity Request | MMA / MIDI Association | universal messages |
 | W9 | Sonicstate, "E-mu ships EOS Link software" | 26 Oct 1999 | [sonicstate.com](https://sonicstate.com/news/1999/10/26/e-mu-ships-eos-link-software/) | what EOS Link was |
+| W10 | E-mu, *Proteus X operation manual* | — | E-mu's software manual (no stable link recorded) | the byte-swapped `.b4e` banks on DOS floppies |
+| W11 | E-mu, *EOS 4.6 addendum* | — | an owner's copy (no public link known) | what a Multisetup holds (Ultra) |
+| W12 | HxC, *Gotek floppy emulator firmware manual*, settings page | 2026 | [hxc2001.com](https://hxc2001.com/) | the "E-mu ESI/EOS" interface mode (menu 0, setting 1B) |
+| W13 | E-mu, *EOS 4.7 addendum* | Ultra only | [deepsonic.ch](https://www.deepsonic.ch/deep/docs_manuals/e-mu_eos_4.7_addendum.pdf) | FAT disks and their naming (not on the Classic) |
 
 ## Firmware builds read
 
@@ -46,6 +50,13 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | Y3 | [dagargo/emu3fs](https://github.com/dagargo/emu3fs) | a Linux kernel module that mounts EIII and EIV disks |
 | Y4 | [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta) | an unofficial EOS 4.71 for the **Ultra**, distributed as a patch to your own 4.70 image; documents the Ultra image header, the LZ77 codec and the H-chip filter coefficients |
 | Y5 | [nkrypth/eosflash](https://github.com/nkrypth/eosflash) | a CLI for Classic and Ultra firmware: unpacks E-mu's DOS writers, splits full flash images, writes floppies |
-| Y6 | emu.tools | a web re-implementation of E-mu's E-Loader (OS over MIDI, Ultra) |
+| Y6 | emu.tools | a web re-implementation of E-mu's E-Loader (OS over MIDI, Ultra), with the `.dli` OS-file header and its compression, and an EMU3/`.E4B` viewer |
 | Y7 | [jake9050/emuCtrlr](https://github.com/jake9050/emuCtrlr) | a Ctrlr editor panel for EOS samplers |
 | Y8 | Dave Rossum, *EMU8000 / AWE32 Programmer's Guide* | the effects chip (documented for the AWE32, not for EOS's use of it) |
+| Y9 | [Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor) and [EMU3-Disk-Manager](https://github.com/Mistahbrock/EMU3-Disk-Manager) | `.E4B` read/write, EIII/ESi banks, EMU3 disk images, SMDI over SCSI; written against an E6400 on EOS 4.62 |
+| Y10 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) (`format/emu/emulator4`) | `.E4B` read and write, EMU3 CD and disk images; some fields checked on an E4XT |
+| Y11 | [FireNX70/sampler_doc](https://github.com/FireNX70/sampler_doc) (`E-MU/`) | field-by-field `.E4B` and EMU3 notes, an ImHex pattern, and the parameter enums (filter types, LFO shapes, cord sources and destinations); checked on an E4 with EOS 4.10a |
+| Y12 | [covert-skunkworks/E-mu-systems-Floppy-Image-Tool](https://github.com/covert-skunkworks/E-mu-systems-Floppy-Image-Tool) | EOS bank floppies and DOS floppies, read and write, including the floppy byte swap |
+| Y13 | [Strikelesss/OpenSoundbankConverter](https://github.com/Strikelesss/OpenSoundbankConverter) | `.E4B` including sequences and a master-setup structure |
+| Y14 | [dagargo/emu3bm](https://github.com/dagargo/emu3bm) | EIII bank manager; the sample-flag bit definitions |
+| Y15 | [bmxcode/samplerdisc](https://github.com/bmxcode/samplerdisc) (`docs/formats/emu3.md`) | EMU3 CD images in depth |
