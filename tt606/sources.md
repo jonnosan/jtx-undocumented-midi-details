@@ -8,7 +8,7 @@
 
 ## Firmware builds read
 
-None. Cyclone Studio 2.0 (the Mac app) was run and its MIDI traffic logged.
+None. Cyclone Studio 2.0 (the Mac app) was run and its MIDI traffic logged, and its update code was read.
 
 ## Tools
 

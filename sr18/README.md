@@ -17,6 +17,7 @@
 | S3 | Hardware and memory map | CPU confirmed from the code (Blackfin; the L1 layout fits an ADSP-BF531); **the full runtime map from the boot-stream headers**; storage split, MIDI receive path, key matrix and message bus located | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the update file's format and the boot-stream image decoded; **every power-on key read from the code**; **the backup filesystem and all five backup file types (setup, pattern, song, drum kit, bass program) decoded**, and a configuration built off line written into a unit. The boot loader itself isn't in the file | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | complete: the filesystem and all five file types | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for the panel, from the code and the manual; no remote navigation, but MIDI can start, stop and set most values | [menu-map.md](menu-map.md) |
 
 ## Main findings
 

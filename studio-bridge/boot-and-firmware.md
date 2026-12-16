@@ -8,7 +8,7 @@
 | F2 | Image file | `StudioBrg_0018.101`, 2,525,216 bytes, inside TASCAM's update zip | code |
 | F3 | Header | a 0x20-byte header: magic `M24R_A`; build number; date (big-endian year, month, day); file size (big-endian 32-bit) | code |
 | F4 | Obfuscation | the image is **not plain**: every byte is passed through one **fixed 256-entry substitution table** (a byte-for-byte remap, the same for every position — no compression, no per-position key). Undo it and the file is an ordinary Blackfin LDR boot stream. The table belongs to the vendor's tooling, not the image | code |
-| F5 | Format underneath | a **Blackfin LDR boot stream**: 16-byte block headers (block-code sign byte, header checksum, flags, DMA code, a 32-bit target address, a 32-bit byte count, an argument), little-endian, 1,589 blocks that tile with no gap. Every header's bytes sum to zero, which is the check that the de-substitution is right | code |
+| F5 | Format underneath | a **Blackfin LDR boot stream**: 16-byte block headers (block-code sign byte, header checksum, flags, DMA code, a 32-bit target address, a 32-bit byte count, an argument), little-endian, 1,728 blocks that tile with no gap, the last one carrying the final flag. Every header's 16 bytes XOR to zero, which is the check that the de-substitution is right | code |
 | F6 | Version on the unit | read over USB (control id `31`): V1.00, build 17, 19 Aug 2024 | measured 14 Dec 2026 |
 
 **Why it looks un-decodable at first:** a plain `strings` on the raw file finds nothing, because the substitution
@@ -50,7 +50,7 @@ The key-identity mapping is cross-checked by the update combo matching TASCAM's 
 | K1 | **track 1 REC + track 2 REC** | **factory test mode** | code; **measured 15 Dec 2026** (entered a `TEST MODE` screen) |
 | K2 | **STOP + REW** | firmware update (reads the SD card `UTILITY` folder; shows `No Update File` if none) | code; matches the documented Model 24 update combo |
 | K3 | **STOP + REC + REW** | firmware downgrade | code; matches a reported Model 12 combo |
-| K4 | PLAY + MENU; REC13 alone; (with an internal flag set) REC13 + REC15 | further boot modes, not resolved | code |
+| K4 | PLAY + MENU; REC13 alone; (with an internal flag set) REC13 + REC15 | further entries in the table of combinations. Nothing in V1.01 was found to ask for the first two; what V1.00 does with them isn't known | code |
 
 ### The factory test mode (K1)
 
@@ -88,5 +88,5 @@ viewing the menus is harmless, running those two is not.
 
 | ID | Question |
 |---|---|
-| Q1 | The exact modes behind K4 (PLAY + MENU, REC13) |
+| Q1 | Whether the combinations of K4 do anything on V1.00 |
 | Q2 | The boot loader itself (not in the image file) |

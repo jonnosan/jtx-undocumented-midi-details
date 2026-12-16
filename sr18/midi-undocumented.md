@@ -105,7 +105,7 @@ told apart by the handler field, a real function address for a property and a sm
 
 | ID | Finding | Tag |
 |---|---|---|
-| S1 | **`PROGRAM_MIXDEST` (`0x30`) is the Main/Aux output routing**, and the stored values are **0-based: 0 = Main, 1 = Aux**, where the panel displays 1 and 2 | **measured** 15 Dec 2026 |
+| S1 | **`PROGRAM_MIXDEST` (`0x30`) is the Main/Aux output routing**, and the stored values are **0-based: 0 = Main, 1 = Aux**, where the panel uses the number buttons 1 and 2 (the page shows `MAIN` or `AUX`) | **measured** 15 Dec 2026 |
 | S2 | `PROGRAM_PAD` (`0x26`) selects which pad the other `PROGRAM_*` writes apply to | **measured** 15 Dec 2026 |
 | S3 | **Each `PROGRAM_*` handler writes one byte of the current pad's voice record**: MIXLVL `+0x9`, MIXPAN `+0xA`, AMPLATK `+0xB`, AMPLDCY `+0xC`, AMPLREL `+0xD`, TUNE `+0xE`, FILTFREQ `+0xF`, ASNMODE `+0x10`, MIXDEST `+0x11`, MIXEQ `+0x12`, MIXFXLVL `+0x13`. These are the fields the drum-kit file stores, so its value ranges apply ([boot-and-firmware.md](boot-and-firmware.md)) | code |
 | S4 | `PROGRAM_TUNE`'s handler clamps to −12…+12 semitones; `PROGRAM_MIXDEST`'s (runtime 0xC0DE) stores the value as a raw byte with **no range check** | code |

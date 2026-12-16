@@ -17,6 +17,7 @@
 | S3 | Hardware and memory map | **not studied** | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | **not studied** beyond what the manual says | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | patterns and tracks decoded; kits and settings passed through | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for the panel, from the manual; what can be worked over MIDI instead; no remote navigation | [menu-map.md](menu-map.md) |
 
 ## Main findings
 

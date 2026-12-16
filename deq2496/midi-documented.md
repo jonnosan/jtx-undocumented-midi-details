@@ -55,4 +55,4 @@ its firmware-transfer section does not (see [boot-and-firmware.md](boot-and-firm
 | D8 | the screen dump | the reply is the full 80 × 46 groups (3,688-byte message) on 2.5 | code; measured |
 | D9 | the flash transfer is a boot-loader matter | the running application accepts `34` and writes flash | code |
 | D10 | preset requests | an empty preset slot gets no reply at all | code; measured |
-| D11 | UTIL (module 8) offsets 3–11 set MIDI on/off, channel, send/receive switches and CC mode | over MIDI these writes are ignored; only page, contrast and one flag are taken | code; measured |
+| D11 | UTIL (module 8) offsets 3–11 set MIDI on/off, channel, send/receive switches and CC mode | over MIDI these writes are ignored; only page, contrast and the message-box switch are taken | code; measured |

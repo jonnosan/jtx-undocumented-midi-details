@@ -56,8 +56,8 @@ Velocity 1–111 is a normal hit, 112–127 an accent; sent as 64 (normal) and 1
 | ID | Topic | What the unit does | Tag |
 |---|---|---|---|
 | D1 | **RS and CP notes** | swapped against the chart: **37 plays the clap, 39 the rimshot**, and it sends them that way too | measured 22 Nov 2026 |
-| D2 | RS / CP tone CCs | 76 / 84 may be swapped the same way; not checked | inferred |
-| D3 | HT tone | the chart labels CC 44 "LT Tone" a second time; by position it is HT; not checked | documented (error); inferred |
+| D2 | RS / CP tone CCs | 76 is the rimshot and 84 the clap, as the chart says: not swapped, unlike the notes | measured 12 Dec 2026 |
+| D3 | HT tone | the chart labels CC 44 "LT Tone" a second time; it is HT | documented (error); measured 12 Dec 2026 |
 | D4 | **Clock when idle** | when it receives no clock it **sends its own continuously, even when stopped**. Don't merge its MIDI OUT into another clock source's path | measured |
 | D5 | Clock inside SysEx | because of D4, its SysEx replies arrive with clock bytes (`F8`) interleaved, which a reader must strip (MIDI allows real-time bytes inside SysEx) | measured |
 | D6 | Rear switch | must be on OUT, not THRU, for the unit's SysEx replies to reach a computer | measured |

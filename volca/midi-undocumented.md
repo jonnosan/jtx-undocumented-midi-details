@@ -36,7 +36,8 @@ inside it: strip bytes of `F8` and above before unpacking.
 ### SysEx
 
 Header `F0 42 3g 00 01 mm`. A message whose `g` is not the unit's own channel is ignored with no reply. After the
-header exactly four function bytes are accepted.
+header exactly four function bytes are accepted. (The bass's factory test, once entered by hand, listens for
+`F0 42 22 22 03 nn F7` instead; see [menu-map.md](menu-map.md), N4.)
 
 | ID | Message | Length | What the unit does | Tag |
 |---|---|---|---|---|

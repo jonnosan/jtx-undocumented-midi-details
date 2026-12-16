@@ -27,7 +27,7 @@ so what each command *does* is now known, not just that it exists.
 | X1 | A **USB vendor control channel** on the ordinary USB cable, working alongside audio and MIDI with no kernel driver detached | measured 14 Dec 2026 |
 | X2 | Its command dispatch is **fully mapped from the firmware**: every id either has a handler or is logged-and-ignored | code |
 | X3 | The one useful control write is a **virtual front-panel key press** (`1C`): transport, MENU, ENTER, F1–F4 and the dial — proven on a unit | code; measured 15 Dec 2026 |
-| X4 | Four reads answer: **identity** (`31`), **sample rate** (`18`), a **per-channel level/arm stream** (`71`) and the **24 tracks' record-arm state** (`3B`) | measured 14 Dec 2026 |
+| X4 | Four reads answer: **identity** (`31`), **sample rate** (`18`), a **per-channel level stream** (`71`) and the **24 tracks' record-arm state** (`3B`) | measured 14 Dec 2026 |
 | X5 | There is **no record-arm setter** and **no key code for the track-REC, SHIFT or CLICK keys**, so per-track arming over USB is impossible | code |
 | X6 | `3A` is a **set-serial-number** command, gated by a four-byte `TEAC` magic; it writes flash | code |
 | X7 | Over MIDI the unit is **transmit-only** (clock/SPP/MTC/transport out); it acts on no received MIDI except LED/switch/display feedback in DAW control mode | code; documented |
@@ -65,7 +65,7 @@ column is what our unit (V1.00) did where it was tried.
 | C8 | `38` | reply `39` = the serial-number string | **answers** [measured 14 Dec 2026] |
 | C9 | `3A` | **set serial number** (below) — never send | not sent |
 | C10 | `3B` | reply `3B` = the 24-byte record-arm blob; **no setter exists** | **answers** [measured 14 Dec 2026] |
-| C11 | `71` | start the per-channel level/arm stream | **answers** [measured 14 Dec 2026] |
+| C11 | `71` | start the per-channel level stream | **answers** [measured 14 Dec 2026] |
 | C12 | every other id | **logged as unknown and ignored** — so `13` (all LEDs), `14`/`15` (power save), `17`, `41`–`62` (the family's mixer commands) and `A2` do nothing in this firmware | no reply [measured 14 Dec 2026] |
 
 ### The virtual key press (`1C`)
@@ -85,7 +85,7 @@ V1.00 unit) [code; measured 15 Dec 2026]:
 | P7 | 10 | REC | yes |
 | P8 | 11 / 12 | dial one step back / forward | partly (the dial moved) |
 | P9 | 26–29 | F1–F4 | yes |
-| P10 | 0, 3–5, 13–25, and any code not above | nothing (NONE) | — |
+| P10 | 0, 3–5, 13–25, and any code not above | nothing (NONE), except code 98: it posts an event that only the recording screen and the Meter let through, and no handler was found that acts on it | — |
 
 **What it cannot reach:** the table has **no code that produces a track-REC button, SHIFT or CLICK**. Those keys
 exist in the panel scanner (the factory key test reads all 24 track-REC, 24 INPUT and 24 MON switches), but the
@@ -93,9 +93,9 @@ exist in the panel scanner (the factory key test reads all 24 track-REC, 24 INPU
 is not possible over this channel** [code]. The ready-made remote-transport route is instead the footswitch jack.
 
 **Driving menus:** because `1C` reaches MENU, ENTER, F-keys and the dial, a computer can navigate the menus, not
-just the transport — e.g. a scripted sequence can switch the unit between **DAW control mode and direct (recorder)
-mode** (that state is one flag set only through the menus; there is no command for it). It is open-loop, since the
-screen cannot be read back over this channel [code].
+just the transport: [menu-map.md](menu-map.md) has every page and the messages that lead there. It is open-loop,
+since the screen cannot be read back over this channel. **DAW control mode can be left this way (F1, then F4) but
+probably not started**: its last question acts when F4 is let go, and `1C` sends only a press [code; not tried].
 
 ### `3A`: set the serial number
 
@@ -127,12 +127,12 @@ One `71` query returns about 160 reads' worth of entries: `61 <block>`, then per
 | ID | Block | Holds | Evidence |
 |---|---|---|---|
 | B1 | 4 | **level**, a linear peak: dBFS = 20·log10(value / 32767) | 0–1 on quiet channels, 29 (−61 dBFS) on idle gear noise, ~11,000–14,000 (about −9 dBFS) with sound in the room |
-| B2 | 6 | an arm flag: 1 on exactly the armed tracks | two tracks armed → those two read 1 |
-| B3 | 7 | a second arm flag, the same | the same |
-| B4 | 3 | all zeros in every reading; by the family's numbering the **computer bus**, expected non-zero while the computer plays audio in | measured (zeros); inferred (meaning) |
+| B2 | 6 | **a level**, in the same scale; probably the signal feeding the recorder and monitor (inferred) | with a −30 dBFS tone played in on USB 21/22, both blocks read 1036 on 21 and 22; at rest they carry the levels of idle inputs. Measured 15 Dec 2026, one run |
+| B3 | 7 | the same; it read the same as block 6 each time | the same |
+| B4 | 3 | **the computer (USB playback) level** | the same tone read 1036 on 21 and 22, exactly −30 dBFS, and 0 elsewhere; all zeros when the computer plays nothing. Measured 15 Dec 2026 |
 
-24 channels = the 22 inputs plus the main mix L/R. TASCAM's app reads only block 4, for its meter bridge. Block 3
-(USB playback level) is a distinct read on `71`.
+24 channels = the 22 inputs plus the main mix L/R. TASCAM's app reads only block 4, for its meter bridge. The values
+are the **peak since the last `71` read** [measured 15 Dec 2026, one run]. Which tracks are armed: `3B`, above.
 
 ### Grammar
 
@@ -176,6 +176,6 @@ absence of any arm setter. No other public work on the Studio Bridge or the Mode
 
 | ID | Question |
 |---|---|
-| Q1 | The event behind key code 98, and the dial codes 11/12 on the unit (one stepped unexpectedly) |
+| Q1 | What, if anything, key code 98 does, and the dial codes 11/12 on the unit (one stepped unexpectedly) |
 | Q2 | The host→device USB-MIDI path in full (the manual: passed to DIN OUT, does not control the unit) |
 | Q3 | Building and testing the remote DAW ⇄ direct mode-switch macro on a unit |

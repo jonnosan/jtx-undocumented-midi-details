@@ -45,8 +45,8 @@ total at the end [code].
 ### Power-on keys
 
 Read from port 0xFFFFD3 bits 0–4; bit 3 low is MODE SELECT and bit 4 low is DEMO (the two keys the documented
-update uses) [code; inferred from the documented procedure]. The OS-version display on button 3 is read elsewhere
-and not traced.
+update uses) [code; inferred from the documented procedure]. Key 3 for the OS version is read later, from the key
+matrix (code 0x17D2; see [menu-map.md](menu-map.md)).
 
 | ID | Hold at power-on | Then | Display | Result | Tag |
 |---|---|---|---|---|---|
@@ -76,6 +76,3 @@ overwritten (F7 below), and B3 falls back to it by itself when an update fails i
 | ID | Question |
 |---|---|
 | Q1 | Which OS the factory image of a given unit holds (U9 would say, on the unit) |
-| Q2 | How the button 3 version display and the other three power-on key lines are read |
-| Q3 | Whether the DSP has its own program, and where it comes from (nothing recognisable as DSP56300 code is in the image) |
-| Q4 | The error screens a failed update shows (0x1794, 0x17A6) |

@@ -44,15 +44,20 @@ append the footer: skipping the fills still yields a plausible-looking bass imag
 
 ## Boot sequence
 
-Power-on key combinations on the volca bass. The combinations are from Korg's documents; their detection is not
-in the image read. What each mode does once entered is code. The beats' update and global-setting entries are in
-its owner's manual and update guide; its test-mode entry was not found.
+The application reads the buttons once at power-on and compares them with a table of 13 combinations, on both models
+(bass scan `0x000016d2`, table `0x0000a908`; beats scan `0x000040fa`, table `0x00007e4c`). The match is exact: with
+any other button down, or a step key touched, the unit starts normally. PLAY + REC alone is in neither table. What
+each mode shows and how to leave it: [menu-map.md](menu-map.md).
 
 | ID | Combination | Mode | Tag |
 |---|---|---|---|
-| B9 | FUNC + PLAY | firmware-update mode (display "UPdt") | documented (update guide); the receiver is code |
-| B10 | REC | show the running system version | reported |
-| B11 | Play + Rec + VCO2 | factory test mode | documented (service manual); the test table is code |
+| B9 | FUNC + PLAY | firmware update (display `UPdt`), to a newer version only | documented (update guide); code |
+| B10 | REC | show the versions: system, touch panel and, on the beats, the second flash bank | documented (update guide); code |
+| B11 | PLAY + REC + VCO2 | bass: factory test. VCO1, VCO3, FUNC or MEMORY as the third button enter it too, with other inspection lists | documented (service manual: VCO2); code |
+| B26 | PLAY + REC + PART <, PART >, MUTE, FUNC or MEMORY | beats: factory test. Its program is in the second flash bank, which no update file carries | code |
+| B27 | FUNC; MEMORY; FUNC + MEMORY | global settings; MIDI channel; restore the factory sequences | documented; code |
+| B28 | MEMORY + PLAY | firmware update **without the version check** (`UPdt.`) | code |
+| B29 | FUNC + REC; MEMORY + REC | reprogram the touch controller: if the stored image is newer; always | code |
 
 ### SYNC-IN modes
 
@@ -71,20 +76,20 @@ There is no further SYNC data channel in normal operation.
 ### Factory test mode
 
 A factory test mode is documented in the service manual and matched in the firmware (a test-function pointer
-table around image `0xaea4`). Entry: power on holding **Play + Rec + VCO2**; the inspection number shows on the
-7-segment display.
+table around image `0xaea4`). Entry on the bass: B11; the inspection number shows on the 7-segment display.
 
 | ID | No. | Inspection |
 |---|---|---|
 | B15 | 0 | pins, ROM and panel self-check |
 | B16 | 1 | LEDs and buttons |
-| B17 | 2 | the rotary switch |
+| B17 | 2 | the rotary switch in the service manual; in 1.02 a stub, in no list |
 | B18 | 3 | knob ADCs |
 | B19 | 4 | SYNC in/out loopback |
 | B20 | 5 | audio |
 | B21 | 6 | audio board |
 | B22 | 7 | battery |
-| B23 | 8 | tuner |
+| B23 | 8 | tuner in the service manual; in 1.02 a stub, in no list, as are 9 to 12 |
+| B30 | 13 | read-out of the VCO self-tuning table (code; not in the service manual) |
 | B24 | 14 | touch-sensor readout |
 | B25 | 15 | power-off |
 
@@ -98,30 +103,30 @@ bootloader. In update mode it:
 
 - switches the SYNC-IN edge interrupts into interval-capture mode (timing the edges is the demodulation);
 - matches the incoming header against `KORG SYSTEM FILE` and the header fields;
-- runs a **version check** against the running version (a no-downgrade gate; whether an equal version is refused
-  was not traced);
-- writes the received image to flash in 256-byte blocks, stepping the step LEDs as progress.
+- runs a **version check**: the new version must be strictly newer, and an equal one is refused. Entering with
+  MEMORY + PLAY skips the check;
+- **erases the flash bank that holds the saved memories and settings** (bass `0x10000`, beats `0x8000`) and writes
+  the received image there in 256-byte blocks, stepping the step LEDs as progress;
+- compares the CRC of every 1,024-byte block (64 on the bass, 32 on the beats) with the footer;
+- copies the image over the running one at `0x0`, comparing as it goes, and writes the memories and settings back.
 
-The block write goes through a flash-program primitive called by pointer. The key-combination detection is not
-in the image, so a small power-on stub outside it is inferred. On the beats, the second flash bank (factory
-patterns: code; PCM data: reported) is not part of the system update.
+So a power cut during reception loses the memories and settings. On the beats, the second flash bank (factory
+patterns: code; PCM data: reported) is not in the 1.04 update file, but the receiver also accepts a second kind of
+image for it, written straight to `0x10000` with a version check of its own. (code)
 
-The bass application also contains a programmer for its touch controller: it clocks the 8 KB image at `0xE000`
-into that chip and shows `PEnd` on the display. How it is entered was not traced. (code)
+The bass application also contains a programmer for its touch controller: it clocks the 8 KB image at `0xE000` into
+that chip. The beats calls one in its second flash bank. It ends at `P.End`, or `P.Er.` and a digit. It is entered by B29, and runs by itself if the
+controller doesn't answer at power-on. (code)
 
 ### Custom firmware (feasibility only)
 
-The WAV format and the receiver's gates (header magic, header fields, a version gate, per-packet checksums) are
-known; the block CRCs are in the stream, but their check was not traced in the receiver. A crafted image is
-therefore plausible in principle, and public projects do exactly that: for the bass
+The WAV format and the receiver's gates (header magic, header fields, a version gate, per-packet checksums, block
+CRCs) are known. A crafted image is therefore plausible in principle, and public projects do exactly that: for the bass
 [REWORKD](https://github.com/labestiaroot/vbassreworkd) and
 [a velocity and legato patch](https://github.com/mpasserini/volca-bass-custom-firmware), for the beats
-[BEATROOTS](https://github.com/pauloricca/beatroots). Here the final verify/commit step and the exact version
-gate were not traced, so this is a feasibility note, not a method. No image signature was found beyond the CRCs.
+[BEATROOTS](https://github.com/pauloricca/beatroots). This is a feasibility note, not a method. No image signature was found beyond the CRCs.
 
 ## Open questions
 
-- The final verify/commit path of the updater (the public custom firmwares show that a rebuilt stream with
-  correct checksums and CRCs is accepted: reported by those projects).
-- The contents of the small boot/bank-select stub outside the application image.
-- The beats' factory test mode entry, and how the bass touch-controller programmer is entered.
+- The contents of the beats' second flash bank: its factory test and the touch-controller programming routine.
+- Whether older bass firmware opens the factory test on PLAY + REC alone, which the service manual gives at one point.

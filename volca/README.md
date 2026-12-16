@@ -20,6 +20,7 @@ per-model differences in tables. Models read so far: **volca bass** and **volca 
 | S3 | Hardware and memory map | from the images; the bass service manual for the part and the jacks | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the audio-over-SYNC-IN update format in full; power-on keys; factory test mode | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | **both pattern formats decoded, every byte accounted for**; the flash journal and the global-settings record | [file-formats.md](file-formats.md) |
+| S6 | Menu map | both models complete in normal running and at power-on, from the code and the manuals; the bass's factory test too; no remote navigation outside that test | [menu-map.md](menu-map.md) |
 
 ## What differs between the models
 
@@ -56,7 +57,8 @@ per-model differences in tables. Models read so far: **volca bass** and **volca 
   packets with data, fill and CRC-footer packet types. The receiver is part of the application. (measured from the
   maker's files; code)
 - The SYNC input has exactly three uses (step clock, update receiver, factory self-test), and there is **no remote
-  front panel**: no screen read (the display is LEDs) and no key injection. (code)
+  front panel**: no screen read (the display is LEDs) and no key injection, except inside the bass's factory test,
+  which takes four step messages ([menu-map.md](menu-map.md), N4). (code)
 
 ## Sources
 

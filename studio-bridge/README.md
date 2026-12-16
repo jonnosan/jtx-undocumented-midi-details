@@ -19,7 +19,8 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
 | S2 | Undocumented MIDI / USB control | the USB vendor channel's command dispatch mapped from the firmware; the virtual key press proven on a unit; no record-arm setter exists | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | CPU is a Blackfin; USB identity and interfaces measured; memory map from the image | [hardware.md](hardware.md) |
 | S4 | Boot and firmware | image format (Blackfin LDR, byte-substituted), memory map, **power-on service combos** and the factory test mode | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | none defined by the device | [file-formats.md](file-formats.md) |
+| S5 | File and filesystem formats | the files the unit writes to the card: system file, song file, track WAVs | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete except the factory test's own pages, from the code and the manual; **a script can press the keys but can't read the screen** | [menu-map.md](menu-map.md) |
 
 ## Main findings
 

@@ -9,7 +9,7 @@ position in the whole edit-buffer message, counting the opening `F0` as 0.
   as numbers, many times a second [code; measured 15 Dec 2026].
 - **The edit buffer is a full read-back**: request preset 0 and every setting is in the reply, at the positions
   mapped below [measured 15 Dec 2026].
-- **`62` sends every parameter as NRPNs** [code; not tried].
+- **`62` sends every parameter as NRPNs** [code; measured 15 Dec 2026].
 - **The write rules in stereo link** are not what the parameter table suggests (left writes set both sides; right
   writes mostly ignored) [measured].
 
@@ -39,7 +39,7 @@ meanings below were measured with test tones through a unit on 15 Dec 2026 unles
 | X1 | `62` | send every parameter as NRPNs (CC 99 module, CC 98 offset, CC 6/38 value) through the same path as a panel edit, so it needs SEND CC on and CC mode NRPN: about 300 values covering **all thirteen modules 0–12**, UTIL, RTA, MEM and METER included. In this dump **PEQ frequency is numbered one offset per filter** (23–32 left, 33–42 right), not two apart as `22` writes take it. Firmware 2.5 `0x2D2F0` | code; measured 15 Dec 2026 |
 | X2 | `20` with preset 0 | replace the edit buffer; every module is re-applied and the screen shows "MIDI: EDIT BUFFER RECEIVED!" | code |
 | X3 | `22` module 127, sent twice | a second select of the same menu steps to its next page, as a second key press does | measured 15 Dec 2026 |
-| X5 | `22` to module 8 (UTIL) | only offsets 0 (page), 1 (contrast) and 2 (a flag) are acted on; **MIDI on/off, channel, the send/receive switches and CC mode cannot be changed over MIDI**, whatever the document's table suggests | code; measured (CC mode stayed DIRECT) |
+| X5 | `22` to module 8 (UTIL) | only offsets 0 (page), 1 (contrast) and 2 (message boxes on/off) are acted on; **MIDI on/off, channel, the send/receive switches and CC mode cannot be changed over MIDI**, whatever the document's table suggests | code; measured (CC mode stayed DIRECT) |
 | X6 | Program change n | recalls preset n into the live settings (all modules, the title too) | documented; measured |
 | X4 | menu numbers 10 and 13 via module 127 | 10 is the COMPARE action (it swaps edited and stored settings); 13 is the auto-EQ page | code |
 

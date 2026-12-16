@@ -91,7 +91,7 @@ firmware's parameter list follows; "Rec pN" a Record Setup page.
 | T16 | `0x4E` | gate (Rec p2: step-entered note length) | 0–99 (%) | 80 | code |
 | T17 | `0x53` | backlight (p13) | 0 off, 1–9, 10 full | 10 | code |
 | T18 | `0x54` | LEDs (p12) | 0 off, 1 on | 1 | code; inferred (page) |
-| T19 | `0x55` | low-battery warning (p15) | percent, 0–99 | 70 | code; measured 15 Dec 2026 (factory value; not written by the defaults routine) |
+| T19 | `0x55` | low-battery warning (p15) | 0–99; per cent by the manual, but the page's text has the form `@ #.#V`, which would make 70 read 7.0 V | 70 | code; measured 15 Dec 2026 (factory value; not written by the defaults routine); inferred (volts) |
 | T20 | `0x56` | tempo mode (p9) | 0 per pattern, 1 global | 0 | code; inferred (value order) |
 | T21 | `0x57` | drum-set mode (p11) | 0 manual, 1 per pattern | 1 | code; inferred (value order) |
 | T22 | `0x68`–`0x7F` | **Pattern Play pad assignments**, 12 × (pattern number, flags): flags bit 0 = preset pattern (else user), bit 1 = part B (else A) | pad *k* → preset pattern *k*, part A | code |
