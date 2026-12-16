@@ -112,8 +112,8 @@ Replies [code]:
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| H1 | `00 kk` / `01 kk` | reach an **empty** function (0x10FCA4) with (0xC3 or 0xC0, kk): a stubbed button hook, superseded by product `7F` | code |
-| H2 | `02 vL vH` | reaches an empty function (0x10A16E) with a 14-bit value | code |
+| H1 | `00 kk` / `01 kk` | reach an **empty** function (0x10FCA4) with (0xC3 or 0xC0, kk): a stubbed button hook, superseded by product `7F`. [EOS 4.63](eos-4.63.md) hooks it (G4) | code |
+| H2 | `02 vL vH` | reaches an empty function (0x10A16E) with a 14-bit value. [EOS 4.63](eos-4.63.md) hooks it (G5) | code |
 | H3 | `03 vL vH` | sets a 14-bit level, the same as P8 (probably master volume) | code |
 
 ### Editor-protocol extras (`F0 18 21 dd 55 …`)
