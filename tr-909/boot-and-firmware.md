@@ -1,0 +1,113 @@
+# Roland TR-909: boot and firmware
+
+Addresses are hexadecimal, for v4.0 unless marked v1. No unit was examined.
+
+## Firmware images
+
+The program is one 8 KB ROM at IC609: an M5M2764 EPROM or an M5M2364 mask ROM, mapped at `0000`–`1FFF`
+[documented, SN p.2, p.7, p.8]. A new version is a new chip (see [Firmware update](#firmware-update)).
+
+### Versions
+
+| ID | Version | Fact | Tag |
+|---|---|---|---|
+| E1 | group A, "Revision 0" | a 2764 EPROM with no version on the label, early serial numbers. Has a bug in track 4 that needs a key sequence to clear (K3) | documented (SN p.7) |
+| E2 | group B, "Ver. 1" | a 2764 labelled Ver. 1, or the 2364 mask ROM, in later units; the same program in both | documented (SN p.7) |
+| E3 | "Ver. 2" | SN p.7 describes a software revision 2 that cures falling behind after STOP then CONTINUE on MIDI clock, available from the factory. **No Ver. 2 image is known.** The SN's table calls group B "Ver. 1" while its text calls the fix Ver. 2 | documented (SN p.7) |
+| E4 | **v1.0** | the image read here (8,192 bytes; hashes in [sources.md](sources.md)). Holds the factory-pattern loader and its data | code |
+| E5 | **v4.0** | Roland Service Information **No. 100236** (6 Feb 1985): PROM Ver 1.0 → Ver 4.0, because the 909 occasionally misread an F8 arriving about 1 ms after Start (as an MPU-401 sends it). The image read here; two independent dumps are byte-identical | documented (bulletin 100236); code |
+| E6 | "v5" (aftermarket) | the Revolution 909 replacement board (2024) carries new firmware and keeps v1/v4 selectable | reported ([Addictive Instruments](https://addictiveinstruments.fr/en/kits/1-revolution909.html)) |
+
+## Boot sequence
+
+### Reset sequence (v4.0 `02CD`; v1 `02CB`)
+
+| ID | Step | Where | Tag |
+|---|---|---|---|
+| B1 | V = FF in both register banks, SP = FFFF, MM = 08; PA, PB, PF, MA, MB and ANM cleared; port C = FF; on-chip RAM `FF00`–`FFFF` cleared; **`2FFE`/`2FFF` and `3FFE`/`3FFF` zeroed** (nothing reads them) | `02CD`–`02FB` | code |
+| B2 | about 0.6 s delay, then receive channel = 10, transmit channel = 11, mono count = 1; omni is on because the RAM clear left its bit at 0. These are the documented power-up defaults (SN p.15 notes 1 and 6) | `1509`, `02FF`–`0307` | code; documented |
+| B3 | ring pointers, LED phase and other variables set up. **`0308` is also a warm-restart entry**, reached when a SysEx transfer is aborted by a key (K6) | `0308`–`031E` | code |
+| B4 | timers, serial, A/D and interrupt masks set; the three display digits blanked | `0321`–`0345`, `0348` | code |
+| B5 | **test-cartridge hook** (K4) | `034A`–`0369` (v1 `0348`–`0367`) | code |
+| B6 | power-on keys (K1, K2) | `037F`–`038E` (v1 `037D`–`038C`) | code |
+| B7 | **interrupted track edit**: one flag byte, `2FEF`, holds 5A (a Bank I edit was cut off) or A5 (Bank II). If set, the two edit pointers (`2FE6`, `2FF6`) are range-checked against the bank and the edit is finished (`108C`). `3FEF` is never read | `0395`–`03B8`; flag written `05DC`–`05E2`, cleared `10A1` | code |
+| B8 | every track end of both banks is checked and clamped (`102F`), then the unit enters track play in Bank I | `03BB`–`03D9` | code |
+
+- **No checksum or signature of battery RAM** in the boot path `02CD`–`03D0` [code]. The rest of the image was not
+  searched for one.
+- The branch at `03BB` (bank page 30) looks always taken at a cold boot. **Unverified**; to be checked against the
+  documented power-on bank (Q2).
+- The MIDI channels, omni/mono, the sync mode, the selected bank and the mode are **not** kept in battery RAM;
+  they reset at every power-on [code; agrees with SN p.15].
+
+### Power-on keys and other entries
+
+| ID | Entry | Documented | What the code does | Tag |
+|---|---|---|---|---|
+| K1 | hold **TRACK 1 + PATTERN 1** at power-on | reload the factory patterns into Bank I (SN p.7; Roland's [support article](https://support.roland.com/hc/en-us/articles/201937699-TR-909-How-to-Restore-the-Factory-Settings) says the same, reported) | fires only when the key row reads exactly those two keys, so any other key on that row (CLEAR, TRACK 2–4, PATTERN 2–3) defeats it. **v1.0 calls the factory loader (`1F2E`): it clears `2000`–`2FFF` and copies the factory bank from ROM. v4.0 calls `1DF4`, a bare `RET`, and its factory data area is erased (FF): the documented reload does nothing on v4.0** | documented; code |
+| K2 | hold **TRACK 1** at power-on | version check: main key 2's LED blinks on a Ver. 2 ROM (SN p.7) | lights a step LED for as long as TRACK 1 is held: **step 1 on v1.0, step 4 on v4.0** (`0387`–`038E`, v1 `0388`). That key N means version N is inferred; no blinking was seen in the code | documented; code; inferred |
+| K3 | SHIFT + TRACK 4, ENTER, TRACK 4, SHIFT + BANK II, SHIFT + TRACK 4, ENTER | re-initialise track 4 of both banks: the workaround for the Revision 0 bug (SN p.7) | not read | documented |
+| K4 | **test cartridge** (hardware) | **none**: neither document has a test, diagnostic or adjustment procedure | at reset the code runs `CALL 6000` before the rest of the init when three things hold: AN1 says a cartridge is present (CR1 < 40h); `7FFE`/`7FFF` read **`96 69`**; and FF written to `6000` does not read back, so the cartridge is ROM, not RAM. On return it resumes at `037F`, skipping the voice-latch init and a delay (`034A`–`0369`). An M-64C, being RAM, can never trigger it | code; the M-64C point inferred from the write test. [lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md) also calls it a test cartridge (reported). No such cartridge is known |
+| K5 | **MIDI System Reset `FF`, v1.0 only** | the chart and SN p.15 list System Reset as received | **v1.0** (`1783`–`178F`): passes FF on, finishes any track edit (`1079`) and jumps to the cold reset `02CB`: a remote reboot over MIDI. **v4.0: the dispatch entry only echoes FF** | documented; code |
+| K6 | a key during a SysEx block transfer | — | the polling loop strobes the keys; a press re-initialises from `0308` without clearing on-chip RAM (a warm restart) (`19E1`–`19FA`). One read identifies the key as step key 1; the other did not identify it (**unverified**) | code |
+
+No SysEx sets a flag and reboots, and no MIDI path reaches K1, K2 or K4 [code: the whole SysEx dispatch].
+
+### Test-cartridge hook, as a boot path
+
+The hook runs code from outside the program ROM [code]. What it needs from a cartridge, from the code:
+
+| ID | Condition | Tag |
+|---|---|---|
+| W1 | the cartridge-sense input AN1 reads below 40h (a cartridge is plugged in) | code |
+| W2 | the bytes at `7FFE`, `7FFF` (the last two of the window) are `96`, `69` | code |
+| W3 | `6000` is not writable (FF written, read back differs), i.e. ROM | code |
+| W4 | code at `6000` is entered by `CALL` after the timer, serial and A/D setup (B4), and its return resumes the boot at `037F` | code |
+
+Bytes `FFE`/`FFF` of both RAM banks are cleared at every reset and on tape entry, and a cartridge SAVE copies a RAM
+bank into the window, so a cartridge saved from RAM should never carry the signature at `7FFE` [inferred; one
+possible reason for the clearing, Q3].
+
+## Firmware update
+
+No update path was found in the firmware: Roland's updates (Ver. 2 ROMs from the factory, and bulletin 100236
+for v1.0 → v4.0) replace the IC609 chip [documented]. Recovery is the same, fitting a known-good ROM [inferred].
+The documented factory reload (K1) only works on images that keep the loader, which v4.0 does not [code].
+
+### v1.0 → v4.0, every code difference
+
+The images differ in 7,715 of 8,192 byte positions, mostly from relocation. At instruction level **44 regions
+differ**. The panel scan, step/accent/flam/shuffle, the tempo formula, tape, cartridge, SysEx, track editing and all
+tables are instruction-for-instruction the same, and **no constant changed inside matching code** (an
+instruction-level diff written for this read). From the data-model and timing read, which had no second reader:
+the changes are code, their effects inferred unless a row says otherwise.
+
+| ID | Change (v1.0 → v4.0) | Effect | Tag |
+|---|---|---|---|
+| Y1 | **ticks counted, not flagged.** v1.0's tick sets a flag that the main loop consumes once a pass; v4.0 increments a counter (`FFD1`) that the main loop decrements (v1 `12B9`, `12F2`–`12F6` → v4 `12D1`, `1313`–`133A`) | v1.0 loses a tick whenever two arrive between passes, so it falls behind. This fits reports of v1.0 drifting when slaved ([lemus-dev/lemus research notes](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md), reported) | code; inferred |
+| Y2 | **FA/FB arm the clock inside the receive interrupt** in MIDI sync: the external counter restarts, ETM1 = FFFF, `FF5B` = FF (`17D0`–`17E2`). v1.0 only posted a START request for the main loop (v1 `1771`–`1778`) | an F8 arriving about 1 ms after FA could reach the clock code before v1.0 had armed it | code; inferred |
+| Y3 | **a second real-time transmit slot** (`FFD0`). v1.0's single slot `FF4B` was overwritten by the next byte, and a received F8 in MIDI sync went straight into it (v1 `15EE`–`15F5` → v4 `0D08`, `15A7`–`15C5`, `1647`) | FA/FB/FC followed closely by F8 are no longer lost from MIDI OUT | code; inferred |
+| Y4 | **stop rewritten.** v4.0 records the tick phase (`FFD2`), runs out the remaining ticks, keeps pending START/CONTINUE requests (v1.0 cleared them), waits for the running flag to drop, returns tape sync to 1202 Hz and sends FC at the stop tick (`12BA`–`12DC`, `12F7`–`1334`, `17E4`–`17F6`) | STOP then CONTINUE in quick succession is honoured, and the stop lands on the clock phase. This fits SN p.7's Ver. 2 fix (E3) | code; inferred |
+| Y5 | the internal tempo tick queues F8 before the step, and sends none while a stop is pending (`00F4`–`00FE`) | F8 goes out ahead of the step it clocks | code; inferred |
+| Y6 | a receive-channel change from the panel resets the mono channel count to 1 (`0488`) | after a received MONO M, v1.0 kept answering M channels from the new channel | code; inferred |
+| Y7 | track write clears `FF67` bits 1:0 (`05AE`); track end posts a counted stop instead of STOP + START key flags (`13E3`, v1 `13A8`) | stale edit flags cleared | code; inferred |
+| Y8 | version LED: step 1 → step 4 (`038A`) | K2 | code |
+| Y9 | **factory loader and data removed** (`1DF4` is `RET`; `1DF5`–`1F7F` all FF) | K1 does nothing on v4.0 | code |
+| Y10 | **System Reset handler removed** (dispatch entry F: v1 `1783` → v4 `16F1`) | K5 | code |
+
+**Which change is bulletin 100236's fix is unverified.** Two readings fit: the second real-time slot (Y3); or the
+clock arming on FA/FB (Y2) together with tick counting (Y1), which the second read of the MIDI receive path judged
+the stronger candidate. Y3 can only matter when the transmit slot is busy at that moment, and one byte takes
+320 µs [inferred]. The Ver. 2 STOP/CONTINUE fix (E3) fits Y4; with no Ver. 2 or Ver. 3 image, which change belongs
+to which release cannot be told.
+
+## Open questions
+
+| ID | Question | How to settle |
+|---|---|---|
+| Q1 | Which v1.0 → v4.0 change is bulletin 100236's fix (Y2 vs Y3)? Which is the Ver. 2 fix (Y4)? | read `0C7C` and the main loop's start handling in both images; run both ROMs on an emulator of the board with FA then F8 1 ms later |
+| Q2 | Is the `03BB` branch (bank page 30) always taken at a cold boot, and does that match the documented power-on bank? | read `03BB`–`03D9` with `108C` |
+| Q3 | Why are `FFE`/`FFF` of both banks cleared at every reset when nothing reads them? One reading: so a cartridge saved from RAM can never carry the `96 69` signature. Another: a leftover from older firmware | more reading; the first needs a SAVE to copy those bytes to `7FFE`/`7FFF`, which it does (inferred) |
+| Q4 | The other inferred v1.0 → v4.0 effects: lost ticks (Y1), the mono-count reset (Y6) | emulator, both ROMs |
+| Q5 | The µPD7811 suffix: the service notes give `-033-036`, [MAME's driver](https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp) `037` | board photos |
+| Q6 | What a test cartridge ran (K4): none is known | a surviving factory cartridge, or a service contact |
