@@ -64,7 +64,27 @@ about *what* a handler does and less reliable about *what it is for*.
 | F4 | `hardware.md` | specifications, chips, memory map, interrupts |
 | F5 | `boot-and-firmware.md` | the boot sequence, power-on key combinations, the update path and image format |
 | F6 | `file-formats.md` | the storage medium and filesystem, and the byte layout of each stored item of user data |
-| F7 | `sources.md` | documents, firmware builds read, tools, prior art (the full list; other pages link each project directly where they mention it) |
+| F7 | `menu-map.md` | the front panel: every screen or mode a user can see, and what to press to get there |
+| F8 | `sources.md` | documents, firmware builds read, tools, prior art (the full list; other pages link each project directly where they mention it) |
+
+### Menu maps
+
+A menu map lists the states of a device's front panel (screens, or the modes its LEDs show) and the moves between
+them, in two plain tables. Use one to find a page by hand, or to drive a device that accepts remote button presses:
+
+```
+python3 menumap.py list orbit-9090                      # every state, and what you see in it
+python3 menumap.py route orbit-9090 master.midi-mode    # what to press from home, and the MIDI to send
+python3 menumap.py json orbit-9090                      # the whole map as data
+```
+
+`route` refuses to go through anything listed under "Take care" (states and moves that erase or reboot) unless given
+`--unsafe`. The maps are being added device by device:
+
+| ID | Device | Coverage | Can a script navigate it? |
+|---|---|---|---|
+| MM1 | [Orbit 9090](orbit-9090/menu-map.md) | complete except diagnostics and credits | yes: presses and screen reads, all but the Beats chord |
+| MM2 | [TR-808](tr-808/menu-map.md) | complete | no |
 
 [`TEMPLATE/`](TEMPLATE/) has the skeletons; `python3 check.py` checks that every device folder follows them.
 

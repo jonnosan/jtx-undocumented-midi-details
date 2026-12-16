@@ -31,7 +31,7 @@ by switching off.
 | G2 | 6 Program ROM, 7 G/H/Sound ROM | nothing (self-checks) | yes |
 | G3 | 9 MIDI | a cable from MIDI OUT to MIDI IN: it sends bytes 0–127 sixteen times and compares what comes back; without the loop it reports a failure | yes |
 | G4 | 10 Freq Response, 11 Channel Test, 12 Audio Return | ears or an analyser on the outputs: they only generate tones (5 Hz–19 kHz, channel by channel); nothing is read back | yes |
-| G5 | 5 NV RAM | nothing, but after a pass it runs the factory reset of B3a (as Initialize does): master and Beats settings, program map and Songs go back to factory. Whether the RAM test itself overwrites user presets is not traced, so assume it does | **no** |
+| G5 | 5 NV RAM | nothing, but after a pass it runs the factory reset of B3a (as Initialize does): master and Beats settings, program map and Songs go back to factory. **It also replaces all 256 user presets with the factory ones** (0xCE4E calls 0xD7EC) | **no** |
 | G6 | 1 Auto Cycle, 2 Auto Test | Auto Test runs RAM, Program ROM, Sound ROM and MIDI in a row, so it needs the MIDI loop and **wipes RAM**; Auto Cycle presumably repeats it | **no** |
 | G7 | 8 NV Glitch | not traced | assume no |
 | G8 | 13 Initialize | | **no**: that is its job |

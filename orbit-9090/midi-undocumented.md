@@ -23,7 +23,7 @@ soon as the request's bytes are read and carries the product byte the request us
 
 | ID | Message | Reply / effect | Tag |
 |---|---|---|---|
-| R1 | `F0 18 0A dd 17 F7` | **screen dump**: `F0 18 0A dd 18 <32 characters> <cursor> <LEDs> F7`. Characters run from top left to bottom right (characters 0–7 are the LCD's custom glyphs). Cursor = position 00–1F; any larger value means no cursor. LED byte: bit 0 Master, bit 1 Edit, bits 2–3 Enter (off / on / flashing). Round trip about 16 ms | measured 10 Dec 2026; code |
+| R1 | `F0 18 0A dd 17 F7` | **screen dump**: `F0 18 0A dd 18 <32 characters> <cursor> <LEDs> F7`. Characters run from top left to bottom right (characters 0–7 are the LCD's custom glyphs). Cursor = position 00–1F; any larger value means no cursor. LED byte: bit 0 Master, bit 1 Edit, bits 2–3 Enter (off / on / flashing). Round trip about 16 ms. No answer while the demo plays, and the two menu LED bits blink at each repeat of a playing beat ([menu-map.md](menu-map.md), H4 and N2) | measured 10 Dec 2026; code |
 | R2 | `F0 18 0A dd 19 0s F7` | **switch press** (press and release, through the current mode's handler, as if pressed): s = 0 Master, 1 Edit, 2 Enter, 3 data wheel −1, 4 Cursor, 5 data wheel +1 (3 and 5 call the current mode's wheel handler with −1 / +1). Other values of s do nothing. No reply; read the screen to see the result | measured 10 Dec 2026 (s = 4); code |
 | R3 | `F0 18 0A dd 14 vv F7` | set the master volume, 0–127: **one raw byte**, not a 14-bit pair, applied through the volume knob's own routine (0x6E88) | code |
 | R4 | `F0 18 0A dd 16 F7` | request the master volume: the reply is a `14` message | code |

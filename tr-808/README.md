@@ -27,6 +27,7 @@ this read. It is only as good as that model: where it disagrees with a real 808,
 | S3 | Hardware and memory map | complete: chips, the port map (the CPU has no address bus), the interrupt, the internal RAM | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | complete: reset sequence, the loader's entry, no power-on keys, no update path (mask ROM) | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | **the battery-RAM layout in full** (patterns, step counts, pre-scale, rhythm tracks) and how each write path changes it | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete from the manual and the code: 13 states, and what turning MODE while running does (it can overwrite a track); nothing to navigate remotely | [menu-map.md](menu-map.md) |
 
 ## Main findings
 

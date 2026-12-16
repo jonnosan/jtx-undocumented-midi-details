@@ -17,6 +17,7 @@
 | S3 | Hardware and memory map | I/O, both sound chips and the RAM layout from the code; chips from a board photo; no schematic or service manual found | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the boot (RAM probe, settings check), the factory values, the ROM checksum and the hidden diagnostics menu, from the code (untried); updates are EPROM swaps | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the stored records; dumped over SysEx, no filesystem | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for the main screen, both menus and Beats (80 screens), mostly from the code; **a script can navigate the main screen and both menus** | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
