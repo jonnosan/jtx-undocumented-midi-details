@@ -33,9 +33,9 @@ read.
 |---|---|---|---|
 | X9 | **The cartridge is dumped when the 909 plays from it.** The page sent is (`FF33` & F0) + n, and `FF33` keeps the cartridge bit (40), so a dump reads `6000`/`7000` instead of RAM | `18C7`–`18D0` | code |
 | X10 | **Blocks load singly, in any order or subset**: the destination page comes from each block's own `4n` byte, and nothing counts the blocks | `193C`–`194A` | code |
-| X11 | **The load mode stays open** after one `50`/`51` handshake (`FF67` bit 5 is cleared only by a later `51`). Later `52` blocks are then accepted without the stopped/track-play test | `18AD`, `186D`–`1872` | code; that they are accepted **while running** is inferred from the missing gate |
+| X11 | **The load mode stays open** after one `50`/`51` handshake (`FF67` bit 5 is cleared only by a later `51`). The `52` data handler (`1928`) has **no running/track-play/cartridge test at all** — those live only in the `50`/`51` handlers — so a block is written whatever the play state | `18AD`, `186D`–`1872`, `1928` | code; how easily a running state is reached mid-load is the open part (whether a block can arrive during playback) |
 | X12 | After every received block the track-play loop re-selects the track and re-runs the track-end check, so track ends are repaired after each block | `1928`–`192F` → `0504` → `03D0` → `03D9` | code |
-| X13 | A block is sent or received **entirely inside the serial interrupt, by polling**: about 166 ms a block (519 bytes × 320 µs), with nothing else serviced meanwhile. A key press aborts the transfer and warm-restarts the firmware (see [boot-and-firmware.md](boot-and-firmware.md#power-on-keys-and-other-entries), K6) | `199F`, `19B6`, `19C7`, `19E1`–`19FA` | code; the duration inferred |
+| X13 | A block is sent or received **entirely inside the serial interrupt, by polling**, with interrupts off, so the sequencer timer is deferred about 166 ms a block (519 bytes × 320 µs). The stall is **per block** — the sequencer runs between blocks — not one freeze for the whole bank. **Step key 1 (and only step key 1)** aborts the transfer and warm-restarts the firmware, polled on every byte in both directions (see [boot-and-firmware.md](boot-and-firmware.md#power-on-keys-and-other-entries), K6) | `199F`, `19B6`, `19C7`, `19E1`–`19FA` | code; the duration inferred |
 | X14 | No identity request, no parameter or panel access, no display read: the dispatch knows opcodes `50`–`55` and `71` only, and everything else goes to the thru | `182F`–`18B3` | code |
 
 ### Thru and other receive details
@@ -69,9 +69,9 @@ read.
 - For the thru, every instruction in both images that writes bit 1 of `FF69` or bit 6 of `FF67` was searched for;
   none sets them, and on-chip RAM is cleared at reset (`02CD`–`02FB`). An indirect write (through a pointer) was
   not found, but is not fully excluded [code].
-- The boot, test-hook and MIDI-receive findings were checked by a second, adversarial read against the listings,
-  the ROM bytes and a render of the service notes' MIDI page. The dump details X9–X13 come from the data-model read,
-  which had no second reader.
+- The boot, test-hook and MIDI-receive findings, and the data-model read behind the dump details X9–X13, were each
+  checked by a second, adversarial read against the listings, the ROM bytes and a render of the service notes' MIDI
+  page.
 - A small decoder written for this read decodes a bank, a `.syx` dump or a cartridge image into the layout in
   [file-formats.md](file-formats.md); run on the factory `.syx` shipped with the
   [DDV 909 Librarian](https://sites.google.com/ddv.com/ddv-909-librarian), all 16 block checksums come out good.
@@ -82,8 +82,6 @@ read.
 
 | ID | Question | How to settle |
 |---|---|---|
-| Q1 | Does a real 909 pass SysEx (non-Roland, or Roland with an unknown opcode) to MIDI OUT (U1)? The code says yes; SN p.15 and [lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md) say no | run the ROM on an emulator of the board, or send `F0 7D 00 F7` to a 909 and watch MIDI OUT |
-| Q2 | After one `50`/`51` handshake, are `52` blocks accepted while the 909 is playing, stalling it for about 166 ms a block (X11, X13)? | emulator first (it would stall a real unit's playback) |
-| Q3 | The transmit side not yet read: where FA, FB and F3 are sent, and the Omni Off / Poly On on a channel change | more reading |
-| Q4 | The Song Select and SPP gating (`FF64` bit 6, `FF63` bit 7), and the meaning of `FF70` in the FB handler | more reading |
-| Q5 | Which key aborts a SysEx transfer: step key 1 by one read; the other read did not identify it | read `19E1` with the key matrix |
+| Q1 | Confirm on a real 909 that SysEx is passed to MIDI OUT (U1). The firmware does (code), and that is all [lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md) would show too if its host wrapper did not strip SysEx on both sides; only an untested step remains | send `F0 7D 00 F7` to a 909 and watch MIDI OUT, or feed SysEx straight to the emulator core, bypassing the wrapper |
+| Q2 | A `52` data block has no play-state gate (X11), so it would be written during playback and stall it (X13) — but the `50` handshake that opens load mode requires the unit stopped, so a block can only arrive during playback if a Start lands between blocks. Does that happen? | emulator (it would stall a real unit's playback) |
+| Q3 | The meaning of `FF70` in the FB (Continue) handler (FB is acted on only when `FF70` ≠ FF) | more reading |

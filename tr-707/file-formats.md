@@ -31,7 +31,7 @@ knob), the sync mode, transmit-notes mode and table A/B are not stored anywhere.
 | R3 | `$2A00-$2DE5` | 998 track bars, one byte each = that bar's pattern (for a chain, its first pattern); the four tracks follow one another | code |
 | R4 | `$2DE6-$2DED` | four big-endian cumulative bar counts (the ends of tracks I-IV) | code |
 | R5 | `$2E00-$2E01` | validity word `$707A` (the 727 uses the same word) | code (`$C0EC`, `$D91F`) |
-| R6 | `$2E40-$2E7F` | attribute A, one byte per pattern: bits 0-3 last step − 1; bits 4-5 scale; bit 6 "the next pattern is chained to this one"; bit 7 never set, masked on read | code |
+| R6 | `$2E40-$2E7F` | attribute A, one byte per pattern: bits 0-3 last step − 1; bits 4-5 scale; bit 6 "the next pattern is chained to this one"; bit 7 is **masked off on read, so it has no field meaning** | code |
 | R7 | `$2E80-$2EBF` | attribute B, one byte per pattern: bits 0-1 flam interval, bit 3 flam on; bits 4-5 shuffle amount, bit 7 shuffle on; bits 2 and 6 never set | code |
 | R8 | `$2DEE-$2DFF`, `$2E02-$2E3F`, `$2EC0-$2EFF` | never referenced by the code, but carried in every dump, tape save and cartridge copy | code (operand census); inferred (indexed accesses cannot all be enumerated) |
 | R9 | `$2F00` / `$2F01` | MIDI channel − 1 (factory 9, i.e. channel 10) / OMNI | code (`$D243`, `$EA27`) |
@@ -96,6 +96,7 @@ No Roland document gives the format; all of it is from the code. Frequencies fol
 | T5 | Body | 15 × (256 bytes from `$2000` + a checksum byte, (− sum) AND `$FF`): 3,857 bytes, about 71 s | code |
 | T6 | Source | always internal RAM, whatever bank is selected | code |
 | T7 | Load / verify | waits for 64 pilot cycles, matches the file number (showing P while passing others), verify compares instead of writing, main key 1 aborts, E on error. Serial interrupts are off while it runs (the documented "MIDI ignored in tape mode"); it works only from internal sync (`$F08B-$F190`) | code |
+| T8 | Load decode timing | the file-load decoder is a polled busy-wait (distinct from the interrupt-driven tape-sync decoder): at E = 1 MHz its edge-poll loop is 11 µs, and a bit is called short-vs-long by whether the sum of two half-periods falls under a 48-loop (~528 µs) threshold — between a short pair (418 µs) and a long pair (836 µs). It resyncs the level every 28 µs. Byte-identical across the three builds | code; cycle counts from the CPU datasheet (reported) |
 
 The same tones serve tape sync: stopped, a 1,196 Hz pilot; running (internal or DIN), 2,392 Hz for the half-cycle
 after each tick. The decoder counts two short periods as a tick and two long as clock high; an edge serviced more
@@ -105,8 +106,9 @@ than 100 µs late is not classified (`$ED2B-$ED47`, `$E78C-$E799`, `$E7A2-$E80D`
 
 | ID | Item | Behaviour | Tag |
 |---|---|---|---|
-| M1 | Sensing | only by P54 (low = inserted). No protect-switch sense, no verify, no checksum | code; the absence of a protect sense inferred |
-| M2 | Banks | bank code `$A9` = 0 internal (bank 1), 4 = bank 2 (A10, red LED), 8 = bank 3 (A11, green LED); each holds the 3,840-byte layout of `$2000-$2EFF` at `$3000-$3EFF` and is **played and edited in place** (every accessor subtracts `$F000`) | code; LED colours documented (owner's manual p.35); which half of the cartridge each line selects reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)) |
+| M1 | Sensing and protect | present only by P54 (low = inserted). No verify, no checksum. The write-protect switch is **on the cartridge** (SW1, gating the write-enable line) with **no sense line back to the host**, which is why the firmware reads no protect state | code; protect switch documented (M-64C owner's manual schematic) |
+| M2 | Banks | bank code `$A9` = 0 internal (bank 1), 4 = bank 2 (red LED), 8 = bank 3 (green LED); the host drives CPU address line A10 for bank 2 and A11 for bank 3 on a trigger write. Each bank holds the 3,840-byte layout of `$2000-$2EFF` at `$3000-$3EFF` and is **played and edited in place** (every accessor subtracts `$F000`) | code; LED colours documented (owner's manual p.35) |
+| M6 | Cartridge hardware | the M-64C is **8 KB = four 2K×8 static RAMs selected by a 3-to-8 decoder**: on the cartridge A0–A10 address within a chip and **A11/A12 are the bank/chip selects**, so cartridge A10 is an ordinary address line, not a bank line. The host's two bank bits (A10, A11) therefore map onto the cartridge's single bank line (A12) through the main board — a mapping the M-64C schematic does not show | documented (M-64C owner's manual schematic); the host→cartridge mapping inferred |
 | M3 | Copy | SHIFT + COPY + key 1/2/3 + ENTER in Track Play: the destination is the selected bank, the source is the key's bank; `$F00` bytes; no validity check after loading into internal RAM (`$CF6F-$D03E`) | code |
 | M4 | Pulling the cartridge | while a cartridge bank is selected: stops, returns to bank 1 (`$EB6A`) | code |
 | M5 | Selecting a bad bank | the memory check runs on a bank change; bad track ends there reset the **internal** MIDI settings ([boot-and-firmware.md](boot-and-firmware.md#the-memory-check)) | code |

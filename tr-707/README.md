@@ -42,9 +42,10 @@
    arrive or the power is cycled: no step of the handshake has a timeout. (code)
 8. **Ver.0 and later builds**: all 200 functions pair one-to-one across the three images. MAME's dump adds a bar
    reset after pattern and song selection, ends a step on `>=` where Ver.0 tests `=` (in Ver.0 an overshoot runs
-   past an 8-entry jump table, which fits Roland's documented Ver.0 reset), defers a STOP that lands in a clock
-   tick, gives master F8 its own transmit slot and stops echoing FE. The 727 v1.0 differs from MAME's 707 dump
-   only in data (demo, note maps, flam-out tables) and one test-mode delay. (code; the Ver.0 mechanism inferred)
+   past an 8-entry jump table into data and the computed jump faults through the TRAP vector to the reset entry
+   `$C000` — Roland's documented Ver.0 reset), defers a STOP that lands in a clock tick, gives master F8 its own
+   transmit slot and stops echoing FE. The 727 v1.0 differs from MAME's 707 dump only in data (demo, note maps,
+   flam-out tables) and one test-mode delay. (code; only the final runaway→TRAP hop inferred)
 9. Transmitted velocities top out at **112 (118 on a flam's second hit)**, not the chart's 124; shuffle changes
    **timing only**, where the manual describes a volume bounce; OMNI and note assignment are reachable **only from
    Track Play**, where the manual says Track Write. (code)

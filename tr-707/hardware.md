@@ -80,7 +80,7 @@ There is no ROM self-check in the reset path. (code)
 | T2 | Accent levels | none `$14`; weak `$14 + k`; strong from `$14` up to `$38`, where k = the accent-knob reading 0-15. **With the knob at minimum, weak = strong = no accent** (tables `$FF1E` / `$FF2E`) | code |
 | T3 | Accent knob | read every 56 ms by timing a capacitor (P22 pulse, then IRQ2) against 15 thresholds (5.5-9.7 ms) and averaged over four readings (`$ECA7-$ECF0`, `$C5DD`) | code |
 | T4 | Tempo display | internal sync only: BPM = round(39062.5 / S), S = clock period in µs / 64; within ±1 it holds, 2-4 off it steps by 1, 5 or more off it jumps on the second such reading; 16 readings are ignored after a start; no clamp (`$C519-$C5D1`) | code |
-| T5 | Trigger out | starts when a rim-shot step is built and lasts 28 timer periods (19.6-20.3 ms; the specification says 20 ms). It also fires for the RS pad, a MIDI note mapped to RS, and **the step-write guide click** (the rim shot on every beat) (`$DD3E-$DD48`, `$EC9A`) | code; documented (service notes p.1, owner's manual p.15, p.37) |
+| T5 | Trigger out | starts when a rim-shot step is built and lasts 28 timer periods (19.6-20.3 ms; the specification says 20 ms). It fires for the RS pad, a MIDI note mapped to RS, and **the step-write guide click** (the rim shot on every beat). The rim shot and cowbell are the same voice but on different trigger-word planes; the trigger-out test reads only the rim-shot plane, so **the cowbell never fires the trigger out** (`$DD3E-$DD48`, `$EC9A`) | code; documented (service notes p.1, owner's manual p.15, p.37) |
 | T6 | Trigger pulses | 1.4 ms (two timer phases) | code |
 | T7 | MIDI note latency | about 0.7-5.6 ms from the last byte to the trigger | inferred |
 
@@ -94,6 +94,17 @@ There is no ROM self-check in the reset path. (code)
 | Y4 | DIN sync in | 24 ppqn on P20; P56 start/stop and P55 continue read in timer phase 1 (`$EB1F-$EB62`) | code |
 | Y5 | Tape sync | the tape FSK tones; format in [file-formats.md](file-formats.md#tape) | code |
 | Y6 | STOP in tape-sync mode | **switches the sync mode back to internal** (`$E006-$E017`) | code |
+
+### LCD
+
+The HD61602 (1/4 duty) is refreshed **one logical address per 0.7 ms tick**, cycling 27 slots; a renderer rebuilds
+the shadow bytes (`$E0`–`$F9`) between pushes, and the 27th slot writes the chip's control word that sets the 1/4
+duty. The 26 shadow addresses map as: **0–19** the 10 × 16 dot grid; **20–22** the three 7-segment digits (with a
+dedicated MEASURE/TEMPO indicator segment, not a decimal point); **23–25** the annunciators — one byte for the
+bass/accent triangles plus the TRACK WRITE/PLAY labels, one for the cymbal/hi-hat/hcp/rim triangles plus the
+TAP/STEP/PATTERN labels, and one for the four track-number indicators. In STEP WRITE the ten instrument triangles
+double as a selected-instrument cursor. The per-bit segment assignment was read from the renderer and matches
+MAME's panel layout (`$D5CA`–`$D6CD` rebuild, `$EC68` push) [code; cross-checked against MAME's HD61602 model].
 
 ## Memory map
 

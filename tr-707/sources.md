@@ -7,6 +7,7 @@
 | D1 | TR-707 Owner's Manual | 1985 | [Roland's PDF](https://cdn.roland.com/assets/media/pdf/TR-707_OM.pdf) | backup cells p.5; demo restore, panel and keys 12/13 p.8; accents and the guide p.11, p.15; scale, flam, shuffle p.17-21; tape p.31-34; cartridge p.35-36; trigger out p.37; sync p.38-41; MIDI operation and note tables p.42-46; DIN socket p.47; MIDI chart p.50; quick reference p.53; MIDI implementation and handshake p.55-56 |
 | D2 | TR-727 Owner's Manual | 1985 | [Roland's PDF](https://cdn.roland.com/assets/media/pdf/TR-727_OM.pdf) | MIDI chart p.49, implementation p.50-51 (the legible copy of the shared protocol) |
 | D3 | TR-707/727 Service Notes | 1st edition, July 1985 | [a scan on archive.org](https://archive.org/download/roland_Roland_TR707/Roland_TR707_text.pdf) | specifications and trigger out p.1; parts list and OS versions p.3; parts p.4; circuit description and timing p.5-8; test mode p.8-9; schematic p.13; IC data and CPU ports p.16; MIDI implementation p.17 |
+| D4 | M-64C / M-16C Owner's Manual + schematic | Roland service document, 15 Jun 1984 | [a scan on llamamusic.com](https://llamamusic.com/super-jx/M-64C_M-16C_Owners_Manual.pdf) | the M-64C cartridge circuit: four 2K×8 static RAMs + a 3-to-8 decoder (A11/A12 select), the on-cartridge write-protect switch gating the write-enable line, the connector pinout |
 
 Page numbers are the printed pages of D1 and D2 and the scan pages of D3. Facts are paraphrased from these
 documents, not quoted.

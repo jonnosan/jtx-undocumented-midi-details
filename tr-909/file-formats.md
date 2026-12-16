@@ -4,7 +4,7 @@ The firmware image is in [boot-and-firmware.md](boot-and-firmware.md); how a ban
 [midi-documented.md](midi-documented.md#sysex-the-bank-dump) and [midi-undocumented.md](midi-undocumented.md). This
 file is the data itself. Addresses are hexadecimal, for v4.0 unless marked v1.
 
-Everything below comes from the data-model read, which had **no second reader**: the tags are that read's, and no
+Everything below comes from the data-model read, which was given a second, adversarial read for this write-up; no
 layout was checked against a real unit's memory.
 
 ## Storage
@@ -31,12 +31,12 @@ Offsets are within the bank; g = group 0–2, p = pattern 0–15, s = step 0–1
 | M2 | 100 + 400g + 10p + s | HT bits 1:0 (same coding, with flam); RS bit 2; HC bit 3; hi-hat bits 5:4 (20 closed, 10 closed accent, 30 open); crash bit 6; ride bit 7. Only BD–HT can flam | `025E`–`02A1`, `0989` | code |
 | M3 | 200 / 300 + 400g + 10p + s | EXT INST 1–8 (MIDI notes 36–43) / 9–16 (notes 44–51), one bit each | `0B19`, `0B28` | code |
 | M4 | C00 + 100g + 10p + s | bit 0 TOTAL ACCENT, bit 1 EXT INST accent | `0962`–`097C`, `076B`–`0773` | code |
-| M5 | C00–F7F | **896 track measures, one byte each, sharing bytes with M4**: bits 7:4 pattern, bits 3:2 group, bits 1:0 the step's accent bits, which every track write and block move keeps. A group value of 3 is decoded as group 1 by the code read; not settled (Q1) | `0DCF`–`0DDE`, `0DF9`, `0F25`, `0F00`–`0F09` | code |
+| M5 | C00–F7F | **896 track measures, one byte each, sharing bytes with M4**: bits 7:4 pattern, bits 3:2 group, bits 1:0 the step's accent bits, which every track write and block move keeps. A stored group value of 3 is normalised to internal group 0 (`0DF9`: isolate the group field, and if it is 3 force it to 0) | `0DCF`–`0DDE`, `0DF9`, `0F25`, `0F00`–`0F09` | code |
 | M6 | F80 + 8p + 2g | pattern header, 2 bytes. Byte 0: bit 7 chained to the next pattern, bits 5:4 scale (0 16th, 1 32nd, 2 8th triplet, 3 16th triplet), bits 3:0 last step − 1. Byte 1: bits 6:4 flam f (key 9 + f), bits 2:0 shuffle s (key 1 + s). CLEAR writes `0F 40` | `006C`–`007C`, `09E8`–`0A07`, `0CF0`–`0CF5`, `0D15` | code |
 | M7 | F86 + 10t | track t's end: the 16-bit little-endian bank offset of its last measure (high nibble stored as 0) | `0DB9`–`0DCE`, `0DA4` | code |
 | M8 | F8E + 10t | track t's tempo memory (v, 1–254; see [hardware.md](hardware.md#sync), T2) | `04B4`–`04BB`, `03F7`–`0414` | code |
 | M9 | FE6/FE7, FF6/FF7, FEF | **Bank I only, global**: the current measure (absolute, e.g. 2C00); the second edit pointer; the interrupted-track-edit flag (5A / A5) | `101D`/`1026`, `05DC`, `10A1` | code |
-| M10 | FFE/FFF | cleared at every reset in both banks and on tape entry; never read | `02F2`–`02FB`, `1B84` | code |
+| M10 | FFE/FFF | cleared at every reset in both banks and on tape entry; never read for any decision (only copied wholesale by a bank LOAD, a SysEx block-F or a tape save). Why they are cleared: see [boot-and-firmware.md](boot-and-firmware.md#open-questions) Q3 | `02F2`–`02FB`, `1B84` | code |
 | M11 | other spares | no fixed-address access found: F8F, F9F, …, FC6–FDF, FEE, and FE6–FF7 in Bank II | a search of the image's fixed-address accesses | code |
 
 - M7–M9 live in the two spare bytes of each 8-byte header record (F80 + 8p + 6/7) [code].
@@ -82,9 +82,10 @@ From the code (`1B7A`–`1DF2`, identical in v1.0 and v4.0) [code].
 | F6 | Other | step key 1 aborts. Entering a tape operation clears `2FEF`, `2FF6`/`2FF7` and `2FFE`/`2FFF` | code |
 | F7 | Against the documents | SN p.6: a 2-bit code on PB6/PB7, a 300 µs threshold, 3.2 kbaud on its figure; OM p.19–23: about 6 s of pilot and 13 s of data, key 1 cancels. The code agrees. The data lasts 6.7–18.9 s depending on content | documented; code; the duration range computed (inferred) |
 
-### Open questions
+### Notes
 
-| ID | Question |
-|---|---|
-| Q1 | Track-measure group value 3 (M5): group 1, as the code read decodes it, or 0? Read `0DCF` and its users |
-| Q2 | A rebuild of v1.0's factory bank here has 333 non-zero bytes; [lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/firmware.md) reports 342. Compare the two rebuilds |
+A rebuild of v1.0's factory bank from the loader writes gives 333 non-zero bytes for a single 4 KB Bank I;
+[lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/firmware.md)
+counts 342 over the whole 8 KB RAM after a real power-on. The nine extra are the current-measure pointer the loader
+never writes (one byte) and Bank II's four empty-track end pointers (two bytes each) — a difference in what each
+count covers, not in the pattern/track data.

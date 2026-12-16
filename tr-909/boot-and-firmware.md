@@ -31,12 +31,16 @@ The program is one 8 KB ROM at IC609: an M5M2764 EPROM or an M5M2364 mask ROM, m
 | B5 | **test-cartridge hook** (K4) | `034A`–`0369` (v1 `0348`–`0367`) | code |
 | B6 | power-on keys (K1, K2) | `037F`–`038E` (v1 `037D`–`038C`) | code |
 | B7 | **interrupted track edit**: one flag byte, `2FEF`, holds 5A (a Bank I edit was cut off) or A5 (Bank II). If set, the two edit pointers (`2FE6`, `2FF6`) are range-checked against the bank and the edit is finished (`108C`). `3FEF` is never read | `0395`–`03B8`; flag written `05DC`–`05E2`, cleared `10A1` | code |
-| B8 | every track end of both banks is checked and clamped (`102F`), then the unit enters track play in Bank I | `03BB`–`03D9` | code |
+| B8 | every track end of both banks is checked and clamped (`102F`), then the unit enters track play. As the code is written the cold path leaves the bank page at **Bank II (`30`)**, not Bank I (see note below) | `03BB`–`03D9`, `0A10` | code |
 
 - **No checksum or signature of battery RAM** in the boot path `02CD`–`03D0` [code]. The rest of the image was not
   searched for one.
-- The branch at `03BB` (bank page 30) looks always taken at a cold boot. **Unverified**; to be checked against the
-  documented power-on bank (Q2).
+- **The cold boot leaves the unit in Bank II, not the documented Bank I.** The `03BB` branch is always taken at a
+  cold boot; its not-equal arm clamps Bank II, then `CALF 0A10` is meant to switch to Bank I (`MVI A,0x20`) but
+  falls through into `0A12 MVI A,0x30`, so the bank page ends `30` = Bank II (verified against the raw bytes and
+  two disassemblers; a decompiler drops the real `MVI A,0x30` as "unreachable", which is the trap to avoid here).
+  The owner's manual and service notes give Bank I as the power-on default, so this is either a latent firmware
+  bug or the real default is Bank II — unresolved without running the ROM or checking a unit (Q2).
 - The MIDI channels, omni/mono, the sync mode, the selected bank and the mode are **not** kept in battery RAM;
   they reset at every power-on [code; agrees with SN p.15].
 
@@ -49,7 +53,7 @@ The program is one 8 KB ROM at IC609: an M5M2764 EPROM or an M5M2364 mask ROM, m
 | K3 | SHIFT + TRACK 4, ENTER, TRACK 4, SHIFT + BANK II, SHIFT + TRACK 4, ENTER | re-initialise track 4 of both banks: the workaround for the Revision 0 bug (SN p.7) | not read | documented |
 | K4 | **test cartridge** (hardware) | **none**: neither document has a test, diagnostic or adjustment procedure | at reset the code runs `CALL 6000` before the rest of the init when three things hold: AN1 says a cartridge is present (CR1 < 40h); `7FFE`/`7FFF` read **`96 69`**; and FF written to `6000` does not read back, so the cartridge is ROM, not RAM. On return it resumes at `037F`, skipping the voice-latch init and a delay (`034A`–`0369`). An M-64C, being RAM, can never trigger it | code; the M-64C point inferred from the write test. [lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md) also calls it a test cartridge (reported). No such cartridge is known |
 | K5 | **MIDI System Reset `FF`, v1.0 only** | the chart and SN p.15 list System Reset as received | **v1.0** (`1783`–`178F`): passes FF on, finishes any track edit (`1079`) and jumps to the cold reset `02CB`: a remote reboot over MIDI. **v4.0: the dispatch entry only echoes FF** | documented; code |
-| K6 | a key during a SysEx block transfer | — | the polling loop strobes the keys; a press re-initialises from `0308` without clearing on-chip RAM (a warm restart) (`19E1`–`19FA`). One read identifies the key as step key 1; the other did not identify it (**unverified**) | code |
+| K6 | **step key 1** during a SysEx block transfer | — | the polling loop strobes the keys; during a transfer the key-matrix column is held to the step-1–8 row and `19F1` tests bit 0 only, so **only step key 1** aborts. It re-initialises from `0308` without clearing on-chip RAM (a warm restart), discarding the stacked context (`19E1`–`19FA`). Polled on every byte in both directions, so it aborts a dump-out as well as a load-in; it sends no abort/error message, so the host sees the transfer die mid-stream | code |
 
 No SysEx sets a flag and reboots, and no MIDI path reaches K1, K2 or K4 [code: the whole SysEx dispatch].
 
@@ -65,8 +69,10 @@ The hook runs code from outside the program ROM [code]. What it needs from a car
 | W4 | code at `6000` is entered by `CALL` after the timer, serial and A/D setup (B4), and its return resumes the boot at `037F` | code |
 
 Bytes `FFE`/`FFF` of both RAM banks are cleared at every reset and on tape entry, and a cartridge SAVE copies a RAM
-bank into the window, so a cartridge saved from RAM should never carry the signature at `7FFE` [inferred; one
-possible reason for the clearing, Q3].
+bank into the window. One reading of the clear is that it keeps a cartridge saved from RAM from ever carrying the
+`96 69` signature at `7FFE`; but that protection is redundant — the write-back test (W3) already rejects any
+writable (RAM) cartridge whatever is at `7FFE`, and an M-64C SAVE target is necessarily RAM. So the clear looks
+more like leftover or defensive zeroing than a signature defence [inferred; Q3].
 
 ## Firmware update
 
@@ -79,15 +85,15 @@ The documented factory reload (K1) only works on images that keep the loader, wh
 The images differ in 7,715 of 8,192 byte positions, mostly from relocation. At instruction level **44 regions
 differ**. The panel scan, step/accent/flam/shuffle, the tempo formula, tape, cartridge, SysEx, track editing and all
 tables are instruction-for-instruction the same, and **no constant changed inside matching code** (an
-instruction-level diff written for this read). From the data-model and timing read, which had no second reader:
-the changes are code, their effects inferred unless a row says otherwise.
+instruction-level diff written for this read). The changes are read from code; their effects are inferred unless a
+row says otherwise. Each was given a second, adversarial read for this write-up.
 
 | ID | Change (v1.0 → v4.0) | Effect | Tag |
 |---|---|---|---|
 | Y1 | **ticks counted, not flagged.** v1.0's tick sets a flag that the main loop consumes once a pass; v4.0 increments a counter (`FFD1`) that the main loop decrements (v1 `12B9`, `12F2`–`12F6` → v4 `12D1`, `1313`–`133A`) | v1.0 loses a tick whenever two arrive between passes, so it falls behind. This fits reports of v1.0 drifting when slaved ([lemus-dev/lemus research notes](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md), reported) | code; inferred |
-| Y2 | **FA/FB arm the clock inside the receive interrupt** in MIDI sync: the external counter restarts, ETM1 = FFFF, `FF5B` = FF (`17D0`–`17E2`). v1.0 only posted a START request for the main loop (v1 `1771`–`1778`) | an F8 arriving about 1 ms after FA could reach the clock code before v1.0 had armed it | code; inferred |
+| Y2 | **FA/FB arm the clock inside the receive interrupt** in MIDI sync: v4.0 adds a new call site `17DA` (the arm block `17D3`–`17E2` restarts the external counter, ETM1 = FFFF, `FF5B` = FF), guarded by the external-sync flag. v1.0 has **no** arm call in its serial interrupt — it only posts a START request (v1 `1771`–`1778`) and arms later in the main loop | an F8 arriving about 1 ms after FA could reach the clock code before v1.0 had armed it — the bulletin-100236 window | code; inferred |
 | Y3 | **a second real-time transmit slot** (`FFD0`). v1.0's single slot `FF4B` was overwritten by the next byte, and a received F8 in MIDI sync went straight into it (v1 `15EE`–`15F5` → v4 `0D08`, `15A7`–`15C5`, `1647`) | FA/FB/FC followed closely by F8 are no longer lost from MIDI OUT | code; inferred |
-| Y4 | **stop rewritten.** v4.0 records the tick phase (`FFD2`), runs out the remaining ticks, keeps pending START/CONTINUE requests (v1.0 cleared them), waits for the running flag to drop, returns tape sync to 1202 Hz and sends FC at the stop tick (`12BA`–`12DC`, `12F7`–`1334`, `17E4`–`17F6`) | STOP then CONTINUE in quick succession is honoured, and the stop lands on the clock phase. This fits SN p.7's Ver. 2 fix (E3) | code; inferred |
+| Y4 | **stop rewritten.** v4.0 records the tick phase (`FFD2`), runs out the remaining ticks, keeps pending START/CONTINUE requests (v1.0 `12DF` wipes the whole request byte; v4.0 `131A` keeps bits 3:4), waits for the running flag to drop, returns tape sync to 1202 Hz and sends FC at the stop tick (`12BA`–`12DC`, `12F7`–`1334`, `131A`, `17E4`–`17F6`) | STOP then CONTINUE in quick succession is honoured, and the stop lands on the clock phase. This fits SN p.7's Ver. 2 fix (E3) | code; inferred |
 | Y5 | the internal tempo tick queues F8 before the step, and sends none while a stop is pending (`00F4`–`00FE`) | F8 goes out ahead of the step it clocks | code; inferred |
 | Y6 | a receive-channel change from the panel resets the mono channel count to 1 (`0488`) | after a received MONO M, v1.0 kept answering M channels from the new channel | code; inferred |
 | Y7 | track write clears `FF67` bits 1:0 (`05AE`); track end posts a counted stop instead of STOP + START key flags (`13E3`, v1 `13A8`) | stale edit flags cleared | code; inferred |
@@ -95,19 +101,21 @@ the changes are code, their effects inferred unless a row says otherwise.
 | Y9 | **factory loader and data removed** (`1DF4` is `RET`; `1DF5`–`1F7F` all FF) | K1 does nothing on v4.0 | code |
 | Y10 | **System Reset handler removed** (dispatch entry F: v1 `1783` → v4 `16F1`) | K5 | code |
 
-**Which change is bulletin 100236's fix is unverified.** Two readings fit: the second real-time slot (Y3); or the
-clock arming on FA/FB (Y2) together with tick counting (Y1), which the second read of the MIDI receive path judged
-the stronger candidate. Y3 can only matter when the transmit slot is busy at that moment, and one byte takes
-320 µs [inferred]. The Ver. 2 STOP/CONTINUE fix (E3) fits Y4; with no Ver. 2 or Ver. 3 image, which change belongs
-to which release cannot be told.
+**Bulletin 100236's fix is Y2** (by static read; to confirm on an emulator). The bulletin's fault is receive-side
+— the 909 misreading an F8 that arrives ~1 ms after Start. Y3 is transmit-only (its slots feed only MIDI OUT), so
+it cannot change the 909's own clock locking and is ruled out. Y2 fits: v4.0 adds an arm call *inside* the FA/FB
+receive interrupt (`17DA`) that v1.0 lacks entirely, closing the window between the FA interrupt and v1.0's later
+main-loop arm. Tick counting (Y1) co-shipped as a general robustness change. It is a code-to-prose match, not
+proof; running v1.0 and v4.0 on an emulator with FA then F8 at +1 ms would confirm it. The Ver. 2 STOP/CONTINUE
+fix (E3) is Y4; with no Ver. 2 or Ver. 3 image, which change first shipped in which release cannot be told.
 
 ## Open questions
 
 | ID | Question | How to settle |
 |---|---|---|
-| Q1 | Which v1.0 → v4.0 change is bulletin 100236's fix (Y2 vs Y3)? Which is the Ver. 2 fix (Y4)? | read `0C7C` and the main loop's start handling in both images; run both ROMs on an emulator of the board with FA then F8 1 ms later |
-| Q2 | Is the `03BB` branch (bank page 30) always taken at a cold boot, and does that match the documented power-on bank? | read `03BB`–`03D9` with `108C` |
-| Q3 | Why are `FFE`/`FFF` of both banks cleared at every reset when nothing reads them? One reading: so a cartridge saved from RAM can never carry the `96 69` signature. Another: a leftover from older firmware | more reading; the first needs a SAVE to copy those bytes to `7FFE`/`7FFF`, which it does (inferred) |
-| Q4 | The other inferred v1.0 → v4.0 effects: lost ticks (Y1), the mono-count reset (Y6) | emulator, both ROMs |
+| Q1 | Confirm the static read that bulletin 100236's fix is Y2 (not Y3) and the Ver. 2 fix is Y4 | run both ROMs on an emulator of the board in external MIDI sync with FA then F8 at +1 ms, and compare first-beat lock |
+| Q2 | The cold boot leaves the bank page at Bank II (`30`), which conflicts with the documented Bank I default: a latent bug, or is Bank II the real default? | run the ROM on an emulator, or check a unit's power-on bank |
+| Q3 | Why are `FFE`/`FFF` of both banks cleared at every reset when nothing reads them? The signature-defence reading is weak (W3 already blocks a RAM cartridge), so this leans leftover/defensive; deciding it needs the older "Revision 0" image to see whether it reads those bytes | read the Revision 0 (group A) image if one surfaces |
+| Q4 | Confirm the inferred timing effects: lost ticks (Y1), the mono-count reset (Y6) | emulator, both ROMs |
 | Q5 | The µPD7811 suffix: the service notes give `-033-036`, [MAME's driver](https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp) `037` | board photos |
 | Q6 | What a test cartridge ran (K4): none is known | a surviving factory cartridge, or a service contact |

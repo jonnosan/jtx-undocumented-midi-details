@@ -28,7 +28,7 @@ All 200 functions pair one-to-one across the three. (code)
 
 | ID | Pair | Differences | Tag |
 |---|---|---|---|
-| W1 | MAME's dump against **Ver.0** | 16 instruction runs in 6 functions. (1) MAME's dump adds three calls that reset the bar position when a pattern is chosen while stopped, and after a song select or a bulk transfer (`$C6B2`, `$C702`, `$E112`). (2) It ends a step on `>=` (BLT) where Ver.0 tests `=` (BNE): in Ver.0 a tick count that overshoots indexes past the 8-entry step jump table and runs away, **which fits Roland's documented Ver.0 reset** (Ver.0 `$E815`, `$E8FB`). (3) It defers a STOP that arrives during a MIDI clock tick (`$BB` bits 3-4). (4) It gives master F8 its own transmit slot (`$2FB1`) and sends FC through the priority slot. (5) It no longer echoes FE in MIDI sync. The factory demo data is byte-identical | code; the Ver.0 mechanism inferred |
+| W1 | MAME's dump against **Ver.0** | 16 instruction runs in 6 functions. (1) MAME's dump adds three calls that reset the bar position when a pattern is chosen while stopped, and after a song select or a bulk transfer (`$C6B2`, `$C702`, `$E112`). (2) It ends a step on `>=` (BLT) where Ver.0 tests `=` (BNE, Ver.0 `$E8FB`): in Ver.0 a step index that overshoots (one step case advances it by a variable amount) indexes past the 8-entry step jump table `$FE6A` into the bitmask data just after it, so the computed `JMP` leaves the code, and the HD6303 faults through its TRAP vector `$FFEE` = `$C000` (the reset entry) — a reboot that keeps only the pattern/song RAM. **This is the documented Ver.0 "re-initialise as at power-on"**; later builds' `>=` test cannot overshoot and so never trip it. (3) It defers a STOP that arrives during a MIDI clock tick (`$BB` bits 3-4). (4) It gives master F8 its own transmit slot (`$2FB1`) and sends FC through the priority slot. (5) It no longer echoes FE in MIDI sync. The factory demo data is byte-identical | code; only the final "runaway → undefined opcode → TRAP" hop inferred |
 | W2 | MAME's dump against **TR-727 v1.0** | 6 runs in 3 places: the demo track ends (the 727 has one 75-bar demo on track I), the default receive map (727: notes 60-74), the test-mode LED-walk delay. Data: demo patterns, receive map, transmit Setting A (727: 60-74) and B, the flam-out tables. **No code tests which model it is.** The 727 v1.0 contains every change of W1 | code |
 | W3 | Ver.0 filler | `$FF97-$FFE9` holds `00 00 FF FF` following address bit A1 exactly and is never referenced: a fill artefact of how it was programmed or read, not used by the firmware. The other two fill with `FF` | code |
 
@@ -79,8 +79,11 @@ which watches the switch matrix; the stock OS has no such combination. (reported
 
 - The branch is taken only when the cartridge-present line P54 is low; the CPU then jumps to `$3000`, the first
   byte of the cartridge window, and runs whatever the cartridge RAM holds there. (code)
-- At this point the cartridge latch has A10 = A11 = 0, which selects neither of the two banks the OS uses, and
-  [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp) models only A10, so **which half of a real M-64C appears at `$3000` at boot is not known**. (code; open)
+- At this point the cartridge latch has A10 = A11 = 0. On the M-64C that makes the cartridge's bank line (A12) 0,
+  so the **lower chip pair** is what runs at `$3000` — the boot half is fixed. What is **not** settled is which of
+  the OS's two numbered banks (2 or 3) maps onto that A12 = 0 half: the host drives A10 for bank 2 and A11 for bank
+  3, and how the main board folds those onto the cartridge's single A12 is not on the M-64C schematic;
+  [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp) models only A10. (code; schematic; the bank↔half mapping open)
 - No document mentions it. A cartridge of patterns run as code would do whatever those bytes decode to; treat the
   combination as unsafe with a data cartridge inserted. (inferred)
 
