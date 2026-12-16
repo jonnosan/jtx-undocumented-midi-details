@@ -5,7 +5,7 @@
 | I1 | Maker | Behringer (Music Tribe). Two hardware versions: V1 (firmware up to 1.4) and V2 (firmware 2.x) |
 | I2 | Model(s) covered | the DEQ2496 Ultracurve Pro, **V2 hardware** in full; V1 hardware only for its update file (it is a different processor) |
 | I3 | Firmware studied | **2.5** (the last V2 release) read in full; **1.4** (V1) unpacked and identified. All firmware addresses in this folder are for **2.5** |
-| I4 | Units examined | one V2 unit running 2.5, over DIN MIDI on 15 Dec 2026: identify, screen dumps, every menu page, the edit buffer and all 64 preset slots read; all five self-sent streams switched on and off; value and selector parameters written, read back and restored; direct-mode CCs; a preset stored, read back and recalled; **test tones played through the unit** to name every stream field and measure its compressor and limiter; a power cycle under a steady tone; the power-on logo editor; `62` in NRPN mode |
+| I4 | Units examined | one V2 unit running 2.5, over DIN MIDI on 15 Dec 2026: identify, screen dumps, 21 of its 33 menu pages, the edit buffer and all 64 preset slots read; all five self-sent streams switched on and off; value and selector parameters written, read back and restored; direct-mode CCs; a preset stored, read back and recalled; **test tones played through the unit** to name every stream field and measure its compressor and limiter; a power cycle under a steady tone; the power-on logo editor; `62` in NRPN mode |
 | I5 | Findings as of | 15 Dec 2026 |
 
 ## Status
@@ -15,8 +15,9 @@
 | S1 | Documented MIDI | Behringer's SysEx implementation document (V1.4) and the manual's chart, both checked against the code and the unit; several differences | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | **the five unknown reply commands named** (self-sent streams), an undocumented "send everything" command, and **the edit buffer's layout mapped**, so every setting can be read back | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | the external bus (flash, both SHARCs), the LCD drive, the peripherals the code uses | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | update format for both hardware versions, the V2 boot stream, and **six power-on key combinations**, including a factory test and a hidden boot-logo editor | [boot-and-firmware.md](boot-and-firmware.md) |
+| S4 | Boot and firmware update | update format for both hardware versions, the V2 boot stream, and **seven power-on key combinations**, including a factory test and a hidden boot-logo editor | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | storage mapped; settings decoded | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for every menu page, the questions and the power-on modes; 21 pages seen on a unit, the rest from the code; **a script can open every menu page but auto-EQ, and read the screen** | [menu-map.md](menu-map.md) |
 
 ## Main findings
 

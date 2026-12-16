@@ -132,7 +132,7 @@ pointer in the table area recovered about 5 KB of it, including the edit-to-MIDI
 | ID | Question |
 |---|---|
 | Q1 | The transmit side on a unit: a capture of knob turns, a panel program change and `IS` clock |
-| Q2 | What program bytes 71, 124 and 126 do |
+| Q2 | Whether program bytes 71, 124 and 126, which no code was seen to read, change the sound on a unit |
 | Q3 | Whether product `41` is the K-Station |
 | Q4 | Everything above on a unit (NRPN 104–107, CC 90, X6 and X7 first) |
 | Q5 | Whether one tick of the internal clock is one F8 (24 per beat) |

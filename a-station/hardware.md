@@ -20,7 +20,7 @@ chip photos published by [polynominal.com](https://www.polynominal.com/novation-
 |---|---|---|---|---|
 | C1 | H8/3003 | host CPU | on-chip RAM 0xFFFD10–0xFFFF0F | reported (part); code (RAM) |
 | C2 | H8 SCI0 | MIDI in and out | receive interrupt at 0xE7E, transmit interrupt at 0xF6C (transmit data register 0xFFFFB3) | code |
-| C3 | DSP56362 | sound engine | not traced. The OS image's bytes 0x786C–0x890A are data, not H8 code (24-bit-looking words): possibly the DSP's program or tables | reported; code (data); inferred (what it is) |
+| C3 | DSP56362 | sound engine | on the CPU's bus at `0x800000`, through the DSP56300 host interface. At power-on the CPU sends it its whole program from the OS image (0x7952–0x9655, 2,474 words to P:0), then a 512-word exponential table (0x9656) to DSP address 0x8200 | reported (the part); code |
 
 ## Memory map
 

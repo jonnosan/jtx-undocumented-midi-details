@@ -18,7 +18,7 @@ Not studied.
 | ID | Topic | Detail | Tag |
 |---|---|---|---|
 | U1 | Route | SysEx over MIDI | documented |
-| U2 | Protection | the restore path is guarded by TAP held (see [midi-undocumented.md](midi-undocumented.md)); whether updates are guarded the same way is not known | measured (restore); open (update) |
+| U2 | Protection | the restore path is guarded by TAP held (see [midi-undocumented.md](midi-undocumented.md)). For an update the maker's program asks for TAP held while the unit is switched on, checks for it, then sends a message its code calls a reboot request; never tried | measured (restore); code (Cyclone Studio 2.0) |
 
 ## Open questions
 

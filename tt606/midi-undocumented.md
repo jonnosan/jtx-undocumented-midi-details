@@ -34,10 +34,10 @@ on a unit [measured, Nov 2026] unless tagged otherwise.
 
 | ID | Command | Direction | Use |
 |---|---|---|---|
-| K1 | `13` (product `00`) | host → unit | discovery ping: `F0 00 01 7A 00 13 3F 3F 0F 3F 3F 0F 00 00 00 00 00 00 01 00 01 F7` |
+| K1 | `13` (product `00`) | host → unit | keep-alive, sent every few moments. The app's code calls it "thru bypass" (value `41`); we call it the discovery ping: `F0 00 01 7A 00 13 3F 3F 0F 3F 3F 0F 00 00 00 00 00 00 01 00 01 F7` |
 | K2 | `10` (product `00`) | host → unit | connect: `F0 00 01 7A 00 10 3F 3F 0F 3F 3F 0F 00 00 00 F7`; the unit answers with its device info (its serial, then `FF FF FF FF`, …) |
 | K3 | `13` | host → unit | **backup request**: payload `FF FF FF FF <serial> 01 00 00 00` |
-| K4 | `13` | host → unit | **button query**: payload `<serial> <serial> 40 00` |
+| K4 | `13` | host → unit | **button query**: payload `<serial> <serial> 40 00`. **Don't vary the `40`**: `42` in the same message is what the app's code calls a reboot request, sent before a firmware update; never tried |
 | K5 | `11` | unit → host | replies. To a button query: `14 B3` until TAP is held, then `13 40 00 00 40 …` (bit `0x40` = TAP) |
 | K6 | `14` | both | backup packets (F3): the unit sends them for a backup, the host for a restore; the unit acks each restore packet with `14 B3` |
 

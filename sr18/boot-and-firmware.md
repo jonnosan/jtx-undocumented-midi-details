@@ -25,7 +25,7 @@ ERASE and REC].
 |---|---|---|---|
 | B1 | SAVE/COPY (key 0x18) | mounts the filesystem in **RESTORE** mode and shows `RESTORE MIDI`: the only mode in which `04`/`05`/`06` are accepted | code; documented |
 | B2 | SAVE/COPY + ERASE (0x18 + 0x12) | LCD `SYSTEM` / `REINIT`, then the serial-flash filesystem is wiped (0x105F2) and mounts empty: the **factory reset** | code; documented |
-| B3 | **SYSTEM SETUP** (0x19) | a read-only page titled **`HIDDEN`** with two sub-pages: `VERSION`, the application version (`V1.02`), and **`SOUNDROM`**, the version string from the sample flash's table header. The `SOUNDROM` page is undocumented | code, untested; reported (the version page) |
+| B3 | **SYSTEM SETUP** (0x19) | a read-only two-page list, `HIDDEN` in the code (a name it isn't seen to draw): `VERSION`, the application version (`V1.02`), and **`SOUNDROM`**, the version string from the sample flash's table header. The `SOUNDROM` page is undocumented | code, untested; reported (the version page) |
 | B4 | REC | the boot loader's download mode ("Download Ready"); a blank screen instead means a hardware fault. Not in this image | reported |
 | B5 | Footswitch | two inputs are sampled into the key state at boot and on every scan; that they are the footswitch jacks, and how the polarity the manual mentions is learned, is not traced | inferred |
 

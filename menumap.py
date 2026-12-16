@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 TAGS = ("documented", "code", "measured", "inferred", "reported")
 MAX_OVERVIEW = 25
+MERMAID_WORDS = {"click", "state", "note", "class", "classDef", "style", "direction", "href", "end"}
 OFF = "off"                       # the reserved state before power-on
 
 
@@ -223,7 +224,8 @@ class Map:
         ok = {re.sub(r"[.-]", "_", n) for n in [*self.names, *self.groups, OFF]}
         if not nodes:
             return ["the overview has no diagram"]
-        return [f"overview: {n} is not a state or group" for n in sorted(nodes - ok)] + (
+        return [f"overview: {n} is a reserved word in Mermaid" for n in sorted(nodes & MERMAID_WORDS)] + [
+            f"overview: {n} is not a state or group" for n in sorted(nodes - ok)] + (
             [f"overview: {len(nodes)} boxes, {MAX_OVERVIEW} at most"] if len(nodes) > MAX_OVERVIEW else [])
 
 
