@@ -1,6 +1,6 @@
 # Roland TR-606: boot and firmware
 
-Read from the image; no unit and no board model (see the [README](README.md)).
+Read from the image; no unit. The image was run on a µCOM-43 board model to confirm the loader's control flow (see the [README](README.md)).
 
 ## Firmware images
 

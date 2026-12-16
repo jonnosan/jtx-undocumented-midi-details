@@ -9,7 +9,7 @@ The firmware image is in [boot-and-firmware.md](boot-and-firmware.md). "emulated
 
 | ID | Medium | Holds | Reached by | Tag |
 |---|---|---|---|---|
-| S1 | battery RAM: **three** µPD444C 1024×4 static CMOS SRAMs = **3072 nibbles**, battery-backed | the patterns and the track/pattern-group chains | the panel only; at the factory, the hidden service loader ([midi-undocumented.md](midi-undocumented.md) L1–L6) | reported (MAME); code |
+| S1 | battery RAM: **three** µPD444C 1024×4 static CMOS SRAMs = **3072 nibbles**, battery-backed | the patterns and the track/pattern-group chains | the panel only; at the factory, the hidden service loader ([midi-undocumented.md](midi-undocumented.md) L1–L6) | documented; reported (MAME); code |
 | S2 | tape, cartridge, MIDI, any data port | **none** | — | code (no such routine); reported (MAME) |
 
 The SRAMs sit on the CPU's ports, not on a bus: an address is a chip number (port E bits 2,3 → the 4556) plus
@@ -46,8 +46,9 @@ every access. (code; emulated (MAME 0.289))
 |---|---|---|---|
 | T1 | Two planes | a step is **two nibbles at one low address**, in two planes selected by **port F bit 3 (A7)**. `sub_676` reads the A7 = 1 nibble into W and the A7 = 0 nibble into ACC | code |
 | T2 | Rest marker | a value of **15 (`F`)** marks a **rest / empty step** | code |
-| T3 | The two planes | one plane is the note/pitch value (consumed by `sub_600` via RAM `$07`); the other is the per-step flag nibble (RAM `$0B` current, copied to RAM `$0D` for the next step — what slide/portamento uses). Which plane is which, and the exact accent/slide/octave bit assignment, is **inferred** | code; inferred |
+| T3 | The two planes | the **A7 = 0** plane is the note/pitch value (consumed by `sub_600` via RAM `$07`; a value of 15 is the rest); the **A7 = 1** plane is the per-step flag nibble (RAM `$0B` current, copied to RAM `$0D` for the next step — what slide/portamento uses) | code |
 | T4 | Note vs rest | the step reader signals note-vs-rest to its caller by a **return-and-skip**: `RTS` skips the caller's rest branch when a real note is present | code |
+| T5 | Stored contents | the Service Notes name a step's stored contents as **Pitch, Value** (gate/time), **Accent** and **Slide** — which confirms the A7 = 1 flag plane carries accent and slide (alongside the octave/range bit read from the code). The exact bit position of accent vs slide within the flag nibble is **inferred** | documented; code; inferred |
 
 ### Step advance and length
 
