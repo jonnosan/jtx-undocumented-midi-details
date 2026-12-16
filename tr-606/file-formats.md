@@ -2,14 +2,14 @@
 
 The firmware image is in [boot-and-firmware.md](boot-and-firmware.md). The TR-606 has no MIDI and no data port, so
 its stored data never travels anywhere: this file is the model of the battery RAM as the program reads and writes
-it. Read from the code; no unit and no board model, so the address decomposition is **inferred** and the slot→voice
-map is **open**.
+it. Read from the code; the address decomposition is **inferred** by analogy to the TR-808, while the slot→voice
+map is **documented** by the TR-606 Service Notes.
 
 ## Storage
 
 | ID | Medium | Holds | Reached by | Tag |
 |---|---|---|---|---|
-| S1 | battery RAM: 2 × µPD444C 1K × 4 static CMOS (2,048 nibbles), battery-backed | the 32 patterns and 8 songs, with their step counts, pre-scale and part parameters | the panel only; at the factory, the hidden RAM loader ([midi-undocumented.md](midi-undocumented.md) L1–L7) | documented; code |
+| S1 | battery RAM: 2 × µPD444C 1K × 4 static CMOS (IC7, IC8; 2,048 nibbles), battery-backed | the 32 patterns and 8 songs, with their step counts, pre-scale and part parameters | the panel only; at the factory, the hidden RAM loader ([midi-undocumented.md](midi-undocumented.md) L1–L7) | documented; code |
 | S2 | tape, cartridge, data port | **none** | — | documented; code (no such routine) |
 
 The SRAMs sit on the CPU's ports, not on a bus: an address is a chip-enable (PE bits 2–3) plus A9–A0, and each
@@ -37,8 +37,10 @@ TR-808; a 606 service note or a unit would confirm it.
 One step is **2 nibbles (8 bits) = 7 voices + accent**. The step-write toggle (`$3D1`–`$3E5`) builds a one-hot
 mask from the instrument-code cell `$06` bits 0–1 (00 → 8, 01 → 2, 10 → 4, 11 → 1), exclusive-ors it into the
 stored nibble, and selects the SRAM from the same code's bits 2–3. So two chips × four bit-positions = 8 slots per
-step. **Which slot is BD / SD / LT / HT / CY / OH / CH and which is accent is not derivable from the code** — it
-needs the panel instrument-selector table or a service note (code; the slot map open).
+step. The slot→voice identity is **documented** by the service notes' INSTRUMENT-DATA labelling: **port D bits 0–3
+= CH, OH, CY, HT** and **port F bits 0–3 = LT, SD, BD, AC** (accent). So a step's eight on/off bits are CH OH CY HT
+(the port-D nibble) and LT SD BD AC (the port-F nibble), matching the one-hot write at `$3D1`–`$3E5` (documented;
+code).
 
 16 steps × 16 pattern slots × 4 (part × variation) × 2 chips = **2,048 nibbles**, exactly the two SRAMs. How this
 reconciles with the manual's **32 patterns and 8 songs** is open (code; inferred).

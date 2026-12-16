@@ -2,41 +2,43 @@
 
 The hardware model is taken from MAME 0.289's complete TB-303 driver
 ([`roland_tb303.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp)) and
-confirmed against the ROM where noted. "emulated (MAME 0.289)" is explained in the [README](README.md). The CPU
-has **no external address bus**: the SRAM and the panel both hang off the nine ports, so the "address" of
-everything is a set of port lines.
+confirmed against the ROM where noted; the chip complement, the CV D/A, the gate level, the clock and interrupt
+periods and the rear SYNC-jack pinout are **documented** in the TB-303 Service Notes ([sources.md](sources.md)).
+"emulated (MAME 0.289)" is explained in the [README](README.md). The CPU has **no external address bus**: the SRAM
+and the panel both hang off the nine ports, so the "address" of everything is a set of port lines.
 
 ## Specifications
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | CPU | NEC **µPD650C-133**: a 4-bit µCOM-43-class microcontroller with 2 KB of internal mask ROM, internal 4-bit RAM and nine ports A–I; no external address bus | reported (MAME); code (the program runs as µCOM-43) |
+| H1 | CPU | **IC8**, NEC **µPD650C-133**: a 4-bit µCOM-43-class microcontroller with 2 KB of internal mask ROM, internal 4-bit RAM and nine ports A–I; no external address bus | documented; reported (MAME); code (the program runs as µCOM-43) |
 | H2 | Program memory | 2 KB mask ROM inside the CPU (image `d650c-133.ic8`, 2048 bytes); no external program memory | reported (MAME); code |
-| H3 | CPU clock | an LC oscillator (a TI S74230 device); MAME runs it at **454545 Hz**, about 2.2 µs per clock | reported (MAME) |
-| H4 | Scan / tempo interrupt | an external interrupt clock of about **1.8 ms** (MAME's `irq_clock`, 1800 µs, 10 % duty): the scan tick | reported (MAME) |
-| H5 | Pattern / track memory | **three** NEC **µPD444C** 1024×4 static CMOS SRAMs = **3072 nibbles**, battery-backed | reported (MAME); code |
-| H6 | Sound engine | a monophonic analogue bass voice (oscillator, 24 dB ladder filter, envelope), with accent and slide. The program drives a **pitch-CV DAC and a gate**; the voice itself is analogue and not in the program | documented; code (the program's outputs) |
-| H7 | I/O | **CV/GATE** out (pitch control voltage and gate). **No MIDI, no DIN-sync, no tape or cartridge port** | code (no such routine); reported (MAME) |
+| H3 | CPU clock | an LC oscillator (a TI S74230 device): **2.2 µs per clock** (MAME runs it at 454545 Hz) | documented; reported (MAME) |
+| H4 | Scan / tempo interrupt | an external interrupt clock of **1.8 ms** (MAME's `irq_clock`, 1800 µs, 10 % duty): the scan tick | documented; reported (MAME) |
+| H5 | Pattern / track memory | **three** NEC **µPD444C** 1024×4 static CMOS SRAMs (IC5, IC3, IC4) = **3072 nibbles**, battery-backed | documented; reported (MAME); code |
+| H6 | Sound engine | a monophonic analogue bass voice (oscillator, 24 dB ladder filter, envelope), with accent and slide. The program drives a **pitch-CV D/A and a gate**; the voice itself is analogue and not in the program | documented; code (the program's outputs) |
+| H7 | I/O | **CV/GATE** out: the pitch control voltage from an **R-2R ladder D/A** (R74–90) and the **GATE** (ON = +12 V). **No MIDI, no tape or cartridge port** | documented; code (no such routine); reported (MAME) |
+| H8 | Rear SYNC jack | a sync connector carrying the transport/clock as the sequencer's STATUS lines — pin 1 **RUN/STOP**, pin 2 **GND**, pin 3 **TEMPO CLOCK**, pin 4 **TAP**. It is the same sync connector the TR-606 uses — a 303 and a 606 sync through it — and the CPU reads these signals on the port-A STATUS group. No MIDI | documented; code (the STATUS lines) |
 
 ## Chips
 
 | ID | Ref | Part | Role | Ports | Tag |
 |---|---|---|---|---|---|
-| C1 | IC8 | NEC µPD650C-133 | the CPU: panel scan, pattern and track memory, the pitch-CV + gate, the mode flags | — | reported (MAME); code |
-| C2 | IC3–IC5 | µPD444C, 1024×4 static CMOS, three of them | pattern and track memory, battery-backed | data PC; address PD, PF, PE0–1; select PE2–3 | reported (MAME); code |
-| C3 | — | 4556 decoder | decodes port-E bits 2,3 to one SRAM chip-enable: 0 = none, 1 = IC5, 2 = IC3, 3 = IC4 | PE2–3 | reported (MAME) |
+| C1 | IC8 | NEC µPD650C-133 | the CPU: panel scan, pattern and track memory, the pitch-CV + gate, the mode flags | — | documented; reported (MAME); code |
+| C2 | IC3–IC5 | µPD444C, 1024×4 static CMOS, three of them | pattern and track memory, battery-backed | data PC; address PD, PF, PE0–1; select PE2–3 | documented; reported (MAME); code |
+| C3 | IC2 | 4556 decoder | decodes port-E bits 2,3 to one SRAM chip-enable: 0 = none, 1 = IC5, 2 = IC3, 3 = IC4 | PE2–3 | documented; reported (MAME) |
 | C4 | — | LC oscillator (TI S74230) | the CPU clock | — | reported (MAME) |
 
 ## Memory map
 
 The ports are the whole memory and I/O map. The bit order and uses are read from the code; the chip select and
-the interrupt period come from MAME's driver.
+the interrupt period come from MAME's driver and the Service Notes.
 
 ### Ports
 
 | ID | Port | Dir | Use | Tag |
 |---|---|---|---|---|
-| P1 | A | in | multiplexed key/switch inputs; with the mux (port H) selecting it (H = 15, active-low), the **STATUS group**: Run/Stop, Tap and the tempo/step clock | code; reported (MAME) |
+| P1 | A | in | multiplexed key/switch inputs; with the mux (port H) selecting it (H = 15, active-low), the **STATUS group**: Run/Stop, Tap and the tempo/step clock (the rear SYNC-jack signals) | code; documented; reported (MAME) |
 | P2 | B | in | multiplexed key/switch inputs (the high nibble of the scan); **bit 0** is also the reset service-loader strobe | code |
 | P3 | C | i/o | external SRAM data nibble | code |
 | P4 | D | out | SRAM A0–A3, **and** the pitch-CV low nibble (latched by port I bit 1) | code |
@@ -93,5 +95,6 @@ watched in a MAME run (the machine lands in the `$04E`/`$050` scan page and the 
 ## Sources
 
 MAME's TB-303 driver (the port map, the three uPD444C + 4556, the 4×4 matrix, the pitch-CV latch, the gate, the
-interrupt and the ROM hashes), NEC's µCOM-43 data for the CPU, and the owner's manual for the panel. No board was
-examined. See [sources.md](sources.md).
+interrupt and the ROM hashes), the TB-303 Service Notes (the chip list including IC8/IC2, the R-2R CV D/A, the
++12 V gate, the 2.2 µs clock and 1.8 ms interrupt, and the SYNC-jack pinout), NEC's µCOM-43 data for the CPU, and
+the owner's manual for the panel. No board was examined. See [sources.md](sources.md).

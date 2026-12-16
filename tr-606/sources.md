@@ -5,10 +5,11 @@
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
 | D1 | TR-606 Owner's Manual (Basic and Advanced courses) | — | a scan on [notebook.zoeblade.com, TR-606](https://notebook.zoeblade.com/TR-606.html), and a copy on ManualsLib | the 7 voices and accent, patterns and songs, the capacity, the rear master/slave SYNC switch |
-| D2 | TR-606 Service Notes (Roland) | first edition January 1982 | circulated via the [Hyperreal machines archive](https://machines.hyperreal.org/) | **not re-verified here**; the port map is inferred from the code and the TR-808 service notes instead |
+| D2 | [TR-606 Service Notes](https://archive.org/details/synthmanual-roland-tr-606-service-notes) (Roland) | first edition 6 January 1982 | [archive.org](https://archive.org/details/synthmanual-roland-tr-606-service-notes) | the µPD650C port map (functional description + main-board schematic), the STATUS / SYNC inputs (SYNC jack pins, the TAP button, no RESET line), the CPU clock / interrupt / TEMPO-CLOCK timings, and the INSTRUMENT-DATA (voice-slot) layout |
 
 Facts are paraphrased from these documents, not quoted. The DIN-pin and port assignments in this folder are
-**inferred by analogy to the TR-808 service notes** ([../tr-808/](../tr-808/)); no 606 service note was read here.
+**documented** by the TR-606 Service Notes (the µPD650C functional description and the main-board schematic); only
+the switch-position→function detail is still inferred by analogy to the [TR-808](../tr-808/).
 
 ## Firmware builds read
 
@@ -27,8 +28,9 @@ repository**, and no download of the image is linked; the hashes above are so yo
 | T2 | [MAME's TR-606 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp) | confirming CPU/instruction execution and the loader control flow only: it is a port-less skeleton (`MACHINE_NOT_WORKING | NO_SOUND`, no INPUT_PORTS, no I/O map), so it verifies no port assignment |
 | T3 | Ghidra | **not usable**: no µCOM-43 processor module exists |
 
-No µCOM-43 board model was run for the 606, so this folder has no emulator-run facts (the TR-808 board model would
-have to be re-pointed at this image).
+A µCOM-43 board model was run only to confirm the hidden loader's control flow (PB0 high at reset enters the
+loader; a normal boot reaches the main loop); the port map, STATUS inputs and voice-slot map are documented by the
+service notes rather than emulated.
 
 ## Prior art
 

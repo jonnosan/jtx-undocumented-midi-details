@@ -5,15 +5,15 @@ data port (documented; code). What this file records instead is what the µPD650
 external lines (the DIN-sync / status lines and one port line) that no Roland document describes, and the
 firmware-level behaviour that the code explains and the manual does not.
 
-Nothing here was tried on a real TR-606, and — unlike the sibling TR-808 read — the program was **not** run on a
-board model: MAME's TR-606 driver is a port-less skeleton, so it confirms only CPU/instruction execution and the
-loader's control flow (see the [README](README.md)). Findings are therefore **code** or **inferred**, never
-measured.
+Nothing here was tried on a real TR-606. The firmware is read from the image; MAME's TR-606 driver is a port-less
+skeleton, so it confirms only CPU/instruction execution, and a µCOM-43 board model was run to confirm the loader's
+control flow (see the [README](README.md)). The port map, STATUS inputs and voice-slot map are **documented** by
+the TR-606 Service Notes; the rest is **code** or **inferred**, never measured.
 
 ## Summary
 
-- **No MIDI, no SysEx, no remote panel.** The only externally drivable inputs are the sync/status lines (START/STOP
-  and the tempo clock, plus a second line) and, at reset only, port line PB0. (code)
+- **No MIDI, no SysEx, no remote panel.** The only externally drivable inputs are the sync/status lines (START/STOP,
+  the tempo clock and the TAP input) and, at reset only, port line PB0. (code)
 - **A hidden factory RAM loader**: with PB0 held high at reset, the CPU fills the pattern RAM from the status lines,
   one nibble per PB0 strobe, then rejoins normal flow at `$133`. It needs a fixture; no panel key can raise PB0
   with the status gate open. The TR-808 program has the same loader (and halts instead of rejoining). (code;
@@ -24,7 +24,8 @@ measured.
 - **The operating mode is decoded** from two selector nibbles into one of ten internal codes; which code is which
   user mode is not named without a port map. (code)
 - **The battery-RAM data model** the manual never states: one step is 2 nibbles (7 voices + accent) across the two
-  SRAMs; the slot→voice map is open. (code; inferred)
+  SRAMs; the slot→voice map is documented by the service notes (PD b0–3 = CH, OH, CY, HT; PF b0–3 = LT, SD, BD, AC).
+  (documented; code)
 
 ### Standing goals
 
@@ -91,7 +92,7 @@ behaviour behind the panel.
 |---|---|---|---|
 | B1 | A step | **one step = 2 nibbles (8 bits) = 7 voices + accent**, held in the two external µPD444C SRAMs (2,048 nibbles) | code; inferred |
 | B2 | Step-write toggle | the toggle (`$3D1`–`$3E5`) builds a one-hot mask from the instrument-code cell `$06` bits 0–1 (00 → 8, 01 → 2, 10 → 4, 11 → 1), exclusive-ors it into the stored nibble, and selects the SRAM from the **same code's bits 2–3** (two chips × four bit-positions = 8 slots) | code |
-| B3 | Slot → voice | which step bit is BD / SD / LT / HT / CY / OH / CH and which is accent is **not derivable from code** — it needs the panel instrument-selector table or a service note | code; open |
+| B3 | Slot → voice | **documented** by the service notes' INSTRUMENT-DATA labelling: port D bits 0–3 = CH, OH, CY, HT; port F bits 0–3 = LT, SD, BD, AC (accent), matching the one-hot write | documented; code |
 | B4 | Capacity decomposition | 16 steps × 16 pattern slots × 4 (part × variation) × 2 chips = **2,048 nibbles**, exactly the two SRAMs. How this reconciles with the manual's **32 patterns** is open (part × variation vs separate patterns) | inferred; open |
 | B5 | Parameter block | a per-pattern block sits at a fixed region (port F = 12 and port F = 13, index = pattern number): `sub_59F` reads four nibbles (step counts / pre-scale / part parameters, by 808 analogy). The F = 12 vs F = 13 split and a modulo-~12 pattern-address wrap (`$6D4`) are noted but not resolved | code; meanings inferred; open |
 | B6 | Tracks / songs | a measure list in the same SRAM, walked nibble-by-nibble with a block copy/shift loop (`$29F`) for insert/edit; the playing pattern/track selector is cell `$2A`, loaded from the panel key cell `$06` | code |
@@ -107,9 +108,9 @@ The byte-level view is in [file-formats.md](file-formats.md).
   listed, which is how the set of inputs (the status lines, PB0 at reset, the panel matrix) and outputs was
   established.
 - Because MAME's TR-606 driver is a port-less skeleton (no I/O map, no INPUT_PORTS), it was used only to confirm
-  CPU/instruction execution and the loader's control flow for this image. The port→pin assignments were derived by
-  cross-reading the code against the fully-analysed TR-808 service-note map; a 606 board model has **not** been
-  re-pointed at this image, so none of the "inferred (emulator run)" facts that the 808 folder carries exist here.
+  CPU/instruction execution. A µCOM-43 board model was run on this image to confirm the loader's control flow (PB0
+  high at reset enters the loader; a normal boot reaches the main loop). The port→pin assignments are documented by
+  the TR-606 Service Notes and match how the ROM drives each port.
 - The TR-808 image was read beside it to separate what is the 606's own from what the two share (the loader, the
   tail, the strobe conventions).
 
@@ -117,8 +118,8 @@ The byte-level view is in [file-formats.md](file-formats.md).
 
 | ID | Question | What would settle it |
 |---|---|---|
-| O1 | Every port→pin and switch-position→function mapping (all inferred from code + 808 analogy) | a 606 service note / schematic, or a µCOM-43 board model re-pointed at this image |
-| O2 | The slot→voice map (B3) and the mode identities behind `$12` / `$13` → `$08` (the ten constants, M1) | the panel selector table or a unit |
+| O1 | The switch-position→function mapping (which selector code is which user mode); the port→pin map is now documented by the service notes | the service notes' SW2/SW3/SW4 switch-matrix wiring through IC3 |
+| O2 | The mode identities behind `$12` / `$13` → `$08` (the ten constants, M1); the slot→voice map (B3) is now documented | the service notes' switch-matrix wiring, or a unit |
 | O3 | The parameter block (B5): the F = 12 vs F = 13 split, the per-nibble meanings, and the modulo-~12 wrap vs the 16-slot decomposition | a 606 service note, or writes traced on a unit |
 | O4 | Is the `$7CF`–`$7FF` tail NEC's chip-test block (K4)? | compare the TB-303's `d650c-133` and the related µPD553 images; see [../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md) |
 | O5 | Whether the factory loader is genuinely the pattern loader (vs another fixture load), and the real per-column physical step ordering | a 606 schematic or a unit |
