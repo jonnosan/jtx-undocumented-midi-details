@@ -1,0 +1,43 @@
+# Roland TB-303: sources
+
+## Documents
+
+| ID | Title | Version, date | Used for |
+|---|---|---|---|
+| D1 | TB-303 Owner's Manual (Roland) | 1982 | note entry and the chromatic key legends, the Pattern Play / Pattern Write / Track Play / Track Write modes, programming, accent and slide |
+| D2 | NEC µCOM-43 (µPD650 family) device data | NEC, early 1980s | the CPU: ROM and RAM size, the nine ports, the TEST pin, instruction timing |
+
+Facts are paraphrased from these documents, not quoted. No unit was examined and no board was traced.
+
+## Firmware builds read
+
+| ID | Build | Size (bytes) | CRC32 | SHA-1 | Where from |
+|---|---|---|---|---|---|
+| B1 | TB-303 program, NEC µPD650C-**133** mask ROM | 2048 | `268a8d8b` | `7a4236b2bc9a5cd4c80c63ca1a193e03becfcb4c` | the **MAME 0.289 ROM set**, where it is listed as `d650c-133.ic8` for the [TB-303 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp). The copy read here matches those hashes |
+
+Roland never issued the program as a file. **No firmware image, decoded image or dump is included in this
+repository** — only the size and hashes above, so a copy can be checked. No image download is linked.
+
+## Tools
+
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [MAME 0.289](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp) | running the stock program on a complete model of the board, to cross-check the read |
+| T2 | a µCOM-43 disassembler ported from [MAME's µCOM-4 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4) | the listing, cross-references and port uses |
+| T3 | Ghidra | **not usable**: there is no Ghidra processor module for the µCOM-43 family |
+
+## Prior art
+
+| ID | Project / write-up | What it covers |
+|---|---|---|
+| R1 | [MAME `roland_tb303.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp) | the complete hardware model: the nine ports, the three uPD444C SRAMs behind a 4556, the 4×4 key/LED matrix, the pitch-CV latch, the gate, the ~1.8 ms interrupt, and the ROM name and hashes |
+| R2 | [MAME µCOM-4 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4) | the µCOM-4 family CPU core and disassembler; the toolchain was ported from it |
+| R3 | [furrtek/GB303](https://github.com/furrtek/GB303) | die- and firmware-level reverse engineering of the TB-303; models the same CPU and corroborates the port/matrix map |
+| R4 | [djphazer/OS-303](https://github.com/djphazer/OS-303) | replacement firmware for a µPD650C-socket board; its `pins.h` models the same scan matrix |
+| R5 | [sunflowr/recpu](https://github.com/sunflowr/recpu) (RE-CPU) | a D650C replacement for the TB-303, TR-606 and TR-808 that runs an emulator of the original program |
+| R6 | [lmiori92/ucom43-tools](https://github.com/lmiori92/ucom43-tools) | a µCOM-43 disassembler and the finding that the related µPD553's TEST mode outputs ROM bytes and runs no code (bearing on the shared ROM tail) |
+| R7 | [notebook.zoeblade.com, µPD650](https://notebook.zoeblade.com/UPD650.html) | the µPD650 mask codes of the TR-606, TR-808 and TB-303, with technical notes |
+| R8 | [Robin Whittle, Devil Fish](http://www.firstpr.com.au/rwi/dfish/) | a long-standing technical analysis of the TB-303's circuit and sequencer design |
+
+See also the sibling [TR-808](../tr-808/) and the µPD650C family comparison,
+[compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md).
