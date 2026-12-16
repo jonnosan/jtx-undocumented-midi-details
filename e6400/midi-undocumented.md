@@ -163,7 +163,7 @@ reply, and key presses, screen dumps and LED reads worked. A survey on 14 Dec 20
 
 **It is almost certainly E-mu's EOS Link protocol** [inferred]. EOS Link (shipped October 1999) was Mac/PC
 software that showed the sampler's front panel and operated it over SCSI, for any E4 with EOS 4.01 or later
-[reported: Sonicstate, 26 Oct 1999]. The SCSI path above carries exactly this SysEx with its replies, and 4.62 also
+[reported: [Sonicstate, 26 Oct 1999](https://sonicstate.com/news/1999/10/26/e-mu-ships-eos-link-software/)]. The SCSI path above carries exactly this SysEx with its replies, and 4.62 also
 accepts it over MIDI. A compiled-out graphics stream in the drawing code (a queue at 0x37334 feeding three empty
 stubs, 0xB37DC/E4/EC) looks like the sending half of P5, removed from release builds [code; inferred].
 

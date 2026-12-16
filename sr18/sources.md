@@ -43,5 +43,5 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 
 | ID | Project | What it covers |
 |---|---|---|
-| Y1 | Sound Quest MIDI Quest 13 | lists the SR18 (the documented dump) |
+| Y1 | [Sound Quest MIDI Quest 13](https://www.squest.com/Products/MidiQuest13/Instruments/AlesisSR-18/index.html) | lists the SR18 (the documented dump) |
 | Y2 | none found | no public firmware analysis of the SR18 or XR20 |

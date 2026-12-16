@@ -28,12 +28,12 @@ packet framing, concatenate the data packets (see [boot-and-firmware.md](boot-an
 
 ## Prior art
 
-| ID | Project / write-up | Covers | Link |
-|---|---|---|---|
-| P1 | nitro2k01, "Korg monotribe firmware analysis" | the monotribe's audio-firmware packet format and checksum — the same lineage as the volca's | https://blog.gg8.se/wordpress/2011/12/04/korg-monotribe-firmware-20-analysis/ |
-| P2 | Ludo6431, monotribe decoder (gist) | a Python decoder: the two tones, the LSB-first framing, the packet checksum | https://gist.github.com/Ludo6431/1431500 |
-| P3 | `sowbug/TribeDuino` | a real-time Arduino decoder for the monotribe audio-firmware stream | https://github.com/sowbug/TribeDuino |
-| P4 | `MicheleDataBeat/volcastudio-xl` | an editor for the **volca sample** that reads/writes its patterns over the same Korg SysEx grammar (`42 30 00 01 2D`, request `10`/`1C`, dump `40`/`4C`, 7-bit packed) — confirms the command structure, a different model id and payload | https://github.com/MicheleDataBeat/volcastudio-xl |
+| ID | Project / write-up | Covers |
+|---|---|---|
+| P1 | [nitro2k01, "Korg monotribe firmware analysis"](https://blog.gg8.se/wordpress/2011/12/04/korg-monotribe-firmware-20-analysis/) | the monotribe's audio-firmware packet format and checksum — the same lineage as the volca's |
+| P2 | [Ludo6431, monotribe decoder (gist)](https://gist.github.com/Ludo6431/1431500) | a Python decoder: the two tones, the LSB-first framing, the packet checksum |
+| P3 | [sowbug/TribeDuino](https://github.com/sowbug/TribeDuino) | a real-time Arduino decoder for the monotribe audio-firmware stream |
+| P4 | [MicheleDataBeat/volcastudio-xl](https://github.com/MicheleDataBeat/volcastudio-xl) | an editor for the **volca sample** that reads/writes its patterns over the same Korg SysEx grammar (`42 30 00 01 2D`, request `10`/`1C`, dump `40`/`4C`, 7-bit packed) — confirms the command structure, a different model id and payload |
 
 The monotribe work (P1–P3) is the audio-format lineage; the volca sample editor (P4) independently confirms the
 Korg SysEx request/dump grammar. **No public decode of the volca bass firmware audio, its MIDI transmit/SysEx

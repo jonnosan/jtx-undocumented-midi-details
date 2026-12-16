@@ -65,4 +65,4 @@ Details and links in [sources.md](sources.md).
 |---|---|---|---|
 | W1 | Program-change load gap | loading a new effect **mutes the output for about a second** while it loads, so a program change should fall between songs or in a gap, never under a held tail | measured, 30 Nov 2026 |
 | W2 | Identity reply bytes | a unit answered a Universal Identity Request with `F0 7E 00 06 02 06 00 00 07 00 01 00 00 00 F7` (manufacturer `06` = Lexicon, device 0) | measured, 13 Dec 2026 |
-| W3 | SysEx bytes | the document that carries the exact SysEx command and dump-frame bytes was not available; the frame shape is instead inferred from the sibling PCM 90 and from the code — see [midi-undocumented.md](midi-undocumented.md) | documented; reported; code |
+| W3 | SysEx bytes | the document that carries the exact SysEx command and dump-frame bytes was not available; the frame shape is instead inferred from [an editor for the sibling PCM 90](https://cycling74.com/tools/lexicon-pcm90-editor) and from the code — see [midi-undocumented.md](midi-undocumented.md) | documented; reported; code |

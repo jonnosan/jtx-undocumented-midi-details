@@ -85,7 +85,7 @@ code writes as 0xFFFFxxxx.
 
 | ID | Source | Used for |
 |---|---|---|
-| Z1 | Repair shop photo of an Orbit 9090 main board ("Digital Circuitry") | CPU, EPROM labels and positions, RAM, battery backup, custom chip, sample ROM card, MIDI opto |
+| Z1 | [Repair shop photo of an Orbit 9090 main board](http://studiorepair.com/gallery/E-MU/Orbit/slides/E-MU_Orbit_9090_Mainboard__STUDIOREPAIR_06112101_1705179160.html) ("Digital Circuitry") | CPU, EPROM labels and positions, RAM, battery backup, custom chip, sample ROM card, MIDI opto |
 | Z2 | E-mu, Orbit V2 manual, specifications | voices, playback rate, outputs |
 | Z3 | E-mu, Proteus 1 schematics (rev D, 1989) | the family pattern only |
 | Z4 | OS V2.00, read as 68000 code (a linear disassembly, then Ghidra) | every address |

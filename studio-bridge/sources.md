@@ -7,7 +7,7 @@
 | W1 | TASCAM, *Studio Bridge Quick Start Guide / Owner's Manual* | D01441320A | tascam.com (Studio Bridge downloads) | MIDI chart and functions, USB, specifications, update procedure |
 | W2 | TASCAM, *Model Series Multitrack Recorder DAW Control Mode Manual* | MA-3932A | [tascam.jp](https://tascam.jp/wp-content/uploads/downloads/products/tascam/studio_bridge/studio_bridge_daw_control_om_e_va2.pdf) | DAW control mode and its MIDI chart |
 | W3 | TASCAM, DAW control correspondence table | | [tascam.jp](https://tascam.jp/wp-content/uploads/downloads/products/tascam/studio_bridge/e_studio_bridge_daw_control_correspondence_table.pdf) | which control works in which DAW |
-| W4 | Linux kernel, `sound/usb/mixer_us16x08.c` / `.h` (TASCAM US-16x08 mixer driver, 2017) | mainline | kernel.org | the family's control channel, independently |
+| W4 | Linux kernel, `sound/usb/mixer_us16x08.c` / `.h` (TASCAM US-16x08 mixer driver, 2017) | mainline | [the kernel source on GitHub](https://github.com/torvalds/linux/blob/master/sound/usb/mixer_us16x08.c) | the family's control channel, independently |
 
 ## Firmware builds read
 
@@ -39,6 +39,6 @@ Host software read (never installed or run):
 
 | ID | Project | What it covers |
 |---|---|---|
-| Y1 | Linux US-16x08 mixer driver (W4) | the same control channel for the US-16x08 |
-| Y2 | `guysherman/tascam-util` | the US-4x4: a **different** scheme (plain vendor requests), nothing transfers |
-| Y3 | `aleph-void/Ghidra-Rare` | a prebuilt Ghidra Blackfin processor module (used for T1) |
+| Y1 | [Linux US-16x08 mixer driver](https://github.com/torvalds/linux/blob/master/sound/usb/mixer_us16x08.c) (W4) | the same control channel for the US-16x08 |
+| Y2 | [guysherman/tascam-util](https://github.com/guysherman/tascam-util) | the US-4x4: a **different** scheme (plain vendor requests), nothing transfers |
+| Y3 | [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) | a prebuilt Ghidra Blackfin processor module (used for T1) |

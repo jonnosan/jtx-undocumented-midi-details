@@ -14,7 +14,7 @@
 |---|---|---|---|
 | S1 | Documented MIDI | complete from the user guide and the OS 2.1.02 notes, with several measured corrections | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | both directions read from the code: every CC and NRPN received through one map, the SysEx types, the transport; **everything the unit transmits** and when; a hidden factory-OS send; live versus stored globals | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | CPU confirmed from the code (H8/300H); chips reported from photos; image layout, the running memory map (flash, RAM, banks) and the MIDI input and output paths mapped | [hardware.md](hardware.md) |
+| S3 | Hardware and memory map | CPU confirmed from the code (H8/300H); chips reported from [polynominal.com's photos](https://www.polynominal.com/novation-a-station/index.html); image layout, the running memory map (flash, RAM, banks) and the MIDI input and output paths mapped | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the boot, the power-on keys, the loader (inside the OS image) and the update file, with its checksums, read from the code | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the flash banks, programs and globals | [file-formats.md](file-formats.md) |
 

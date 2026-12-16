@@ -1,7 +1,7 @@
 # Alesis QuadraVerb Plus: documented MIDI implementation
 
 What Alesis document for the QuadraVerb and its Plus addendum, restated in our own words, with the SysEx program
-format as reverse-engineered by Bob Page in 1989. The last section says where the firmware adds to the documents.
+format as [reverse-engineered by Bob Page in 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy). The last section says where the firmware adds to the documents.
 
 ## Sources
 
@@ -9,7 +9,7 @@ format as reverse-engineered by Bob Page in 1989. The last section says where th
 |---|---|---|
 | D1 | Alesis QuadraVerb owner's manual (V1) | channels, program change, modulation, the configurations, the general CC-number list |
 | D2 | Alesis QuadraVerb Plus users manual addendum | the Plus-only configurations (resonators, ring modulator, sampling, multi-tap delay, auto-pan/tremolo) and their parameters |
-| D3 | Bob Page, QuadraVerb SysEx / program format notes (1989) | the SysEx program dump format and the 7-to-8 bit packing |
+| D3 | [Bob Page, QuadraVerb SysEx / program format notes](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) (1989) | the SysEx program dump format and the 7-to-8 bit packing |
 
 Details and links in [sources.md](sources.md).
 

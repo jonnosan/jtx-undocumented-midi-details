@@ -14,7 +14,7 @@ unit**, and the test-mode entry in particular is a service path that can run des
 - **A factory test-mode entry over SysEx**: `F0 43 10 18 5A 00 F7`. The handler sets a flag in battery-backed RAM
   (at `0x600ee1`) and reboots; with the RAM magic present, the unit comes up in test mode [code]. Read from the
   code, **untested on hardware**, and in no maker document. The same mode is also entered by a **power-on key
-  combination** (SONG + PATTERN + the ▶▶ forward key) [reported].
+  combination** (SONG + PATTERN + the ▶▶ forward key) [reported: [Yamaha's FAQ](https://faq.yamaha.com/usa/s/article/U0003450)].
 - **A second, gated service command**: `F0 43 10 xx 5A 01 F7` reaches a handler that acts **only** when a
   power-on hardware/config flag is set (otherwise a no-op), so it is a factory/jumpered path [code].
 - **No screen-read command exists.** Nothing in the dispatch reads the LCD (or its RAM shadow) and transmits it,
@@ -74,8 +74,8 @@ What the test mode shows and does, and the second (panel) way in, are in
   `0x600ee1` (in the battery-backed work RAM `0x600000`–`0x607FFF`, so it survives the reboot) and triggers a
   reboot [code]. The `10 xx 5A 01` branch reaches `0x76476`, which is guarded by a flag set only when the
   power-on read of the key-matrix latch at `0x480000` returned a particular value [code].
-- The panel entry (SONG + PATTERN + ▶▶ at power-on) is corroborated by prior art: a reported Yamaha service note,
-  and a MAME change that pinned the boot-time key check to a read of `0x480000` [reported].
+- The panel entry (SONG + PATTERN + ▶▶ at power-on) is corroborated by prior art: [Yamaha's factory-reset FAQ](https://faq.yamaha.com/usa/s/article/U0003450),
+  and [a MAME change](https://github.com/mamedev/mame/pull/16906) that pinned the boot-time key check to a read of `0x480000` [reported].
 
 ## Open questions
 
@@ -84,6 +84,6 @@ What the test mode shows and does, and the second (panel) way in, are in
 | Q1 | Name the seven `7E` event codes (`0x10`–`0x16`): trace the queue consumer in the main loop to see which UI action each one performs |
 | Q2 | Confirm on a unit that `F0 43 10 18 5A 00 F7` enters test mode: send it, observe the screen, and run **no** write or Factory-Set item (read-only) |
 | Q3 | What `0x76476` (U6) does when its power-on flag is set |
-| Q4 | Whether the code matches the reported quirk that XG (`4C`) dump/parameter **requests** are ignored while the `5F` sequencer dump answers |
+| Q4 | Whether the code matches the quirk reported by [ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor) that XG (`4C`) dump/parameter **requests** are ignored while the `5F` sequencer dump answers |
 | Q5 | Read the MAIN and SUB ROM versions off a real unit (the test mode shows them); is it the 1.10 studied here? |
 | Q6 | The sub-CPU ROM, which would map the tone-generator command path and the SWP00 driver, has not been read |

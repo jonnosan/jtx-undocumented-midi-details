@@ -28,7 +28,7 @@ an image is given; the versions, sizes and hashes are here so you can check a co
 
 | ID | Project | Relevance |
 |---|---|---|
-| R1 | Bob Page, QuadraVerb SysEx / program format notes (1989) | the QuadraVerb SysEx program format and the 7-to-8 bit packing are well covered by this long-standing public document (D3); the firmware's `0xF0` handler implements it. QuadraVerb SysEx editors exist that build on the same format |
+| R1 | [Bob Page, QuadraVerb SysEx / program format notes](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) (1989) | the QuadraVerb SysEx program format and the 7-to-8 bit packing are well covered by this long-standing public document (D3); the firmware's `0xF0` handler implements it. QuadraVerb SysEx editors exist that build on the same format |
 
 No earlier public write-up was found of the Plus firmware's note handling (the Note On dispatch behind the
 playable Resonators) or of its 8051 memory layout.

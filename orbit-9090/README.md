@@ -23,7 +23,7 @@
 1. **A remote front panel in stock OS 2.00**: `F0 18 0A dd 17 F7` returns the 2 × 16 LCD's 32 characters, the cursor
    position and the LED state; `F0 18 0A dd 19 0s F7` presses Master, Edit, Enter, the Cursor button or turns the data
    wheel one step. The whole Master and Edit menus can be driven from a computer [measured 10 Dec 2026: screen dump and
-   Cursor presses]. It is the protocol E-mu documented for the screenless Proteus SoundEngine Music Module (product
+   Cursor presses]. It is the protocol E-mu [documented for the screenless Proteus SoundEngine Music Module](https://dosdays.co.uk/media/e-mu/Proteus%20technical.txt) (product
    `04`), which the Orbit inherited without it appearing in its own manual [documented for the SoundEngine; code].
 2. **Master volume over SysEx**: `F0 18 0A dd 14 vv F7` sets it (one raw byte), `F0 18 0A dd 16 F7` asks for it [code].
 3. **Nothing else hidden**: the command table's other 31 slots are ignored, every parameter number the OS accepts is

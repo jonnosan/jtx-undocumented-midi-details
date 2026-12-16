@@ -24,7 +24,7 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
 ## Main findings
 
 1. **An undocumented USB control channel** (vendor requests `1D` out / `1E` in on the ordinary USB cable), the same
-   one the Linux kernel's US-16x08 mixer driver uses. Its command dispatch is **fully mapped from the de-substituted
+   one [the Linux kernel's US-16x08 mixer driver](https://github.com/torvalds/linux/blob/master/sound/usb/mixer_us16x08.c) uses. Its command dispatch is **fully mapped from the de-substituted
    firmware**: each id has a handler or is logged-and-ignored [code].
 2. **A virtual front-panel key press** (command `1C`, a key code → one panel key): transport, MENU, ENTER, F1–F4
    and the dial — **proven on a unit**. So a computer can drive the transport and the menus [code; measured 15 Dec

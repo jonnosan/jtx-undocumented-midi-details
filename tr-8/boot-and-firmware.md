@@ -69,4 +69,4 @@ The v1.61 image contains a factory **test mode** that no maker document or other
 | ID | Question |
 |---|---|
 | Q1 | Which service mode (B2 or B3) opens the test-mode screen, and what each item does (read-only vs destructive) |
-| Q2 | What the second-processor (`BSSESC2`) module is, in detail — the SYSTEM-1/8 ESC DSP is covered by prior art |
+| Q2 | What the second-processor (`BSSESC2`) module is, in detail — the SYSTEM-1/8 ESC DSP is covered by [enorrmann/roland-plugout-reveng](https://github.com/enorrmann/roland-plugout-reveng) |

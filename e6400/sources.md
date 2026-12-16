@@ -50,9 +50,9 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | Y3 | [dagargo/emu3fs](https://github.com/dagargo/emu3fs) | a Linux kernel module that mounts EIII and EIV disks |
 | Y4 | [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta) | an unofficial EOS 4.71 for the **Ultra**, distributed as a patch to your own 4.70 image; documents the Ultra image header, the LZ77 codec and the H-chip filter coefficients |
 | Y5 | [nkrypth/eosflash](https://github.com/nkrypth/eosflash) | a CLI for Classic and Ultra firmware: unpacks E-mu's DOS writers, splits full flash images, writes floppies |
-| Y6 | emu.tools | a web re-implementation of E-mu's E-Loader (OS over MIDI, Ultra), with the `.dli` OS-file header and its compression, and an EMU3/`.E4B` viewer |
+| Y6 | [emu.tools](https://emu.tools/) | a web re-implementation of E-mu's E-Loader (OS over MIDI, Ultra), with the `.dli` OS-file header and its compression, and an EMU3/`.E4B` viewer |
 | Y7 | [jake9050/emuCtrlr](https://github.com/jake9050/emuCtrlr) | a Ctrlr editor panel for EOS samplers |
-| Y8 | Dave Rossum, *EMU8000 / AWE32 Programmer's Guide* | the effects chip (documented for the AWE32, not for EOS's use of it) |
+| Y8 | [Dave Rossum, *AWE32/EMU8000 Programmer's Guide*](https://github.com/qb40/sound-blaster-awe32/blob/master/DOC/EMU8KPGM.PDF) | the effects chip (documented for the AWE32, not for EOS's use of it) |
 | Y9 | [Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor) and [EMU3-Disk-Manager](https://github.com/Mistahbrock/EMU3-Disk-Manager) | `.E4B` read/write, EIII/ESi banks, EMU3 disk images, SMDI over SCSI; written against an E6400 on EOS 4.62 |
 | Y10 | [git-moss/ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss) (`format/emu/emulator4`) | `.E4B` read and write, EMU3 CD and disk images; some fields checked on an E4XT |
 | Y11 | [FireNX70/sampler_doc](https://github.com/FireNX70/sampler_doc) (`E-MU/`) | field-by-field `.E4B` and EMU3 notes, an ImHex pattern, and the parameter enums (filter types, LFO shapes, cord sources and destinations); checked on an E4 with EOS 4.10a |

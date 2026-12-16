@@ -3,8 +3,8 @@
 Where the E6400 keeps user data, and the byte layout of each stored item. Everything is read from EOS 4.62 (Classic)
 unless the tag says otherwise; firmware addresses are 4.62 CPU addresses. **measured** here means our own reading
 of real bank files: E-mu's downloadable banks `GRUNGEFX`, `RFX` and `Vocoder&` (saved by Ultras) and two banks shared
-by owners, read on 9 and 16 Dec 2026. **reported** means another project's finding (IDs from
-[sources.md](sources.md)). No file written to these layouts has been loaded on a unit for this page yet.
+by owners, read on 9 and 16 Dec 2026. **reported** means another project's finding, linked
+where it is cited (all are listed in [sources.md](sources.md)). No file written to these layouts has been loaded on a unit for this page yet.
 
 The OS-update floppy image is in [boot-and-firmware.md](boot-and-firmware.md) (M1–M5, U8); the remote-disk and
 preset-dump commands that move data over MIDI or SCSI are in [midi-undocumented.md](midi-undocumented.md).
@@ -14,7 +14,7 @@ preset-dump commands that move data over MIDI or SCSI are in [midi-undocumented.
 | ID | Medium | Holds | Format | Tag |
 |---|---|---|---|---|
 | M1 | 2 MB flash SIMM | boot block (0x000000), the OS (0x010000), and **Resident Flash** (0x140000–0x1FFFFF): user presets and sequences, untouched by OS updates | Resident Flash's record layout is not decoded | code |
-| M2 | SCSI hard disks, removable disks, CD-ROMs, SD-card images in SCSI emulators | banks in folders | the **EMU3** filesystem (below); no FAT on the Classic | code; reported (Y1, Y3) |
+| M2 | SCSI hard disks, removable disks, CD-ROMs, SD-card images in SCSI emulators | banks in folders | the **EMU3** filesystem (below); no FAT on the Classic | code; reported ([mpc2emu](https://github.com/lentferj/mpc2emu), [emu3fs](https://github.com/dagargo/emu3fs)) |
 | M3 | 1.44 MB floppy, EOS format | **one bank**, spread over as many disks as it needs | no filesystem: a 76-byte header on block 0, then the bank file as a raw stream | code |
 | M4 | 1.44 MB floppy, DOS (FAT12) | banks, EIIIX exports, MIDI files, WAV/AIFF | a PC filesystem, 8.3 names | code |
 | M5 | MIDI and SCSI | the same objects, moved by SysEx, Sample Dump or SMDI. The remote-disk listing shows the hierarchy drive → folder → bank → items, each item with a type letter (D/F/B/P/S), a three-digit number and a 16-character name | [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md) (L1–L14) | code |
@@ -30,7 +30,7 @@ untested on a unit]. The bank code writes samples straight from sound memory (0x
 | W2 | Floppy sector transfer (0xBEFE2, which picks the sound-memory loops when address bit 30 is set) | 0xBE954 builds `b0<<8 \| b1` | 0xBEA56 sends the high byte first; part-sectors use a plain copy (0x10E17C) | **big-endian** on floppy |
 
 So a bank file copied unchanged between a disk and a floppy loads and plays noise. To convert, swap the bytes of each
-`E3S1`'s data, from the start offset of its first channel to the chunk end [code]. A floppy tool (Y12) and E-mu's own
+`E3S1`'s data, from the start offset of its first channel to the chunk end [code]. A floppy tool ([E-mu-systems-Floppy-Image-Tool](https://github.com/covert-skunkworks/E-mu-systems-Floppy-Image-Tool)) and E-mu's own
 advice (W10: some banks on DOS floppies are byte-swapped and load when renamed `.b4e`) agree [reported; documented].
 The other SCSI loops, which don't swap (0x9F75E, 0x9F932, 0xA02C4, 0xA06C2; called from 0xB0914 and 0xB0AAC), are
 probably SMDI's, which is big-endian [inferred].
@@ -122,7 +122,7 @@ getter, setter), which is how most fields here were named [code].
 | P6 | +0x32 / +0x34 | **validity stamp for the 4.x fields** (P7, P8): valid when +0x32 holds 0x5223 and the u16 at +0x34 is under 1000 (126 in every preset seen); the value is not otherwise used (compared only at 0xFAA76, 0xFAB4A, 0x114654, 0x114804). On preset select a bad stamp is reset to 126, the FX to 0 and the controllers to 0xFF | code; measured |
 | P7 | +0x36–0x39 | initial values of controllers A–D (0xFF = off) | code; measured |
 | P8 | +0x3A–0x49 | FX A and B | code |
-| P9 | after the last element | 2 zero bytes | reported (Y10) |
+| P9 | after the last element | 2 zero bytes | reported ([ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss)) |
 
 **Elements** (voices and links) follow, chained: each starts with a u16 size, the distance to the next. A new voice
 or link is 0x132 bytes; a voice is **0x11C + 22 × zones** bytes, with at least one zone slot. At most 255 elements
@@ -136,8 +136,8 @@ per preset (0xE5B40); new link 0xE73E8, copy 0xE7498. A new preset is 0x184 byte
 | L4 | +0x10–0x13 | velocity low, low fade, high fade, high | code |
 | L5 | +0x14–0x17 | real-time range | code |
 | L6 | +0x18 | kind: 0 = voice, 1 = link | code |
-| L7 | +0x19 | a link's MIDI channel; non-zero = an external link | code; reported (Y11) |
-| L8 | +0x1C | u16 linked preset; for an external link, 7-bit program + 4-bit bank | code; reported (Y11) |
+| L7 | +0x19 | a link's MIDI channel; non-zero = an external link | code; reported ([sampler_doc](https://github.com/FireNX70/sampler_doc)) |
+| L8 | +0x1C | u16 linked preset; for an external link, 7-bit program + 4-bit bank | code; reported ([sampler_doc](https://github.com/FireNX70/sampler_doc)) |
 | L9 | +0x20 / +0x21 / +0x22 | transpose / coarse tune / fine tune | code |
 | L10 | +0x34 / +0x35 | volume / pan | code |
 | L11 | +0xBC–0x11B | **24 patch cords** × 4 bytes: source, destination, amount, unused (below) | code |
@@ -146,7 +146,7 @@ per preset (0xE5B40); new link 0xE73E8, copy 0xE7498. A new preset is 0x184 byte
 Selecting a preset sends MIDI for its external links: [midi-undocumented.md](midi-undocumented.md), X8.
 
 **Voice parameters** between +0x19 and +0xBB (filter, envelopes, LFOs) are reached through the SysEx parameter
-descriptors [code]. Another project's map of them [reported, Y11; tested on an E4 with EOS 4.10a]:
+descriptors [code]. Another project's map of them [reported, [sampler_doc](https://github.com/FireNX70/sampler_doc); tested on an E4 with EOS 4.10a]:
 
 | ID | Offset | Field |
 |---|---|---|
@@ -158,7 +158,7 @@ descriptors [code]. Another project's map of them [reported, Y11; tested on an E
 | V6 | +0xA5 / +0xA7 | lag 1 / 2 |
 
 A single-zone voice keeps fine tune, volume and pan in the voice; a multi-zone voice keeps them in each zone
-[reported, Y10; on an E4XT]. Each zone-capable parameter has both a voice and a zone descriptor (0xF455C) [code].
+[reported, [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss); on an E4XT]. Each zone-capable parameter has both a voice and a zone descriptor (0xF455C) [code].
 
 **Cords:** all 24 slots are live [code]. New-voice init (0xE559C) clears the 0x60 bytes and fills slots 0–7 with the
 default routing (`0c401e00 10300800 60300000 11aa1000 0c380000 50380000 08380000 16087f00`, also seen in E-mu's own
@@ -193,15 +193,15 @@ the bank [code; measured].
 | S3 | 0x1C / 0x20 | end, left / right | code |
 | S4 | 0x24 / 0x28 | loop start, left / right | code |
 | S5 | 0x2C / 0x30 | loop end, left / right | code |
-| S6 | 0x34 | sample rate in Hz (informational) | code; reported (Y10) |
-| S7 | 0x38 | s16 pitch offset in 1/64 semitones (= 768 × log2(rate / 44,100)); this is what sets the pitch | code; reported (Y1, Y10) |
-| S8 | 0x3A | flags: bits 5–6 = channels (01 mono/left, 11 stereo); bit 0 + bit 4 = loop on; bit 3 = loop in release | code (channels, loop); reported (Y10, Y14: bit 3); measured (bit 3 set in E-mu's own samples) |
+| S6 | 0x34 | sample rate in Hz (informational) | code; reported ([ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss)) |
+| S7 | 0x38 | s16 pitch offset in 1/64 semitones (= 768 × log2(rate / 44,100)); this is what sets the pitch | code; reported ([mpc2emu](https://github.com/lentferj/mpc2emu), [ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss)) |
+| S8 | 0x3A | flags: bits 5–6 = channels (01 mono/left, 11 stereo); bit 0 + bit 4 = loop on; bit 3 = loop in release | code (channels, loop); reported ([ConvertWithMoss](https://github.com/git-moss/ConvertWithMoss), [emu3bm](https://github.com/dagargo/emu3bm): bit 3); measured (bit 3 set in E-mu's own samples) |
 | S9 | 0x5C | sample data, 16-bit PCM: little-endian on disk, **big-endian on floppy** (see Storage) | code |
 
 Start, end and loop positions are **byte offsets from the start of the header**, so mono data starts at 0x5C [code;
 measured]. Load checks (0x1217D6): the name has no NULs; loop start ≥ start + 4 bytes; loop end ≤ end − 4 bytes; the
 two stereo halves are the same length [code]. For an unlooped sample, loop end = length − 1; 0 freezes the panel
-[reported, Y9].
+[reported, [EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor)].
 
 ### `E4s1`: sequence
 
@@ -226,7 +226,7 @@ with 1,364-byte bodies [measured]:
 | E3 | 20 | **32 records of 32 bytes**, one per MIDI channel: +0..+3 equal that channel's `E4Ma` preset, volume and pan, +7 its submix (32 of 32 channels in all four banks); +0x1C = 0x7F everywhere; the rest unknown |
 | E4 | 1044 | 320 bytes, unknown |
 
-Another project's structure puts the records 2 bytes later [reported, Y13].
+Another project's structure puts the records 2 bytes later [reported, [OpenSoundbankConverter](https://github.com/Strikelesss/OpenSoundbankConverter)].
 
 ### Exports
 
@@ -243,16 +243,16 @@ None of the exports has a `TOC1` or an `E4Ma` [code].
 ### EMU3 disk filesystem (SCSI disks, CD-ROMs)
 
 E-mu's own filesystem, of the same family as the EIII/ESi one. 512-byte blocks; every multi-byte field
-little-endian [code (format, 0x26F4E); reported (Y1, Y3)].
+little-endian [code (format, 0x26F4E); reported ([mpc2emu](https://github.com/lentferj/mpc2emu), [emu3fs](https://github.com/dagargo/emu3fs))].
 
 | ID | Where | Layout | Tag |
 |---|---|---|---|
 | D1 | Block 0 (superblock) | `EMU3`, then u32 fields: total blocks; root directory start and size; directory-content start and size; cluster table start and size; data start; cluster count. 0x28: cluster size = 2^(15 + n) bytes; 0x29 = 1; 0x2A–0x49: 32 bytes from a drive-parameter table chosen by the SCSI vendor name (0x9EAA6: generic, MINSCRIB, RODIME, CONNER, SEAGATE, CDC, SyQuest, QUME), its first word replaced by 8; 0x1FE: checksum = sum of the 255 little-endian words before it | code |
 | D2 | Block 1 | u32 next free directory-content block | code |
 | D3 | Cluster table | u16 per cluster, chaining each file's clusters; 0x7FFF = last, 0 = free. Entry 0 and entries past the last cluster = 0x8000 | code |
-| D4 | Root directory | the folders: 32-byte entries of name[16], a byte, an id byte (0x40 or 0x80), 7 block numbers of directory content. A new disk has one folder, "Default Folder" | code; reported (Y11: 0x40 = last folder, 0x80 = normal; EOS doesn't keep "last" up to date) |
-| D5 | Directory content | the files: 32-byte entries of name[16], a byte, **the bank number**, start cluster, cluster count, block count, u16 bytes in the last block, type (0x81 normal, 0x80 system, 0x83 after a deleted file, 0 deleted), then 5 property bytes: `00 'E' '4' 'B' '0'` for an EOS 4 bank, `00 'E' 'x' 'B' '0'` for an EIIIX export. Unused bytes are 0x42 | code; reported (Y11) |
-| D6 | Limits and special entries | 100 files per folder, 100 folders; bank numbers 0x6B/0x6D = EIIIX/EIII "Main Code" (type 0x80), 0x6E/0x6F "Backup Bank" | reported (Y9, Y11, Y15) |
+| D4 | Root directory | the folders: 32-byte entries of name[16], a byte, an id byte (0x40 or 0x80), 7 block numbers of directory content. A new disk has one folder, "Default Folder" | code; reported ([sampler_doc](https://github.com/FireNX70/sampler_doc): 0x40 = last folder, 0x80 = normal; EOS doesn't keep "last" up to date) |
+| D5 | Directory content | the files: 32-byte entries of name[16], a byte, **the bank number**, start cluster, cluster count, block count, u16 bytes in the last block, type (0x81 normal, 0x80 system, 0x83 after a deleted file, 0 deleted), then 5 property bytes: `00 'E' '4' 'B' '0'` for an EOS 4 bank, `00 'E' 'x' 'B' '0'` for an EIIIX export. Unused bytes are 0x42 | code; reported ([sampler_doc](https://github.com/FireNX70/sampler_doc)) |
+| D6 | Limits and special entries | 100 files per folder, 100 folders; bank numbers 0x6B/0x6D = EIIIX/EIII "Main Code" (type 0x80), 0x6E/0x6F "Backup Bank" | reported ([EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor), [sampler_doc](https://github.com/FireNX70/sampler_doc), [samplerdisc](https://github.com/bmxcode/samplerdisc)) |
 
 **How 4.62 sizes a new hard disk** (0x26F4E), with C = the last block number [code]:
 - folders = C/2048/10 + 15, rounded down to a multiple of 16 and kept within 16–112; root blocks = folders/16;
@@ -263,10 +263,10 @@ little-endian [code (format, 0x26F4E); reported (Y1, Y3)].
   block 2; then the root, the directory content and the data, in that order.
 
 For 1, 2 and 4 GB disks this gives exactly the geometry of disks EOS 4.7 formats (root 6+7, directory content
-13+169, data from 182, 1023 clusters of 1/2/4 MB), so the two versions format alike [code; reported (Y1)].
+13+169, data from 182, 1023 clusters of 1/2/4 MB), so the two versions format alike [code; reported ([mpc2emu](https://github.com/lentferj/mpc2emu))].
 
 A CD image is a raw EMU3 image; EOS reads no ISO 9660. CD images with 1 MB clusters failed part-way through a load
-where 512 KB clusters worked, and the last-block counts must round up and never be 0 [reported, Y1, on an E4XT].
+where 512 KB clusters worked, and the last-block counts must round up and never be 0 [reported, [mpc2emu](https://github.com/lentferj/mpc2emu), on an E4XT].
 No authoritative maximum disk size is known for 4.62.
 
 ### EOS bank floppies
@@ -284,7 +284,7 @@ disks as it needs ("Insert Disk n of m") [code]. The sample data is big-endian (
 | H5 | 0x28 | disk number, from 1 | **checked**: 1 on the first disk, the expected number on later ones | code |
 | H6 | 0x2C | disk count = (2880 + blocks − 2) / 2879 | only for the "Insert Disk n of m" prompt | code |
 | H7 | 0x30 | size of the bank file in bytes | bounds the read | code |
-| H8 | 0x34 | type: `E4B0` (or `E4Br`) | returned to bank queries | code; reported (Y12) |
+| H8 | 0x34 | type: `E4B0` (or `E4Br`) | returned to bank queries | code; reported ([E-mu-systems-Floppy-Image-Tool](https://github.com/covert-skunkworks/E-mu-systems-Floppy-Image-Tool)) |
 | H9 | 0x38–0x4B | 0, blocks (= size/512 rounded up), 0, 0, blocks again | never | code |
 
 The rest of the header sector holds stale buffer bytes; the reader copies only the 76 bytes. A wrong first disk
@@ -304,7 +304,7 @@ prompts once, then fails; a wrong later disk re-prompts until it is right or EXI
 A newly formatted EOS floppy holds nothing but 0x55, with no header, and browses as "Empty Bank". A bank save offers
 to format only when writing the header fails with a CRC or missing-mark error (0xBE84A → 0xC04EA). EOS never formats
 a DOS floppy [code]. The non-PC format gap is why a Gotek with stock firmware reads EOS floppy images slowly; the HxC
-firmware has an "E-mu ESI/EOS" interface mode for them [reported, W12]. PC-formatted floppies work for OS updates and
+firmware has an "E-mu ESI/EOS" interface mode for them [reported, [HxC](https://hxc2001.com/)]. PC-formatted floppies work for OS updates and
 DOS imports.
 
 ### DOS floppies

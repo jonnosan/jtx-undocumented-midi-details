@@ -142,7 +142,7 @@ Read from TASCAM's host library's channel setters [code]: a request sets a conte
 
 The family's **mixer** commands (`41`–`62`: route, fader, pan, mute, EQ, compressor — digital faders on the Model
 12/16/24) ride this grammar. On the Studio Bridge the firmware **logs and ignores them** (C12): the Studio Bridge's
-mixer is analogue, so it has no such parameters [code]. The Linux kernel's TASCAM US-16x08 mixer driver (2017,
+mixer is analogue, so it has no such parameters [code]. [The Linux kernel's TASCAM US-16x08 mixer driver](https://github.com/torvalds/linux/blob/master/sound/usb/mixer_us16x08.c) (2017,
 reverse-engineered from USB captures) documents the same channel and grammar for the US-16x08 independently
 [reported], which is where the parameter-id meanings come from.
 

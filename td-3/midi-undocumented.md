@@ -5,8 +5,8 @@ Everything the firmware accepts or sends that no maker's document for this devic
 ## Summary
 
 Behringer documents no SysEx for the TD-3, but its editor app uses one, and the community had already published
-most of the everyday commands (identity, version, settings, pattern read and write: see [sources.md](sources.md),
-prior art). Reading the firmware's receive dispatch gives **every** command byte it accepts, which adds:
+most of the everyday commands (identity, version, settings, pattern read and write), chiefly in
+[303patterns.com's "TD-3 MIDI"](https://303patterns.com/td3-midi.html) and [utajum/SynthHUB](https://github.com/utajum/SynthHUB). Reading the firmware's receive dispatch gives **every** command byte it accepts, which adds:
 
 - **`58`: rewrite all 64 patterns** (apparently the factory set), unconfirmed and destructive;
 - **`03 10` + `0D`: a pitch-CV calibration mode**, nudging five calibration points live and saving them;
@@ -34,17 +34,17 @@ same command bytes.
 
 ### SysEx commands
 
-"Published before" marks commands already in the community write-ups (prior art); the rest are first described here.
+"Published before" marks commands already in the community write-ups ([303patterns.com](https://303patterns.com/td3-midi.html), [utajum/SynthHUB](https://github.com/utajum/SynthHUB) and the editors listed in [sources.md](sources.md)); the rest are first described here.
 
 | ID | Send | What it does | Kind | Published before | Tag |
 |---|---|---|---|---|---|
 | T1 | `04` | reply `05 "P0DTD" 00` (the model code) | read | yes | code; measured |
 | T2 | `06` | reply `07 "TD-3" 00` | read | yes | code; measured |
 | T3 | `08 xx` | reply `09 00 <major> <minor> <revision>`; the version is a constant and the second byte isn't checked | read | yes | code; measured |
-| T4 | `75` | reply `76` + ten bytes: out-channel, in-channel, transpose, bend range, key priority, multi-trigger, trigger polarity, trigger rate, clock source (0 INT, 1 DIN, 2 USB, 3 TRIG), accent threshold | read | yes (that write-up's tables disagree with each other on which channel byte is which) | code; measured: a unit set to receive on channel 3 reported `02` in the second byte |
+| T4 | `75` | reply `76` + ten bytes: out-channel, in-channel, transpose, bend range, key priority, multi-trigger, trigger polarity, trigger rate, clock source (0 INT, 1 DIN, 2 USB, 3 TRIG), accent threshold | read | yes ([that write-up](https://303patterns.com/td3-midi.html)'s tables disagree with each other on which channel byte is which) | code; measured: a unit set to receive on channel 3 reported `02` in the second byte |
 | T5 | `02` | reply `03 <mode>`: `00` normal, `10` calibration, `20` Poly Chain master, `21` member | read | **no** | code; measured (`00`, and `10` in calibration) |
-| T6 | `0E xx <out 0–15> <in 0–16>`, `0F <0–24>`, `11 <0–12>`, `12 <0–2>`, `14 <0–2>`, `19 <0–1>`, `1A <0–3>`, `1B <0–3>`, `1C <v>` | set the channels (in-channel 16 = omni), transpose, bend range, key priority, multi-trigger, trigger polarity, trigger rate, clock source, accent threshold. Each is written to the EEPROM at once; out-of-range values get status 1. Command bytes `05`, `07`, `09`–`0C`, `10`, `13`, `15`–`18` are ignored | write, persistent | yes (one write-up gives 48 PPQ as `08`, which is out of range) | code; `1B` measured |
-| T7 | `7D` | settings to factory defaults: channels 1/1, no transpose, **bend range 2**, priority 2, multi-trigger off, polarity 1, **accent threshold 0x60**, trigger rate 24 PPQ, clock INT. Patterns are kept | write, persistent | yes (SynthTribe's tables give a bend default of 12, which the code contradicts) | code |
+| T6 | `0E xx <out 0–15> <in 0–16>`, `0F <0–24>`, `11 <0–12>`, `12 <0–2>`, `14 <0–2>`, `19 <0–1>`, `1A <0–3>`, `1B <0–3>`, `1C <v>` | set the channels (in-channel 16 = omni), transpose, bend range, key priority, multi-trigger, trigger polarity, trigger rate, clock source, accent threshold. Each is written to the EEPROM at once; out-of-range values get status 1. Command bytes `05`, `07`, `09`–`0C`, `10`, `13`, `15`–`18` are ignored | write, persistent | yes ([one write-up](https://303patterns.com/td3-midi.html) gives 48 PPQ as `08`, which is out of range) | code; `1B` measured |
+| T7 | `7D` | settings to factory defaults: channels 1/1, no transpose, **bend range 2**, priority 2, multi-trigger off, polarity 1, **accent threshold 0x60**, trigger rate 24 PPQ, clock INT. Patterns are kept | write, persistent | yes (SynthTribe's tables, in [utajum/SynthHUB](https://github.com/utajum/SynthHUB), give a bend default of 12, which the code contradicts) | code |
 | T8 | `77 <group 0–3> <pattern 0–15>` | **USB only.** Reply `78 <group> <pattern>` + 56 bytes as 112 nibbles (123 bytes); patterns 0–7 are A, 8–15 B. Loads the pattern into the working buffer | read | yes | code; measured (all 64) |
 | T9 | `78 <group> <pattern>` + 112 nibbles | **USB only.** Writes the pattern | write, persistent | yes | code; measured (written and read back identical) |
 | T10 | **`58`** | **rewrites all 64 patterns**, 56 bytes each, apparently with the factory patterns; no confirmation | **destructive** | **no** | code |
@@ -56,7 +56,7 @@ same command bytes.
 | T16 | `70` (any Behringer model) | stops the sequencer, sets the pitch PWM to full scale, sets a mode flag and sends one raw byte `0x61` out of DIN (a factory-jig command, inferred) | state | **no** | code |
 | T17 | `03 00` / `03 20` / `03 21` / **`03 30`** (any Behringer model) | operation mode: normal, Poly Chain master, Poly Chain member (answers `03 21` on DIN), **firmware loader** (the unit resets into update mode) | state; `03 30` enters update mode | `03 30` yes; the rest **no** | code |
 | T18 | `79 <0/1>`, `7A <n>`, `7B <n> <index> <x>`, `7C <mode> …` (any model) | **Poly Chain set-up**: count the units, give each an index (`7B` is passed on down the chain from DIN with the index plus one), choose the voice mode (1–4); `7C` ends with All Notes Off on DIN | state | **no** | code |
-| T19 | `7E` | reply `7E` + five bytes of Poly Chain state (count, index, mode); all zero when not chained. Previously described as a USB loop-back | read | as "loop-back" | code; measured |
+| T19 | `7E` | reply `7E` + five bytes of Poly Chain state (count, index, mode); all zero when not chained. Previously described as a USB loop-back | read | as "loop-back" ([303patterns.com](https://303patterns.com/td3-midi.html)) | code; measured |
 
 There is **no command that reads or writes songs (tracks)** [code].
 

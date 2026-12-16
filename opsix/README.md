@@ -24,7 +24,7 @@
    one program, `Operator6` [documented: the updater manuals; code].
 2. **Its USB port is a network link as well as USB-MIDI** (CDC NCM by default, RNDIS selectable), and Korg's own
    updater and librarian control the synth over it, not over MIDI [documented; code].
-3. **An undocumented API on TCP 50000**: Protocol Buffers RPC over ZeroMQ (the rpcz library), bound on every
+3. **An undocumented API on TCP 50000**: Protocol Buffers RPC over ZeroMQ (the [rpcz](https://github.com/thesamet/rpcz) library), bound on every
    interface, with an event publisher on TCP 50001 and Bonjour type `_korg-synth._tcp` [code].
 4. **The schema is compiled into the program and can be rebuilt exactly**: 216 `.proto` files, nine services.
    Among them: **get and set any parameter by object path** (not just the 22 with CCs), note on/off and raw MIDI,

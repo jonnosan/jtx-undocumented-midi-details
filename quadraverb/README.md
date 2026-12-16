@@ -12,7 +12,7 @@
 
 | ID | Part | Status | File |
 |---|---|---|---|
-| S1 | Documented MIDI | complete from the owner's manual and the Plus addendum; the SysEx program format is the one Bob Page documented in 1989 | [midi-documented.md](midi-documented.md) |
+| S1 | Documented MIDI | complete from the owner's manual and the Plus addendum; the SysEx program format is the one [Bob Page documented in 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | the firmware's MIDI dispatcher reads Note On and Note Off, which is the mechanism behind playing the Plus Resonators from MIDI notes; the note-number → resonator-pitch mapping is not yet decoded | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | CPU (Intel MCS-51 / 8051), the 64 KB OS EPROM, and the reverb DSP + program store in external data space (MOVX); no schematic | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the socketed EPROM, the 8051 reset, and why a custom build means burning a new 27C512 | [boot-and-firmware.md](boot-and-firmware.md) |
@@ -30,7 +30,7 @@
    8051 code space; reset at `0x0000` is `LJMP 0x11B9`; about 412 functions were recovered [code].
 4. **The reverb engine and the program/parameter store are a memory-mapped peripheral**, reached from the 8051's
    external data space by MOVX (428 sites, in the `0xF000`+ region) [code].
-5. **The SysEx program format is the long-known one** reverse-engineered by Bob Page in 1989: 147-byte programs,
+5. **The SysEx program format is the long-known one** [reverse-engineered by Bob Page in 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy): 147-byte programs,
    packed 7 data bytes → 8 MIDI bytes as a continuous MSB-first bitstream. The firmware's `0xF0` handler implements
    it [documented; code].
 6. **The "Plus" is itself an EPROM swap** into original QuadraVerb hardware. There is no in-field loader (no MIDI

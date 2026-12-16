@@ -5,11 +5,11 @@
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | H1 | Voice | one analogue VCO (saw / square), a low-pass VCF, envelope, accent, analogue distortion | documented |
-| H2 | Processor | **GigaDevice GD32F350C8T6**, an Arm Cortex-M4 | reported (D3); consistent with the code |
+| H2 | Processor | **GigaDevice GD32F350C8T6**, an Arm Cortex-M4 | reported ([mod guide](https://maffez.com/wp-content/uploads/2020/04/TD3MODS_VERSION1_999.pdf)); consistent with the code |
 | H3 | Program flash | 64 KB on chip (from the part number); the application is 45,764 bytes and a 10 KB loader sits below it | inferred; code |
 | H4 | RAM | 8 KB on chip; the application's initial stack is 0x20001A20 | inferred; code |
 | H5 | Settings and pattern storage | an I2C serial EEPROM, bus address 0xA0 (8-bit form), 16-bit addressing, 5 ms after each write | code |
-| H6 | Pitch CV | a timer PWM output filtered to a voltage, not a DAC; slides are made in software | reported (D3); code (the PWM compare register is written directly) |
+| H6 | Pitch CV | a timer PWM output filtered to a voltage, not a DAC; slides are made in software | reported ([mod guide](https://maffez.com/wp-content/uploads/2020/04/TD3MODS_VERSION1_999.pdf)); code (the PWM compare register is written directly) |
 | H7 | USB | full-speed device, class-compliant MIDI; VID 0x1397, PID **0x1226** running, **0x1227** in the loader; device release 0x0200; product "TD-3", vendor "Behringer" | code; measured 15 Dec 2026 (the loader PID reported) |
 | H8 | DIN MIDI | one UART (USART0) for MIDI IN and OUT/THRU | code |
 | H9 | Panel read by the processor | TEMPO, the TRACK / PATTERN GROUP and MODE switches (on ADC channels) and 24 keys; the sound and distortion knobs are not read | measured 15 Dec 2026 (test mode) |
@@ -42,5 +42,5 @@ The byte layout of the EEPROM — the 64 patterns, the settings block and the ca
 
 ## Sources
 
-The processor and the PWM pitch CV come from a published mod guide (D3 in [sources.md](sources.md)); everything else
+The processor and the PWM pitch CV come from [a published mod guide](https://maffez.com/wp-content/uploads/2020/04/TD3MODS_VERSION1_999.pdf); everything else
 from the firmware code and from tests on a unit.

@@ -62,10 +62,10 @@ and reload a unit's user memory.
 
 ## Where the unit differs from the documents
 
-Nothing has been measured on a unit. From the Ver 1.10 code and from prior art:
+Nothing has been measured on a unit. From the Ver 1.10 code and from [ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor):
 
 | ID | Item | Finding | Tag |
 |---|---|---|---|
-| W1 | XG requests | A quirk is reported for this family: the QY70 accepts XG (`4C`) data but does not answer `4C` dump or parameter **requests**, while the native `5F` sequencer dump does respond. Worth confirming against the dispatch code | reported; to confirm against code |
+| W1 | XG requests | A quirk is reported for this family: the QY70 accepts XG (`4C`) data but does not answer `4C` dump or parameter **requests**, while the native `5F` sequencer dump does respond. Worth confirming against the dispatch code | reported ([ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor)); to confirm against code |
 | W2 | Extra SysEx | Besides `4C`, `5F`, the identity reply and a `7E`-form message, the receive dispatch has one more branch — an undocumented factory **test-mode entry** — see [midi-undocumented.md](midi-undocumented.md) | code |
 | W3 | TO HOST rate | The serial rate on the computer link is set from the HOST SELECT switch position; the code selects one of two baud-rate divisors accordingly | code |

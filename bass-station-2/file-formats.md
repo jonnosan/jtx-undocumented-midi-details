@@ -23,13 +23,13 @@ update [code].
 The patch SysEx is `F0 00 20 29 00 33 00 <00|01> … F7`. The firmware accepts **two body lengths — 122 and 154
 bytes** — the 154-byte form being the current one; the current-patch dump the synth emits is 154 bytes [code].
 Novation does not document the byte layout. The **byte-by-byte parameter offset table is prior art**
-(francoisgeorgy/BS2-SysEx, [sources.md](sources.md)): a fixed-offset bitfield map (not CC/NRPN-indexed), a 16-byte
+([francoisgeorgy/BS2-SysEx](https://github.com/francoisgeorgy/BS2-SysEx)): a fixed-offset bitfield map (not CC/NRPN-indexed), a 16-byte
 ASCII patch name near the end, and the two-byte value encoding (byte1 = value÷2, byte2 = 0 or 0x40) confirmed in
 the dump builder here [reported; code (the two lengths and the encoding)].
 
 ### AFX overlay slot
 
-New here — prior art documents the `4E`/`4F` SysEx frame but not the body. Read from the code [code; the per-field
+New here — Novation's documents give the `4E`/`4F` SysEx frame ([midi-documented.md](midi-documented.md), S10 and S11) but not the body. Read from the code [code; the per-field
 parameter names are inferred]:
 
 | ID | Field | Detail |

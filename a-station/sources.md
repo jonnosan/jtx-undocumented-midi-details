@@ -31,5 +31,5 @@ None of these files are in this repo.
 
 | ID | Project | What it covers |
 |---|---|---|
-| Y1 | Sound Quest MIDI Quest 13 | an A-Station driver for the documented SysEx (it assumes OS 2.1.02) |
+| Y1 | [Sound Quest MIDI Quest 13](https://www.squest.com/Products/MidiQuest13/Instruments/NovationA-Station/index.html) | an A-Station driver for the documented SysEx (it assumes OS 2.1.02) |
 | Y2 | none found | no public firmware analysis of the A-Station or K-Station |

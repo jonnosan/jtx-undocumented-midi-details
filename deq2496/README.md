@@ -26,7 +26,7 @@
 2. **Five self-sent streams**, switched on by writing offset 127 = 1 in a module: meters (`26`), compressor and
    limiter levels and gain reduction (`27`), the selected dynamic-EQ band (`28`), **the 61-band RTA** (`29`, while
    its page is shown) and the **measured input sample rate** (`2A`), each field named and scaled with test tones
-   [code; measured 15 Dec 2026]. Prior work had listed these as replies of unknown purpose.
+   [code; measured 15 Dec 2026]. [Malvineous/behringerctl](https://github.com/Malvineous/behringerctl) had listed these as replies of unknown purpose.
 3. **`62` makes the unit send every parameter as NRPN messages**, all thirteen modules including those the edit
    buffer lacks, about 300 values [code; measured 15 Dec 2026]. It needs CC mode NRPN, which (like every MIDI switch
    on the UTILITY page) can only be set at the panel [code; measured].

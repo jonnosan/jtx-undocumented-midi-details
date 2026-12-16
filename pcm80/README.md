@@ -34,11 +34,11 @@
    [measured, 16 Dec 2026].
 5. **The SysEx family frame is known from the sibling PCM 90**: `F0 06 08 00 7F <cmd> … F7`, where `06` = Lexicon
    and `08` = the PCM 90's product id. The PCM 80 uses the same frame shape but **its own product id is not yet
-   decoded** [reported (the PCM 90 editor); open question].
+   decoded** [reported (the [PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor)); open question].
 6. **Remote control is parameter-level, not panel emulation.** The family's command set includes a **display
    request that returns the front-panel LCD as ASCII** (the screen-read half of a remote panel) plus dumps and
    parameter get/set — but **no front-panel-key injection**. You can read the screen and drive every parameter
-   directly; you cannot emulate button presses [reported (the PCM 90 editor); the PCM 80's own set to confirm].
+   directly; you cannot emulate button presses [reported (the [PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor)); the PCM 80's own set to confirm].
 7. **The V40 boots straight from a socketed 27C020 EPROM**; there is no in-field update path for the host code, so
    custom host firmware would mean burning a replacement EPROM [documented: service manual; code].
 8. **Documented SysEx**: Lexicon product ID 6, device IDs 0–126, whole-unit bulk dumps (current effect, banks,

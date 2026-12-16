@@ -77,5 +77,7 @@ came from the data-source helper (`0x00006680`).
 - Confirming the transmit surface (U1–U5) and the dump/reply commands (U6–U9) requires a unit with the MIDI OUT
   footprint populated; the load commands (U10, U11) can be exercised on a stock unit via MIDI IN.
 - The per-step byte layout of the 256-byte pattern (see [file-formats.md](file-formats.md)).
-- Community reports describe MIDI-OUT-modded first-generation volcas emitting undocumented SysEx, consistent with
+- Community reports ([Korg Forums](https://web.archive.org/web/20251112224920/http://www.korgforums.com/forum/phpBB3/viewtopic.php?t=106026),
+  [Gearspace](https://gearspace.com/board/electronic-music-instruments-and-electronic-music-production/1232112-volca-sample-firmware-hack-11.html))
+  describe MIDI-OUT-modded first-generation volcas emitting undocumented SysEx, consistent with
   this surface becoming visible once the output exists. (reported)

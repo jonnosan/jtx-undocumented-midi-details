@@ -28,5 +28,5 @@ Copy them out of the device's `BACKUP` folder to back up, or into its `RESTORE` 
 ### Byte layout
 
 The internal byte layout of the kit and pattern records (per-instrument parameters, the step data, per-pattern
-storage) is **not decoded here**. The prior-art projects map the in-flash pattern/kit structures as part of their
-feature patches; see [sources.md](sources.md).
+storage) is **not decoded here**. [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re) maps the in-flash pattern/kit structures as part of its
+feature patches.

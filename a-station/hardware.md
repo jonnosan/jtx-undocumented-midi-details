@@ -1,7 +1,7 @@
 # A-Station: hardware
 
 No service manual or schematic for the A-Station or K-Station was found (searched 10 Dec 2026). The chips come from
-chip photos published by polynominal.com; the addresses from the OS code.
+chip photos published by [polynominal.com](https://www.polynominal.com/novation-a-station/index.html); the addresses from the OS code.
 
 ## Specifications
 
@@ -80,7 +80,7 @@ The addresses the code uses once booted. Which chip-select drives which device i
 | ID | Source | Used for |
 |---|---|---|
 | Z1 | OS 2.1.02, decoded, disassembled and decompiled | every address |
-| Z2 | polynominal.com's A-Station chip photos | CPU and DSP parts |
+| Z2 | [polynominal.com's A-Station chip photos](https://www.polynominal.com/novation-a-station/index.html) | CPU and DSP parts |
 | Z3 | Novation, A-Station User Guide, specifications | H4–H6 |
 
 Details in [sources.md](sources.md).

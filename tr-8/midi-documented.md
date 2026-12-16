@@ -65,5 +65,5 @@ numbers.
 | ID | Item | Reality | Tag |
 |---|---|---|---|
 | X1 | SysEx | the chart marks SysEx **not sent, not received**. The firmware has a full SysEx receive path, answers an Identity Request, and accepts undocumented control SysEx — see [midi-undocumented.md](midi-undocumented.md) | code |
-| X2 | MIDI echo | the TR-8 re-sends messages received on MIDI IN out of MIDI OUT (a soft thru, on every channel, SysEx included) | reported |
+| X2 | MIDI echo | the TR-8 re-sends messages received on MIDI IN out of MIDI OUT (a soft thru, on every channel, SysEx included) | reported ([yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) |
 | X3 | Program Change → kit | received PC selects the kit, but the exact PC-to-kit numbering is not stated by Roland (program-change value 0 selects the first kit) | reported |

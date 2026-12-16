@@ -28,7 +28,7 @@ unit; it is read from the code.**
 | N3 | Note Off (`0x80`) | handled; consistent with the MIDI-gated resonator behaviour the addendum describes (a resonator takes input only while its note is held, then rings out on release) | code |
 | N4 | Program Change | handled in the same dispatcher (documented; see [midi-documented.md](midi-documented.md)) | code; documented |
 | N5 | Control Change | handled in the same dispatcher, feeding the per-program modulation routings (documented) | code; documented |
-| N6 | SysEx (`0xF0`) | handled in the same dispatcher; implements the program dump format Bob Page documented in 1989 (147-byte programs, 7-to-8 bit packing) | code; documented |
+| N6 | SysEx (`0xF0`) | handled in the same dispatcher; implements the program dump format [Bob Page documented in 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) (147-byte programs, 7-to-8 bit packing) | code; documented |
 
 ## How it was found
 

@@ -62,7 +62,7 @@ Frame `F0 00 20 29 00 33 00 <cmd> … F7`. "Since" is the firmware the command w
 | S11 | `4F nn` | AFX: export/dump overlay nn → 106-byte reply (import format) | v4.14 |
 
 The patch dump itself (`00` current, `01 nn` for patch nn) is emitted by the On-Key Global Dump too. Novation does
-not publish the patch dump's byte layout; it is in [file-formats.md](file-formats.md) (from prior art + the code).
+not publish the patch dump's byte layout; it is in [file-formats.md](file-formats.md) (from [francoisgeorgy/BS2-SysEx](https://github.com/francoisgeorgy/BS2-SysEx) + the code).
 
 ### Tuning (MIDI Tuning Standard)
 

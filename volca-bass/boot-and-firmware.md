@@ -17,7 +17,7 @@ A near-square full-scale carrier where **one cycle = one bit** (self-clocking BF
 | B2 | long | 20 samples | 2205 Hz | 0 |
 
 The stream opens with a long all-ones leader (~9999 bits) and closes with an all-ones trailer; the demodulation is
-exact (zero off-length cycles across the whole file). This is the Korg monotribe-lineage audio format, distinct
+exact (zero off-length cycles across the whole file). This is the [Korg monotribe-lineage audio format](https://blog.gg8.se/wordpress/2011/12/04/korg-monotribe-firmware-20-analysis/), distinct
 from the volca sample's SYRO (QAM) format.
 
 ### Packet format (decoded)

@@ -26,7 +26,7 @@
 - The device speaks Arturia's modern **"MCC v2" SysEx control protocol** — `F0 00 20 6B <dev> 42 <cmd> <pr> <p>
   <c> [value…] F7` — which **no Arturia document for the MiniBrute 2/2S describes**. The whole command set is read
   from the dispatch. (code)
-- Beyond the control map published by community editors, the firmware's parameter page carries **five
+- Beyond the control map published by [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls), the firmware's parameter page carries **five
   undocumented control-id slots** (`0x16, 0x18, 0x24, 0x3A, 0x51`). (code)
 - An **undocumented remote-LED command** sets a panel LED over SysEx (`42 02 7D 7D 0B <led-index>`). It is a one-
   way LED *write*; there is no command to read the panel/LED state and none to inject a pad/button scan event.

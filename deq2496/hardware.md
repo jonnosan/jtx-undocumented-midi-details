@@ -6,7 +6,7 @@ V2 hardware unless said otherwise. Addresses are runtime addresses in firmware 2
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | Host processor (V2) | Analog Devices Blackfin ADSP-BF531 | reported (Malvineous); code (the instruction set) |
+| H1 | Host processor (V2) | Analog Devices Blackfin ADSP-BF531 | reported ([Malvineous](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md)); code (the instruction set) |
 | H2 | Host processor (V1) | an ARM core: the 1.4 application opens with an ARM exception vector table | code |
 | H3 | Audio DSPs | 2 × Analog Devices ADSP-21065L (SHARC) | reported |
 | H4 | Program flash | 512 KB, SST39SF040 | reported; code (its unlock sequence) |
@@ -44,5 +44,5 @@ accesses give the rest.
 
 ## Sources
 
-Chip list from Malvineous' write-up and photo of the main board; everything else from the 2.5 code
+Chip list from [Malvineous' write-up and photo](https://github.com/Malvineous/behringerctl/blob/master/doc/behringer-deq2496.md) of the main board; everything else from the 2.5 code
 ([sources.md](sources.md)).

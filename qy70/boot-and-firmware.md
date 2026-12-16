@@ -1,6 +1,6 @@
 # Yamaha QY70: boot and firmware
 
-From the Ver 1.10 main-CPU ROM and reported service-manual facts. The QY70's main program is a **mask ROM**: it
+From the Ver 1.10 main-CPU ROM and [reported service-manual facts](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/). The QY70's main program is a **mask ROM**: it
 cannot be reflashed, so there is no in-field firmware path. **Nothing here has been tried on a unit**, including
 the key combination.
 
@@ -9,8 +9,8 @@ the key combination.
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | F1 | Main program | a single **mask ROM** (`XT34410` / `341MV030`), 2 MB / 16 Mbit, a 42-pin `27C160`-class device. There is **no update loader** in the image: a mask ROM cannot be rewritten | code |
-| F2 | Sub CPU | a separate ROM (`XT650A0`, 8 Mbit) carries the sub-CPU firmware; it was not available to read | reported (service manual) |
-| F3 | Wave ROM | a separate ROM (`XT346A00`, 32 Mbit) holds the SWP00's PCM; not part of the main image | reported (service manual) |
+| F2 | Sub CPU | a separate ROM (`XT650A0`, 8 Mbit) carries the sub-CPU firmware; it was not available to read | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
+| F3 | Wave ROM | a separate ROM (`XT346A00`, 32 Mbit) holds the SWP00's PCM; not part of the main image | reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | F4 | Distribution | there is no owner-installable firmware file: the OS ships only on the mask ROM soldered or socketed in the unit | code; inferred |
 | F5 | Version studied | the image's version string and test-mode text read **MAIN ROM Ver 1.10, 29 May 1997**, and **SUB CPU Ver 1.00** | code |
 
@@ -20,7 +20,7 @@ the key combination.
 |---|---|---|
 | B1 | The main CPU starts from the mask ROM at `0x000000` and brings up the HI8-3H kernel | code |
 | B2 | It checks the battery-backed work RAM (`0x600000`–`0x607FFF`) for the init magic `0x51593758` ("QY7X") at `0x604404`. Absent or wrong, user memory is cleared and re-initialised | code |
-| B3 | At power-on it reads the front-panel key-matrix latch at `0x480000` and compares the keys held against the test-mode combination | code; reported (the matrix read, MAME) |
+| B3 | At power-on it reads the front-panel key-matrix latch at `0x480000` and compares the keys held against the test-mode combination | code; reported (the matrix read, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
 | B4 | If the test-entry condition is met — either the key combination, or the test-entry flag at `0x600ee1` set by the SysEx message — the firmware starts in **TEST** mode; otherwise it starts normally | code |
 
 ### Factory test mode
@@ -52,7 +52,7 @@ Test mode also displays the SUB CPU version and a key-name readout for every pan
 
 | ID | Entry | Detail | Tag |
 |---|---|---|---|
-| E1 | Power-on key combination | hold **SONG + PATTERN + ▶▶ (forward)** while switching on. From the test screen, the **Factory Set** item is the service factory-reset. (A second reset combination is reported: OCT UP + OCT DOWN + the nearest sharp key) | reported |
+| E1 | Power-on key combination | hold **SONG + PATTERN + ▶▶ (forward)** while switching on. From the test screen, the **Factory Set** item is the service factory-reset. (A second reset combination is [reported](https://www.emmerling.it/xp-30/downloads/The_Yamaha_QY-70_FAQ.pdf): OCT UP + OCT DOWN + the nearest sharp key) | reported ([Yamaha's FAQ](https://faq.yamaha.com/usa/s/article/U0003450), [MAME](https://github.com/mamedev/mame/pull/16906)) |
 | E2 | Over MIDI | send `F0 43 10 18 5A 00 F7`. The handler sets the test-entry flag at `0x600ee1` and reboots; the next boot comes up in test mode | code; **untested on hardware** |
 
 E2 is an undocumented service path found in no maker document or other project. Because test mode can run RAM-write

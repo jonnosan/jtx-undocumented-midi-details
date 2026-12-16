@@ -13,19 +13,19 @@ decoded**; this file records what is known and marks the gap.
 - **The SysEx bulk-dump codec is located** (`FUN_d000_c4c9`): 7-byte grouping with a running checksum, i.e. the
   7-into-8 packing the documented dumps use [code].
 - **The ROM 8-bit checksum is 0** — a hand-built EPROM must carry a corrected final byte to pass POST [measured].
-- **The SysEx family frame is carried over from the PCM 90**; the PCM 80's own product id and its full command set
+- **The SysEx family frame is carried over from the PCM 90** (read from [an editor for it](https://cycling74.com/tools/lexicon-pcm90-editor)); the PCM 80's own product id and its full command set
   are still to be decoded [reported; open question].
 - **Remote control is parameter-level, not panel emulation.** The family's decoded command set is all dumps and
   parameter get/set plus a **display request that returns the LCD as ASCII** (the *screen-read* half of a remote
   panel) — but it has **no front-panel-key injection**. So you can read the screen and get/set any parameter over
   SysEx, which drives the unit directly; you cannot emulate button presses the way the E6400 or Orbit let you
-  [reported, from the PCM 90 editor; the PCM 80's own command set is to be confirmed].
+  [reported, from the [PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor); the PCM 80's own command set is to be confirmed].
 
 ## Messages
 
 ### SysEx family frame (from the sibling PCM 90)
 
-An open-source Max/MSP editor for the **PCM 90** encodes Lexicon's SysEx request/dump format, and its patch files
+An [open-source Max/MSP editor for the **PCM 90**](https://cycling74.com/tools/lexicon-pcm90-editor) encodes Lexicon's SysEx request/dump format, and its patch files
 give the frame below. The PCM 80 is expected to use the same frame shape; the one byte that must differ is the
 product id, which has not yet been read from the PCM 80 image.
 
@@ -39,7 +39,7 @@ Frame: `F0 06 08 00 7F <cmd> <operands…> F7`
 | N4 | `7F` | class / "all" | reported |
 | N5 | `<cmd>` | command byte (see below) | reported |
 
-Commands seen in the PCM 90 editor (expected but **not confirmed** for the PCM 80):
+Commands seen in the [PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor) (expected but **not confirmed** for the PCM 80):
 
 | ID | cmd | Function | Tag |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Commands seen in the PCM 90 editor (expected but **not confirmed** for the PCM 8
   tags an embedded `V#X2.00` blob — the downloaded DSP/LexiChip microcode [code].
 - The bulk-dump codec was found by its `÷7` indexing and running-checksum arithmetic, which match the documented
   7-into-8 dump format [code].
-- The SysEx family frame comes from a third party: the PCM 90 Max/MSP editor's patch files (JSON), read as data,
+- The SysEx family frame comes from a third party: the [PCM 90 Max/MSP editor](https://cycling74.com/tools/lexicon-pcm90-editor)'s patch files (JSON), read as data,
   not run [reported]. See [sources.md](sources.md).
 
 ## Open questions

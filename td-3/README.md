@@ -20,7 +20,7 @@
 
 ## Main findings
 
-1. **The full SysEx command set**, read from the firmware's dispatch: the commands others had already published
+1. **The full SysEx command set**, read from the firmware's dispatch: the commands [others had already published](https://303patterns.com/td3-midi.html)
    (identity, version, settings, pattern read and write) and **ten undocumented ones**, including a **pitch-CV
    calibration mode** (`03 10` + `0D`), an **operation-mode query** (`02`), test-mode LED patterns, a DIN loop-back
    test and a factory-jig command [code; the calibration mode and the mode query measured].

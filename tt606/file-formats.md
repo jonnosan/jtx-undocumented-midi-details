@@ -38,7 +38,7 @@ The backup's sections, and the layout of a pattern and a track within it:
 | P4 | 69 | checksum |
 
 **A step** is a 32-bit little-endian word. Each voice has two state bits (00 off, 01 hit, 10 flam, 11 roll) and an
-accent bit; the cymbal's accent sits apart because byte 3 is full [measured; reported (map)]:
+accent bit; the cymbal's accent sits apart because byte 3 is full [measured; reported (map: [rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools))]:
 
 | ID | Byte | Bits |
 |---|---|---|

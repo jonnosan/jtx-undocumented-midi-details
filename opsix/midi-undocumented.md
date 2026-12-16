@@ -9,7 +9,7 @@ unit.**
 - **A network API on TCP 50000** carries everything Korg's System Updater and Sound Librarian do: Protocol Buffers
   RPC over ZeroMQ, with an event publisher on 50001 [code].
 - **Its schema is in the program** as compiled-in descriptors, so it rebuilds exactly: 216 `.proto` files in package
-  `KorgProtocolMessage` (plus rpcz's own header) [code].
+  `KorgProtocolMessage` (plus [rpcz](https://github.com/thesamet/rpcz)'s own header) [code].
 - **Any parameter by name**: `ObjectService.GetValue` / `SetValue` take an object path such as
   `|Current Performance|Object|Tracks|0|Object|Program|Patches|0|Object|Voice|Oscillator|OPE1|Output Level`.
   Over MIDI only 22 parameters are reachable [code; inferred].

@@ -23,7 +23,7 @@ No firmware image, decoded image, dump or extracted sample is included in this r
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | `objdump` (LLVM), forced ARM Thumb-2 triple | disassembling the v1.61 application at its run address |
-| T2 | the container tool in `yo1frenchtoast/tr8-re` (R1 below) | unwrapping `TR8_UPD.BIN` (verify byte-sums, LZSS-decompress the modules) |
+| T2 | the container tool in [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re) (R1 below) | unwrapping `TR8_UPD.BIN` (verify byte-sums, LZSS-decompress the modules) |
 
 ## Prior art
 
@@ -32,5 +32,5 @@ No firmware image, decoded image, dump or extracted sample is included in this r
 | R1 | [`yo1frenchtoast/tr8-re`](https://github.com/yo1frenchtoast/tr8-re) (MIT) | the deepest public reverse-engineering of the TR-8 v1.61 firmware: the update container, bootloader, updater and recovery, the full application memory map, sequencer, controls, buttons, sound parameters and display, a Ghidra pipeline, a MIDI monitor, and a feature patcher. The source of most *reported* facts here; our SysEx read is independent of it but consistent with its notes |
 | R2 | [`enorrmann/roland-plugout-reveng`](https://github.com/enorrmann/roland-plugout-reveng) (MIT) | full RE of the Roland ESC / "BMC" DSP (microcode ISA, assembler, bit-exact emulator, a C→microcode compiler) for the SYSTEM-1/8 — the same DSP family as the TR-8's second processor (`BSSESC2`) |
 | R3 | [`andrdobr666/tr8-samples`](https://github.com/andrdobr666/tr8-samples) | plays user WAV files as TR-8 instrument tones; identified which tone of each instrument is a PCM sample and the code that plays it on both processors |
-| R4 | TR-8 teardown (synth-diy mailing list, June 2015) | the reported chip identities (two ESC2, `IS42S16160D` SDRAM, `MX25L3206E` SPI flash) — cited as reported |
-| R5 | CDM, "AIRA Secrets" + the community Max for Live devices | establish that the public AIRA "control" is ordinary **CC**, and that Roland shipped the AIRA line without MIDI documentation — context for why the SysEx surface is undocumented |
+| R4 | [TR-8 teardown](https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html) (synth-diy mailing list, June 2015) | the reported chip identities (two ESC2, `IS42S16160D` SDRAM, `MX25L3206E` SPI flash) — cited as reported |
+| R5 | [CDM, "AIRA Secrets"](https://cdm.link/aira-secrets-get-midi-control-sequence-externally-download-free-ableton-m4l-patches/) + the community Max for Live devices | establish that the public AIRA "control" is ordinary **CC**, and that Roland shipped the AIRA line without MIDI documentation — context for why the SysEx surface is undocumented |

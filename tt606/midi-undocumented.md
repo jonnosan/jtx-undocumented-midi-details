@@ -13,7 +13,7 @@ on a unit [measured, Nov 2026] unless tagged otherwise.
 
 | ID | Find | Tag |
 |---|---|---|
-| X1 | Framing `F0 00 01 7A <product> <cmd> <packed payload> F7`; the TT-606's product byte is `08` | measured; reported (first decoded) |
+| X1 | Framing `F0 00 01 7A <product> <cmd> <packed payload> F7`; the TT-606's product byte is `08` | measured; reported (first decoded by [rezosdrum-tools](https://github.com/baskooiker/rezosdrum-tools)) |
 | X2 | A backup can be **requested** directly, with no Cyclone Studio, after a connect sequence | measured |
 | X3 | A restore is refused unless **TAP is held**, which the host checks with a button query | measured |
 | X4 | The first packet after the unlock is **dropped**; restart the stream from packet 0 | measured |

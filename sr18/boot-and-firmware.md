@@ -125,7 +125,7 @@ never replies to any of these three commands — and the display's packet count 
 | U1 | Route | hold REC at power-on (B4), then send the `.syx` from a computer (Alesis named MIDI-OX and SysEx Librarian) | reported |
 | U2 | What it writes | the application flash only; patterns and sounds are on other chips | code; inferred |
 | U3 | Safety | the running application ignores command `03`, so only the boot loader can take update blocks | code |
-| U4 | **Risk** | owners on three separate forums report units left stuck or dead after this update, including one who sent it as a rescue to a blank-screen unit, saw every expected message, and stayed bricked | reported |
+| U4 | **Risk** | owners on three separate forums (among them [talkbass.com](https://www.talkbass.com/threads/alesis-sr-18-firmware-update-1-02-problem.973524/), [homerecording.com](https://homerecording.com/bbs/threads/sr-18-firmware-update-unit-is-dead.360106/)) report units left stuck or dead after this update, including one who sent it as a rescue to a blank-screen unit, saw every expected message, and stayed bricked | reported |
 
 ## Open questions
 

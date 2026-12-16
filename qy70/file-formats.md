@@ -9,7 +9,7 @@ songs, patterns and settings live in battery-backed SRAM. The firmware (mask ROM
 
 | ID | Medium | Holds | Tag |
 |---|---|---|---|
-| M1 | external SRAM (128 KB, `HM628128`, at 0x200000) | the user **songs, patterns and phrases**; cleared and re-initialised at boot if the RAM magic is absent | code; reported (service manual) |
+| M1 | external SRAM (128 KB, `HM628128`, at 0x200000) | the user **songs, patterns and phrases**; cleared and re-initialised at boot if the RAM magic is absent | code; reported ([service manual, via Drongowski](http://sandsoftwaresound.net/yamaha-qy-70-anatomy/)) |
 | M2 | battery-backed SRAM (32 KB, `M5M5256`, at 0x600000) | the work area and the **saved settings**; holds the init magic `0x51593758` = ASCII "QY7X" at 0x604404, which marks user memory as valid | code |
 | M3 | mask ROM (2 MB) and wave ROM (32 Mbit) | the firmware, the XG voice/drum-kit tables and the PCM samples (not user data) | code; reported |
 

@@ -7,8 +7,8 @@ implements the modern Arturia **"MCC v2" SysEx control protocol** in full. Readi
 the `1.0.18.73` image gives:
 
 - the complete command set, including commands no document describes;
-- a parameter page (`0x41`) whose valid control-ids are a **strict superset** of the map published by community
-  editors — with **five extra undocumented slots**;
+- a parameter page (`0x41`) whose valid control-ids are a **strict superset** of the map published by the
+  [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) editor — with **five extra undocumented slots**;
 - an **undocumented remote-LED command** that lights a panel LED over SysEx;
 - a universal **Identity Reply**;
 - and the safety-relevant negative that **no flash / erase / bootloader command is in this dispatch**.
@@ -55,8 +55,8 @@ values through the multi-byte paths instead. `0x16` is a **page** (string / non-
 
 The handler reads the control-id `<c>` generically and pushes a "control changed" event; the set of valid ids is
 therefore defined by the settings-object layout (`0x08006A8A`, where control-id == byte offset), not by a switch.
-That set is a **strict superset** of the ~44-entry `0x06..0x66` map published by community editors (every editor
-id is present in the firmware). The firmware additionally initialises these ids, absent from the published map:
+That set is a **strict superset** of the ~44-entry `0x06..0x66` map published by [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) (every one of its
+ids is present in the firmware). The firmware additionally initialises these ids, absent from the published map:
 
 | ID | Control-id | Note | Tag |
 |---|---|---|---|
@@ -102,7 +102,7 @@ desynchronises around the dispatch), and the value-width table at `0x0800D048` r
 carrying commands from the read-like ones. The installed message handler was identified behaviourally
 (`0x0800C5C4` is the only function with the exact parsed-message argument layout and the unique `0x26` identity
 branch); an earlier candidate was ruled out as the LED painter. The control-id set was taken from the
-settings-defaults constructor (`0x08006A8A`) and compared against the community editor's map. The absence of any
+settings-defaults constructor (`0x08006A8A`) and compared against the [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) map. The absence of any
 flash/bootloader command was confirmed by reading the full command list.
 
 ## Open questions

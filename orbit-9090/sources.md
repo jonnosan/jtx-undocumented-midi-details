@@ -34,6 +34,6 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 
 | ID | Project | What it covers |
 |---|---|---|
-| Y1 | E-mu's Proteus SoundEngine MIDI specification (W3) | the remote panel commands themselves, for product `04` |
-| Y2 | Sound Quest MIDI Quest | a commercial librarian/editor listing the Orbit (the documented SysEx) |
-| Y3 | "Orbedit" (discussed on Gearspace) | preset editing over the documented SysEx; no mention of the panel commands found |
+| Y1 | [E-mu's Proteus SoundEngine MIDI specification](https://dosdays.co.uk/media/e-mu/Proteus%20technical.txt) (W3) | the remote panel commands themselves, for product `04` |
+| Y2 | [Sound Quest MIDI Quest](https://www.squest.com/Products/MidiQuest13/Instruments/E-MUOrbit/index.html) | a commercial librarian/editor listing the Orbit (the documented SysEx) |
+| Y3 | ["Orbedit" (discussed on Gearspace)](https://gearspace.com/threads/orbedit-software-for-e-mu-orbit.1272405/) | preset editing over the documented SysEx; no mention of the panel commands found |

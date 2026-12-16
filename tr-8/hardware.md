@@ -1,6 +1,6 @@
 # Roland TR-8: hardware
 
-The full memory map of the v1.61 application is covered by prior art (see [sources.md](sources.md)); this file is a
+The full memory map of the v1.61 application is covered by [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re); this file is a
 summary, since this folder's focus is the MIDI surface.
 
 ## Specifications
@@ -38,7 +38,7 @@ processors share a small mailbox region at `0x01000000`.
 ## Memory map
 
 The application's scatter layout (code at `0x60000000`, fast code copied to internal RAM, the RTOS pool in SDRAM) is
-mapped in detail by the prior-art projects. The addresses used in this folder are from the v1.61 image:
+mapped in detail by [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re). The addresses used in this folder are from the v1.61 image:
 
 | ID | Address | Contents | Tag |
 |---|---|---|---|
@@ -65,5 +65,5 @@ kit / pattern / sequencer state, which lives in the main application and the USB
 
 ## Sources
 
-Chip identities are from a reported 2015 teardown; the run addresses, the handler addresses and the DSP region map
+Chip identities are from a [reported 2015 teardown](https://synth-diy.org/pipermail/synth-diy/2015-June/149151.html); the run addresses, the handler addresses and the DSP region map
 are read from the v1.61 image. See [sources.md](sources.md). No schematic or service manual was used.

@@ -16,7 +16,7 @@ only as the documented SysEx program dump. The firmware and the preset programs 
 
 | ID | Item | What is known | Tag |
 |---|---|---|---|
-| C1 | a **program** | stored and dumped in the SysEx program format Alesis and Bob Page documented in 1989; see [midi-documented.md](midi-documented.md) | documented |
+| C1 | a **program** | stored and dumped in the SysEx program format Alesis and [Bob Page](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) documented in 1989; see [midi-documented.md](midi-documented.md) | documented |
 
 There is no undocumented on-device file format: no filesystem, nothing on removable media, and the one stored
 object is the program, in its documented dump form.

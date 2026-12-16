@@ -11,8 +11,8 @@ Everything OS V2.00 accepts over MIDI that the Orbit's own manuals don't describ
 | X3 | **Master volume** `14` / `16` | set and read the front-panel master volume | code |
 
 X1 and X2 together are a complete remote panel for the Master and Edit menus: a computer can mirror the real screen
-and drive the Orbit's own pages, which can't drift out of step with the unit. These are the commands E-mu documented
-for the **Proteus SoundEngine Music Module** (product `04`, a module with no screen), and the Orbit accepts product
+and drive the Orbit's own pages, which can't drift out of step with the unit. These are the commands E-mu [documented
+for the **Proteus SoundEngine Music Module**](https://dosdays.co.uk/media/e-mu/Proteus%20technical.txt) (product `04`, a module with no screen), and the Orbit accepts product
 `04` as well as `0A` [documented for the SoundEngine; code].
 
 ## Messages
@@ -36,7 +36,7 @@ cursor 16 → 1 → 7 → 15 → 16, so **the cursor wraps** from the last field
 Reading the V2.00 image as 68000 code: the SysEx receive handler (0x79EE) accepts product `0A` or `04`, checks the
 device ID and jumps on the command byte through a 52-entry table (commands `00`–`33`, at 0x7A42). Every entry was
 followed. Besides the commands in the Orbit manual, only `14`, `16`, `17` and `19` lead anywhere; their behaviour
-matches note 9 of E-mu's Proteus SoundEngine MIDI specification exactly, LED bits included. No Orbit-specific mention
+matches note 9 of [E-mu's Proteus SoundEngine MIDI specification](https://dosdays.co.uk/media/e-mu/Proteus%20technical.txt) exactly, LED bits included. No Orbit-specific mention
 of them was found online [reported: searched 9 Dec 2026]. The screen dump and Cursor press were then tried on a unit.
 
 The whole image was then read in Ghidra to rule out anything else: every handler in the table, the parameter-number
