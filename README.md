@@ -56,7 +56,8 @@ about *what* a handler does and less reliable about *what it is for*.
 | F3 | `midi-undocumented.md` | everything found beyond the documents |
 | F4 | `hardware.md` | specifications, chips, memory map, interrupts |
 | F5 | `boot-and-firmware.md` | the boot sequence, power-on key combinations, the update path and image format |
-| F6 | `sources.md` | documents, firmware builds read, tools, prior art |
+| F6 | `file-formats.md` | the storage medium and filesystem, and the byte layout of each stored item of user data |
+| F7 | `sources.md` | documents, firmware builds read, tools, prior art |
 
 [`TEMPLATE/`](TEMPLATE/) has the skeletons; `python3 check.py` checks that every device folder follows them.
 

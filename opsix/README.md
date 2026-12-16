@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | the SysEx handlers read from the code (one undocumented factory-test message); **an undocumented network API over the USB port**, its whole schema rebuilt from the program | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | platform (Raspberry Pi Compute Module 3, Linux), eMMC partitions, the USB gadget, the three STM32F0 panel MCUs; no schematic | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | update file format, the start-up modes and the **power-on key combinations** (by key-matrix position), USB Boot Mode, the sound-file container | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | the sound-file containers | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

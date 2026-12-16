@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | **the whole SysEx dispatch read from the code** (every accepted command byte), the receive and send paths, and the main parts tried on a unit | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | CPU and flash layout from the code; settings EEPROM map; panel controls mapped through test mode | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the update file's format decoded (an unusual nibble packing); the loader itself is not in any file and the flash is read-protected | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | the EEPROM map (patterns, settings, calibration) | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

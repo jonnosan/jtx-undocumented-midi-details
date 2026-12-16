@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | the SysEx surface is mapped completely, **the 63 property IDs are recovered** and the parameter interface is **verified on a unit**. **There is no remote front panel**: no key injection and no screen read, read from the code | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | CPU confirmed from the code (Blackfin; the L1 layout fits an ADSP-BF531); **the full runtime map from the boot-stream headers**; storage split, MIDI receive path, key matrix and message bus located | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the update file's format and the boot-stream image decoded; **every power-on key read from the code**; **the backup filesystem and all five backup file types (setup, pattern, song, drum kit, bass program) decoded**, and a configuration built off line written into a unit. The boot loader itself isn't in the file | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | complete: the filesystem and all five file types | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

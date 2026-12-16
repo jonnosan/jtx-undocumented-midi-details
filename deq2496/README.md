@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | **the five unknown reply commands named** (self-sent streams), an undocumented "send everything" command, and **the edit buffer's layout mapped**, so every setting can be read back | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | the external bus (flash, both SHARCs), the LCD drive, the peripherals the code uses | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | update format for both hardware versions, the V2 boot stream, and **six power-on key combinations**, including a factory test and a hidden boot-logo editor | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | storage mapped; settings decoded | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

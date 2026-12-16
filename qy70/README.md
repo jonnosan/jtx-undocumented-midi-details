@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | the SysEx dispatch read from the code: a **remote event-injection message** into the panel/UI queue, a **factory test-mode entry over SysEx**, and a gated service command; untested on hardware | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | two H8/3002 CPUs, the Yamaha SWP00 tone generator, the main-CPU memory map; from the code and a reported service-manual chip list; no schematic held | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | a mask ROM with no in-field loader; the factory test mode and its two entry paths | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | storage mapped; in-SRAM layout not read | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

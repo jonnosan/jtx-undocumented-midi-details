@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | the firmware's MIDI dispatcher reads Note On and Note Off, which is the mechanism behind playing the Plus Resonators from MIDI notes; the note-number → resonator-pitch mapping is not yet decoded | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | CPU (Intel MCS-51 / 8051), the 64 KB OS EPROM, and the reverb DSP + program store in external data space (MOVX); no schematic | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the socketed EPROM, the 8051 reset, and why a custom build means burning a new 27C512 | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | the documented program dump only | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

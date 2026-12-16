@@ -64,38 +64,7 @@ The result is more complete than Cyclone Studio's own backup, which can drop a p
 
 ### Backup contents
 
-| ID | Sections | Contents | Tag |
-|---|---|---|---|
-| S1 | 0–3 | patterns 1–64, sixteen per section (one per coloured page). A pattern is 2 × pages packets: its 16-step pages, then its fill's pages | measured |
-| S2 | 100–108 | the nine tracks | measured |
-| S3 | 127 | the end of the backup | measured |
-| S4 | others | settings, kits and so on: not decoded, passed through | — |
-
-**A pattern packet's data** [measured]:
-
-| ID | Bytes | Contents |
-|---|---|---|
-| P1 | 0 | pages << 5 \| sequence |
-| P2 | 1–4 | `01 FE <step count> <flags>` (`01 FF …` = never written). The flags byte takes `00`/`20`/`40`/`80`, meaning unknown |
-| P3 | 5–68 | 16 steps × 4 bytes |
-| P4 | 69 | checksum |
-
-**A step** is a 32-bit little-endian word. Each voice has two state bits (00 off, 01 hit, 10 flam, 11 roll) and an
-accent bit; the cymbal's accent sits apart because byte 3 is full [measured; reported (map)]:
-
-| ID | Byte | Bits |
-|---|---|---|
-| W1 | 0 | BD 0–1 state, 2 accent; SD 3–4, 5 |
-| W2 | 1 | LT 8–9, 10; HT 11–12, 13 |
-| W3 | 2 | RS 16–17, 18; CP 19–20, 21; CY accent 22 |
-| W4 | 3 | CH 24–25, 26; OH 27–28, 29; CY state 30–31 |
-
-**A track section** is one record per 16-bar page: `00 FF <total bars>`, then per bar `<slot − 1, + 0x80 for the
-fill> FF 01` (`FF FF 01` = an empty bar); up to 240 bars. A page whose content has odd length ends with the usual
-checksum, an even one with `00 00`; pages past the end of the track are `00` plus (section + index − 1). For an
-empty track's first page the unit has written both the checksum and checksum − 1 for identical content, so that
-byte isn't strictly checked [measured: generated records match the unit's own]. **But the unit ignores track
-sections on restore** (X5): tracks have to be entered on the panel.
+The decoded contents of a backup — the sections, the pattern packet and step word, and the track-section layout — are in [file-formats.md](file-formats.md). The framing, packing and the restore sequence above are the transport that carries them.
 
 ## How it was found
 

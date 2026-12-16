@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | the receive dispatchers are mapped completely; the main finds are measured on the unit, the rest read from the code | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | the main chips placed from the code; a few minor regions unknown | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the boot block read in full (every reachable path); the floppy update and image format known | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | storage mapped; the on-disk bank byte layout open | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

@@ -64,7 +64,7 @@ frameless leaf routines such as `memcpy` and the divide helpers), and all 63 pro
 
 | ID | Address | What |
 |---|---|---|
-| R1 | 0x42EE90 | the `Setup` struct, the saved setup's source ([boot-and-firmware.md](boot-and-firmware.md)) |
+| R1 | 0x42EE90 | the `Setup` struct, the saved setup's source ([file-formats.md](file-formats.md)) |
 | R2 | 0x42F1C0 | the 256-byte MIDI receive ring, filled by the UART interrupt |
 | R3 | 0x401008 | the status → message-type tables of the MIDI parser |
 | R4 | 0x401070 | the parser's 32-state × 16-type transition table |

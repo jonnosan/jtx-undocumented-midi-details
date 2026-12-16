@@ -105,7 +105,7 @@ when that layer's transmit is on [measured 15 Dec 2026].
 
 The manual states **no defaults** for any of this. These were read off a unit immediately after a factory reset
 (SAVE/COPY + ERASE held at power-on), by striking every pad and capturing what it sent. The firmware's defaults
-routine writes the same values ([boot-and-firmware.md](boot-and-firmware.md), the saved setup) [code].
+routine writes the same values ([file-formats.md](file-formats.md), the saved setup) [code].
 
 | ID | Setting | Factory value | Tag |
 |---|---|---|---|

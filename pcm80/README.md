@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | the structural finding (the host ROM is **x86**, not 68000), the bulk-dump codec located in the code, and the SysEx family frame carried over from the PCM 90; the PCM 80's own SysEx command bytes are **not yet decoded** | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | a multi-processor design (NEC V40 host + LexiChip-2 + Tacochip + DSP56002 + slave Z80); the full host memory map from the service manual | [hardware.md](hardware.md) |
 | S4 | Boot and firmware | the V40 boots straight from a socketed EPROM, power-on diagnostics and key combinations, the error log, and why "custom firmware" means burning a new EPROM | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | storage mapped; on-media byte layouts not read | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

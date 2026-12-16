@@ -38,15 +38,7 @@ touches. Internal flash and RAM follow the GD32F3x0 family map.
 | A8 | 0x40022000 | the flash controller | code |
 | A9 | 0x48000410 | GPIO B inputs: bit 15 is the hardware-variant strap read at start-up | code |
 
-### Settings EEPROM
-
-| ID | EEPROM address | Contents | Tag |
-|---|---|---|---|
-| E1 | 0x0000–0x0FFF | 64 patterns, 64 bytes apart: address = (group × 16 + A/B × 8 + pattern) × 0x40; 56 bytes used | code |
-| E2 | 0x3080 | settings block (12 bytes), first byte 0xA5 | code |
-| E3 | 0x3081 / 0x3082 | in-channel / out-channel | code; measured |
-| E4 | 0x3083–0x308B | transpose, bend, priority, (unused), multi-trigger, trigger polarity, accent threshold, trigger rate, clock source | code |
-| E5 | 0x3100 | calibration: a marker byte 0x6A and five 16-bit PWM values for 1–5 V | code |
+The byte layout of the EEPROM — the 64 patterns, the settings block and the calibration — is in [file-formats.md](file-formats.md).
 
 ## Sources
 

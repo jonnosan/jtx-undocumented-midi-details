@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | the whole image read: three undocumented commands (the screen dump and switch press tried on a unit); no hidden parameter, RPN or NRPN | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | I/O, both sound chips and the RAM layout from the code; chips from a board photo; no schematic or service manual found | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the boot (RAM probe, settings check), the factory values, the ROM checksum and the hidden diagnostics menu, from the code (untried); updates are EPROM swaps | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | the stored records; dumped over SysEx, no filesystem | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

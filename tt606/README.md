@@ -16,6 +16,7 @@
 | S2 | Undocumented MIDI | the backup/restore SysEx protocol decoded and working without Cyclone's app: framing, packing, checksum, connect, TAP unlock, the pattern and track formats | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | **not studied** | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | **not studied** beyond what the manual says | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | patterns and tracks decoded; kits and settings passed through | [file-formats.md](file-formats.md) |
 
 ## Main findings
 

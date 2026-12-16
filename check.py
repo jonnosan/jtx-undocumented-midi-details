@@ -2,7 +2,7 @@
 """Check that every device folder follows TEMPLATE/.
 
 Run from the repo root: python3 check.py. Reads files only. Checks, per device folder:
-- the six template files are there;
+- the seven template files are there;
 - each file has the template's ## headings, in the template's order (extra headings are fine);
 - README.md has a "Findings as of" row;
 - the top-level README's device table links the folder;
@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "TEMPLATE"
 FILES = ["README.md", "midi-documented.md", "midi-undocumented.md", "hardware.md",
-         "boot-and-firmware.md", "sources.md"]
+         "boot-and-firmware.md", "file-formats.md", "sources.md"]
 NOT_ALLOWED = {".bin", ".rom", ".img", ".syx", ".mid", ".exe", ".zip", ".iso", ".hex", ".e4b", ".wav", ".aif", ".aiff"}
 
 
