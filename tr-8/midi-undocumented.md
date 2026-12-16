@@ -1,30 +1,43 @@
 # Roland TR-8: undocumented MIDI
 
-The TR-8's MIDI implementation chart marks SysEx **not transmitted and not received**. The v1.61 firmware has a
-SysEx receive path all the same. This file describes that path as read from the v1.61 image. **Nothing here was
-tried on a unit in this work**; items confirmed on hardware by the prior-art projects are tagged *reported*.
+The TR-8's MIDI implementation chart marks SysEx **not transmitted and not received**. The v1.61 firmware has SysEx
+paths all the same — on **both** of its processors. This file describes them as read from the v1.61 image.
+**Nothing here was tried on a unit in this work**; items confirmed on hardware by the prior-art projects are tagged
+*reported*.
 
 ## Summary
 
-A SysEx dispatcher (`FUN_60007FE6`) collects an incoming message and tries three handlers in order [code]:
+The v1.61 firmware runs on two Roland ESC2 processors: a **main application** (panel, sequencer, UI) and a
+**second processor** that runs the audio DSP and owns the USB and MIDI I/O. The complete SysEx surface is:
 
-1. an undocumented **`F0 00 20 7F 20 7F cc …`** control handler;
-2. the **Universal Identity Request**, to which the TR-8 replies with its identity;
-3. a **Roland DT1/RQ1** address protocol that is present but stubbed, with one live address range that reaches
-   developer fast-code.
+- **Main application** — a dispatcher (`FUN_60007FE6`) that tries three handlers in order [code]:
+  1. an undocumented **`F0 00 20 7F cc …`** host-sync / transport handler;
+  2. the **Universal Identity Request**, answered with an identity reply;
+  3. a **Roland DT1/RQ1** address protocol, present but stubbed, with one live range reaching developer fast-code.
+- **Second processor** — a separate **Roland model-`3C` RQ1/DT1** protocol that reaches the audio DSP's memory,
+  which the main application's dispatcher never sees [code].
 
-So the device both **answers** SysEx (the identity reply) and **accepts** undocumented control SysEx — neither of
-which the chart admits. The TR-8 also echoes what it receives back out of MIDI OUT [reported].
+The second processor frames all incoming MIDI and relays everything except its own model-`3C` traffic to the main
+application. Between them, those are the whole SysEx surface: no other manufacturer, model or universal message is
+matched anywhere in the image. The device both **answers** SysEx (the identity reply, and model-`3C` dumps) and
+**accepts** undocumented control and memory SysEx — none of which the chart admits. The TR-8 also echoes what it
+receives back out of MIDI OUT [reported].
 
 ## Messages
 
-### SysEx receive dispatch
+### Main-application dispatch
 
 | ID | Incoming | Handler | What it is | Tag |
 |---|---|---|---|---|
-| U1 | `F0 00 20 7F 20 7F cc …` | `FUN_60007F62` | undocumented control/sync handler (below) | code |
+| U1 | `F0 00 20 7F cc …` | `FUN_60007F62` | undocumented host-sync / transport handler (below) | code |
 | U2 | `F0 7E 7F 06 01 F7` (device `7F` or `10`) | identity | Universal Identity Request → reply (below) | code; reported |
 | U3 | `F0 41 10 00 00 7D cmd … sum F7` | Roland DT1/RQ1 | address get/set, stubbed except one range (below) | code |
+
+### Second-processor dispatch
+
+| ID | Incoming | Handler | What it is | Tag |
+|---|---|---|---|---|
+| U4 | `F0 41 10 3C cmd <addr> <data> sum F7` | DSP task | Roland model-`3C` memory read/write into the audio DSP (below) | code |
 
 ### The identity reply (U2)
 
@@ -38,45 +51,73 @@ which the chart admits. The TR-8 also echoes what it receives back out of MIDI O
 
 So the TR-8 **does** respond to a standard Identity Request, despite the chart's "SysEx: ✕".
 
-### The `00 20 7F` control handler (U1)
+### The `00 20 7F` host-sync handler (U1)
 
-| ID | Item | Value | Tag |
+Frame: `F0 00 20 7F cc … F7`. Bytes 1–3 are the manufacturer id `00 20 7F`; `cc` (byte 4) is the command. The
+handler copies the body and dispatches on `cc` to three sub-handlers [code]:
+
+| ID | `cc` | Action | Tag |
 |---|---|---|---|
-| C1 | Header required | message bytes 1–3 must be `00 20 7F` (verified by the handler's compares); the body continues `20 7F cc …` to `F7` | code |
-| C2 | Structure | the handler scans the message to its `F7`, computes a length, and dispatches on the tail bytes to three sub-handlers | code |
-| C3 | Behaviour | the sub-handlers set/clear internal flags and touch the tempo/transport path, then the handler sets a status bit; it reads like a **host control/sync protocol** | code; inferred |
-| C4 | Status | the per-byte meaning of `cc` and the tail is **not yet decoded**, and the handler was **not tried on a unit** | code; open |
-| C5 | Not the community control | the public AIRA "control" work (Max for Live devices) drives the TR-8 with ordinary **CC**, not this SysEx; this handler is not documented anywhere found | reported |
+| C1 | `00` | **sync on / transport**: sets a sync-active flag, reads an internal parameter and echoes it, then **transmits MIDI Start (`FA`) or Stop (`FC`)** depending on a setup parameter | code |
+| C2 | `01` | sets a second internal flag (arm; purpose not separately named) | code |
+| C3 | `02` | **sync off**: clears the sync-active flag and runs the teardown | code |
+| C4 | all | each command then sets a status bit in the main app's MIDI state | code |
 
-### The Roland DT1/RQ1 protocol (U3)
+So this is an undocumented way for a host to start/stop and sync the TR-8's own transport over SysEx. The per-value
+meaning of the parameters it reads on `cc=00` is not yet decoded, and the handler was not tried on a unit [open].
+The public AIRA "control" work (Max for Live devices) drives the TR-8 with ordinary **CC**, not this SysEx; this
+handler is not documented anywhere found [reported].
+
+### The main-application Roland DT1/RQ1 protocol (U3)
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
 | R1 | Frame | `F0 41 10 00 00 7D cmd a3 a2 a1 a0 … sum F7`, Roland's model id `00 00 7D` and checksum | code |
 | R2 | Commands | `cmd` `0x11` = RQ1 (request), `0x12` = DT1 (set) | code |
 | R3 | Parameter table | the address→handler table holds only **dummy entries** (a getter that returns 0), so the normal address protocol does nothing | code |
-| R4 | The live exception | a DT1 to an address beginning `70` (up to 0x800 bytes) is routed to fast-code at `0x0100923A`, not through the dummy table — an apparent **developer write path into another processor's memory** | code |
-| R5 | Risk | what `0x0100923A` does is **unread**; this range writes somewhere the rest of the protocol is stubbed out of. Treat it as **dangerous until proven otherwise**; do not send it to a unit | code; inferred |
+| R4 | The live exception | a DT1 whose 4-byte address begins `70` takes the low three bytes as a destination and writes up to `0x800` body bytes there via fast-code at `0x0100923A` — an apparent **developer raw-memory write path** | code |
+| R5 | Risk | `0x0100923A` is not present in any extracted module (it lives in on-chip memory only on the unit), so what the write ultimately does is **unread**. Treat it as **dangerous until proven otherwise**; do not send it to a unit | code; inferred |
+
+### The second-processor model-`3C` memory channel (U4)
+
+A distinct Roland protocol on model `3C`, handled by the second processor's **DSP task** — not the main
+application — so the main dispatcher above never sees it. It is **bidirectional** and reaches the audio DSP's own
+memory [code].
+
+| ID | Item | Value | Tag |
+|---|---|---|---|
+| D1 | Frame | `F0 41 10 3C cmd <addr> <body> sum F7`; `cmd` `0x11` = RQ1 (read), `0x12` = DT1 (write) | code |
+| D2 | Data packing | each data byte is sent as **two 4-bit nibbles** (high nibble first), two wire bytes per byte, with a trailing checksum | code |
+| D3 | Read (RQ1) | the handler reads memory at the requested address/length and **transmits it back** in the same `3C` frame — a genuine dump reply | code |
+| D4 | Write (DT1) | stages a DSP program image and commits it; a mode byte at a command address selects allocate / commit-to-DSP / free | code |
+| D5 | Address space | the address maps (via a word-index remap and a region classifier) only into the **ESC2 audio-DSP program and coefficient memory** (separate program and coefficient/delay regions for the two cores); addresses outside those regions are rejected, and reads come from the DSP's live memory aperture. It does **not** reach kit / pattern / sequencer state | code; inferred (that the aperture is the DSP's own RAM) |
+| D6 | When active | the handler is registered in the normal running modes — it is up whenever the TR-8 is running, not only in an editor or update mode | code |
+| D7 | What it is | in effect a **DSP program/coefficient loader with read-back** — the same class of channel the SYSTEM-1/8 "plug-out" work documents for this DSP family (see [sources.md](sources.md)) | code; inferred |
+| D8 | Reach | whether this channel is reachable over 5-pin DIN or only over USB is not established from the image, and it was not tried on a unit | open |
 
 ## How it was found
 
-- The v1.61 application was extracted from `TR8_UPD.BIN` (LZSS, byte-sum verified) and disassembled as ARM Thumb-2
-  at its run address `0x60000000` [code].
-- The dispatcher `FUN_60007FE6` calls `FUN_60007F62` first, then the identity handler, then the Roland handler; the
-  branch bytes above were read from that dispatch [code].
-- `FUN_60007F62` compares message bytes 1–3 against `00`, `0x20`, `0x7F` and only then proceeds — which is how the
-  `00 20 7F` header was pinned [code].
-- The identity reply template (15 bytes) was read directly from the image, as was the single store that forces its
-  model-family byte to `0x7D` before transmission [code].
-- The Roland handler checks `cmd` `0x11`/`0x12` against model id `00 00 7D`, walks a 16-byte-entry parameter table
-  terminated by `FF FF FF FF`, finds only dummy set/get entries, and special-cases a leading address byte `0x70`
-  into fast-code [code].
+- The v1.61 modules were extracted from `TR8_UPD.BIN` (LZSS, byte-sum verified) and disassembled as ARM Thumb-2 at
+  their run address `0x60000000` [code].
+- Main app: the dispatcher `FUN_60007FE6` calls `FUN_60007F62` first, then the identity handler, then the Roland
+  handler. `FUN_60007F62` compares message bytes 1–3 against `00 20 7F` and dispatches `cc` to three sub-handlers;
+  the identity template and the Roland handler's model id `00 00 7D`, its dummy parameter table (terminated
+  `FF FF FF FF`) and the `0x70` fast-code special case were read from that code [code].
+- Second processor: a transmit builder assembles the `F0 41 10 3C 12 …` frame and a nibble packer fills it; the
+  matching receive side is a streaming state machine in the DSP task that routes RQ1 to a dump reply and DT1 to a
+  staged DSP-memory write. The address classifier that bounds it to the DSP regions, and the live read aperture,
+  were read from the same code [code].
+- The surface was confirmed complete by searching the whole image: the second processor frames all MIDI through one
+  generic parser and broadcasts it to a short list of consumers, of which the `3C` DSP channel is the only
+  SysEx-specific one; it builds exactly one SysEx reply (the `3C` dump) and contains no Identity, `00 00 7D` or
+  `00 20 7F` match — those exist only in the main application, to which it relays all other MIDI [code].
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Decode the three `00 20 7F` sub-handlers: what `cc` and the tail select, and confirm the host-sync reading |
-| Q2 | Read what the DT1 `70 xx xx xx` path (`0x0100923A`) writes, off line, before anything is ever sent to a unit |
+| Q1 | The `00 20 7F` sub-handlers: the exact parameters `cc=00` reads and the echo it emits |
+| Q2 | What the main-app DT1 `70 xx xx xx` path (`0x0100923A`) writes, off line, before anything is sent to a unit |
 | Q3 | On a unit: confirm the Identity Reply, and read the installed firmware version (it may not be v1.61) |
-| Q4 | Whether any stock SysEx reads the display or injects a panel key (the *remote-panel* pair); none found yet |
+| Q4 | Whether the model-`3C` DSP channel answers over 5-pin DIN or only over USB, and the detail of its DSP region map |
+| Q5 | Whether any stock SysEx reads the display or injects a panel key (the *remote-panel* pair); none found — the TR-8 has no character display, and the only readable channel found is the `3C` DSP memory dump |
