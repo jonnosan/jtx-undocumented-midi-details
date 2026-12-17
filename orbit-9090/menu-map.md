@@ -79,7 +79,7 @@ the last-but-one byte of a screen dump reports them. Every Master and Edit page 
 | S26 | `master.beats-mode` | `BEATS MODE` | MASTER, WHEEL to page | how tempo, X-Factor and preset follow a new beat number | 16 | code; documented; measured 17 Dec 2026 |
 | S27 | `master.demo-sequence` | `DEMO SEQUENCE` / `Start` | MASTER, WHEEL to page | ENTER on "Start" plays the demo | 16 | code; documented; measured 17 Dec 2026 |
 | S28 | `master.viewing-angle` | `VIEWING ANGLE` | MASTER, WHEEL to page | LCD viewing angle, −8 to +7 | 17 | code; documented; measured 17 Dec 2026 |
-| S29 | `edit.preset-name` | `PRESET NAME` | EDIT, WHEEL to page | the preset's name, 12 characters | 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | code; documented; measured 17 Dec 2026 (stops 28–31 from the code) |
+| S29 | `edit.preset-name` | `PRESET NAME` | EDIT, WHEEL to page | the preset's name, 12 characters | 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31 | code; documented; measured 17 Dec 2026 |
 | S30 | `edit.instrument-pri` | `INSTRUMENT pri` | EDIT, WHEEL to page | primary instrument | 17 | code; documented; measured 17 Dec 2026 |
 | S31 | `edit.instrument-sec` | `INSTRUMENT sec` | EDIT, WHEEL to page | secondary instrument | 17 | code; documented; measured 17 Dec 2026 |
 | S32 | `edit.key-range` | `KEY RANGE` / `→` | EDIT, WHEEL to page | key range of the whole preset | 16, 22 | code; documented; measured 17 Dec 2026 |

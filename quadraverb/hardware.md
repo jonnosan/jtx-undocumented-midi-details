@@ -1,38 +1,53 @@
 # Alesis QuadraVerb Plus: hardware
 
-No schematic or service manual was available. Everything here was read off line from the Plus OS EPROM in Ghidra's
-8051 module.
+No schematic or service manual was available. Everything here was read off line from the Plus OS EPROM,
+after undoing the reversed address lines of the dumps.
 
 ## Specifications
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| H1 | CPU | an Intel MCS-51 (8051/8031-class) MCU | code |
-| H2 | Program memory | a 64 KB EPROM (a 27C512) holding the whole 8051 code space. Reset at `0x0000` is `LJMP 0x11B9`; about 412 functions were recovered | code |
-| H3 | Build | not a debug build: no readable strings (the display text is packed) | code |
-| H4 | Sound engine | the Alesis reverb/effects DSP, a memory-mapped peripheral in the 8051's external data space that the MCU writes coefficients to (see Memory map). Consistent with the original QuadraVerb's custom gate-array DSP + RAM; the service-level detail would need the schematic, which is not held | code; inferred |
-| H5 | MIDI I/O | MIDI is on the 8051's serial port; the receive path feeds the status-byte dispatcher | code |
+| H1 | CPU | an 8051-family MCU (Intel MCS-51) using 128 bytes of internal RAM; 12 MHz, from the serial port's divider for 31,250 baud | code; inferred (clock) |
+| H2 | Program memory | a 64 KB EPROM (27C512) as the whole code space; reset at `0x0000` is `LJMP 0x00E0` | code |
+| H3 | Texts | the display texts are plain ASCII in the EPROM | code |
+| H4 | Sound engine | the effects chip is a block of about 386 registers at external `0x0000`–`0x0181`; the MCU copies a 384-byte table per configuration into it and then updates single values | code; inferred (the chip's identity) |
+| H5 | MIDI I/O | MIDI on the serial port; interrupt `0x0023`, 4 KB receive buffer, 256-byte transmit buffer | code |
 
 ## Chips
 
 | ID | Part | Role | Address / bus | Tag |
 |---|---|---|---|---|
-| C1 | 27C512 EPROM | the Plus OS: the whole 8051 code space, socketed | 8051 code space `0x0000`–`0xFFFF` | code |
+| C1 | 27C512 EPROM | the Plus OS: the whole 8051 code space, socketed | 8051 code space `0x0000`–`0xFFFF` | code; inferred (socketed) |
 | C2 | Intel MCS-51 (8051/8031-class) MCU | runs the OS; MIDI on its serial port; drives the DSP and the display | — | code |
-| C3 | Alesis reverb/effects DSP + its RAM | the effects engine and the program/parameter store, as a memory-mapped peripheral | 8051 external data space, `0xF000`+ (e.g. `0xFFE2`), via MOVX | code; inferred |
+| C3 | Alesis effects chip | the effects engine | external `0x0000`–`0x0181` | code |
+| C4 | 32 KB static RAM with battery | programs, settings, edit buffer, MIDI buffers | external `0x8000`–`0xFFFF` | code (size from the diagnostics' RAM test); inferred (battery) |
+| C5 | 2 × 16 character LCD | display | external `0x0200` command, `0x0201` data | documented; code |
 
 ## Memory map
 
-The 8051 has two separate address spaces: the 64 KB code space (the EPROM) and the external data space (the DSP and
-its RAM). The addresses below were read from the v2.03 code.
+The 8051 has two separate address spaces: the 64 KB code space (the EPROM) and the external data space (effects chip, display, latches
+and RAM). Addresses are for 2.03 with the address lines in the right order.
 
 | ID | Space | Address | Contents | Tag |
 |---|---|---|---|---|
-| A1 | code | `0x0000` | reset vector: `LJMP 0x11B9` into the OS entry | code |
-| A2 | code | `0x0000`–`0xFFFF` | the whole 64 KB EPROM (program and tables); the display text is packed, not plain strings | code |
-| A3 | code | `0x6E00` (around) | the MIDI status-byte dispatcher | code |
-| A4 | code | `0x6A90` | the Note On handler | code |
-| A5 | external data | `0xF000`+ (e.g. `0xFFE2`) | the reverb/effects DSP and the program/parameter store, written by MOVX from 428 sites in the code | code |
+| A1 | code | `0x0000` | reset → `0x00E0` | code |
+| A2 | code | `0x0023` | serial interrupt | code |
+| A3 | code | `0x03C9` | button scan | code |
+| A4 | code | `0x35E1` | page table by configuration | code |
+| A5 | code | `0xB91E` | MIDI dispatcher; Note On at `0xB9B8`, SysEx at `0xBC34` | code |
+| A6 | code | `0xC0EF` | diagnostics | code |
+| A7 | code | `0xD021` | resonator pitch table | code |
+| A8 | code | `0xD2FE`–`0xFFFD` | 90 factory programs; checksum at `0xFFFE` | code |
+| A9 | external | `0x0000`–`0x0181` | effects chip | code |
+| A10 | external | `0x0200`, `0x0201` | LCD command, data | code |
+| A11 | external | `0x0400`, `0x0600`, `0x0800` | output latches: LEDs; effects level in the low five bits of `0x0600` | code |
+| A12 | external | `0x8100`, `0xA000`–`0xAFFF` | MIDI transmit buffer, receive buffer | code |
+| A13 | external | `0x8300`–`0x837F`, `0x8380`–`0x83A7` | edit buffer; the eight taps | code |
+| A14 | external | `0x83B2`, `0x83C0`, `0x83C2` | current program, section, page | code |
+| A15 | external | `0x83E0`–`0x83FF` | display text | code |
+| A16 | external | `0x8500`–`0x8589` | MIDI settings and program table | code |
+| A17 | external | `0x8900` | edits kept during compare | code |
+| A18 | external | `0xCE00`–`0xFFFF` | the 100 programs | code |
 
 ## Sources
 

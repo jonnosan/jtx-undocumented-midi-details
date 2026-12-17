@@ -180,12 +180,14 @@ defaults [code; documented].
 
 ### Diagnostics
 
-Master → Utils → Tests (code 1358): Panel Test, RAM Test, Jack Detection, Serial Test, Auto Test, Test FX RAM,
-Sound SIMM utilities, Initialize EEPROM [documented]. The RAM Test destroys RAM contents and the unit stops answering
-MIDI until it ends; one full cycle over 72 MB of sample RAM took over 10 minutes [measured 12 Dec 2026]. E-mu's
-service notes say the Serial Test's RS-232 part tests a serial interface used only in development, not on production
-units [documented]: very probably the debug port the boot block's monitor expects
-([boot-and-firmware.md](boot-and-firmware.md)) [inferred].
+Master → Utils → Tests (code 1358): Panel, RAM, Jacks, Auto and Serial tests, then under More▲ floppy tests, hard-disk tests, FX RAM,
+Sound SIMM and Initialize EEPROM [measured 17 Dec 2026 (the menus); documented]. **Several destroy data**: the RAM test clears the
+RAM bank, and asks first only if the bank holds something; the floppy write test overwrites the floppy after `Insert Test Floppy`;
+HDwrite erases the hard disk after two questions [code; documented]. While a test runs the unit reads no SysEx, so a remote can start
+one but not stop it [code; measured 12 Dec 2026 for the RAM test]. One full RAM cycle over 72 MB took over 10 minutes [measured 12 Dec
+2026]. The Serial Test checks a MIDI OUT to MIDI IN loop [measured 17 Dec 2026]; E-mu's service notes say its RS-232 part tests an
+interface used only in development [documented]: very probably the debug port the boot block's monitor expects
+([boot-and-firmware.md](boot-and-firmware.md)) [inferred]. Every key is in [menu-map.md](menu-map.md).
 
 ## Sources
 

@@ -181,6 +181,8 @@ stubs, 0xB37DC/E4/EC) looks like the sending half of P5, removed from release bu
 | T8 | **Don't ask an armed unit for its screen**: a screen request while armed made takes start about 165 ms early or not end on time | measured 12 Dec 2026 |
 | T9 | Placing a take: the "Place" option needs the target preset to exist; it adds a voice with one zone. In the placement mode stored as −1 the key range comes from **the last MIDI note-on received** (stepping on if it repeats the previous take's key), so a synth played over MIDI is placed on its own key | code (0x6B17C, 0x1295DA) |
 | T10 | New Sample takes the current sample's number if that slot is empty, otherwise the lowest free number 1–999 | code (0x12022C) |
+| T11 | **A running diagnostics test also locks remote control out**: the tests run outside the main loop that takes SysEx from its queue. A remote can enter the password and start a test, but not leave it | code; measured 12 Dec 2026 (RAM test); untested for the others |
+| T12 | Read the soft-key labels from the screen before each F key: the same key differs by row, and some of them erase. The EOS 4.0 manual's text gives wrong F numbers in places; its screen pictures agree with the code. See [menu-map.md](menu-map.md) | documented; code |
 
 ## Open questions
 

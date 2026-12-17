@@ -18,13 +18,13 @@ Neither document contains a MIDI implementation chart or a SysEx specification.
 
 The `.led` is a maker-issued update file, downloaded from Arturia's MiniBrute 2S / MiniBrute 2 resources pages
 (`arturia.com` → the product's Resources/Downloads). The decoded flash image is never stored in this repo; the
-hashes above are of the `.led` so you can check your own download. Decoding is just ASCII-hex → bytes, then the
-18-byte header is stripped (see [boot-and-firmware.md](boot-and-firmware.md)).
+hashes above are of the `.led` so you can check your own download. Decoding: ASCII hex to bytes, then the
+80 records are unpacked (see [boot-and-firmware.md](boot-and-firmware.md)).
 
 ## Tools
 
 - A standard disassembler for ARM Cortex-M (Thumb-2); the built-in ARM processor module of a current Ghidra
-  handles the raw image at base `0x08000000` with no extension.
+  handles the raw image at base `0x08004000` with no extension.
 - A capstone-based Thumb disassembler was used to read the SysEx dispatch jump tables where the decompiler
   desynchronised.
 
@@ -38,4 +38,4 @@ hashes above are of the `.led` so you can check your own download. Decoding is j
 
 The modern Arturia "MCC v2" frame (`00 20 6B … 42 …`) documented here is read from the MiniBrute 2S firmware and
 is consistent with what these editors use on other Arturia devices; the undocumented commands, the five extra
-parameter slots, the remote-LED command and the Identity frame are our own findings from the image.
+parameter slots, the LED, test and flash messages and the Identity frame are our own findings from the image.

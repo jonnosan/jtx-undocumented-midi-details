@@ -2,28 +2,28 @@
 
 ## Storage
 
-The MiniBrute 2S has no removable media and exposes no decoded on-chip user-data format. Presets and global
-settings live in the microcontroller's own non-volatile storage and travel only as **opaque SysEx dumps** — the
-MIDI Control Center saves them as `.MiniBrute2` (full) or `.MiniBrute2_ds` (settings only), and the byte layout
-inside those dumps was not decoded here. There is nothing else to document as a stored format.
+There are no removable media. Patterns, chain and settings are in a separate serial flash chip, 512 KB, on SPI2; calibration and the USB
+serial text are in the microcontroller's own flash (code; inferred: the chip size, from its ID bytes).
 
-How the settings move over the wire — the control-id model, the preset recall/store commands, and the five
-undocumented parameter slots — is in [midi-undocumented.md](midi-undocumented.md). The firmware image format is
-in [boot-and-firmware.md](boot-and-firmware.md).
+| ID | Where | What | Tag |
+|---|---|---|---|
+| F1 | serial flash, (bank × 16 + pattern) × `0x1000`, counted from 0 | one pattern, `0x254` bytes; byte `0x250` is its state: `A5` saved, `AA` edited, `FF` empty | code |
+| F2 | serial flash `0x40000` | the chain, `0x11` bytes | code |
+| F3 | serial flash `0x41000` | the settings, `0x80` bytes; byte offset = control id; `AA` at `02` and `55` at `7C` mark it valid | code |
+| F4 | MCU flash `0x0803F000` | `+0x00` USB serial text (17 bytes), `+0x20` MiniBrute 2 wheel and strip calibration (12), `+0x30` pad thresholds (34) | code |
+| F5 | MCU flash `0x0803F800` | the update marker (8 bytes) | code |
+
+The MIDI Control Center saves `.MiniBrute2` (all) and `.MiniBrute2_ds` (settings only) files; their layout was not decoded. How the data
+moves over the wire (the control ids, the pattern transfer and the five extra settings) is in
+[midi-undocumented.md](midi-undocumented.md). The firmware file is in [boot-and-firmware.md](boot-and-firmware.md).
 
 ## Formats
 
-There is no decoded stored-data format: no removable media, and the on-chip preset/settings store is only ever
-seen as the opaque MCC SysEx dump described above. One rodata table is worth noting, not as user data but because
-it names values the editor shows.
+The meaning of each byte inside a pattern is not set out here.
 
-### Value-label table (a rodata curiosity, not user data)
+### Label table
 
-One fixed-width-4 label table in the image (`0x0801F7EC`) names the on-screen/MCC values: `Hold`; the quantise
-grid (`Qnt8 … 1/32`); the arpeggiator modes (`Up Down Inc Exc Rand Ordr UpX2 DnX2`); the sync-clock types
-(`Gate 1PPS Korg 24PQ 48PQ`); the bank labels (`BnkA`–`BnkD`); and a trailing enum
-`None Chro Funk Boya Coun Blue Motu Gold`. The trailing enum has **zero code references** — the device uses only
-its numeric index, so these are labels for an external consumer (the editor), not a device parameter. It is
-**not** the pad-scale list (the manual's scales do not match these abbreviations); the most likely reading is a
-set of factory-sequence names. The single token `Gold` was **added** in `1.0.18.73` (`1.0.12.37` ends at `Motu`),
-consistent with new factory content in the point release. (code / inferred)
+A table of four-character labels starts at `0x080230A8`: `Hold`, the quantise grid (`Qnt8` to `1/32`), the arpeggiator modes, the clock
+types, the bank names, then at `0x08023114` `None Chro Funk Boya Coun Blue Motu Gold`. These are texts for the unit's **own
+four-character display**. The last group names the hidden demo patterns (see [menu-map.md](menu-map.md)). `Gold` is only in
+`1.0.18.73`. (code)

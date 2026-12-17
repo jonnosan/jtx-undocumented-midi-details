@@ -19,8 +19,8 @@ the key combination.
 | ID | Step | Tag |
 |---|---|---|
 | B1 | The main CPU starts from the mask ROM at `0x000000` and brings up the HI8-3H kernel | code |
-| B2 | It checks the battery-backed work RAM (`0x600000`–`0x607FFF`) for the init magic `0x51593758` ("QY7X") at `0x604404`. Absent or wrong, user memory is cleared and re-initialised | code |
-| B3 | At power-on it reads the front-panel key-matrix latch at `0x480000` and compares the keys held against the test-mode combination | code; reported (the matrix read, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
+| B2 | It checks the battery-backed work RAM for the marker `0x51593758`. If the marker is wrong, if Factory Set was armed in test mode, or if OCT DOWN, OCT UP and the leftmost black key (F#) are held, user memory is erased without a question | code |
+| B3 | At power-on it reads the key matrix at `0x480000` for three combinations: SONG + PATTERN + ▶▶ (test mode, checked first), OCT DOWN + OCT UP + leftmost F# (erase), OCT DOWN + OCT UP + leftmost white key, E (turns on the screen dump) | code; reported (the matrix read, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
 | B4 | If the test-entry condition is met — either the key combination, or the test-entry flag at `0x600ee1` set by the SysEx message — the firmware starts in **TEST** mode; otherwise it starts normally | code |
 
 ### Factory test mode
@@ -45,15 +45,16 @@ sub-modes). Its menu, read from the strings at `0x0d358c`, offers these items [c
 | L13 | 13 | Factory Set |
 | L14 | 14 | Exit |
 
-Test mode also displays the SUB CPU version and a key-name readout for every panel key. Several items are
-**destructive** — RAM R/W writes to memory, and **Factory Set** resets user memory.
+Test mode also displays the SUB CPU version and a key-name readout for every panel key. **Factory
+Set** erases user memory: from the main menu with no question, and as test 13 it is armed as soon as it opens, so answering NO
+doesn't stop the next start from erasing. RAM R/W writes to 30 test addresses and puts each value back [code].
 
 ### Two ways into test mode
 
 | ID | Entry | Detail | Tag |
 |---|---|---|---|
-| E1 | Power-on key combination | hold **SONG + PATTERN + ▶▶ (forward)** while switching on. From the test screen, the **Factory Set** item is the service factory-reset. (A second reset combination is [reported](https://www.emmerling.it/xp-30/downloads/The_Yamaha_QY-70_FAQ.pdf): OCT UP + OCT DOWN + the nearest sharp key) | reported ([Yamaha's FAQ](https://faq.yamaha.com/usa/s/article/U0003450), [MAME](https://github.com/mamedev/mame/pull/16906)) |
-| E2 | Over MIDI | send `F0 43 10 18 5A 00 F7`. The handler sets the test-entry flag at `0x600ee1` and reboots; the next boot comes up in test mode | code; **untested on hardware** |
+| E1 | Power-on key combination | hold **SONG + PATTERN + ▶▶ (forward)** while switching on. From the test screen, the **Factory Set** item is the service factory-reset. (A second combination, OCT DOWN + OCT UP + the leftmost F#, erases user memory at once; it doesn't enter test mode [code; reported: [QY-70 FAQ](https://www.emmerling.it/xp-30/downloads/The_Yamaha_QY-70_FAQ.pdf)].) | reported ([Yamaha's FAQ](https://faq.yamaha.com/usa/s/article/U0003450), [MAME](https://github.com/mamedev/mame/pull/16906)) |
+| E2 | Over MIDI | send `F0 43 10 18 5A 00 F7`. The handler sets the test-entry flag at `0x600ee1` and reboots; the next boot comes up on the test mode's MIDI screen | code; **untested on hardware** |
 
 E2 is an undocumented service path found in no maker document or other project. Because test mode can run RAM-write
 tests and Factory Set, treat it as **destructive until proven otherwise**: if ever tried on a unit, confirm only
@@ -74,4 +75,4 @@ far enough to see the test screen, and run no write or Factory-Set item.
 | Q1 | Confirm the SysEx test-mode entry (E2) on a unit — observe the screen only, run no write/Factory-Set item |
 | Q2 | Read the MAIN and SUB ROM versions off a unit via the test screen; is it the 1.10 studied? |
 | Q3 | Map the sub-CPU ROM (`XT650A0`) and the SWP00 command path |
-| Q4 | What the `7E`-form SysEx handler does (see the undocumented MIDI notes) |
+| Q4 | Does the three-key start for the screen dump work on a unit ([midi-undocumented.md](midi-undocumented.md), U6)? |

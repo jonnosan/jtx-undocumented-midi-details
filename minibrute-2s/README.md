@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | MiniBrute 2S, and the MiniBrute 2 (one firmware serves both) |
 | I3 | Firmware studied | update `1.0.18.73` read in full; `1.0.12.37` compared. Addresses in this folder are for the `1.0.18.73` build |
 | I4 | Units examined | none — this is an off-line firmware read; nothing was sent to a unit. Items needing hardware are marked as such |
-| I5 | Findings as of | 16 Dec 2026 |
+| I5 | Findings as of | 17 Dec 2026 |
 
 ## Status
 
@@ -15,28 +15,29 @@
 | S1 | Documented MIDI | partial (the maker ships no MIDI implementation chart and no SysEx spec; what is documented is prose) | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | the SysEx control protocol enumerated from the firmware | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | from the code (no schematic) | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | image format and update container; the write path not established | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | no decoded stored-data format (settings travel as opaque SysEx) | [file-formats.md](file-formats.md) |
+| S4 | Boot and firmware update | image format, checksums and power-on combinations read; the updater itself is outside the image | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | pattern, chain and settings areas located; byte layout of a pattern not published | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for the 2S, from the manual and the code: 36 states, display texts, power-on combinations, the hidden demo list | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
-- Arturia distribute **one `.led` firmware file for both the MiniBrute 2 and the 2S**; the running variant is a
-  runtime choice (both USB product strings are in the image). The `.led` is plain ASCII hex wrapping an ARM
-  Cortex-M3 image at flash `0x08000000`. (code)
-- The device speaks Arturia's modern **"MCC v2" SysEx control protocol** — `F0 00 20 6B <dev> 42 <cmd> <pr> <p>
-  <c> [value…] F7` — which **no Arturia document for the MiniBrute 2/2S describes**. The whole command set is read
-  from the dispatch. (code)
-- Beyond the control map published by [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls), the firmware's parameter page carries **five
-  undocumented control-id slots** (`0x16, 0x18, 0x24, 0x3A, 0x51`). (code)
-- An **undocumented remote-LED command** sets a panel LED over SysEx (`42 02 7D 7D 0B <led-index>`). It is a one-
-  way LED *write*; there is no command to read the panel/LED state and none to inject a pad/button scan event.
-  (code; visible effect not tried on a unit)
-- A **universal Identity Reply** exists (answers `F0 7E 7F 06 01 F7`); the frame is read from the code, but the
-  family/member/version bytes are assembled at runtime and are not a readable constant in the image. (code)
-- **No flash, erase or bootloader command exists in the SysEx dispatch** — a stray control message cannot start a
-  firmware write. (code)
-- A `Rst CalbV` ("Reset / Calibrate") string is compiled into both builds but is **unreferenced** — vestigial
-  service text, not wired to any reachable path. (code/inferred)
+- **Some SysEx messages erase or write flash**, among them one that erases pattern D-01 and one that marks the unit for a firmware
+  update. **Never sweep this device with unknown commands**; see [midi-undocumented.md](midi-undocumented.md). (code)
+- **Two power-on key combinations erase without asking**: SAVE+COPY+PASTE+ERASE (all patterns, chain, settings) and 16+32+48+64 (pad
+  calibration). See [boot-and-firmware.md](boot-and-firmware.md). (code; not tried on a unit)
+- Arturia distribute **one `.led` file for both the MiniBrute 2 and the 2S**. A strap on the board tells the firmware which model it
+  is in, and it then uses a USB name and product ID of its own for each: `0404` for the 2S, `0405` for the MiniBrute 2. (code)
+- The file is ASCII hex holding **80 checked records**, not a bare image. The application runs at `0x08004000`; the 16 KB below it are
+  not in the file. (code)
+- A **hidden list of demo patterns** opens with three quick presses of LOAD. See [menu-map.md](menu-map.md). (code; not tried on a unit)
+- The device speaks Arturia's **"MCC v2" SysEx protocol**, `F0 00 20 6B <dev> 42 <cmd> <pr> <p> <c> [value…] F7`, which no Arturia
+  document for these models describes. (code)
+- Besides the 56 control ids published by [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls), the settings
+  block holds **five more** (`0x16 0x18 0x24 0x3A 0x51`) and a **panel lock** (`0x7D`). (code)
+- **Single LEDs, LED groups and all display segments can be set** over SysEx. No message writes a text or injects a key press. (code;
+  not tried on a unit)
+- A **factory test** makes the unit send its buttons, encoders, knobs and pads as MIDI on USB. (code; not tried on a unit)
+- The **Identity Reply** is `F0 7E 7F 06 02 00 20 6B 04 00 04 01 49 12 00 01 F7`. (code)
 
 ## Sources
 

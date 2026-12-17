@@ -115,8 +115,8 @@ The device ID, MIDI Clock Out, Clock Source and the MMC ID have no parameter ID;
 
 | ID | Message | When | Tag |
 |---|---|---|---|
-| O1 | Preset Dump (E6) of the current preset | Preset Manage → Utils → Dump Preset | documented |
-| O2 | MIDI Sample Dump of a sample | Sample Manage → Utils → Sample Dump | documented |
+| O1 | Preset Dump (E6) of the current preset | Preset Manage → Utils → Dump…: sent at once, no dialog. A flash preset is refused | documented; measured 17 Dec 2026 (no dialog); code (flash) |
+| O2 | MIDI Sample Dump of a sample | Sample Manage → Utils → Dump…: a dialog first. **Direction may stand on Receive**, where F6 waits for a sample to replace the chosen one; set it to Transmit | documented; measured 17 Dec 2026 (the dialog) |
 | O3 | SysEx recorded in a sequence | when the sequence plays | documented |
 
 ## Where the unit differs from the documents
