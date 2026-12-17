@@ -23,11 +23,17 @@
 
 ## Main findings
 
-1. **A complete remote front panel in stock EOS**, on E-mu product ID `7F` (`F0 18 7F dd …`): press and release any
-   panel button, turn the data wheel, read and set the LEDs, dump the 240×64 screen, lock out the local panel, pop up
-   message boxes, draw soft-key labels. With it the sampler can be driven entirely from a computer [measured, 11 Dec
-   2026: session open, key presses, screen dump, LED read]. It is very probably the protocol of E-mu's "EOS Link"
-   software, which did the same over SCSI [inferred].
+1. **The remote front panel in stock EOS, E-mu's "PEPtalk"**, on E-mu product ID `7F` (`F0 18 7F dd …`): press and
+   release any panel button, turn the data wheel, read the LEDs, dump the 240×64 screen. This much was already public:
+   the session handshake ([midimachines, 2016](https://midimachines.wordpress.com/2016/04/30/arduino-midi-and-sampler-ultra-series/)),
+   a working browser front panel with keys, wheel, LEDs and screen ([Ray Bellis's e-remote on emu.tools](https://www.emu.tools/#/e-remote)),
+   and two open-source clients ([chrispurusha/EmuUtility](https://github.com/chrispurusha/EmuUtility) and
+   [lentferj/eosed](https://github.com/lentferj/eosed)); the name and an E-mu document of 1996 describing the
+   protocol are reported by [lentferj/eosed](https://github.com/lentferj/eosed) [reported]. **What this folder adds**
+   is the receive side read from the 4.62 firmware: every command the handler accepts, including those no published
+   client uses (set LEDs, lock out the local panel, pop up message boxes, draw soft-key labels, draw on the LCD,
+   play notes), the session rules, and timing and lockout notes from driving a Classic unit [code; measured 11–14
+   Dec 2026]. It is very probably also what E-mu's "EOS Link" software sent over SCSI [inferred].
 2. **Remote disk commands** on E-mu command bytes `05`–`07` (`F0 18 21 dd 05|06|07 …`): list drives, folders, banks
    and their contents; load a bank, preset, sample or sequence; **save the RAM bank** to disk; audition from disk
    [code; also present in 4.10a].

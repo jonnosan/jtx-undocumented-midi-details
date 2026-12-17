@@ -7,7 +7,7 @@ for EOS 4.62 (Classic). The E-mu manufacturer ID is `18`; `dd` is the unit's dev
 
 | ID | Find | What it gives you | Tag |
 |---|---|---|---|
-| X1 | **Remote front panel**, E-mu product `7F` (`F0 18 7F dd ss cc …`) | press any button, turn the wheel, read the screen, read/set LEDs, lock out the local panel, show messages: the whole UI from a computer | measured 11–14 Dec 2026 (main commands); code (the rest) |
+| X1 | **Remote front panel** ("PEPtalk"), E-mu product `7F` (`F0 18 7F dd ss cc …`). Session, keys, wheel, screen and LED read were public before this page (see below) | press any button, turn the wheel, read the screen, read/set LEDs, lock out the local panel, show messages: the whole UI from a computer | measured 11–14 Dec 2026 (main commands); code (the rest) |
 | X2 | **Remote disk** commands `05`, `06`, `07` under product `21` | list drives/folders/banks/items; load a bank, preset, sample or sequence; save the RAM bank; audition from disk | code (also in 4.10a) |
 | X3 | Screen read in the editor command space (`55 00 00 04`) | the LCD as 10 messages, with a settable pause | code |
 | X4 | Open-loop preset dump (`55 0F`) and a fifth dump subcommand (`55 0D 05`) | preset dumps over a one-way cable | code |
@@ -23,6 +23,22 @@ pages, naming, sampling) can be done by stepping through the screens.
 ## Messages
 
 ### Remote front panel: product `7F` (`F0 18 7F dd ss cc … F7`)
+
+E-mu called this protocol **PEPtalk** and described it in a 1996 document that has not been published
+[reported: [lentferj/eosed](https://github.com/lentferj/eosed)]. None of E-mu's public EOS documents covers it. Its
+everyday commands were worked out from traffic before this page, mostly on Ultra units:
+
+| ID | Earlier public work | What it covers |
+|---|---|---|
+| E1 | [midimachines, "Talking SysEx with E-MU Ultra" (2016)](https://midimachines.wordpress.com/2016/04/30/arduino-midi-and-sampler-ultra-series/) | the session open (`10`) and its `7F 11 00 08` reply, close, and key press/release messages, captured between an Ultra and a Windows program called E-remote |
+| E2 | [Ray Bellis's e-remote on emu.tools](https://www.emu.tools/#/e-remote) | a browser front panel over Web MIDI: session open and close, key and rotary events, LED read, full and run-length-coded screen reads (`10`, `11`, `40`, `43`, `50`–`52`, `60`/`61`, `7F` status) |
+| E3 | [chrispurusha/EmuUtility](https://github.com/chrispurusha/EmuUtility) | a macOS front-panel app (GPL-3.0): session, keys, rotary events, full and delta screen reads; notes from an E5000 |
+| E4 | [lentferj/eosed](https://github.com/lentferj/eosed) | a terminal editor whose front-panel mode drives keys, wheel and the 240×64 screen (full and delta reads), reverse-engineered on an E4XT Ultra (EOS 4.70); the key map and screen captures are in the repo |
+
+The E-mu Proteus 2000 family's published SysEx specification has a related remote-control set (open and close
+session `10`/`11`, button, rotary and LED events) under its own product ID and framing [documented: W6 in
+[sources.md](sources.md)]. The tables below come from reading the 4.62 receive handler, so they also list the
+commands those clients don't use.
 
 | ID | Rule | Tag |
 |---|---|---|
@@ -160,6 +176,8 @@ product `7F`, leads to the panel handler. Each command's bytes were read from it
 
 The panel protocol was then tried on a unit over MIDI (11 Dec 2026): a session opened with exactly the predicted
 reply, and key presses, screen dumps and LED reads worked. A survey on 14 Dec 2026 timed every reply.
+
+The command bytes agree with [Ray Bellis's e-remote](https://www.emu.tools/#/e-remote) (its command table, read from the page's code), and the screen format with [lentferj/eosed](https://github.com/lentferj/eosed)'s (240×64, seven bits per byte).
 
 **It is almost certainly E-mu's EOS Link protocol** [inferred]. EOS Link (shipped October 1999) was Mac/PC
 software that showed the sampler's front panel and operated it over SCSI, for any E4 with EOS 4.01 or later
