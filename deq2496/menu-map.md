@@ -77,7 +77,7 @@ mode is left out.
 ## States
 
 `menu.geq` stands as home because the unit starts there after its settings are erased. **Otherwise it starts on the menu
-last used** [code]. The screen's top left corner shows the menu's name in a black box with its page tabs underneath, the
+last used** [code]. A menu opens on the page it last showed, not on page 1 [code; measured 17 Dec 2026]. The screen's top left corner shows the menu's name in a black box with its page tabs underneath, the
 open one black with its number, the others grey. Most texts quoted are softkey and wheel labels. In stereo link A does
 nothing on GEQ, PEQ, DEQ, DYN and FBD; in dual mono it picks the side shown [documented; code].
 
@@ -88,26 +88,26 @@ nothing on GEQ, PEQ, DEQ, DYN and FBD; in dual mono it picks the side shown [doc
 | S3 | `menu.peq.list` | `PEQ`, tab 2 of 2; a table of ten filters, `NO.` `MODE` `FREQ(Hz)` `BW(OCT)` `GAIN(dB)`; `VALUE:`; `RESET PEQ` | PEQ, PAGE to page | UPPER: column; LOWER: row; LARGE: value; LARGE press on `MODE`: PARAM or OFF. B: that filter's gain to 0; hold B: all PARAM filters. Filters used by FBD can't be changed here | documented; code; measured 15 Dec 2026 (the screen) |
 | S4 | `menu.deq.threshold` | `DEQ`, tab 1 of 3; `M-GAIN:` `THRESHOLD:` `RATIO:` | DEQ, PAGE to page | the three, top to bottom, with UPPER, LARGE, LOWER (a press switches coarse and fine). B: which of the 3 filters; hold B: reset it | documented; code; measured 15 Dec 2026 (the screen) |
 | S5 | `menu.deq.timing` | `DEQ`, tab 2 of 3; `ATTACK(ms):` `THRESHOLD:` `RELEASE(ms):` | DEQ, PAGE to page | as the labels; B as on page 1 | documented; code; measured 15 Dec 2026 (the screen) |
-| S6 | `menu.deq.filter` | `DEQ`, tab 3 of 3; `MODE:` `FREQUENCY:` `BW(OCT.):`; the last only for a band-pass | DEQ, PAGE to page | as the labels; B as on page 1 | documented; code |
+| S6 | `menu.deq.filter` | `DEQ`, tab 3 of 3; `MODE:` `FREQUENCY:` `BW(OCT.):`; the last only for a band-pass | DEQ, PAGE to page | as the labels; B as on page 1 | documented; code; measured 17 Dec 2026 (the screen) |
 | S7 | `menu.width.image` | `WIDTH`, tab 1 of 2; the fan diagram; `ASYMMETRY:` `STEREOWIDTH:` `ROTATION:` | WIDTH, PAGE to page | as the labels. `RESET WIDTH`: **hold** B; a short press does nothing | documented; code; measured 15 Dec 2026 (the screen) |
 | S8 | `menu.width.shuffle` | `WIDTH`, tab 2 of 2; `BASS TRIM:` `FREQUENCY:` `SHUFFLE:` | WIDTH, PAGE to page | as the labels; B as on page 1 | documented; code; measured 15 Dec 2026 (the screen) |
 | S9 | `menu.dyn.curve` | `DYN`, tab 1 of 2; `GAIN:` `THRESHOLD:` `RATIO:`; `EXPA.` `COMP.` | DYN, PAGE to page | as the labels; B: expander or compressor; hold B: reset | documented; code; measured 15 Dec 2026 (the screen) |
 | S10 | `menu.dyn.timing` | `DYN`, tab 2 of 2; `ATTACK[ms]:` `KNEE[ΔdB]:` `RELEASE[ms]:`; `LIMIT MENU` | DYN, PAGE to page | as the labels (knee: compressor only); hold B: reset | documented; code; measured 15 Dec 2026 (the screen) |
-| S11 | `menu.limiter` | `DYN`, one wide tab reading `LIMIT`; `HOLD[ms]:` `THRESHOLD:` `RELEASE[ms]:`; `DYN MENU` | DYN, PAGE to page, B | the peak limiter: as the labels, threshold 0 to −24 dB; hold B: reset. The unit counts it as page 3 of DYN | documented; code |
+| S11 | `menu.limiter` | `DYN`, one wide tab reading `LIMIT`; `HOLD[ms]:` `THRESHOLD:` `RELEASE[ms]:`; `DYN MENU` | DYN, PAGE to page, B | the peak limiter: as the labels, threshold 0 to −24 dB; hold B: reset. The unit counts it as page 3 of DYN | documented; code; measured 17 Dec 2026 (the screen) |
 | S12 | `menu.fbd.curve` | `FBD`, tab 1 of 3; the curve; `FBD NO` and a number on B | FBD, PAGE to page | one feedback filter: as `menu.peq.curve`. Opens only if a filter is set to AUTO or SNGL | documented; code |
 | S13 | `menu.fbd.list` | `FBD`, tab 2 of 3; the same ten filters as PEQ page 2; `RESET FBD`, or `LOCK` / `UNLOCK` on a SNGL filter | FBD, PAGE to page | UPPER: column; LOWER: row; LARGE: value; on `MODE`: AUTO, SNGL or OFF. B: reset an AUTO filter, lock or unlock a SNGL one; hold B: reset all feedback filters | documented; code; measured 15 Dec 2026 (the screen) |
 | S14 | `menu.fbd.detection` | `FBD`, tab 3 of 3; the table; `SENS:` `THRESHOLD:` `MAX. DEPTH:`; `LEARN MODE`, `RUN` `STOP` | FBD, PAGE to page | as the labels. A: start or stop learning (H9); B: let the filters hunt, or stop them; hold B: reset the AUTO filters (by the code, the unlocked SNGL ones too) | documented; code; measured 15 Dec 2026 (the screen) |
 | S15 | `menu.io.input` | `I/O`, tab 1 of 4; `SELECT INPUT` under a signal diagram; `SAMPLERATE:` `CLOCK:` `NOISE-GAIN:` | I/O, PAGE to page | LARGE: main, pink noise, digital XLR or optical; UPPER: internal clock; LOWER: noise level. A changed input or clock waits for B (`ACCEPT SOURCE`, `ACCEPT S.RATE`), or a press of LARGE or UPPER; leaving the page drops it | documented; code; measured 15 Dec 2026 (the screen) |
 | S16 | `menu.io.aux-digital-out` | `I/O`, tab 2 of 4; `SELECT AUX/DIG. OUT`; `DITHER`; `S/PDIF` `AES3`; `NOISE SHAPER` | I/O, PAGE to page | LARGE: where in the chain the aux and digital outputs take their signal; UPPER: dither; A: format; B: noise shaper | documented; code; measured 15 Dec 2026 (the screen) |
-| S17 | `menu.io.rta-input` | `I/O`, tab 3 of 4; `SELECT RTA INPUT` | I/O, PAGE to page | LARGE: what the analyser listens to; A: left, right or both, or on the RTA/MIC input line or mic. B: **+15 V phantom power**, mic only | documented; code |
-| S18 | `menu.io.delay` | `I/O`, tab 4 of 4; `DIGITAL DELAY`; `DELAY LEFT:` `DELAY RIGHT:` | I/O, PAGE to page | LARGE: delay; UPPER: ms, feet or metres; LOWER: air temperature (feet and metres only). A: side (hold: both), whatever the channel mode; B: main or aux outputs; hold B: delays to 0 | documented; code |
+| S17 | `menu.io.rta-input` | `I/O`, tab 3 of 4; `SELECT RTA INPUT` | I/O, PAGE to page | LARGE: what the analyser listens to; A: left, right or both, or on the RTA/MIC input line or mic. B: **+15 V phantom power**, mic only | documented; code; measured 17 Dec 2026 (the screen) |
+| S18 | `menu.io.delay` | `I/O`, tab 4 of 4; `DIGITAL DELAY`; `DELAY LEFT:` `DELAY RIGHT:` | I/O, PAGE to page | LARGE: delay; UPPER: ms, feet or metres; LOWER: air temperature (feet and metres only). A: side (hold: both), whatever the channel mode; B: main or aux outputs; hold B: delays to 0 | documented; code; measured 17 Dec 2026 (the screen) |
 | S19 | `menu.bypass` | `BYP`, tab 1; the chain `GEQ` `PEQ` `DEQ` `DYN` `WIDTH` `LIMIT`, a bypassed one crossed out; `BYPASS ALL` twice | BYPASS | LARGE or LOWER: module; B or LARGE press: bypass it; hold B: clear all six. Press UPPER or LOWER: relay bypass (in dual mono, left and right) | documented; code; measured 15 Dec 2026 (the screen) |
 | S20 | `menu.util.general` | `UTIL`, tab 1 of 3; `GENERAL SETUP` and the firmware version | UTILITY, PAGE to page | UPPER or LOWER: row; LARGE: value. Contrast, channel mode (needs B, `ACCEPT MODE`; dropped on leaving), GEQ mode, EQ gain offset, RTA noise correction, message boxes, RTA/MIC input and its levels | documented; code; measured 15 Dec 2026 (seen on the unit) |
 | S21 | `menu.util.midi` | `UTIL`, tab 2 of 3; `MIDI SETUP`; `DUMP EDIT`, `DUMP ALL` | UTILITY, PAGE to page | UPPER or LOWER: row; LARGE: value. MIDI on, channel, send and receive switches, CC mode. A: send the edit buffer; B: send all presets. With MIDI off the other rows are hidden | documented; code; measured 15 Dec 2026 (the screen) |
-| S22 | `menu.util.module-lock` | `UTIL`, tab 3 of 3; `MODULE LOCK` | UTILITY, PAGE to page | **not in the manual.** Any wheel: one of GEQ, PEQ, DEQ, DYN, WIDTH, FBD, I/O; B or LARGE press: lock or unlock it; A: all of them. Asks for a password first (M66) | code; measured 15 Dec 2026 (that a third tab exists) |
+| S22 | `menu.util.module-lock` | `UTIL`, tab 3 of 3; `MODULE LOCK` | UTILITY, PAGE to page | **not in the manual.** Any wheel: one of GEQ, PEQ, DEQ, DYN, WIDTH, FBD, I/O; B or LARGE press: lock or unlock it; A: all of them. Asks for a password first (M66) | code; measured 17 Dec 2026 (the screen) |
 | S23 | `entry.password` | the character screen of `entry.preset-name` with `PASSWORD:`; `ENTER NEW PASSWORD` if nothing is locked, else `ENTER PASSWORD` | UTILITY, PAGE to page, A | 16 characters, entered as a preset name | code |
 | S24 | `menu.rta.main` | `RTA`, tab 1 of 3; the graph; `MAX:` `LEVEL:` or `PEAKH:` `RANGE:`; `AUTO EQ` | RTA, PAGE to page | UPPER: top of the scale (press: automatic); LARGE: band to read; LOWER: range. A: source; hold A: left, right or both. Hold B: clear the peaks | documented; code; measured 15 Dec 2026 (the screen) |
-| S25 | `menu.rta.rate-peak` | `RTA`, tab 2 of 3; `RATE:` on A, `PEAK:` on B | RTA, PAGE to page | A: how fast it moves; B: peak hold time; the wheels as on page 1 | documented; code |
+| S25 | `menu.rta.rate-peak` | `RTA`, tab 2 of 3; `RATE:` on A, `PEAK:` on B | RTA, PAGE to page | A: how fast it moves; B: peak hold time; the wheels as on page 1 | documented; code; measured 17 Dec 2026 (the screen) |
 | S26 | `menu.rta.full-screen` | the graph alone, edge to edge: no menu name, no tab, no softkey labels | RTA, PAGE to page | A, B, UPPER and LOWER work as on page 2, unlabelled; LARGE does nothing | documented; code; measured 15 Dec 2026 (the screen) |
 | S27 | `menu.aeq.target` | box `AEQ`, tab 1, otherwise like GEQ; for a moment `EDIT TARGET CURVE AND PRESS 'PAGE'` | RTA, PAGE to page, B | the curve the auto-EQ aims at: UPPER: band; LARGE: gain; LARGE press: leave the band out; B: reset | documented; code |
 | S28 | `menu.aeq.measure` | box `AEQ`, tab 2; `START/STOP AUTOEQ` on A, `ROOM CORR.` on B; `MAX:` `NOISE-GAIN:` and the speed | RTA, PAGE to page, B, PAGE | as the labels; A starts and stops (H8) | documented; code |
@@ -117,7 +117,7 @@ nothing on GEQ, PEQ, DEQ, DYN and FBD; in dual mono it picks the side shown [doc
 | S32 | `entry.preset-name` | the title under a cursor, rows of characters, `OVR` or `INS`; `CANCEL` on A, `OK` on B | MEMORY, PAGE to page, A | 16 characters. UPPER: row; LARGE: character, press to enter it; LOWER: position, press to delete, hold to erase all; PAGE: overwrite or insert | documented; code |
 | S33 | `menu.meter.level` | `METER`, tab 1 of 3; `PEAK/RMS METER`; two bars, −80 to 0 | METER, PAGE to page | A: input, output or digital output; B: clear the peaks | documented; code; measured 15 Dec 2026 (the screen) |
 | S34 | `menu.meter.spl` | `METER`, tab 2 of 3; `SPL-METER (SOURCE: RTA/MIC IN)`; one bar, 40 to 120 | METER, PAGE to page | A: weighting A, C or off; B: clear the peak | documented; code; measured 15 Dec 2026 (the screen) |
-| S35 | `menu.meter.vu` | `METER`, tab 3 of 3; two VU needles | METER, PAGE to page | A: input, output or digital output | documented; code |
+| S35 | `menu.meter.vu` | `METER`, tab 3 of 3; two VU needles | METER, PAGE to page | A: input, output or digital output | documented; code; measured 17 Dec 2026 (the screen) |
 | S36 | `dialog.recall-preset` | `RECALL ALL DATA?`; A is `CANCEL`, B is `OK`, here and in the four below | MEMORY, PAGE to page, B | nothing | documented; code |
 | S37 | `dialog.overwrite-preset` | `OVERWRITE PRESET?` | MEMORY, PAGE to page, A | nothing | documented; code |
 | S38 | `dialog.unprotect-preset` | `UNLOCK PRESET?` | MEMORY, PAGE to page, hold LOWER | nothing | code |
@@ -162,34 +162,34 @@ that menu is open, otherwise they choose the page it will open on [code].
 | M20 | `menu.aeq.limits` | PAGE | `menu.aeq.measure` | the target page comes back only by leaving and starting again | none | documented; code |
 | M21 | `menu.aeq.measure`, `menu.aeq.limits` | A | same | starts or stops the measurement (H8) | none | documented; code |
 | M22 | `menu.aeq.limits` | B | `menu.rta.*` | `DONE`: the new GEQ curve stays. Leaving by any menu key puts the old GEQ back; hold METER does not (H17) | none | documented; code |
-| M23 | `menu.peq.*` | remote: set page 1 | `menu.peq.curve` | by hand: PAGE until tab 1 is black; needs a filter in PARAM | `F0 00 20 32 7F 12 22 01 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M24 | `menu.peq.*` | remote: set page 2 | `menu.peq.list` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 01 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M25 | `menu.deq.*` | remote: set page 1 | `menu.deq.threshold` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 02 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M26 | `menu.deq.*` | remote: set page 2 | `menu.deq.timing` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 02 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M27 | `menu.deq.*` | remote: set page 3 | `menu.deq.filter` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 02 01 00 01 03 F7` | documented (the value); code (the redraw) |
-| M28 | `menu.width.*` | remote: set page 1 | `menu.width.image` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 03 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M29 | `menu.width.*` | remote: set page 2 | `menu.width.shuffle` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 03 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M30 | `menu.dyn.*`, `menu.limiter` | remote: set page 1 | `menu.dyn.curve` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 04 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M31 | `menu.dyn.*`, `menu.limiter` | remote: set page 2 | `menu.dyn.timing` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 04 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M32 | `menu.dyn.*`, `menu.limiter` | remote: set page 3 | `menu.limiter` | by hand: PAGE to tab 2, B | `F0 00 20 32 7F 12 22 04 01 00 01 03 F7` | documented (the value); code (the redraw) |
-| M33 | `menu.fbd.*` | remote: set page 1 | `menu.fbd.curve` | by hand: PAGE until tab 1 is black; needs a filter in AUTO or SNGL | `F0 00 20 32 7F 12 22 06 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M34 | `menu.fbd.*` | remote: set page 2 | `menu.fbd.list` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 06 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M35 | `menu.fbd.*` | remote: set page 3 | `menu.fbd.detection` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 06 01 00 01 03 F7` | documented (the value); code (the redraw) |
-| M36 | `menu.io.*` | remote: set page 1 | `menu.io.input` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 05 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M37 | `menu.io.*` | remote: set page 2 | `menu.io.aux-digital-out` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 05 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M38 | `menu.io.*` | remote: set page 3 | `menu.io.rta-input` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 05 01 00 01 03 F7` | documented (the value); code (the redraw) |
-| M39 | `menu.io.*` | remote: set page 4 | `menu.io.delay` | by hand: PAGE until tab 4 is black | `F0 00 20 32 7F 12 22 05 01 00 01 04 F7` | documented (the value); code (the redraw) |
-| M40 | `menu.util.*` | remote: set page 1 | `menu.util.general` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 08 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M41 | `menu.util.*` | remote: set page 2 | `menu.util.midi` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 08 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M42 | `menu.util.*` | remote: set page 3 | `menu.util.module-lock` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 08 01 00 01 03 F7` | code |
-| M43 | `menu.rta.*` | remote: set page 1 | `menu.rta.main` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 09 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M44 | `menu.rta.*` | remote: set page 2 | `menu.rta.rate-peak` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 09 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M45 | `menu.rta.*` | remote: set page 3 | `menu.rta.full-screen` | by hand: PAGE until the tabs are gone | `F0 00 20 32 7F 12 22 09 01 00 01 03 F7` | documented (the value); code (the redraw) |
-| M46 | `menu.memory.*` | remote: set page 1 | `menu.memory.presets` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 0B 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M47 | `menu.memory.*` | remote: set page 2 | `menu.memory.modules` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 0B 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M48 | `menu.meter.*` | remote: set page 1 | `menu.meter.level` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 0C 01 00 01 01 F7` | documented (the value); code (the redraw) |
-| M49 | `menu.meter.*` | remote: set page 2 | `menu.meter.spl` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 0C 01 00 01 02 F7` | documented (the value); code (the redraw) |
-| M50 | `menu.meter.*` | remote: set page 3 | `menu.meter.vu` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 0C 01 00 01 03 F7` | documented (the value); code (the redraw) |
+| M23 | `menu.peq.*` | remote: set page 1 | `menu.peq.curve` | by hand: PAGE until tab 1 is black; needs a filter in PARAM | `F0 00 20 32 7F 12 22 01 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M24 | `menu.peq.*` | remote: set page 2 | `menu.peq.list` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 01 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M25 | `menu.deq.*` | remote: set page 1 | `menu.deq.threshold` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 02 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M26 | `menu.deq.*` | remote: set page 2 | `menu.deq.timing` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 02 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M27 | `menu.deq.*` | remote: set page 3 | `menu.deq.filter` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 02 01 00 01 03 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M28 | `menu.width.*` | remote: set page 1 | `menu.width.image` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 03 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M29 | `menu.width.*` | remote: set page 2 | `menu.width.shuffle` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 03 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M30 | `menu.dyn.*`, `menu.limiter` | remote: set page 1 | `menu.dyn.curve` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 04 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M31 | `menu.dyn.*`, `menu.limiter` | remote: set page 2 | `menu.dyn.timing` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 04 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M32 | `menu.dyn.*`, `menu.limiter` | remote: set page 3 | `menu.limiter` | by hand: PAGE to tab 2, B | `F0 00 20 32 7F 12 22 04 01 00 01 03 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M33 | `menu.fbd.*` | remote: set page 1 | `menu.fbd.curve` | by hand: PAGE until tab 1 is black. Needs a filter in AUTO or SNGL; without one, `NO PEQ IS SET TO FBD-MODE!` shows and page 2 opens | `F0 00 20 32 7F 12 22 06 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 (without one) |
+| M34 | `menu.fbd.*` | remote: set page 2 | `menu.fbd.list` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 06 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M35 | `menu.fbd.*` | remote: set page 3 | `menu.fbd.detection` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 06 01 00 01 03 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M36 | `menu.io.*` | remote: set page 1 | `menu.io.input` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 05 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M37 | `menu.io.*` | remote: set page 2 | `menu.io.aux-digital-out` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 05 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M38 | `menu.io.*` | remote: set page 3 | `menu.io.rta-input` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 05 01 00 01 03 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M39 | `menu.io.*` | remote: set page 4 | `menu.io.delay` | by hand: PAGE until tab 4 is black | `F0 00 20 32 7F 12 22 05 01 00 01 04 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M40 | `menu.util.*` | remote: set page 1 | `menu.util.general` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 08 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M41 | `menu.util.*` | remote: set page 2 | `menu.util.midi` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 08 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M42 | `menu.util.*` | remote: set page 3 | `menu.util.module-lock` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 08 01 00 01 03 F7` | code; measured 17 Dec 2026 |
+| M43 | `menu.rta.*` | remote: set page 1 | `menu.rta.main` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 09 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M44 | `menu.rta.*` | remote: set page 2 | `menu.rta.rate-peak` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 09 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M45 | `menu.rta.*` | remote: set page 3 | `menu.rta.full-screen` | by hand: PAGE until the tabs are gone | `F0 00 20 32 7F 12 22 09 01 00 01 03 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M46 | `menu.memory.*` | remote: set page 1 | `menu.memory.presets` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 0B 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M47 | `menu.memory.*` | remote: set page 2 | `menu.memory.modules` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 0B 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M48 | `menu.meter.*` | remote: set page 1 | `menu.meter.level` | by hand: PAGE until tab 1 is black | `F0 00 20 32 7F 12 22 0C 01 00 01 01 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M49 | `menu.meter.*` | remote: set page 2 | `menu.meter.spl` | by hand: PAGE until tab 2 is black | `F0 00 20 32 7F 12 22 0C 01 00 01 02 F7` | documented (the value); code; measured 17 Dec 2026 |
+| M50 | `menu.meter.*` | remote: set page 3 | `menu.meter.vu` | by hand: PAGE until tab 3 is black | `F0 00 20 32 7F 12 22 0C 01 00 01 03 F7` | documented (the value); code; measured 17 Dec 2026 |
 | M51 | `menu.memory.presets` | A | `dialog.overwrite-preset` | the preset is in use. Preset 0 and protected ones refuse: `SORRY, PRESET PROTECTED!` | none | documented; code |
 | M52 | `menu.memory.presets` | A | `entry.preset-name` | the preset is empty | none | documented; code |
 | M53 | `dialog.overwrite-preset` | B | `entry.preset-name` | nothing is written yet | none | documented; code |
@@ -283,11 +283,11 @@ MIDI and RECEIVE SYSTEM EXCLUSIVE on, which can only be set by hand.
 |---|---|---|
 | N1 | **Message form**: `F0 00 20 32 <device> 12 22 <module> <mode> 00 01 <value> F7`. Device `7F` is every unit. **The mode byte must be the unit's own: `01` in stereo link, as in all the messages on this page, `00` in dual mono.** With the wrong one the message is ignored without a word | documented (the form); code; measured 15 Dec 2026 |
 | N2 | **Stereo link or dual mono**: ask for the edit buffer, `F0 00 20 32 7F 12 60 00 F7`; byte 359 of the answer, counting `F0` as 0, is 1 in stereo link. The request also makes the unit save its settings | measured 15 Dec 2026; code (the save) |
-| N3 | **Go to a page in two messages**: select the menu (M2–M13), then set its page (M23–M50). Selecting a menu that is already open turns a page, and the second message puts that right | code; measured 15 Dec 2026 (the menu select; and one page number each for PEQ, DEQ, WIDTH, DYN and I/O, read back but not looked at on the screen) |
+| N3 | **Go to a page in two messages**: select the menu (M2–M13), then set its page (M23–M50). Selecting a menu that is already open turns a page, and the second message puts that right | code; measured 17 Dec 2026 (every page in M23–M50 but FBD page 1, which needs a filter set) |
 | N4 | **Where am I**: `F0 00 20 32 7F 12 76 F7` returns the screen as a picture, 320 × 80. The black box top left names the menu, and the tab with a number in it is the page. No box at all is RTA page 3, the name or password screen (`OVR` or `INS` top left), or the logo editor, which doesn't listen. The edit buffer holds the page last used in PEQ, DEQ, WIDTH, DYN, I/O and FBD, but not which menu is open | measured 15 Dec 2026; code (the last) |
 | N5 | **Wait about 2 s before reading**, 4 s after a long message: a message box covers the page for about 1.6 s, or 3.2 s with two lines. SHOW MESSAGEBOX in UTILITY turns the boxes off (remotely: module 8, offset 2), but not the questions | code; measured 15 Dec 2026 (a box in a screen dump) |
 | N6 | **Hearing the panel**: with SEND SYSTEM EXCLUSIVE on, a key that opens a menu or turns a page sends the same message a script would | code; measured 15 Dec 2026 |
-| N7 | **Nothing presses A, B or a wheel.** So no remote route to the questions, the name and password screens, the auto-EQ run, or the MIDI setup page (its channel can be set by command 24, see [midi-documented.md](midi-documented.md)). Values are written straight to their module instead ([midi-documented.md](midi-documented.md)). A preset is recalled by program change, with no question | code; documented (program change) |
+| N7 | **Nothing presses A, B or a wheel.** So no remote route to the questions, the name and password screens or the auto-EQ run. The MIDI setup page opens (M41), but its switches need hands; only the channel can be set, by command 24 ([midi-documented.md](midi-documented.md)). Values are written straight to their module instead ([midi-documented.md](midi-documented.md)). A preset is recalled by program change, with no question | code; documented (program change) |
 | N8 | **A question on the screen isn't closed by a menu select.** The page changes, but the panel stays in the question: only A, B and LARGE press work, and they act on the page now showing. To clear it, send the MEMORY select (M12) **only**, no page message, and press A. With a page message after it, A stores a preset and B recalls one, over the live settings; B also confirms the old question though its text is gone | code |
 | N9 | **Don't open auto-EQ by menu 13.** It shows the auto-EQ page last used, without the noise, but skips the copy of the GEQ that the softkey makes, and leaving then puts back whatever copy there was. It doesn't start a measurement | code; not tried |
 | N10 | **Panel lock and COMPARE don't stop MIDI**: menus still open. In COMPARE that is a trap (see Take care) | code |
@@ -295,14 +295,27 @@ MIDI and RECEIVE SYSTEM EXCLUSIVE on, which can only be set by hand.
 | N12 | **When lost**: select GEQ (M2). It has one page, so one message always ends there, unless a question is open or the unit is in a power-on mode | code; measured 15 Dec 2026 (GEQ stays on a second select) |
 | N13 | **No answer at all**: MIDI or RECEIVE SYSTEM EXCLUSIVE is off, the MIDI channel is above 15 (its replies are lost), or it is in a power-on mode. All need hands | code; measured 15 Dec 2026 (the replies follow the switches) |
 
+### Traps for a script
+
+States and conditions that a script can't leave by itself. Never enter one with nobody at the unit.
+
+| ID | Trap | Why | Can a script get in | Way out | Tag |
+|---|---|---|---|---|---|
+| X1 | `dialog.recall-preset`, `dialog.overwrite-preset`, `dialog.unprotect-preset`, `dialog.store-module`, `dialog.recall-module` | only A, B and LARGE press answer a question, and no message presses them; a menu select changes the page underneath and makes it worse (N8) | no: each is opened by a key | A on the panel, as N8 says | code |
+| X2 | A locked module | it refuses its page and value messages, and unlocking needs the password typed on the panel | no: locking needs A or B | UTILITY page 3, the password | code |
+| X3 | `menu.util.midi` with MIDI or RECEIVE SYSTEM EXCLUSIVE switched off | the unit stops listening, and over MIDI these switches can't be changed | no: the page opens, the switches don't | the switches, on the panel | code; measured 15 Dec 2026 |
+| X4 | `logo-editor`, `factory-test`, `audio-tests`, `clear-presets`, `firmware-update` | the power-on modes don't read the page messages. `clear-presets` **erases everything on B** | no: keys held at power-on | switch off (`clear-presets`: A) | code; measured 15 Dec 2026 (the logo editor); inferred (the others) |
+
+**Not a trap:** `compare`. It can be switched on by message and then seems to lock the panel on some pages, but another menu select
+frees it (H11). [code]
+
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Seen on a unit: GEQ, PEQ 1–2, DEQ 1–2, WIDTH 1–2, DYN 1–2, I/O 1–2, FBD 2–3, BYPASS, UTILITY 1 and 2, RTA 1 and 3, MEMORY 1–2, METER 1–2 and the logo editor. **Not seen**: the other pages, the limiter, auto-EQ, every question, the name and password screens, COMPARE, the panel lock, the factory and audio tests. Those come from the code, most of them also from the manual |
-| Q2 | The page messages (M23–M50): one page number each was written for PEQ, DEQ, WIDTH, DYN and I/O and read back, without a look at the screen; those for FBD, UTILITY, RTA, MEMORY and METER were never sent |
+| Q1 | Seen on a unit: every page of every menu except FBD 1 and auto-EQ, and the logo editor. **Not seen**: FBD 1, auto-EQ, every question, the name and password screens, COMPARE, the panel lock, the factory and audio tests. Those come from the code, most of them also from the manual |
 | Q3 | Naming and recalling: the manual says in one place that A confirms and B cancels, and in another the reverse. In the code A is `CANCEL` and B is `OK` everywhere. Read the softkeys before pressing |
-| Q4 | The manual and Behringer's SysEx document give UTILITY two pages. The unit shows three tabs, and the code has `MODULE LOCK` on the third. It has not been opened on a unit |
+| Q4 | The manual and Behringer's SysEx document give UTILITY two pages. The unit shows three tabs, and the code has `MODULE LOCK` on the third. Its screen has been seen; locking a module has not been tried |
 | Q5 | The manual says to use the upper and lower wheels for the relay bypass; in the code it is a press, not a turn |
 | Q6 | Whether the panel lock survives power-off. It isn't among the saved settings the code was seen to write, so probably not |
 | Q7 | How the factory test's screens look and whether a unit passes without its test adapters |

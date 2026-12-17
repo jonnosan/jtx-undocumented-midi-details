@@ -613,6 +613,16 @@ Only by side effects:
 - **A recording can be started remotely but not armed**: arming needs the track's REC button or SHIFT+F2 [code].
 - The factory test and the update need buttons held at power-on [code].
 
+### Traps for a script
+
+States and conditions that a script can't leave by itself. Never enter one with nobody at the unit.
+
+| ID | Trap | Why | Can a script get in | Way out | Tag |
+|---|---|---|---|---|---|
+| X1 | `setup.date-time` | on V1.00, F1 without setting the date can lock every key (H11) | it is there at power-on when the clock has lost its time | power off and on, then set the date by hand | documented (the lock-up) |
+| X2 | The unit frozen | too many probe messages can hang it, and nothing answers | **yes**, a minute or two after the last good answer | power cycle | measured 14 Dec 2026 |
+| X3 | SHIFT latched | no message presses or clears SHIFT | no | a hand on SHIFT | code; measured 15 Dec 2026 (the latch) |
+
 ## Open questions
 
 | ID | Question |

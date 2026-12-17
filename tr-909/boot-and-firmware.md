@@ -31,16 +31,14 @@ The program is one 8 KB ROM at IC609: an M5M2764 EPROM or an M5M2364 mask ROM, m
 | B5 | **test-cartridge hook** (K4) | `034A`–`0369` (v1 `0348`–`0367`) | code |
 | B6 | power-on keys (K1, K2) | `037F`–`038E` (v1 `037D`–`038C`) | code |
 | B7 | **interrupted track edit**: one flag byte, `2FEF`, holds 5A (a Bank I edit was cut off) or A5 (Bank II). If set, the two edit pointers (`2FE6`, `2FF6`) are range-checked against the bank and the edit is finished (`108C`). `3FEF` is never read | `0395`–`03B8`; flag written `05DC`–`05E2`, cleared `10A1` | code |
-| B8 | every track end of both banks is checked and clamped (`102F`), then the unit enters track play. As the code is written the cold path leaves the bank page at **Bank II (`30`)**, not Bank I (see note below) | `03BB`–`03D9`, `0A10` | code |
+| B8 | every track end of both banks is checked and clamped (`102F`), then the unit enters track play in **Bank I (`20`)**, the documented default (see the note below) | `03BB`–`03D9`, `0A10` | code; documented |
 
 - **No checksum or signature of battery RAM** in the boot path `02CD`–`03D0` [code]. The rest of the image was not
   searched for one.
-- **The cold boot leaves the unit in Bank II, not the documented Bank I.** The `03BB` branch is always taken at a
-  cold boot; its not-equal arm clamps Bank II, then `CALF 0A10` is meant to switch to Bank I (`MVI A,0x20`) but
-  falls through into `0A12 MVI A,0x30`, so the bank page ends `30` = Bank II (verified against the raw bytes and
-  two disassemblers; a decompiler drops the real `MVI A,0x30` as "unreachable", which is the trap to avoid here).
-  The owner's manual and service notes give Bank I as the power-on default, so this is either a latent firmware
-  bug or the real default is Bank II — unresolved without running the ROM or checking a unit (Q2).
+- **Reading the bank choice in the listing.** The cold path sets Bank II to clamp it, then does `CALF 0A10`. `0A10` holds two
+  loads in a row, `MVI A,0x20` and `MVI A,0x30`, and the µPD7810 carries out only the first of a run of `MVI A`. So a call to
+  `0A10` selects Bank I (`20`) and a call to `0A12` selects Bank II (`30`). Read without that rule, the listing looks as if it
+  ended in Bank II. Both images also come up in Bank I when run in a simple CPU model [code].
 - The MIDI channels, omni/mono, the sync mode, the selected bank and the mode are **not** kept in battery RAM;
   they reset at every power-on [code; agrees with SN p.15].
 
@@ -49,8 +47,8 @@ The program is one 8 KB ROM at IC609: an M5M2764 EPROM or an M5M2364 mask ROM, m
 | ID | Entry | Documented | What the code does | Tag |
 |---|---|---|---|---|
 | K1 | hold **TRACK 1 + PATTERN 1** at power-on | reload the factory patterns into Bank I (SN p.7; Roland's [support article](https://support.roland.com/hc/en-us/articles/201937699-TR-909-How-to-Restore-the-Factory-Settings) says the same, reported) | fires only when the key row reads exactly those two keys, so any other key on that row (CLEAR, TRACK 2–4, PATTERN 2–3) defeats it. **v1.0 calls the factory loader (`1F2E`): it clears `2000`–`2FFF` and copies the factory bank from ROM. v4.0 calls `1DF4`, a bare `RET`, and its factory data area is erased (FF): the documented reload does nothing on v4.0** | documented; code |
-| K2 | hold **TRACK 1** at power-on | version check: main key 2's LED blinks on a Ver. 2 ROM (SN p.7) | lights a step LED for as long as TRACK 1 is held: **step 1 on v1.0, step 4 on v4.0** (`0387`–`038E`, v1 `0388`). That key N means version N is inferred; no blinking was seen in the code | documented; code; inferred |
-| K3 | SHIFT + TRACK 4, ENTER, TRACK 4, SHIFT + BANK II, SHIFT + TRACK 4, ENTER | re-initialise track 4 of both banks: the workaround for the Revision 0 bug (SN p.7) | not read | documented |
+| K2 | hold **TRACK 1** at power-on | version check: main key 2's LED blinks on a Ver. 2 ROM (SN p.7) | blinks a step LED, about once a beat, for as long as TRACK 1 is held: **step 1 on v1.0, step 4 on v4.0** (`0387`–`038E`, v1 `0388`). That key N means version N is inferred | documented; code; inferred |
+| K3 | SHIFT + TRACK 4, ENTER, TRACK 4, SHIFT + BANK II, SHIFT + TRACK 4, ENTER | put a measure into track 4 of both banks: Roland's workaround for the Revision 0 bug, which needs an empty track 4 (SN p.7) | on v1.0 and v4.0, ENTER in track write stores the chosen pattern as the measure shown (`0DCF`); nothing else is initialised. The Revision 0 image has not been seen | documented; code |
 | K4 | **test cartridge** (hardware) | **none**: neither document has a test, diagnostic or adjustment procedure | at reset the code runs `CALL 6000` before the rest of the init when three things hold: AN1 says a cartridge is present (CR1 < 40h); `7FFE`/`7FFF` read **`96 69`**; and FF written to `6000` does not read back, so the cartridge is ROM, not RAM. On return it resumes at `037F`, skipping the voice-latch init and a delay (`034A`–`0369`). An M-64C, being RAM, can never trigger it | code; the M-64C point inferred from the write test. [lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md) also calls it a test cartridge (reported). No such cartridge is known |
 | K5 | **MIDI System Reset `FF`, v1.0 only** | the chart and SN p.15 list System Reset as received | **v1.0** (`1783`–`178F`): passes FF on, finishes any track edit (`1079`) and jumps to the cold reset `02CB`: a remote reboot over MIDI. **v4.0: the dispatch entry only echoes FF** | documented; code |
 | K6 | **step key 1** during a SysEx block transfer | — | the polling loop strobes the keys; during a transfer the key-matrix column is held to the step-1–8 row and `19F1` tests bit 0 only, so **only step key 1** aborts. It re-initialises from `0308` without clearing on-chip RAM (a warm restart), discarding the stacked context (`19E1`–`19FA`). Polled on every byte in both directions, so it aborts a dump-out as well as a load-in; it sends no abort/error message, so the host sees the transfer die mid-stream | code |
@@ -114,7 +112,6 @@ fix (E3) is Y4; with no Ver. 2 or Ver. 3 image, which change first shipped in wh
 | ID | Question | How to settle |
 |---|---|---|
 | Q1 | Confirm the static read that bulletin 100236's fix is Y2 (not Y3) and the Ver. 2 fix is Y4 | run both ROMs on an emulator of the board in external MIDI sync with FA then F8 at +1 ms, and compare first-beat lock |
-| Q2 | The cold boot leaves the bank page at Bank II (`30`), which conflicts with the documented Bank I default: a latent bug, or is Bank II the real default? | run the ROM on an emulator, or check a unit's power-on bank |
 | Q3 | Why are `FFE`/`FFF` of both banks cleared at every reset when nothing reads them? The signature-defence reading is weak (W3 already blocks a RAM cartridge), so this leans leftover/defensive; deciding it needs the older "Revision 0" image to see whether it reads those bytes | read the Revision 0 (group A) image if one surfaces |
 | Q4 | Confirm the inferred timing effects: lost ticks (Y1), the mono-count reset (Y6) | emulator, both ROMs |
 | Q5 | The µPD7811 suffix: the service notes give `-033-036`, [MAME's driver](https://github.com/mamedev/mame/blob/782b0468f98d4a28175ad349afe0afdeeb1ff3d6/src/mame/roland/roland_tr909.cpp) `037` | board photos |

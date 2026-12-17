@@ -60,8 +60,8 @@ group's steps, 4–7 the second's, 8–B the third's, and C–F the accents, tra
 |---|---|---|
 | C1 | 8 KB of RAM: cartridge Bank I at `6000`, Bank II at `7000`, each a byte-identical bank image (`11A5`–`11AA`) | code; documented (SN p.13, M-64C sheet) |
 | C2 | present when AN1 reads below 40h (`034A`, `04CE`, `116A`); the service notes list AN1 as unused (see [hardware.md](hardware.md#ports-and-analog-inputs), P12) | code |
-| C3 | **play from cartridge**: ENTER in track mode with a cartridge present sets `FF33` bit 6, and everything is then read at `6000`/`7000`. Pulling the cartridge drops back to RAM (`04CE`–`04E3`). OM p.33 says tracks play from the cartridge | code; documented |
-| C4 | SAVE / LOAD: in track play, SHIFT + COPY (not in track write), then step 14 SAVE or 16 LOAD, FWD (cartridge Bank I) or AVAILABLE MEAS (Bank II), then ENTER (`0FD6` → `10A6` → `1140`, `115E`–`1185`) | code; documented (OM p.33) |
+| C3 | **play from cartridge**: ENTER in track mode with a cartridge present sets `FF33` bit 6, and everything is then read at `6000`/`7000`. Pulling the cartridge drops back to RAM (`04CE`–`04E3`). Entering it, or changing its track or bank, also clamps its track ends **in place** (`102F`), so out-of-range ends on the cartridge are rewritten unless it is protected. OM p.33 says tracks play from the cartridge | code; documented |
+| C4 | SAVE / LOAD: in track play with the cartridge **not** playing (ENTER LED off). Hold SHIFT for the whole sequence: COPY (step 11), SAVE (14) or LOAD (16), then BANK I (FWD) or BANK II (AVAILABLE MEAS) for the cartridge's bank, then ENTER, which does nothing until a bank is chosen. The RAM bank used is the current one (`0FD6` → `10A6` → `1140`, `115E`–`1185`). OM p.33 says to press ENTER first; SN p.7 and the code disagree with that | code; documented (OM p.33, SN p.7) |
 | C5 | **SAVE copies the RAM bank, then compares all 4,096 bytes; a mismatch shows 000 for 0.6 s. LOAD does not compare.** Both are refused with no cartridge, or while playing from it (`11AB`–`11D5`, `1140`–`1146`) | code |
 | C6 | SysEx dumps the cartridge when playing from it; tape never does; a SysEx load is refused while playing from it | code |
 | C7 | the test-cartridge boot hook needs a ROM cartridge, not an M-64C (see [boot-and-firmware.md](boot-and-firmware.md#test-cartridge-hook-as-a-boot-path)) | code; inferred |
@@ -79,7 +79,7 @@ From the code (`1B7A`–`1DF2`, identical in v1.0 and v4.0) [code].
 | F3 | File | a 6.0 s pilot of 1s; one 0; the file number (BCD: tens/units in `FF7D`, hundreds in `FF7E`), framed; ten 1s; then 16 blocks of 256 bank bytes, each followed by a checksum (the two's complement of the byte sum) and ten 1s; finally 1.0 s of 1s. **Always a RAM bank, never the cartridge** | code |
 | F4 | Reader | pilot = 30 half periods in a row between 440 and 570 µs. A half period over 300 µs is a 1. Framing and each block checksum are checked; any error restarts the pilot search | code |
 | F5 | File numbers | LOAD with no number takes the first file. With a number, or for VERIFY, a different file shows its number for 0.6 s and is skipped. VERIFY defaults to the last number saved or loaded | code |
-| F6 | Other | step key 1 aborts. Entering a tape operation clears `2FEF`, `2FF6`/`2FF7` and `2FFE`/`2FFF` | code |
+| F6 | Other | step key 1 aborts. Because the key rows share the SCALE LED port, step key 9 also aborts while the pilot LEDs are lit, and SHIFT while the data LEDs are lit (`1DDA`–`1DF2`). An aborted LOAD leaves the bank partly replaced. Entering a tape operation clears `2FEF`, `2FF6`/`2FF7` and `2FFE`/`2FFF` | code |
 | F7 | Against the documents | SN p.6: a 2-bit code on PB6/PB7, a 300 µs threshold, 3.2 kbaud on its figure; OM p.19–23: about 6 s of pilot and 13 s of data, key 1 cancels. The code agrees. The data lasts 6.7–18.9 s depending on content | documented; code; the duration range computed (inferred) |
 
 ### Notes

@@ -84,4 +84,3 @@ read.
 |---|---|---|
 | Q1 | Confirm on a real 909 that SysEx is passed to MIDI OUT (U1). The firmware does (code), and that is all [lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md) would show too if its host wrapper did not strip SysEx on both sides; only an untested step remains | send `F0 7D 00 F7` to a 909 and watch MIDI OUT, or feed SysEx straight to the emulator core, bypassing the wrapper |
 | Q2 | A `52` data block has no play-state gate (X11), so it would be written during playback and stall it (X13) — but the `50` handshake that opens load mode requires the unit stopped, so a block can only arrive during playback if a Start lands between blocks. Does that happen? | emulator (it would stall a real unit's playback) |
-| Q3 | The meaning of `FF70` in the FB (Continue) handler (FB is acted on only when `FF70` ≠ FF) | more reading |

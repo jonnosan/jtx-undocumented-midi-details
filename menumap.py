@@ -4,7 +4,8 @@
     python3 menumap.py list DEVICE            every state: name, what you see
     python3 menumap.py route DEVICE STATE     what to press to get there from home, with the bytes to send where
                                               every press has a remote command (--from STATE: start elsewhere;
-                                              --unsafe: allow states and moves listed under "Take care")
+                                              --unsafe: allow states and moves listed under "Take care"). Warns
+                                              about traps: states a script can't leave by itself
     python3 menumap.py json DEVICE            the whole map as JSON
     python3 menumap.py check [DEVICE...]      the checks check.py runs
 
@@ -86,6 +87,8 @@ class Map:
         ids = {w for r in self.care for w in re.findall(r"\bM\d+\w*\b", re.sub(r"`[^`]*`", "", r["Where"]))}
         self.unsafe_moves = ids
         self.unsafe_states = {n for n in self.names for m in marked if self.matches(m, n)}
+        self.trap_rows = [r for h, t in tables(sec.get("Remote navigation", [])) if "Trap" in h for r in t]
+        self.traps = {n: r for r in self.trap_rows for x in ticked(r["Trap"]) for n in self.names if self.matches(x, n)}
 
     @staticmethod
     def sources(cell):
@@ -182,10 +185,10 @@ class Map:
         if not self.homes:
             add("no state has the path (home)")
         known = {*self.names, *(g + ".*" for g in self.groups), OFF, "any"}
-        for r in self.rows + self.move_rows + self.care + self.panel:
+        for r in self.rows + self.move_rows + self.care + self.panel + self.trap_rows:
             if not any(t in r.get("Tag", "") for t in TAGS):
                 add(f"{r.get('ID')}: no provenance tag")
-        ids = [r.get("ID") for r in self.rows + self.move_rows + self.care + self.panel]
+        ids = [r.get("ID") for r in self.rows + self.move_rows + self.care + self.panel + self.trap_rows]
         for i in sorted({i for i in ids if ids.count(i) > 1}):
             add(f"ID {i} is used twice")
         for m in self.moves:
@@ -199,6 +202,12 @@ class Map:
             for x in ticked(r["Where"]):
                 if x not in known:
                     add(f"{r['ID']}: {x} is not a state")
+        for r in self.trap_rows:
+            for x in ticked(r["Trap"]):
+                if x not in known:
+                    add(f"{r['ID']}: {x} is not a state")
+            if not r.get("Way out"):
+                add(f"{r['ID']}: a trap needs a way out, or \"unknown\"")
         for x in self.unsafe_moves - {m["id"] for m in self.moves}:
             add(f"Take care names move {x}, which isn't in Moves")
         for n, r in self.states.items():
@@ -245,6 +254,11 @@ def squeeze(path):
     return out
 
 
+def trap_warnings(mp, nodes):
+    rows = {r["ID"]: (n, r) for n in nodes for r in [mp.traps.get(n)] if r}
+    return [f"TRAP: a script can't leave {n} by itself: {r.get('Why', '')}. Way out: {r['Way out']}" for n, r in rows.values()]
+
+
 def cmd_route(mp, goal, start, unsafe):
     if goal not in mp.states:
         near = [n for n in mp.names if goal in n]
@@ -269,7 +283,7 @@ def cmd_route(mp, goal, start, unsafe):
             out.append(f"       send {ticked(m['remote'])[0]}" + (f"  x{n * times}" if n * times > 1 else ""))
     out.append(f"you should see: {mp.states[goal].get('You see', '')}")
     out.append("remote: every step can be sent" if remote else "remote: no, at least one step needs a hand on the panel")
-    return "\n".join(out), 0
+    return "\n".join(out + trap_warnings(mp, [t for _, t in path])), 0
 
 
 def main():
@@ -296,10 +310,10 @@ def main():
     mp = Map(f)
     if a.cmd == "list":
         for n, row in mp.states.items():
-            print(f"{n:32s} {row.get('You see', '')}")
+            print(f"{n:32s} {'[trap] ' if n in mp.traps else ''}{row.get('You see', '')}")
     elif a.cmd == "json":
         print(json.dumps({"device": mp.device, "home": mp.homes, "panel": mp.panel, "states": mp.states,
-                          "moves": mp.moves, "take_care": mp.care}, ensure_ascii=False, indent=1))
+                          "moves": mp.moves, "take_care": mp.care, "traps": mp.trap_rows}, ensure_ascii=False, indent=1))
     else:
         text, code = cmd_route(mp, a.state, a.start, a.unsafe)
         print(text)

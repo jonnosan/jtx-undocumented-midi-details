@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | the **TR-707** Rhythm Composer: 15 PCM voices, a 64-pattern / 4-track sequencer, an LCD step grid, MIDI IN and OUT, DIN sync, tape save and tape sync, a trigger out and the M-64C RAM cartridge. Its sibling the **TR-727** (Latin percussion) shares the board, the program and the MIDI protocol, and is covered where it differs |
 | I3 | Firmware studied | three OS builds, all 16 KB images for the Hitachi HD6303X: **MAME's dump** (the TR-707 OS in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)'s `tr707` ROM set; version not labelled, **Ver.2 or later, inferred**; SHA-256 `7ffa2940…`), a **Ver.0** build (labelled Ver.0 by the owner who dumped it; not in MAME; `176115e0…`) and the **TR-727 OS v1.0** (`7bca69d3…`). Also the four TR-707 voice ROMs, for their format only. **Addresses in this folder are for MAME's dump** unless a row says otherwise. Hashes in [sources.md](sources.md) |
 | I4 | Units examined | **none yet.** Everything here is an off-line read of the images and of Roland's documents. Nothing has been sent to a unit, so nothing is tagged "measured" |
-| I5 | Findings as of | 16 Dec 2026 |
+| I5 | Findings as of | 17 Dec 2026 |
 
 ## Status
 
@@ -17,6 +17,7 @@
 | S3 | Hardware and memory map | CPU, chips, ports, interrupts and the memory map; [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)'s map confirmed against the code | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | reset path, every power-on key combination (one undocumented: **boot from the cartridge RAM**), the test mode, the memory check, the differences between the three builds; updates are an EPROM swap | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | **all user data decoded from the code** (no dump from a unit decoded yet): battery RAM, pattern and track layout, step encoding, the SysEx bulk dump, the tape format, the M-64C cartridge, and the voice-ROM layout (no sample data) | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for both models, from the manuals and the code; where those two disagree; no remote navigation | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
@@ -48,7 +49,7 @@
    flam-out tables) and one test-mode delay. (code; only the final runaway→TRAP hop inferred)
 9. Transmitted velocities top out at **112 (118 on a flam's second hit)**, not the chart's 124; shuffle changes
    **timing only**, where the manual describes a volume bounce; OMNI and note assignment are reachable **only from
-   Track Play**, where the manual says Track Write. (code)
+   Track Play**, where the manual says Track Write in two places and Track Play in two others. (code)
 10. **Standing goals.** Factory / test modes: **present** (the documented test mode, the demo restore, the
     undocumented cartridge boot; none reachable over MIDI, and there is no soft reboot). Remote panel, read the
     screen: **absent** (nothing transmits LCD or LED state). Remote panel, inject a key: **partial** (MIDI notes

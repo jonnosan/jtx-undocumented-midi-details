@@ -25,7 +25,7 @@ Both images 8-bit-sum to `0x00` exactly (the POST ROM Checksum Test). Neither im
 
 | ID | Tool | Used for |
 |---|---|---|
-| T1 | Ghidra (built-in x86 16-bit real-mode processor module) | reading the V40 host code; about 1132 functions recovered, the bulk-dump codec and the reset/init path located |
+| T1 | Ghidra (built-in x86 16-bit real-mode processor module) | reading the V40 host code; about 1132 functions recovered, the SysEx commands and the reset path located |
 
 ## Prior art
 
@@ -35,4 +35,4 @@ Both images 8-bit-sum to `0x00` exactly (the POST ROM Checksum Test). Neither im
 | R2 | [MidiQuest](https://www.squest.com/Products/MidiQuest13/Instruments/LexiconPCM-80/index.html) / [PrimeBlue](https://payhip.com/PrimeBlue) (commercial librarians/editors) | list the PCM 80 among supported devices, so a fuller SysEx map exists in closed software; not consulted for bytes |
 | R3 | [MAME](https://github.com/mamedev/mame) | checked for an existing emulation of this hardware: MAME has **no Lexicon PCM driver**, so there was no prior low-level model to build on |
 
-No earlier public write-up of the PCM 80's x86 host architecture or its SysEx product id was found.
+No earlier public write-up of the PCM 80's x86 host or its SysEx commands was found.

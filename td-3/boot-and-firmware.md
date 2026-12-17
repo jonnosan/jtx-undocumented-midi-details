@@ -29,7 +29,7 @@ device descriptor (VID 0x1397, PID 0x1226). 1.2.6's file decodes the same way. T
 |---|---|---|
 | B1 | The loader occupies the first 10 KB of flash and starts the application at 0x08002800 (vector table: stack 0x20001A20, reset 0x08002A91) | code |
 | B2 | **Early in start-up the application checks the flash protection and, if the chip is not already at read-protection level 1, programs the option byte at 0x1FFFF800 to 0xBB (level 1) and resets.** So after a unit's first boot its flash, loader included, can't be read with a debugger. It never sets level 2 (0xCC, permanent). In 1.2.6 and 1.3.7 | code |
-| B3 | It reads a strap pin (GPIO B bit 15) once, which selects between two internal tables and enables the CC 74 output (one image for two board variants, inferred) | code |
+| B3 | 1.3.7 reads a strap pin (GPIO B bit 15) once, which selects between two internal tables and enables the CC 74 output (one image for two board variants, inferred). 1.2.6 doesn't read it | code |
 | B4 | No power-on key combination for update mode is known; the loader is entered from the running application with `03 30` | code; reported |
 
 ## Firmware update

@@ -17,7 +17,7 @@ layouts have not been read from the host ROM. The firmware EPROM and the error l
 
 | ID | Item | What is known | Tag |
 |---|---|---|---|
-| C1 | a **register / setup** | travels as the documented whole-unit SysEx bulk dump ([midi-documented.md](midi-documented.md)); the PCM 80's own SysEx program format is still to be decoded ([midi-undocumented.md](midi-undocumented.md)) | documented; code |
+| C1 | a **register / setup** | travels as the documented SysEx dump ([midi-documented.md](midi-documented.md)), in half-bytes with a 7-bit sum; what each byte means is not decoded | documented; code |
 | C2 | the **error log** | a 20-record structure in NVRAM ([boot-and-firmware.md](boot-and-firmware.md)) | code |
 | C3 | the on-NVRAM and on-card byte layouts | **not decoded** from the host ROM | — |
 

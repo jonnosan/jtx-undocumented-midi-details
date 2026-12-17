@@ -80,7 +80,7 @@ There is no ROM self-check in the reset path. (code)
 | T2 | Accent levels | none `$14`; weak `$14 + k`; strong from `$14` up to `$38`, where k = the accent-knob reading 0-15. **With the knob at minimum, weak = strong = no accent** (tables `$FF1E` / `$FF2E`) | code |
 | T3 | Accent knob | read every 56 ms by timing a capacitor (P22 pulse, then IRQ2) against 15 thresholds (5.5-9.7 ms) and averaged over four readings (`$ECA7-$ECF0`, `$C5DD`) | code |
 | T4 | Tempo display | internal sync only: BPM = round(39062.5 / S), S = clock period in µs / 64; within ±1 it holds, 2-4 off it steps by 1, 5 or more off it jumps on the second such reading; 16 readings are ignored after a start; no clamp (`$C519-$C5D1`) | code |
-| T5 | Trigger out | starts when a rim-shot step is built and lasts 28 timer periods (19.6-20.3 ms; the specification says 20 ms). It fires for the RS pad, a MIDI note mapped to RS, and **the step-write guide click** (the rim shot on every beat). The rim shot and cowbell are the same voice but on different trigger-word planes; the trigger-out test reads only the rim-shot plane, so **the cowbell never fires the trigger out** (`$DD3E-$DD48`, `$EC9A`) | code; documented (service notes p.1, owner's manual p.15, p.37) |
+| T5 | Trigger out | starts when a rim-shot step is built and lasts 28 timer periods (19.6-20.3 ms; the specification says 20 ms). It fires for the RS pad, a MIDI note mapped to RS, and **the tap-write guide click** (the rim shot on every beat). The rim shot and cowbell are the same voice but on different trigger-word planes; the trigger-out test reads only the rim-shot plane, so **the cowbell never fires the trigger out** (`$DD3E-$DD48`, `$EC9A`) | code; documented (service notes p.1, owner's manual p.15, p.37) |
 | T6 | Trigger pulses | 1.4 ms (two timer phases) | code |
 | T7 | MIDI note latency | about 0.7-5.6 ms from the last byte to the trigger | inferred |
 
@@ -88,12 +88,12 @@ There is no ROM self-check in the reset path. (code)
 
 | ID | Item | Behaviour | Tag |
 |---|---|---|---|
-| Y1 | Sync mode | SHIFT + SYNC MODE cycles internal → DIN → tape → MIDI → internal, in Track Play, without checking whether the sequencer runs. It is held only in the port latch, so the unit is **back in internal sync at every power-on** (`$CBBF`, `$C038`) | code; the cycle documented (owner's manual p.38-39) |
+| Y1 | Sync mode | SHIFT + SYNC MODE cycles internal → DIN → tape → MIDI → internal, in Track Play **with the sequencer stopped** (while it runs, the key loop ignores SHIFT; `$C29B`, `$C48A`). It is held only in the port latch, so the unit is **back in internal sync at every power-on** (`$CBBF`, `$C038`) | code; the cycle documented (owner's manual p.38-39) |
 | Y2 | START / STOP in DIN or MIDI sync | **the panel and pedal START/STOP are discarded**: only the external clock starts the unit (`$EC54-$EC5E`). This fits a [Yahoo tr-707 list report](https://www.florian-anwander.de/yahoo/tr-707/1230.html) of a unit that seemed dead after a sync change and was "fixed" by a restart (the restart restores internal sync) | code; the link to the report inferred |
 | Y3 | DIN sync out | P21 follows each clock edge **in internal mode only**; in tape mode it is driven from the tape decoder; P27 start/stop, P26 continue (`$E742-$E751`, `$DF98`, `$DFB4`) | code |
 | Y4 | DIN sync in | 24 ppqn on P20; P56 start/stop and P55 continue read in timer phase 1 (`$EB1F-$EB62`) | code |
 | Y5 | Tape sync | the tape FSK tones; format in [file-formats.md](file-formats.md#tape) | code |
-| Y6 | STOP in tape-sync mode | **switches the sync mode back to internal** (`$E006-$E017`) | code |
+| Y6 | STOP in tape-sync mode | **switches the sync mode back to internal**; so does the end of the track (`$E94F`) (`$E006-$E017`) | code |
 
 ### LCD
 
@@ -140,8 +140,7 @@ block confirmed by its uses in the code. The RAM layout is in [file-formats.md](
   Write, `$00` Tap Write (`$C64A-$C69D`). (code)
 - The LCD has 26 addresses (shadow `$E0-$F9`, one byte per 0.7 ms tick): 0-19 the 10 × 16 step grid, 20-22 the
   three digits (digit table `$FF4E`), 23-25 the triangles, mode labels and track numbers (`$EC68`, `$D5CA-$D6CD`).
-  The address-to-byte rule and the digit table were confirmed by a second reader; the segment bits and addresses
-  23-25 were not. (code)
+  (code)
 
 ## Sources
 

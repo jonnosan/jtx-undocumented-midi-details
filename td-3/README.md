@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | the TD-3 analogue bass line synthesizer (all the colour variants share one firmware download). The TD-3-MO has its own USB IDs and firmware and is not covered |
 | I3 | Firmware studied | **1.3.7** (the latest, March 2021) read in full, and **1.2.6** (March 2020) compared: its SysEx dispatch accepts exactly the same command bytes. All firmware addresses in this folder are for **1.3.7** |
 | I4 | Units examined | one TD-3 running **1.2.6**, over USB and DIN MIDI on 15 Dec 2026: read-only queries, all 64 pattern dumps, a pattern write and read-back, test mode, calibration mode (entered and left, nothing saved), notes, Start and clock |
-| I5 | Findings as of | 15 Dec 2026 |
+| I5 | Findings as of | 17 Dec 2026 |
 
 ## Status
 
@@ -16,7 +16,8 @@
 | S2 | Undocumented MIDI | **the whole SysEx dispatch read from the code** (every accepted command byte), the receive and send paths, and the main parts tried on a unit | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | CPU and flash layout from the code; settings EEPROM map; panel controls mapped through test mode | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the update file's format decoded (an unusual nibble packing); the loader itself is not in any file and the flash is read-protected | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the EEPROM map (patterns, settings, calibration) | [file-formats.md](file-formats.md) |
+| S5 | File and filesystem formats | the EEPROM map, and the **pattern and track layouts**, checked against 64 pattern dumps | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for the panel, from the code and the quick start guide; what loses a pattern without warning; no remote navigation | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
@@ -24,7 +25,7 @@
    (identity, version, settings, pattern read and write) and **ten undocumented ones**, including a **pitch-CV
    calibration mode** (`03 10` + `0D`), an **operation-mode query** (`02`), test-mode LED patterns, a DIN loop-back
    test and a factory-jig command [code; the calibration mode and the mode query measured].
-2. **`58` rewrites all 64 patterns**, apparently with the factory set, with no confirmation [code]. Don't send it.
+2. **`58` overwrites all 64 patterns with random ones**, with no confirmation [code]. Don't send it.
 3. **`03 30` reboots the unit into its firmware loader, and is accepted with any Behringer model bytes** in the
    header, not only the TD-3's. Every Behringer update file starts with `03 30`, so sending *another* Behringer
    product's update file to a TD-3 would put it into update mode [code].
@@ -39,6 +40,8 @@
    read out with a debugger [code].
 8. **A probe session can leave the sequencer dead until power-off**: after test mode and calibration mode the
    unit would not start from MIDI or from its own START key until power-cycled [measured].
+9. **Choosing A or B doesn't load that pattern for editing.** Stopped, with 1A chosen, pressing B and then editing works on
+   1A's notes and stores them over 1B; pressing 1–8 again first avoids it ([menu-map.md](menu-map.md), H10) [code].
 
 ## Sources
 

@@ -64,7 +64,7 @@ The port roles are from SN p.5 [documented]; the last column says what the firmw
 | P5 | PC2 | foot switch | its edge goes into `FF21` bit 2 |
 | P6 | PC3 | tape data in | the tape reader polls its edges |
 | P7 | PC4 | tape sync out | timer tones (T1 below) |
-| P8 | PC5 / PC6 | DIN Start/Stop / Continue | not read |
+| P8 | PC5 / PC6 | DIN Start/Stop / Continue | polled in DIN mode: PC5 = Start/Stop (low = run, high = stop), PC6 = Continue (`135E`, `1365`, `12E2`; v1 `131B`, `1322`, `12BD`) |
 | P9 | INT1 | DIN clock | `00BC`: sends F8, then runs the clock tick `17F8` |
 | P10 | INT2 | (not listed) | tape sync in, an edge timer at `00C5` |
 | P11 | AN0 | TEMPO pot | filtered into the tempo value v (T2) |
@@ -128,13 +128,13 @@ Read once (the data-model and timing read, no second reader).
 
 | ID | Item | Fact | Tag |
 |---|---|---|---|
-| T1 | Tempo modes | INT → MIDI → DIN, cycled with SHIFT + TEMPO MODE; powers up in INT. In MIDI or DIN mode only the external source starts and stops it | documented (OM p.34–35); power-up INT code |
+| T1 | Tempo modes | INT → MIDI → DIN, cycled with SHIFT + TEMPO MODE; powers up in INT. The manual says that in MIDI or DIN mode only the external source starts and stops it. In the code the panel still works: in DIN mode, and in MIDI mode on v1.0, START arms the unit and it runs as soon as clocks come; in MIDI mode on v4.0 START waits for a received Start or Continue; STOP/CONT stops it in every mode | documented (OM p.34–35); code |
 | T2 | Internal tempo | one tick lasts ETM1 = floor(1099138 / B) µs, where B = 32 + floor(225 v / 256) and v is the filtered TEMPO A/D value, 1–254. That gives **36.39–290.02 BPM**; the display shows v + 36 (37–290). A recalled tempo memory clamps 0 → 1 and FF → FE (`1432`–`144C`, `13FC`–`1431`, `146C`–`1476`, `03FE`–`0404`) | code; the BPM range computed from the formula (inferred); agrees with OM p.39 |
 | T3 | MIDI clock in | each F8 gives **two sequencer ticks**: one at once and one half the measured clock interval later. The first clock after Start reuses the stored half-period; when behind, a quarter interval is used to catch up. So 24 ppqn in, 48 inside (`17F8`–`1827`, `010B`–`0129`) | code; [lemus-dev/lemus](https://github.com/lemus-dev/lemus/blob/808eb8c4a17daa7f8b06089e2448f827dd687f2c/machines/tr909/docs/research.md) describes the same (reported) |
-| T4 | DIN sync | input only. The DIN clock (INT1) runs the same two-ticks-per-clock routine, so **24 ppqn**; the documents give no rate. Start/Stop on PC5 and Continue on PC6 were not read (`00BC`–`00C0`) | documented (OM p.39, SN p.5); code; the rate inferred |
+| T4 | DIN sync | input only. The DIN clock (INT1) runs the same two-ticks-per-clock routine, so **24 ppqn**; the documents give no rate. (`00BC`–`00C0`). Start/Stop (PC5) and Continue (PC6) are polled by the main loop, not by an interrupt (`135E`, `1365`, `12E2`) | documented (OM p.39, SN p.5); code; the rate inferred |
 | T5 | Tape sync out | alternates 1202 Hz and 2404 Hz at every tick while running; 1202 Hz when stopped (v4.0 resets it at the stop tick) (`12D4`–`12DA`, `12C4`). Agrees with SN p.6 (1200/2400 Hz, a change every 1/48 quarter note) | code; documented |
 | T6 | Tape sync in | INT2 edge timer. State 0 waits for a period of 256–511 µs, state 1 for one over 680 µs; **each frequency change is one tick** (`00C5`–`00F4`). Agrees with SN p.6 | code; documented |
-| T7 | Song position | each measure counts (last step + 1) × {6, 3, 8, 4} / 6 sixteenths by scale, with the remainder carried (`1B4B`–`1B79`, table `1B53`) | code |
+| T7 | Song position | each measure counts (last step + 1) × {6, 3, 8, 4} / 6 sixteenths by scale, with the remainder carried (`1B4B`–`1B79`, table `1B53`). A position inside a measure is located to the 16th (`1AD1`–`1AFA`) | code |
 
 ### Voice architecture
 
