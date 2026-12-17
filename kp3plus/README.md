@@ -13,13 +13,17 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete: the dump/request/status set and the CC/note control map; the firmware's own validation table confirms the documented receive set is the whole of it | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | a channel-independent `F0 42 21 … 7F` service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — all code-read, write-only over MIDI | [midi-undocumented.md](midi-undocumented.md) |
+| S2 | Undocumented MIDI | a channel-independent `F0 42 21 … 7F` service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — write-only over MIDI; and the reports the factory test program sends; all code-read | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | H8S/2215 control CPU + a TMS320VC5501 DSP, from the code (no schematic) | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the `KORG SYSTEM FILE` VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot | [boot-and-firmware.md](boot-and-firmware.md) |
+| S4 | Boot and firmware update | the `KORG SYSTEM FILE` VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot, 17 power-on button combinations | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the `.p3a` all-data file and the SysEx dump-payload maps | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete: every menu, page and power-on combination in the code, with the factory test program; nothing watched on a unit | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
+- **A factory test program, opened by buttons held at power-on.** 17 combinations are in the code, and the owner's manual
+  and updater document two. The others open 16 tests, a pad calibration, the version number and a page that writes the
+  factory defaults. Korg's [KP3 service manual](https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=7) documents much the same for the older KP3. [code]
 - **An undocumented, channel-independent service protocol**: `F0 42 21 … 7F <sub> …` (the maker's documented header is
   `F0 42 3g 00 01 1A`, channel-matched). It carries five sub-commands that **load and reset the second-processor DSP
   over its host port** and a **two-stage effect-parameter editor**. The whole protocol is **write-only over MIDI** —

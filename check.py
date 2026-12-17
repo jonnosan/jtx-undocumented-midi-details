@@ -9,9 +9,8 @@ Run from the repo root: python3 check.py. Reads files only. Checks, per device f
 - every row of sources.md's "Prior art" table links its project (a "none found" row is exempt);
 - in the other files, a paragraph or table row that says "prior art", or names a project from that table as
   owner/repo, links outside the repo directly, and no "reported" tag cites prior art by its sources.md ID;
-- a menu-map.md, where there is one, has the template's headings, passes menumap.py's checks (every move leads to a
-  state, every written path works, every row has a tag) and is linked from the top-level README; a folder without one
-  is listed but is not a problem yet;
+- every folder has a menu-map.md, which has the template's headings, passes menumap.py's checks (every move leads to a
+  state, every written path works, every row has a tag) and is linked from the top-level README;
 - no firmware-like files (binaries, SysEx dumps, disk images) anywhere in the repo.
 Prints one line per problem and ends with "check: ok" or "check: N problems".
 """
@@ -26,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "TEMPLATE"
 FILES = ["README.md", "midi-documented.md", "midi-undocumented.md", "hardware.md",
          "boot-and-firmware.md", "file-formats.md", "sources.md"]
-MENU_MAP = "menu-map.md"         # optional until every device has one
+MENU_MAP = "menu-map.md"
 NOT_ALLOWED = {".bin", ".rom", ".img", ".syx", ".mid", ".exe", ".zip", ".iso", ".hex", ".e4b", ".wav", ".aif", ".aiff"}
 
 
@@ -98,11 +97,10 @@ def main() -> int:
     top = (ROOT / "README.md").read_text(encoding="utf-8")
     devices = sorted(p for p in ROOT.iterdir()
                      if p.is_dir() and not p.name.startswith((".", "__")) and p.name != "TEMPLATE")
-    unmapped = []
     for dev in devices:
         mm = dev / MENU_MAP
         if not mm.exists():
-            unmapped.append(dev.name)
+            problems.append(f"{dev.name}/{MENU_MAP}: missing")
         else:
             want = headings(TEMPLATE / MENU_MAP)
             if not in_order(want, headings(mm)):
@@ -128,8 +126,6 @@ def main() -> int:
     for f in ROOT.rglob("*"):
         if ".git" not in f.parts and f.is_file() and f.suffix.lower() in NOT_ALLOWED:
             problems.append(f"{f.relative_to(ROOT)}: firmware-like file (never commit images or dumps)")
-    if unmapped:
-        print(f"no menu map yet: {', '.join(unmapped)}")
     for p in problems:
         print(p)
     print("check: ok" if not problems else f"check: {len(problems)} problems")
