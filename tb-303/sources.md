@@ -4,9 +4,9 @@
 
 | ID | Title | Version, date | Used for |
 |---|---|---|---|
-| D1 | TB-303 Owner's Manual (Roland) | 1982 | note entry and the chromatic key legends, the Pattern Play / Pattern Write / Track Play / Track Write modes, programming, accent and slide |
+| D1 | [TB-303 Owner's Manual](https://static.roland.com/assets/media/pdf/TB-303_OM.pdf) (Roland) | 1982 | note entry and the chromatic key legends, the Pattern Play / Pattern Write / Track Play / Track Write modes, programming, accent and slide |
 | D2 | NEC µCOM-43 (µPD650 family) device data | NEC, early 1980s | the CPU: ROM and RAM size, the nine ports, the TEST pin, instruction timing |
-| D3 | [Roland TB-303 Service Notes](https://archive.org/details/synthmanual-roland-tb-303-service-notes) | Roland, 19 Feb 1982 | the chip complement (CPU IC8, the three µPD444C SRAMs + the 4556 chip-select IC2), the CV output as an R-2R ladder D/A (R74–90), Gate ON = +12 V, the CPU-clock (2.2 µs) and external-interrupt (1.8 ms) periods, the rear SYNC-jack pinout (RUN/STOP, GND, TEMPO CLOCK, TAP), the step's stored contents (Pitch, Value, Accent, Slide), and the SLIDE (switched-capacitor portamento, IC12 + C35) and ACCENT (envelope boost, ACC ON/OFF) analogue-control paths |
+| D3 | [Roland TB-303 Service Notes](https://archive.org/details/synthmanual-roland-tb-303-service-notes) | Roland, 19 Feb 1982 | the chip complement (CPU IC8, the three µPD444C SRAMs + the 4556 chip-select IC2), the CV output as an R-2R ladder D/A (R74–90), Gate ON = +12 V, the CPU-clock (2.2 µs) and external-interrupt (1.8 ms) periods, the rear SYNC-jack pinout (RUN/STOP, GND, TEMPO CLOCK, TAP) and its wiring to the CPU, the step's stored contents (Pitch, Value, Accent, Slide), and the SLIDE (a capacitor switched into the CV path, IC12 + C35) and ACCENT (envelope boost, ACC ON/OFF) analogue-control paths |
 
 Facts are paraphrased from these documents, not quoted. No unit was examined and no board was traced.
 
@@ -23,7 +23,7 @@ repository** — only the size and hashes above, so a copy can be checked. No im
 
 | ID | Tool | Used for |
 |---|---|---|
-| T1 | [MAME 0.289](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp) | running the stock program on a complete model of the board, to cross-check the read |
+| T1 | [MAME 0.289](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp) | running the stock program on MAME's partial model of the board, to cross-check the read |
 | T2 | a µCOM-43 disassembler ported from [MAME's µCOM-4 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4) | the listing, cross-references and port uses |
 | T3 | Ghidra | **not usable**: there is no Ghidra processor module for the µCOM-43 family |
 
@@ -31,7 +31,7 @@ repository** — only the size and hashes above, so a copy can be checked. No im
 
 | ID | Project / write-up | What it covers |
 |---|---|---|
-| R1 | [MAME `roland_tb303.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp) | the complete hardware model: the nine ports, the three uPD444C SRAMs behind a 4556, the 4×4 key/LED matrix, the pitch-CV latch, the gate, the ~1.8 ms interrupt, and the ROM name and hashes |
+| R1 | [MAME `roland_tb303.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp) | a partial hardware model: the nine ports, the three uPD444C SRAMs behind a 4556, the 4×4 key/LED matrix, the ~1.8 ms interrupt, and the ROM name and hashes. Pattern memory never reads back, and there is no tempo clock, pitch latch or gate |
 | R2 | [MAME µCOM-4 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4) | the µCOM-4 family CPU core and disassembler; the toolchain was ported from it |
 | R3 | [furrtek/GB303](https://github.com/furrtek/GB303) | die- and firmware-level reverse engineering of the TB-303; models the same CPU and corroborates the port/matrix map |
 | R4 | [djphazer/OS-303](https://github.com/djphazer/OS-303) | replacement firmware for a µPD650C-socket board; its `pins.h` models the same scan matrix |

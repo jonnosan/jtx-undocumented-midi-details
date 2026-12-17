@@ -57,7 +57,7 @@ tail (no entry at all). Both are in [midi-undocumented.md](midi-undocumented.md)
 
 Roland's TR-606 program (uPD650C-128) was read for comparison (code, not run). It shares the slot-dispatched
 interrupt, the RAM strobe conventions, the same bit-test table (in reverse order), the same PB0 factory loader
-(`0x0F7` → `0x7C0`, address order PF, PD, PE) and the identical tail. It differs in that the 606's interrupt
+(`0x0F7` → `0x7C0`, though it steps PF, PD, PE where the 808 steps PF, PE, PD) and the identical tail. It differs in that the 606's interrupt
 detects the clock and TAP edges itself and **raises its trigger inside the interrupt** (`0x03F`–`0x051`), tying
 its triggers to the 1.9 ms grid; the 808 does both in the main loop.
 

@@ -21,8 +21,8 @@ instead:
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| C1 | Connector | one DIN **SYNC** socket (rear switch: master OUTPUT / slave INPUT), documented as **pin 1 RUN/STOP, pin 2 GND, pin 3 TEMPO CLOCK, pin 4 TAP**. In slave the 606's start/stop and tempo follow the socket | documented |
-| C2 | Clock rate | TEMPO CLOCK at **24 pulses per quarter note** (the standard Roland DIN-sync rate) | reported; unverified here |
+| C1 | Connector | one DIN **SYNC** socket (rear switch: master OUTPUT / slave INPUT), documented as **pin 1 RUN/STOP, pin 2 GND, pin 3 TEMPO CLOCK, pin 4 TAP**. The switch turns pins 1 and 3 round; pin 4 is not switched, so TAP works, and the panel's TAP comes out, in both positions. In slave the 606's start/stop and tempo follow the socket | documented |
+| C2 | Clock rate | 24 pulses per quarter note | code (6, 3, 8 or 4 clocks a step for 4, 8, 3 or 6 steps a beat); agrees with the service notes' clock periods at both ends of the TEMPO range |
 | C3 | Tempo source | an analogue oscillator set by the TEMPO knob. The knob is **not read by the CPU**; the ROM only counts clock edges on one port-A line and applies a software prescale | code |
 | C4 | Pedal | a start/stop pedal jack | documented |
 | C5 | Trigger outs | two +15 V trigger outputs and the CSQ/trigger connections, all analogue | documented |
@@ -40,9 +40,9 @@ notes.
 | ID | PA bit | Signal | 606 SYNC pin (documented) | Tag |
 |---|---|---|---|---|
 | D1 | 0 | START/STOP, read as a level | pin 1 (RUN/STOP) | documented; code |
-| D2 | 3 | TEMPO CLOCK, counted as rising edges (24 PPQN reported) | pin 3 (TEMPO CLOCK) | documented; code; rate reported |
-| D3 | 2 | **carries no signal / not consumed** by the ROM — the 606 has no RESET line (unlike the 808's RESET & START) | — (no pin) | documented; code |
-| D4 | 1 | an edge sets flag F1 — the **TAP** input (panel SW24; the 606 does have a TAP button) | pin 4 (TAP) | documented; code |
+| D2 | 3 | TEMPO CLOCK, counted as rising edges (24 to a quarter note) | pin 3 (TEMPO CLOCK) | documented; code |
+| D3 | 2 | wired, but not used by the sequencer: the 606 has no RESET line (unlike the 808's RESET & START) | pin 5 (not named in the socket's pin list) | documented; code |
+| D4 | 1 | an edge sets flag F1 — the **TAP** input (panel SW24; the 606 does have a TAP button) | pin 4 (TAP), in either position of the SYNC switch | documented; code |
 
 ### Trigger outputs
 
@@ -58,7 +58,7 @@ What the program does with the documented signals, read from the code; nothing h
 | ID | Item | What the program does | Tag |
 |---|---|---|---|
 | X1 | START/STOP | read as a **level** (RAM `$0B` bit 0, tested at `$28C`, `$32C`, `$751`, `$7A6`); START needs no edge | code |
-| X2 | RESET & START (the 808's DIN pin 4) | the 606 has **no RESET line**: port-A bit 2 carries no signal and the ROM never consumes it, so the 808's measure-reset behaviour is absent on the 606 | documented; code |
+| X2 | RESET & START (the 808's DIN pin 4) | the 606 has **no RESET line**: port-A bit 2 is wired to pin 5 but the sequencer ignores it, so the 808's reset-and-start has no counterpart | documented; code |
 | X3 | TEMPO | the TEMPO knob is not read by the CPU; the ROM only counts edges on port-A bit 3 (→ flag F0) and applies a software prescale. The internal oscillator and DIN-sync-in both arrive on this one line | code |
 | X4 | DIN-sync OUT | there is **no CPU-generated DIN-sync-out routine** in the ROM; the sync-out clock/run is inferred to be hardware-derived from the same oscillator and START/STOP latch as the 808 | code; inferred |
 | X5 | Cassette / tape | there is **no cassette-tape save/load routine** in the ROM | code |

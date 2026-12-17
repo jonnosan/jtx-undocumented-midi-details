@@ -27,6 +27,9 @@ control starts one of these instead of the sequencer (`0x0802B5B4`):
 | B6 | encoder 3 | self-test, from the MIDI ports on | as B4 |
 | B7 | encoder 4 | self-test, CV, gate and pedal only | as B4 |
 
+SETTINGS > SAVE > RESET SETTINGS runs the same routine as FX at power-on, on one CLICK and with no question, so it erases the
+CV calibration as well. [code; emulated]
+
 B4 to B7 are untried.
 
 ### The self-test

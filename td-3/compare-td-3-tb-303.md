@@ -6,7 +6,7 @@ two **firmwares and digital architectures** — the TD-3 as documented in this f
 mask ROM (see [tb-303/](../tb-303/)).
 
 The short version: the TD-3 keeps the 303's sound and its step/slide/accent feel, but replaces a closed 4-bit
-mask-ROM controller that speaks only CV/GATE with a 32-bit, flash-updatable, fully MIDI-native processor whose
+mask-ROM controller with only CV/GATE out and a DIN sync input with a 32-bit, flash-updatable, fully MIDI-native processor whose
 pattern memory you can read and write over the wire. Almost nothing of the original's firmware survives — only its
 musical behaviour was reproduced.
 
@@ -16,12 +16,12 @@ musical behaviour was reproduced.
 |---|---|---|---|---|
 | C1 | Processor | NEC **µPD650C-133**, 4-bit µCOM-43, 2 KB internal **mask ROM** (unchangeable) | GigaDevice **GD32F350C8T6**, 32-bit Arm Cortex-M4, 64 KB flash (45 KB app + a loader) | code / reported+code |
 | C2 | Pattern/track memory | three **µPD444C** SRAMs, 3072 nibbles, **battery-backed** | an **I2C serial EEPROM** | code |
-| C3 | Pitch generation | nibble-latched **CV DAC** (two nibbles on ports D/F, latched by a strobe) + a GATE line | a **timer PWM** output filtered to a voltage; slides made in software | code / reported+code |
-| C4 | Note/transport interface | **CV/GATE only — no MIDI, no DIN-sync, no USB** | **USB class-compliant MIDI + DIN MIDI**, and a two-way USB↔DIN bridge | code / code+measured |
+| C3 | Pitch generation | a 6-bit **CV DAC** (on ports D/F, latched by a strobe) + a GATE line; slide is a capacitor switched into the CV path | a **timer PWM** output filtered to a voltage; slides made in software | code / reported+code |
+| C4 | Note/transport interface | **CV/GATE out, DIN sync in** (run/stop, clock, tap); no MIDI, no USB | **USB class-compliant MIDI + DIN MIDI**, and a two-way USB↔DIN bridge | code / code+measured |
 | C5 | Programmability from outside | **none** — patterns live in battery RAM reachable only by a bench fixture (see C8) | the whole pattern set is **readable and writable over SysEx**; all 64 patterns dump | code / code+measured |
 | C6 | Step encoding | two parallel nibble **planes** per step (a pitch value + a per-step flag nibble); value **15 = rest** | 16 pitches, accents and slides **per note**, plus a new-note mask and a rest mask **per step**; over MIDI, accent = velocity above a threshold and slide = overlapping notes | code / code+measured |
 | C7 | Firmware updates | **mask ROM — not updatable** | flash, updated by a SysEx file; `03 30` reboots to the loader; the flash is **read-protected** | code |
-| C8 | Hidden / factory access | a **write-only key-gated loader** at reset fills pattern RAM from the input port under an external strobe; non-terminating (locks until power-cycle) | a rich undocumented SysEx surface: a **pitch-CV calibration mode**, an operation-mode query, test-mode LED patterns, a DIN loop-back test, and `58` which **overwrites all 64 patterns with random ones** | code |
+| C8 | Hidden / factory access | a **write-only key-gated loader** at reset fills pattern RAM from the sync input under an external strobe, then goes on to normal operation | a rich undocumented SysEx surface: a **pitch-CV calibration mode**, an operation-mode query, test-mode LED patterns, a DIN loop-back test, and `58` which **overwrites all 64 patterns with random ones** | code |
 
 ## What the clone kept
 
