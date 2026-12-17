@@ -57,11 +57,44 @@ load at start-up. Panel commands are queued in words marked `0xF5`. Received mes
 byte, and the few `0xF5` words that the MIDI handlers build never carry `0x6A`. The SD card is the only way to bring in a
 project. [code]
 
+## Panel key codes
+
+Stock 4.03 has no way to read or press the panel over MIDI (above). Internally, though, the scanner hands every
+control to one dispatcher, `0x0802C7E8`, as a `(type, code)` pair, and those codes are a firmware fact worth
+recording — our [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch exposes them (it tees each pair out as SysEx and injects
+one by CALL-ing `0x0802C7E8`), which is how the whole map below was captured and driven on the unit.
+
+`type` carries the kind and, for the buttons, which one; `code` is 0 except for pads. A **release** is the press
+`type` minus `0x10`.
+
+| ID | Control | Press `type` | `code` | Tag |
+|---|---|---|---|---|
+| P1 | mode/function buttons | `0xF0 + N` | 0 | code; measured, 17 Dec 2026 |
+| P2 | the five green shortcut buttons | `0x70 + n` | 0 | code; measured, 17 Dec 2026 |
+| P3 | pads 1–16 | `0x90` | pad − 1 (`0x00`–`0x0F`) | code; measured, 17 Dec 2026 |
+| P4 | transport/nav cluster | `0xB0 + n` | 0 | code; measured, 17 Dec 2026 |
+| P5 | encoder turn | `0x20 + n` one way, `0x10 + n` the other | 0 | code; measured, 17 Dec 2026 |
+| P6 | encoder click | `0xD0 + n` press, `0xC0 + n` release | 0 | code; measured, 17 Dec 2026 |
+
+- **P1** `N`: LIVE 0, STEP 1, TRACK 2, SEQ 3, FX 4, ASSIGN 5, DISP 6, BPM 7 (press `0xF0`–`0xF7`).
+- **P2** `n`: SOLO 0, CHANNEL 1, ZOOM 2, LENGTH 3, TIME 4 (named by their TRACK-mode legends).
+- **P4** `n`: 2ND 0, next `>` 1, prev `<` 2, STOP 3, PLAY 4, RECORD 5.
+- **P5/P6** `n`: main encoder 0, encoders 1–5 are 1–5. Encoder 5's **click** is `n = 6` (`0xD6`/`0xC6`); `0xD5`/`0xC5`
+  is skipped. Its turn is still `0x25`/`0x15`.
+
+**Inject reach** (CALL `0x0802C7E8`, [measured, 17 Dec 2026]): buttons, pads, the transport cluster and held chords
+(hold a modifier with no release, tap a pad, release the modifier) all drive the UI — a mode button switches the
+view, SEQ-held + a pad selects a sequence, PLAY and STOP run the transport, each confirmed by reading the screen.
+**Encoder turns do not**: injecting `0x2n`/`0x1n` is a no-op for values and menu cursors, because the UI reads the
+encoder's position from a counter the dispatch event doesn't change. So menus and values that need the DATA encoder
+can't be driven this way yet; everything reachable by button, pad, transport or chord can.
+
 ## How it was found
 
 From the 4.03 image, following the MIDI IN port's receive interrupt to the command queue and the dispatcher
 (`0x08068204`). The pass-through of notes and CCs and the messages sent at Start, Stop and load were seen on a unit; the
-TURBO MIDI messages and the SysEx handling have **not** been tried.
+TURBO MIDI messages and the SysEx handling have **not** been tried. The panel key codes above were captured on the
+unit through the [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch's KEY_DUP tee and confirmed by injecting each one.
 
 ## Open questions
 
