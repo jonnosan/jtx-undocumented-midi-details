@@ -19,6 +19,7 @@
 | S5 | File and filesystem formats | project files decoded; effect automation from the code only | [file-formats.md](file-formats.md) |
 | S6 | Menu map | complete for PyraOS 4.03, from the guide, the code and the emulator; the top level confirmed on the unit | [menu-map.md](menu-map.md) |
 | S7 | Our patched firmware, **PyraOS 4.03-M1** | a SysEx monitor (PEEK/POKE/CALL/SET_FLAGS), a KEY_DUP and a SD_DUP tee, and CALL-based key-inject plus framebuffer screen-read for a full remote panel; the source and a script that patches your own 4.03 image | [pyraos-4.03-m1.md](pyraos-4.03-m1.md) |
+| S8 | A tool | [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote): one CLI for the remote panel, the monitor, and building/flashing PyraOS 4.03-M1 from your own stock image | [jtx-remote](https://github.com/jonnosan/jtx-remote) |
 
 ## Main findings
 
