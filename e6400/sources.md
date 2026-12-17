@@ -46,11 +46,11 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | ID | Project | What it covers |
 |---|---|---|
 | Y1 | [lentferj/mpc2emu](https://github.com/lentferj/mpc2emu) | the `.E4B` bank format and the EMU3 disk filesystem, measured against E4XT hardware; builds disk and CD images |
-| Y2 | [lentferj/eosed](https://github.com/lentferj/eosed) | a terminal editor for EOS samplers over the documented SysEx |
+| Y2 | [lentferj/eosed](https://github.com/lentferj/eosed) | a terminal editor for EOS samplers over the documented SysEx, with a front-panel mode for the remote panel ("PEPtalk", product `7F`): keys, wheel and the 240×64 screen, reverse-engineered on an E4XT Ultra (EOS 4.70); reports E-mu's name for the protocol and its 1996 document |
 | Y3 | [dagargo/emu3fs](https://github.com/dagargo/emu3fs) | a Linux kernel module that mounts EIII and EIV disks |
 | Y4 | [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta) | an unofficial EOS 4.71 for the **Ultra**, distributed as a patch to your own 4.70 image; documents the Ultra image header, the LZ77 codec and the H-chip filter coefficients |
 | Y5 | [nkrypth/eosflash](https://github.com/nkrypth/eosflash) | a CLI for Classic and Ultra firmware: unpacks E-mu's DOS writers, splits full flash images, writes floppies |
-| Y6 | [emu.tools](https://emu.tools/) | a web re-implementation of E-mu's E-Loader (OS over MIDI, Ultra), with the `.dli` OS-file header and its compression, and an EMU3/`.E4B` viewer |
+| Y6 | [emu.tools](https://emu.tools/) (Ray Bellis) | a web re-implementation of E-mu's E-Loader (OS over MIDI, Ultra), with the `.dli` OS-file header and its compression, and an EMU3/`.E4B` viewer; and [e-remote](https://www.emu.tools/#/e-remote), a browser front panel over the remote panel ("PEPtalk", product `7F`): keys, wheel, LEDs, full and run-length-coded screen reads |
 | Y7 | [jake9050/emuCtrlr](https://github.com/jake9050/emuCtrlr) | a Ctrlr editor panel for EOS samplers |
 | Y8 | [Dave Rossum, *AWE32/EMU8000 Programmer's Guide*](https://github.com/qb40/sound-blaster-awe32/blob/master/DOC/EMU8KPGM.PDF) | the effects chip (documented for the AWE32, not for EOS's use of it) |
 | Y9 | [Mistahbrock/EMU3-Editor](https://github.com/Mistahbrock/EMU3-Editor) and [EMU3-Disk-Manager](https://github.com/Mistahbrock/EMU3-Disk-Manager) | `.E4B` read/write, EIII/ESi banks, EMU3 disk images, SMDI over SCSI; written against an E6400 on EOS 4.62 |
@@ -60,3 +60,5 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | Y13 | [Strikelesss/OpenSoundbankConverter](https://github.com/Strikelesss/OpenSoundbankConverter) | `.E4B` including sequences and a master-setup structure |
 | Y14 | [dagargo/emu3bm](https://github.com/dagargo/emu3bm) | EIII bank manager; the sample-flag bit definitions |
 | Y15 | [bmxcode/samplerdisc](https://github.com/bmxcode/samplerdisc) (`docs/formats/emu3.md`) | EMU3 CD images in depth |
+| Y16 | [midimachines, "Talking SysEx with E-MU Ultra" (30 Apr 2016)](https://midimachines.wordpress.com/2016/04/30/arduino-midi-and-sampler-ultra-series/) | the first public capture of the remote panel's session handshake and key messages, on an Ultra |
+| Y17 | [chrispurusha/EmuUtility](https://github.com/chrispurusha/EmuUtility) | a macOS front-panel app over the remote panel (session, keys, wheel, full and delta screen reads); notes from an E5000 |
