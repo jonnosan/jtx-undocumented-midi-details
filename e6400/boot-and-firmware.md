@@ -98,12 +98,13 @@ prints the clock and time constant, moves the vector base to 0xFFC000, and runs 
 | U1 | Route | **floppy only** on the Classic: power on with the OS floppy in the drive; the boot block finds it (B4) and asks "Update FLASH from floppy?". EXIT skips, ENTER updates | code; documented (EOS manual) |
 | U2 | What it writes | erases and programs **0x10000 up to min(flash size, 0x140000)** in 256 KB chunks through a buffer at RAM 0xE00000 ("Erasing FLASH…", "Updating FLASH…"). The boot sectors and Resident Flash are never touched | code |
 | U3 | Checks | the update itself doesn't check the floppy image's checksum; B5 does, at the next boot, so a bad image fails safe into B6 | code |
-| U4 | Recovery | because the boot block is never rewritten and loops on B4/B6, **any good OS floppy recovers a unit whose OS is broken**, as long as the boot block itself is intact | code |
+| U4 | Recovery | because the boot block is never rewritten and loops on B4/B6, **any good OS floppy recovers a unit whose OS is broken**, as long as the boot block itself is intact | code; measured 17 Dec 2026 (after U10) |
 | U5 | Errors | "Prog err", "Erase error", "Floppy read err" → B7 | code |
 | U6 | Afterwards | initialise the EEPROM and recalibrate (Master → Utils → Tests) | documented (technical documents) |
 | U7 | Flash Prep (Classic v1.0) | a separate floppy in the 4.62 package: offers to save the current system to floppy, prepares the auxiliary flash, then installs the new OS disk. May not leave Resident Flash alone: save anything stored there first | code; inferred |
-| U8 | Backing up the installed OS | a stock soft key **CpySys** on a disk screen ("Saving System to Floppy") writes the flash from 0x10000 (header + payload) to a floppy **in the update-disk format**, offering to format it first | code |
+| U8 | Backing up the installed OS | a stock soft key **CpySys** on a disk screen ("Saving System to Floppy") writes the flash from 0x10000 (header + payload) to a floppy **in the update-disk format**, offering to format it first. It gave no error on a disk with bad sectors, so read the disk back on a computer before relying on it | code; measured 17 Dec 2026 (the bad disk) |
 | U9 | Over MIDI | **not on the Classic.** Boot v2.0a has no MIDI download, and EOS 4.62 drops MIDI File Dump. E-mu's E-Loader manual describes OS-over-MIDI for "EOS samplers" (hold ENTER at power-on, MIDI File Dump of a `.dli`), but the code for it ("Download OS from MIDI?", "Searching for OS…", File Dump of type `CEXE`/`EXE`) exists only in the **Ultra** loader that Ultra Flash Prep installs | code; documented (E-Loader manual) |
+| U10 | **A disk with bad sectors** | leaves the unit without a working OS: the boot block found the OS on it, erased the flash, then hit a read error during "Updating FLASH…" and asked "Try to boot from FLASH?" (not taken). Updating again from a good 4.62 disk restored the unit. Use only a disk that reads back without errors, and have a second good one ready | measured 17 Dec 2026 |
 | U10 | Size limit | the OS region ends where Resident Flash starts (0x140000); 4.62 is about 1.24 MB | code |
 
 ## Open questions
