@@ -21,8 +21,9 @@ the TR-606 Service Notes; the rest is **code** or **inferred**, never measured.
 - **An unreached 49-byte tail** shared byte for byte with the TR-808 image, coherent code that looks like a chip
   test. (code; purpose inferred)
 - **Triggers are quantised to the ~1.8 ms interrupt** — a real 606/808 difference. (code)
-- **The operating mode is decoded** from two selector nibbles into one of ten internal codes; which code is which
-  user mode is not named without a port map. (code)
+- **The operating mode is decoded** from two selector nibbles into one of ten internal codes. The four MODE-selector
+  positions are documented — **Pattern Write, Pattern Play, Track Write, Track Play** — and the full selector→code
+  table is read from the firmware; only which selector code is which position is still unbound. (documented; code)
 - **The battery-RAM data model** the manual never states: one step is 2 nibbles (7 voices + accent) across the two
   SRAMs; the slot→voice map is documented by the service notes (PD b0–3 = CH, OH, CY, HT; PF b0–3 = LT, SD, BD, AC).
   (documented; code)
@@ -74,8 +75,8 @@ behaviour behind the panel.
 
 | ID | Item | Detail | Tag |
 |---|---|---|---|
-| M1 | Decode | `sub_728` (`$728`) decodes the operating mode from selector nibbles RAM `$12` / `$13` into a code in RAM `$08`, one of the constants **8, 14, 2, 6, 7, 15, 1, 3, 4, 12** | code |
-| M2 | Open | which code is pattern-write / track-write / run / clear etc. is **not named** without the inferred port map and the switch-position→function mapping | code; open |
+| M1 | Decode | `sub_728` (`$728`) decodes the operating mode from selector nibbles RAM `$12` / `$13` into a code in RAM `$08`, one of **8, 14, 2, 6, 7, 15, 1, 3, 4, 12**. `$12` selects the MODE position (four: Pattern Write/Play, Track Write/Play), `$13` a sub-state, and the complete (`$12`,`$13`) → code table is read from the firmware | code |
+| M2 | Positions | the four MODE positions are **documented** (Pattern Write, Pattern Play, Track Write, Track Play; service notes) and the (`$12`,`$13`) → code table is read; only which `$12` code is which position is still open (a unit read) | documented; code |
 
 ### Panel and key handling
 
@@ -119,7 +120,7 @@ The byte-level view is in [file-formats.md](file-formats.md).
 | ID | Question | What would settle it |
 |---|---|---|
 | O1 | The switch-position→function mapping (which selector code is which user mode); the port→pin map is now documented by the service notes | the service notes' SW2/SW3/SW4 switch-matrix wiring through IC3 |
-| O2 | The mode identities behind `$12` / `$13` → `$08` (the ten constants, M1); the slot→voice map (B3) is now documented | the service notes' switch-matrix wiring, or a unit |
+| O2 | Which `$12` selector code is which named MODE position (the MODE-switch diode code) — the positions and the full (`$12`,`$13`) → code table are otherwise known (M1, M2) | a unit read |
 | O3 | The parameter block (B5): the F = 12 vs F = 13 split, the per-nibble meanings, and the modulo-~12 wrap vs the 16-slot decomposition | a 606 service note, or writes traced on a unit |
 | O4 | Is the `$7CF`–`$7FF` tail NEC's chip-test block (K4)? | compare the TB-303's `d650c-133` and the related µPD553 images; see [../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md) |
 | O5 | Whether the factory loader is genuinely the pattern loader (vs another fixture load), and the real per-column physical step ordering | a 606 schematic or a unit |
