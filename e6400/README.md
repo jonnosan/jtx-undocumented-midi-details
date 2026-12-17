@@ -19,6 +19,7 @@
 | S5 | File and filesystem formats | the `.E4B` bank (every chunk 4.62 uses), the EMU3 disk filesystem, EOS and DOS floppies, read from the code and checked against real banks; a few preset and zone bytes that 4.62 never reads, and Resident Flash, open | [file-formats.md](file-formats.md) |
 | S6 | Our patched OS, **EOS 4.63** | built and running on one unit: a SysEx monitor (peek, poke, call), four RAM hooks and a reserved RAM block, with the source and a script that turns your own 4.62 OS floppy image into an installer | [eos-4.63.md](eos-4.63.md) |
 | S7 | Menu map | every screen, soft-key row and dialog known; the first two levels walked on the unit, the rest from the manual and the code. A script can press every key and read the screen | [menu-map.md](menu-map.md) |
+| S8 | A tool | [jonnosan/e6400-remote](https://github.com/jonnosan/e6400-remote): a remote front panel and toolkit in Python with no dependencies (screen, keys, parameters, samples to and from WAV; on 4.63 the monitor and a fast sample read) | [e6400-remote](https://github.com/jonnosan/e6400-remote) |
 
 ## Main findings
 
