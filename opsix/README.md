@@ -6,7 +6,7 @@
 | I2 | Model(s) covered | the original opsix (37 keys). The opsix SE, mk II and module run a separate OS file from the same code base, so much of this probably applies to them too [inferred] |
 | I3 | Firmware studied | **OS 3.1.2**, Korg's own update file. Its synth program (`Operator6`, AArch64) was read in Ghidra, and the three panel microcontroller images it carries were decompiled. Addresses in this folder are for that build: `Operator6` addresses as Ghidra shows them, MCU addresses at runtime (flash at `0x08000000`) |
 | I4 | Units examined | **none yet**. Everything here is from Korg's files and documents, read off line. **Nothing below has been tried on a unit** |
-| I5 | Findings as of | 16 Dec 2026 |
+| I5 | Findings as of | 17 Dec 2026 |
 
 ## Status
 
@@ -15,8 +15,9 @@
 | S1 | Documented MIDI | complete from the owner's manual chart and Korg's two Property Exchange files | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | the SysEx handlers read from the code (one undocumented factory-test message); **an undocumented network API over the USB port**, its whole schema rebuilt from the program | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | platform (Raspberry Pi Compute Module 3, Linux), eMMC partitions, the USB gadget, the three STM32F0 panel MCUs; no schematic | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | update file format, the start-up modes and the **power-on key combinations** (by key-matrix position), USB Boot Mode, the sound-file container | [boot-and-firmware.md](boot-and-firmware.md) |
+| S4 | Boot and firmware update | update file format, the start-up modes and the **power-on key combinations** (by button), USB Boot Mode, the sound-file container | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the sound-file containers | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for the pages, dialogs and factory reset, with the hidden pages and the buttons for the service modes; from the manual and the code; no remote navigation | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
@@ -32,12 +33,14 @@
    import and field resolving].
 5. **No authentication is visible**: no request carries a session or client token; `ClientService.Add` only
    counts clients [code].
-6. **Documented SysEx is MIDI-CI only** (Discovery, Property Exchange) plus the universal messages; the code has one
-   more handler, a **factory-test SysEx** live only while a test page is up [documented; code].
-7. **Power-on key combinations** are decided by panel microcontroller 0: three keys held give USB Boot Mode or one of
-   four factory-test modes. They are known by key-matrix position, not yet by front-panel name [code].
-8. **Hidden pages**: a factory test mode and a Diagnostics page (test signal generator, CPU load and temperature,
-   voice count) [code].
+6. **Documented SysEx** is MIDI-CI (Discovery, Property Exchange), the universal messages and reception of a **DX7
+   32-voice bank dump**; the code has one more handler, a **factory-test SysEx** live only while a test page is up
+   [documented; code].
+7. **Power-on key combinations** are decided by panel microcontroller 0: REC + DUP. with SEQUENCER/FAVORITES gives USB Boot
+   Mode, with STEP 1, 2 or 3 a service test; PAGE < with OP SELECT + gives an OLED test; SHIFT + WRITE is the documented
+   factory reset [code; documented (factory reset)].
+8. **Hidden pages**: four UTILITY pages (Diagnostics, Test Signal, Stats, Build Info), a Life page and a Snake game; see
+   [menu-map.md](menu-map.md) for the buttons [code].
 9. **Sound files decode with the same schema**: the factory file is a container holding 500 programs as full
    parameter trees [code: decoded].
 10. **Updates carry md5s and no signature** [code].

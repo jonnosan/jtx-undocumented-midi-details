@@ -46,7 +46,7 @@ mapped in detail by [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr
 | M2 | `0x60007FE6` / `0x60007F62` | main-app SysEx dispatcher / the `00 20 7F` handler | code |
 | M3 | `0x600556A0` | Roland model id `00 00 7D` and the parameter-table terminator | code |
 | M4 | `0x6007E02C` | the (stubbed) DT1/RQ1 parameter table | code |
-| M5 | `0x0100923A` | fast-code reached by a main-app DT1 to a `70 xx xx xx` address (not present in any module; on-chip only) | code |
+| M5 | `0x0100923A` | the handler for main-app messages to a `70 xx xx xx` address; copied from the application image to on-chip RAM at start | code |
 | M6 | `0x40100000` | second processor: the audio-DSP memory aperture the model-`3C` read channel dumps from | code; inferred (that it is the DSP's own RAM) |
 
 ### Second-processor DSP memory, via the model-`3C` channel

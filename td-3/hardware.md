@@ -33,10 +33,10 @@ touches. Internal flash and RAM follow the GD32F3x0 family map.
 | A3 | 0x1FFFF800 | the flash read-protection option byte, which the application sets (see [boot-and-firmware.md](boot-and-firmware.md)) | code |
 | A4 | 0x20000000–0x20001FFF | RAM (8 KB) | inferred (the family's map; the stack and every RAM address the code uses fall inside it) |
 | A5 | 0x40000034 | the pitch PWM's compare register (timer 1, channel 0) | code |
-| A6 | 0x40012C34 | the second PWM's compare register (timer 0, channel 0), driven by CC 74 on one variant | code |
+| A6 | 0x40012C34 | the second PWM's compare register (timer 0, channel 0), driven by CC 74 on one variant (1.3.7 only; not used by 1.2.6) | code |
 | A7 | 0x40013800 | USART0, DIN MIDI | code |
 | A8 | 0x40022000 | the flash controller | code |
-| A9 | 0x48000410 | GPIO B inputs: bit 15 is the hardware-variant strap read at start-up | code |
+| A9 | 0x48000410 | GPIO B inputs: bit 15 is the hardware-variant strap read at start-up (1.3.7 only; not used by 1.2.6) | code |
 
 The byte layout of the EEPROM — the 64 patterns, the settings block and the calibration — is in [file-formats.md](file-formats.md).
 

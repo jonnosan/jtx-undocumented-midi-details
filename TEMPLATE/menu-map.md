@@ -51,6 +51,13 @@ up. `menumap.py` won't route through them unless told to. "None known" is an ans
 Can a script press the controls, and can it read back where it is? How to know where you are, and how to recover when
 lost. "No" is an answer.
 
+### Traps for a script
+
+Only for a device that a script can drive. Table columns: ID, Trap, Why, Can a script get in, Way out, Tag. A trap is a state
+(in backticks) or condition that a script can't leave by itself: it takes a hand, a power cycle or a wait. A script
+should never enter one unattended, and `menumap.py route` warns when a route passes through one. A state that is only
+slow to answer is not a trap; say so in the rules for a script.
+
 ## Open questions
 
 What isn't mapped, and what comes only from a manual and hasn't been seen on a unit.

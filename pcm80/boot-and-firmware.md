@@ -2,7 +2,7 @@
 
 From the host ROM image and the PCM 80 service manual. The V40 host CPU boots straight from a socketed EPROM, so
 host firmware is a chip, not a downloadable file. **The power-on key combinations below are from the service
-manual and were not tried on a unit.**
+manual; they are also in the code, and were not tried on a unit.**
 
 ## Firmware images
 
@@ -22,7 +22,7 @@ manual and were not tried on a unit.**
 | B2 | The init code sets `SS=0x200`, `SP=0x800` and far-jumps into the start-up | code |
 | B3 | **Power-On Diagnostics** run, each test's id shown on the headroom LEDs while it runs (table below). The ROM Checksum Test (02) sums the whole ROM and expects an 8-bit total of 0 | documented: service manual |
 | B4 | The V40 downloads the DSP56002 code and the Z80/LexiChip-2 microcode from the ROM into the DSP side | documented: service manual; code |
-| B5 | Failures are written to a 20-record ring buffer in the NVRAM; the unit then runs the stored setup | documented: service manual |
+| B5 | Failures are written to a 20-record ring buffer in the NVRAM. After a failed test the unit stops; Load/✱ runs the remaining tests, then it waits at `DIAGNOSTIC FAILURE OCCURRED` | documented: service manual; code |
 
 ### Power-on diagnostics
 
@@ -41,22 +41,23 @@ manual and were not tried on a unit.**
 | T11 | 0BH | Tacochip (`FFH` = host↔Z80 link fault) | documented: service manual |
 
 The error log holds 20 records in the NVRAM, each with the test number, the tested and failed values, an address
-and a failure type (00 = none, up to 1CH). It is viewed by holding **Control + Tempo** at power-on [documented:
-service manual].
+and a failure type (00 = none, up to 1CH). To see it, hold **Control + Tempo** at power-on and, with no
+diagnostic card in, press them again at `Insert Diagnostic Card` [documented: service manual; code].
 
 ### Power-on key combinations
 
-Held from power-up until the display pixels go out. From the service manual; not tried on a unit.
+Held from power-up until the display pixels go out, but for K6. From the service manual, and also found in the code; not
+tried on a unit.
 
 | ID | Keys held | Result | Tag |
 |---|---|---|---|
-| K1 | Up + Bypass | bypass some diagnostics / fast boot | documented: service manual |
-| K2 | Compare | extended DRAM test | documented: service manual |
-| K3 | Up + Control | loop POST forever | documented: service manual |
-| K4 | Control + Tempo | card diagnostics / error-log viewer | documented: service manual |
-| K5 | Down (only after a CPU/ROM/SRAM failure) | address/data bus walk | documented: service manual |
-| K6 | Up + Tempo | ignore a failure | documented: service manual |
-| K7 | Down + Tap | **initialize to factory settings** — erases the NVRAM and the error log (asks "Press STORE to clear the SRAM") | documented: service manual |
+| K1 | Up + Bypass | bypass some diagnostics / fast boot | documented: service manual; code |
+| K2 | Compare | extended DRAM test | documented: service manual; code |
+| K3 | Up + Control | loop POST forever | documented: service manual; code |
+| K4 | Control + Tempo | card diagnostics / error-log viewer | documented: service manual; code |
+| K5 | Down (only after a CPU/ROM/SRAM failure) | address/data bus walk | documented: service manual; code |
+| K6 | Up + Tempo, pressed at `DIAGNOSTIC FAILURE OCCURRED` (not held at power-on) | shows a warning; Down + Tap then starts the unit in spite of the fault | documented: service manual; code |
+| K7 | Down + Tap | **initialize to factory settings** — erases the NVRAM and the error log (asks "Press STORE to clear the SRAM") | documented: service manual; code |
 
 ## Firmware update
 

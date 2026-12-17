@@ -19,6 +19,7 @@ Its voices are also modelled in software by the [TR-8](../tr-8/).
 | S3 | Hardware and memory map | CPU, chips, the whole address map, port roles, on-chip RAM variables, panel scan and voice timing | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the reset sequence, a **test-cartridge boot hook**, the power-on keys, the versions, and every v1.0 → v4.0 code difference; updates are ROM swaps | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the battery-RAM bank layout byte by byte, the M-64C cartridge, and the tape format | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for the panel, from the manual and the code; no remote navigation | [menu-map.md](menu-map.md) |
 
 ## How far it was checked
 

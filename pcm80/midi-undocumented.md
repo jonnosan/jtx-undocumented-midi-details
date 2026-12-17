@@ -1,81 +1,92 @@
 # Lexicon PCM 80: undocumented MIDI
 
-What the host firmware does beyond the documents, and what reading it settled. The biggest finding is structural:
-the host ROM is **x86**, which tells you what tool to read it with. The exact SysEx command bytes are **not yet
-decoded**; this file records what is known and marks the gap.
+What the host firmware does beyond the documents that could be had. The User Guide says that SysEx exists and leaves the bytes
+to a separate Lexicon document, which was not available; the frame, the command set and a **remote front panel** below were
+read from the code of OS 1.10. **None of the commands has been tried on a unit.**
 
 ## Summary
 
-- **The host ROM is 16-bit x86, not 68000.** The reset vector decodes as `JMP C000:0000` and the whole image
-  decompiles as 8086-family (NEC V40) code. This is the key to reading any of the rest [code].
-- **One 256 KB ROM holds the host program and the downloaded DSP/Z80/LexiChip microcode**; the non-x86, high-entropy
-  regions of the image are that downloaded code [documented: service manual; code].
-- **The SysEx bulk-dump codec is located** (`FUN_d000_c4c9`): 7-byte grouping with a running checksum, i.e. the
-  7-into-8 packing the documented dumps use [code].
-- **The ROM 8-bit checksum is 0** — a hand-built EPROM must carry a corrected final byte to pass POST [measured].
-- **The SysEx family frame is carried over from the PCM 90** (read from [an editor for it](https://cycling74.com/tools/lexicon-pcm90-editor)); the PCM 80's own product id and its full command set
-  are still to be decoded [reported; open question].
-- **Remote control is parameter-level, not panel emulation.** The family's decoded command set is all dumps and
-  parameter get/set plus a **display request that returns the LCD as ASCII** (the *screen-read* half of a remote
-  panel) — but it has **no front-panel-key injection**. So you can read the screen and get/set any parameter over
-  SysEx, which drives the unit directly; you cannot emulate button presses the way the E6400 or Orbit let you
-  [reported, from the [PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor); the PCM 80's own command set is to be confirmed].
+- **The frame is `F0 06 07 <device> <command> … F7`**, and the code accepts 23 commands [code].
+- **There is a full remote panel**: press any button, turn either knob, read the display as text, and have display and LED
+  changes sent as they happen. How to use it is in [menu-map.md](menu-map.md#remote-navigation) [code].
+- **Received dumps ignore memory protect.** They can replace or delete registers, maps, chains and setups [code].
+- **A small text monitor** answers over SysEx: help, build date, memory dump; it can't write [code].
+- **The host ROM is 16-bit x86, not 68000.** The reset vector decodes as `JMP C000:0000` and the whole image decompiles as
+  8086-family (NEC V40) code. This is the key to reading any of the rest [code].
+- **The ROM 8-bit checksum is 0**: a hand-built EPROM must carry a corrected final byte to pass the power-on test [measured].
 
 ## Messages
 
-### SysEx family frame (from the sibling PCM 90)
+### Frame
 
-An [open-source Max/MSP editor for the **PCM 90**](https://cycling74.com/tools/lexicon-pcm90-editor) encodes Lexicon's SysEx request/dump format, and its patch files
-give the frame below. The PCM 80 is expected to use the same frame shape; the one byte that must differ is the
-product id, which has not yet been read from the PCM 80 image.
-
-Frame: `F0 06 08 00 7F <cmd> <operands…> F7`
+`F0 06 07 <device> <command> <data…> F7`
 
 | ID | Byte | Meaning | Tag |
 |---|---|---|---|
-| N1 | `06` | Lexicon manufacturer id | reported |
-| N2 | `08` | product id — **this is the PCM 90's id; the PCM 80 has its own, not yet decoded** | reported; open question |
-| N3 | `00` | device id | reported |
-| N4 | `7F` | class / "all" | reported |
-| N5 | `<cmd>` | command byte (see below) | reported |
+| N1 | `06` | Lexicon, the maker | code; measured 13 Dec 2026 (the identity reply) |
+| N2 | `07` | the PCM 80. The PCM 90 has `08` in [an editor for it](https://cycling74.com/tools/lexicon-pcm90-editor) | code; reported (the PCM 90) |
+| N3 | `<device>` | 0–126, the unit's ID (Control 3.7, factory 0), or `7F` for any | code |
+| N4 | `<command>` | below. `7F` = a request: the next byte says what is wanted, then five data bytes | code |
+| N5 | length | only a minimum is checked: with too few bytes the message is dropped, extra ones are ignored. No checksum on `0C`, `14`, `1E` and `7F` | code |
 
-Commands seen in the [PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor) (expected but **not confirmed** for the PCM 80):
+SysEx receive must be on at Control 3.7, as it is from the factory. The MIDI channel and memory protect play no part. While an
+effect loads, messages wait and are then handled all at once [code].
 
-| ID | cmd | Function | Tag |
+### Commands received
+
+| ID | Command | What it does | Risk | Tag |
+|---|---|---|---|---|
+| R1 | `0C <n>` | presses a button, `00`–`0B`. **Don't send higher numbers** | `0C 05` is Store | code |
+| R2 | `14 <knob> <a b c d>` | turns SELECT (`00`) or ADJUST (`01`) | changes values | code |
+| R3 | `7F <what> …` | a request; see below | none seen | code |
+| R4 | `1E 02`, `1E 00` | sends display and LED changes as they happen, on and off. Not in OS 1.00 | none seen | code |
+| R5 | `01`, `02` | a bank; one register. A special marker in the data **deletes** the register | **overwrites, protect or not** | code |
+| R6 | `03`, `04` | a program map; one entry of it | **overwrites, protect or not** | code |
+| R7 | `05`, `06`, `07` | chains and chain entries | **overwrites, protect or not** | code |
+| R8 | `18` | the running settings, or a stored setup | **overwrites, protect or not** | code |
+| R9 | `0B` | sets any parameter or system setting, SysEx off and the device ID included | can end remote control | code |
+| R10 | `12`, `13` | a soft-row slot; a patch. `13` was read only in part | changes the running effect | code |
+| R11 | `15` | loads an effect | unsaved edits are lost | code |
+| R12 | `19` | stores the running effect under a name. Read only in part; no protect check was seen | **overwrites** | code |
+| R13 | `23` | sets a value of 0–127, probably the soft knob. Not in OS 1.00 | changes a value | code; inferred |
+| R14 | `0D`, `0E`, `0F <text>` | the text monitor: output on, off, and a line of text for it. It knows help, repeat, build date, dump an address and list extensions, and **can't write**. It answers `F0 06 7E 07 <device> <text> F7`. A dump over the hardware windows (`$80000`–`$BFFFF`) could disturb the unit | read only | code; inferred (the disturbance) |
+| R15 | `00`, `08` | accepted; not followed | unknown | code |
+
+MIDI Sample Dump Standard messages (`7E <device>` with `01`, `02`, `03`, `05`) reach handlers that do nothing unless an
+extension from a card is loaded [code].
+
+### Requests
+
+After `7F` the code accepts: `00`, `02`–`08`, `0A`, `0B`, `12`, `13`, `16`–`18`, `1A`, `21`, `22`, `24` and `87` [code]. A refused
+request gets `F0 06 07 <device> 7C F7` [code]. `08` is the display. For the others, the PCM 90 editor gives these names:
+
+| ID | Request | In the PCM 90 | Tag |
 |---|---|---|---|
-| N6 | `02` | current-program dump request | reported |
-| N7 | `08` | **display request** — the unit replies with its front-panel LCD as ASCII | reported |
-| N8 | `0B` / `16` / `17` | parameter requests | reported |
-| N9 | `1A` | algorithm and name | reported |
-| N10 | `03` | table dump | reported |
-| N11 | `05` | chain dump | reported |
+| Q11 | `02` | current program dump | reported ([PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor)) |
+| Q12 | `03` | table dump | reported ([PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor)) |
+| Q13 | `05` | chain dump | reported ([PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor)) |
+| Q14 | `0B`, `16`, `17` | parameters | reported ([PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor)) |
+| Q15 | `1A` | algorithm and name | reported ([PCM 90 editor](https://cycling74.com/tools/lexicon-pcm90-editor)) |
 
-### In the PCM 80's own code
-
-| ID | Item | Function | Tag |
-|---|---|---|---|
-| N12 | Bulk-dump codec (`FUN_d000_c4c9`) | processes data in 7-byte groups while accumulating a running checksum — the 7-into-8 SysEx packing behind the documented dumps | code |
+Dumps travel as **half-bytes, low one first**, with a 7-bit sum at the end [code].
 
 ## How it was found
 
 - The image was read in Ghidra with its **built-in x86 16-bit real-mode** processor module. The reset entry at ROM
   offset `0x3FFF0` is `EA 00 00 00 C0` (`JMP C000:0000`); the init code sets `SS=0x200`, `SP=0x800` and far-jumps
-  into the start-up. Ghidra recovered about **1132 functions** — the clean decode is itself the evidence the CPU
-  is x86, not 68000 [code].
-- The image is a **debug build**: it carries assert/debug strings (for example `Z80 is dead`,
-  `Z80 Request during 'disable' time`, and an `APRand: Run host says %d, z80 says %d …` line), the build date
+  into the start-up [code].
+- Ghidra guesses the code segments wrongly, which hides the jump tables. Taking the segments from the far calls (`C000`, `CF9F`,
+  `D8A9`, `F172`, `FE6F`) and disassembling from the MIDI interrupt on leads straight to the parser and its table of 23
+  commands; two separate reads agreed [code].
+- The button command sets one bit in the word that the front-panel scan also writes, so a remote press and a real one are the same
+  thing to the rest of the program [code].
+- The image is a **debug build**: it carries assert and debug strings (for example `Z80 is dead`), the build date
   `Aug 10 1995`, and the version string `(C) Lexicon 1994 V1.1`. A second copyright, `Copyright 1990 Lexicon Inc`,
-  tags an embedded `V#X2.00` blob — the downloaded DSP/LexiChip microcode [code].
-- The bulk-dump codec was found by its `÷7` indexing and running-checksum arithmetic, which match the documented
-  7-into-8 dump format [code].
-- The SysEx family frame comes from a third party: the [PCM 90 Max/MSP editor](https://cycling74.com/tools/lexicon-pcm90-editor)'s patch files (JSON), read as data,
-  not run [reported]. See [sources.md](sources.md).
+  tags an embedded `V#X2.00` blob, the downloaded DSP/LexiChip microcode [code].
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The PCM 80's own SysEx **product id** (the byte in position N2 that differs from the PCM 90's `08`) |
-| Q2 | The **full command-byte decode** from the V40 code — which of the PCM 90's commands the PCM 80 accepts, and any command Lexicon never documented. The Ghidra project and the 1132-function decompile are kept for this; nothing has been sent to a unit to test it |
-| Q3 | Whether the PCM 80 answers a **display request** with its LCD as ASCII, as the PCM 90 does |
-| Q4 | The parameter-**write** opcodes (the editor sends as well as requests), and a final check that the PCM 80 adds no command the PCM 90 lacks — in particular no front-panel-key injection |
+| Q1 | Do the commands work on a unit? None has been sent. The display request is the safest first try |
+| Q2 | What commands `00` and `08` do when received, and what each byte of the dumps means |

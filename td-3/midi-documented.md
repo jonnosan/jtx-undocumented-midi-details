@@ -35,7 +35,7 @@ The guide's table does not say which messages are received and which are sent.
 | ID | Item | Found | Tag |
 |---|---|---|---|
 | G1 | Velocity | **A note is accented when its velocity is above the accent threshold** (a strict comparison; factory threshold 0x60 = 96, settable by SysEx `1C`). On a unit, velocity 127 accented and 64 did not | code; measured 15 Dec 2026 |
-| G2 | Controllers | Besides CC 123, the code acts on **CC 120** (All Sound Off), **CC 124 / 125** (omni off / on, until power-off) and, on one hardware variant only, **CC 74** (see [midi-undocumented.md](midi-undocumented.md), R4) | code |
+| G2 | Controllers | Besides CC 123, the code acts on **CC 120** (All Sound Off), **CC 124 / 125** (omni off / on, until power-off) and, in 1.3.7 on one hardware variant only, **CC 74** (see [midi-undocumented.md](midi-undocumented.md), R4) | code |
 | G3 | Program change, aftertouch, other CCs | ignored | code |
 | G4 | **Song Position Pointer** | **ignored**: there is no handler for `F2`, so the sequencer can't be cued to a position | code |
 | G5 | Clock and transport | acted on **only from the selected clock source** (DIN or USB); from the other port they are ignored. With the source on DIN, a unit followed DIN Start and clock in time | code; measured 15 Dec 2026 |

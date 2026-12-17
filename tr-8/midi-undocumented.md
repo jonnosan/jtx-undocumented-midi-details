@@ -13,7 +13,7 @@ The v1.61 firmware runs on two Roland ESC2 processors: a **main application** (p
 - **Main application** — a dispatcher (`FUN_60007FE6`) that tries three handlers in order [code]:
   1. an undocumented **`F0 00 20 7F cc …`** host-sync / transport handler;
   2. the **Universal Identity Request**, answered with an identity reply;
-  3. a **Roland DT1/RQ1** address protocol, present but stubbed, with one live range reaching developer fast-code.
+  3. a **Roland DT1/RQ1** address protocol, present but nearly empty, with one live range, a handler tied to the individual unit.
 - **Second processor** — a separate **Roland model-`3C` RQ1/DT1** protocol that reaches the audio DSP's memory,
   which the main application's dispatcher never sees [code].
 
@@ -31,7 +31,7 @@ receives back out of MIDI OUT [reported].
 |---|---|---|---|---|
 | U1 | `F0 00 20 7F cc …` | `FUN_60007F62` | undocumented host-sync / transport handler (below) | code |
 | U2 | `F0 7E 7F 06 01 F7` (device `7F` or `10`) | identity | Universal Identity Request → reply (below) | code; reported |
-| U3 | `F0 41 10 00 00 7D cmd … sum F7` | Roland DT1/RQ1 | address get/set, stubbed except one range (below) | code |
+| U3 | `F0 41 10 00 00 7D cmd … sum F7` | Roland DT1/RQ1 | address get/set, nearly empty, with one live range (below) | code |
 
 ### Second-processor dispatch
 
@@ -75,8 +75,8 @@ handler is not documented anywhere found [reported].
 | R1 | Frame | `F0 41 10 00 00 7D cmd a3 a2 a1 a0 … sum F7`, Roland's model id `00 00 7D` and checksum | code |
 | R2 | Commands | `cmd` `0x11` = RQ1 (request), `0x12` = DT1 (set) | code |
 | R3 | Parameter table | the address→handler table holds only **dummy entries** (a getter that returns 0), so the normal address protocol does nothing | code |
-| R4 | The live exception | a DT1 whose 4-byte address begins `70` takes the low three bytes as a destination and writes up to `0x800` body bytes there via fast-code at `0x0100923A` — an apparent **developer raw-memory write path** | code |
-| R5 | Risk | `0x0100923A` is not present in any extracted module (it lives in on-chip memory only on the unit), so what the write ultimately does is **unread**. Treat it as **dangerous until proven otherwise**; do not send it to a unit | code; inferred |
+| R4 | The live exception | an address beginning `70` is passed, with up to `0x800` body bytes, to a separate handler (`0x0100923A`) that accepts a few fixed addresses only, tied to the individual unit; don't send to it. It is **not** a raw memory write | code |
+| R5 | Risk | the handler can change a flag stored in the unit's flash. **Don't send to it** | code |
 
 ### The second-processor model-`3C` memory channel (U4)
 
@@ -102,7 +102,7 @@ memory [code].
 - Main app: the dispatcher `FUN_60007FE6` calls `FUN_60007F62` first, then the identity handler, then the Roland
   handler. `FUN_60007F62` compares message bytes 1–3 against `00 20 7F` and dispatches `cc` to three sub-handlers;
   the identity template and the Roland handler's model id `00 00 7D`, its dummy parameter table (terminated
-  `FF FF FF FF`) and the `0x70` fast-code special case were read from that code [code].
+  `FF FF FF FF`) and the `0x70` special case were read from that code [code].
 - Second processor: a transmit builder assembles the `F0 41 10 3C 12 …` frame and a nibble packer fills it; the
   matching receive side is a streaming state machine in the DSP task that routes RQ1 to a dump reply and DT1 to a
   staged DSP-memory write. The address classifier that bounds it to the DSP regions, and the live read aperture,
@@ -117,7 +117,6 @@ memory [code].
 | ID | Question |
 |---|---|
 | Q1 | The `00 20 7F` sub-handlers: the exact parameters `cc=00` reads and the echo it emits |
-| Q2 | What the main-app DT1 `70 xx xx xx` path (`0x0100923A`) writes, off line, before anything is sent to a unit |
 | Q3 | On a unit: confirm the Identity Reply, and read the installed firmware version (it may not be v1.61) |
 | Q4 | Whether the model-`3C` DSP channel answers over 5-pin DIN or only over USB, and the detail of its DSP region map |
 | Q5 | Whether any stock SysEx reads the display or injects a panel key (the *remote-panel* pair); none found — the TR-8 has no character display, and the only readable channel found is the `3C` DSP memory dump |

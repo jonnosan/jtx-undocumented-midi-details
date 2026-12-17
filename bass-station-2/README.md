@@ -17,6 +17,7 @@
 | S3 | Hardware and memory map | ARM Cortex-M3 / STM32F1-class, from the code (no schematic found) | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | SysEx-streamed update into a separate bootloader; reboot-to-loader command found | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | patch dump, AFX overlay slot/bank, tuning tables | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for the running synth, from the code and the guide: all 25 keys' pages, recording, overlays, the power-on calibration; the bootloader's menu is only reported; no remote navigation, but every page can be set by message | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
@@ -40,7 +41,7 @@
   `0x51`–`0x58` editor commands were **added in v4.15** — both dated by comparing the images. [code]
 - **No remote front panel**: nothing reads the 7-segment display or injects a key press over MIDI. Pitch and
   mod wheel calibration is in the separate bootloader's power-on menu; an **automatic analogue calibration is in the
-  application**, started by holding both LFO waveform buttons at power-on. [code / reported]
+  application**, started by holding both LFO waveform buttons at power-on ([menu-map.md](menu-map.md), H6). [code / reported]
 
 Provenance tags are explained in the [top-level README](../README.md#provenance).
 

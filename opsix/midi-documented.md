@@ -58,6 +58,7 @@ Details and links in [sources.md](sources.md).
 | Y1 | Clock, Start, Stop | sent and received; Clock setting Off / Intern / Extern / Auto (Auto falls back to internal after 500 ms without clock) | documented |
 | Y2 | Song Position Pointer | neither sent nor received | documented |
 | Y3 | Universal: Device Inquiry, Master Volume, Master Fine and Coarse Tune | received | documented |
+| Y4 | DX7 32-voice bank dump | received: `F0 43 0n 09 …`, exactly 4,104 bytes with a valid checksum. The display asks before 32 programs are overwritten; it can't be confirmed over MIDI. Single-voice dumps are refused | documented; code (header, length) |
 
 ### MIDI-CI and Property Exchange
 
@@ -84,5 +85,5 @@ Nothing has been measured on a unit. From the OS 3.1.2 code:
 | ID | Item | Finding | Tag |
 |---|---|---|---|
 | W1 | Master Volume | accepted only as exactly 8 bytes, `F0 7F <device or 7F> 04 01 ll mm F7`; the 14-bit value is squared to give the gain ((v/16383)²) | code (`0x00807f20`) |
-| W2 | Other SysEx | apart from MIDI-CI and the universals, the only SysEx handler is the factory-test one ([midi-undocumented.md](midi-undocumented.md)) | code |
+| W2 | Other SysEx | apart from MIDI-CI and the universals, two handlers take SysEx: a DX7 32-voice bank dump (Y4) and the factory-test message ([midi-undocumented.md](midi-undocumented.md)) | documented; code (`0x004f1300`) |
 | W3 | Editing | Property Exchange is read-only (`canSet: none`) and covers 22 parameters; the program editor and librarian use a separate network API instead ([midi-undocumented.md](midi-undocumented.md)) | documented; code |

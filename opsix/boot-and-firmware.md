@@ -21,29 +21,31 @@ The synth's **sound-file formats** (`.op6All`, `.op6lib`, `.op6favs`) and the fa
 | B1 | Linux starts; a start-up script checks and mounts `mmcblk0p3` at `/Korg` and binds `/Korg/Updater` to `/Updater` | code |
 | B2 | The USB gadget is built: MIDI and NCM functions, port names from the hostname | code |
 | B3 | `Operator6` queries the MCUs: each reports status and version, and **panel 0 reports a start-up mode**. If a version check fails, or `/usr/Korg/firmware/UpdateMCUs` exists, or `--flash-firmware` is given, the MCUs are reflashed from the images in the OS | code (`0x004e8b40`) |
-| B4 | The mode decides the start: 0 normal; 1 and 3 factory test with a test-data buffer; 2 and 5 factory test; 4 another special page; 6 USB Boot Mode (if the program is running in mode 6, it restarts panel 0 and starts normally) | code |
+| B4 | The mode decides the start: 0 normal; 1 Factory Test; 2 KIS Test; 3 Service Validation; 4 Factory Reset; 5 OLED Test (the synth program adds no test pages); 6 USB Boot Mode (if the program is running in mode 6, it restarts panel 0 and starts normally) | code |
 
 ### Power-on key combinations
 
 Panel 0 scans its key matrix once at power-on and compares the keys held with fixed sets, in this order. A key is
-named by its matrix position, `(row << 4) | column` (rows 0–7, five return lines, active low). **Which front-panel
-key each position is has not been worked out**, so these can't yet be given as button names.
+named by its matrix position, `(row << 4) | column` (rows 0–7, five return lines, active low). The
+synth program's own table (`0x00e2a9d0`) maps each position to a button: `00` PAGE <, `03` OP SELECT +, `23` WRITE, `24` SHIFT,
+`31` SEQUENCER/FAVORITES, `33` REC, `40` DUP., `41`–`43` STEP 1–3. Read from the code, not tried; SHIFT + WRITE agrees with the
+manual.
 
 | ID | Keys held (matrix positions) | Mode | Result | Tag |
 |---|---|---|---|---|
-| K1 | `33` + `40` + `31` | 6 | **USB Boot Mode**: panel 0 first drives a GPIO line high (port F pin 5, by the clock-enable bit it sets), very likely the CM3's USB-boot select | code; the pin's purpose inferred |
-| K2 | `33` + `40` + `41` | 1 | factory test | code |
-| K3 | `33` + `40` + `42` | 2 | factory test; the only mode that accepts the `03 11` / `07` test SysEx | code |
-| K4 | `33` + `40` + `43` | 3 | factory test | code |
-| K5 | `00` + `03` | 5 | factory test | code |
-| K6 | `24` + `23` | 4 | a special page (not identified) | code |
-| K7 | `24` alone | 0 | normal start, with a flag set in panel 0 (meaning not read) | code |
+| K1 | `33` + `40` + `31` (REC + DUP. + SEQUENCER/FAVORITES) | 6 | **USB Boot Mode**: panel 0 first drives a GPIO line high (port F pin 5, by the clock-enable bit it sets), very likely the CM3's USB-boot select | code; the pin's purpose inferred |
+| K2 | `33` + `40` + `41` (REC + DUP. + STEP 1) | 1 | **Factory Test** | code |
+| K3 | `33` + `40` + `42` (REC + DUP. + STEP 2) | 2 | **KIS Test**, a separate four-page test; the only mode that accepts the `03 11` / `07` test SysEx | code |
+| K4 | `33` + `40` + `43` (REC + DUP. + STEP 3) | 3 | **Service Validation** | code |
+| K5 | `00` + `03` (PAGE < + OP SELECT +) | 5 | **OLED Test**: panel 0 writes the text on the display; the synth program adds no test pages | code |
+| K6 | `24` + `23` (SHIFT + WRITE) | 4 | **Factory Reset**, as in the owner's manual: Preset, Global or All, with a question before it acts | documented; code |
+| K7 | `24` alone (SHIFT) | 0 | normal start, with a flag set in panel 0 (meaning not read) | code |
 
-The factory test's pages, from the program's class names and texts: entry, all LEDs, knobs, switches and LEDs,
-wheels, rotary encoder, calibration (pitch wheel, mod wheel, aftertouch), panel communication, a MIDI loop-back
-test, validation, end [code]. A separate **Diagnostics** page under UTILITY offers build info, a test signal
-generator, controller values, all LEDs on, CPU load and temperature, voice count and voice stealing; how it is
-reached has not been read [code].
+Factory Test steps through: entry, all LEDs, switches and LEDs, knobs, rotary encoder, calibration, OLED, pedal, keyboard,
+end. Service Validation: entry, MIDI loop-back, all LEDs, switches and LEDs, knobs, rotary encoder, wheels, OLED, pedal,
+keyboard, aftertouch, audio. Pages for parts a model lacks are left out [code]. Separately, four **UTILITY** pages
+(Diagnostics, Test Signal, Stats, Build Info) open from the home page by holding both PAGE buttons and pressing ALGO
+[code]; [menu-map.md](menu-map.md) has them all.
 
 ## Firmware update
 
@@ -58,8 +60,7 @@ reached has not been read [code].
 
 | ID | Question |
 |---|---|
-| Q1 | Which front-panel keys the matrix positions in K1–K7 are |
-| Q2 | What mode 4's page and K7's flag are, and how the Diagnostics page is entered |
+| Q2 | What the flag set by K7 (SHIFT held alone) does |
 | Q3 | The base system (kernel, device tree, whether an SSH server runs): not in the OS update, only in the USB Boot Utility's image |
 | Q4 | The Pi ↔ panel protocol, and which controller is on which UART or SPI bus |
 | Q5 | The body types of `.op6lib` and `.op6favs`, and the arpeggiator's unknown field |
