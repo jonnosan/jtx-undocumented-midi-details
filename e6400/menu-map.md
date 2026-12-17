@@ -895,7 +895,7 @@ scanned you have to wait.
 
 | ID | Trap | Why | Can a script get in | Way out | Tag |
 |---|---|---|---|---|---|
-| X1 | `running-test.*`: any diagnostics test | EOS takes SysEx from its queue only in its main loop (0x1010A2) and while the sequencer locates (0x89CB0); a test runs outside both and reads only the panel's own keys. Floppy tests also switch the MIDI chip's interrupts off (0x101166) | **yes**: the password and every test key can be sent | on the panel: Exit, Enter or DONE, see the moves; Auto, and the rest if nothing helps: the power switch | code; measured 12 Dec 2026 (the RAM test answers nothing until it ends); untested for the others; inferred (the power switch) |
+| X1 | `running-test.*`: any diagnostics test | EOS takes SysEx from its queue only in its main loop (0x1010A2) and while the sequencer locates (0x89CB0); a test runs outside both and reads only the panel's own keys. Floppy tests also switch the MIDI chip's interrupts off (0x101166) | **yes**: the password and every test key can be sent | on the panel: Exit, Enter or DONE, see the moves; Auto, and the rest if nothing helps: the power switch. If the E6400 still seems silent after that, restart the MIDI interface: once, the interface's input stayed deaf after the floppy test, through a power cycle of the E6400, until the interface itself was reset | code; measured 12 Dec 2026 (the RAM test answers nothing until it ends); 17 Dec 2026 (the floppy Read test: from OK on no screen, no panel session, no identity reply, and it ran on whatever was sent; the interface); untested for the others; inferred (the power switch) |
 | X2 | `sampling.armed` | the arming loop reads the panel and the inputs, not SysEx. Keys sent meanwhile run afterwards, on whatever screen is there | **yes**: F5 Arm | a sound over Thresh on either input; or Exit on the panel | measured 11 Dec 2026; code |
 | X3 | `sampling.key-armed` | the same, waiting for one note. **F4 is Key on Create Sample but Keep on the take**, so a Keep sent when the take hasn't happened lands here. F6 has the same problem: **Force on Create Sample, Place on the take**, which adds a voice to the preset | **yes**: F4 Key | the Trig Key note by MIDI: note 72 on channel 1 unless changed; or Exit on the panel | measured 12 Dec 2026; inferred (Exit) |
 | X4 | `sampling.recording` | the same loop | **yes**: F6 Force | by itself when Length runs out, so set Length first; or Exit on the panel | measured 11 Dec 2026; code |
@@ -919,5 +919,5 @@ every one tried [measured 17 Dec 2026].
 | Q4 | Does the RAM bank really survive Save at Memory Configuration, as the code says? |
 | Q5 | What do the list pages 2 and 3 show on a unit with the effects card? |
 | Q7 | Does Seq in Master open the page used last, or Sequence Edit always? It opened Sequence Edit each time; the manual has Sequence Manage |
-| Q8 | Does a remote Exit get out of any diagnostics test? By the code, no |
+| Q8 | Does a remote Exit get out of the diagnostics tests other than floppy Read? By the code, no |
 | Q10 | What Synth Attack (Tuning) and Drive Saver (SCSI / Disk) do; the manuals used here name neither |
