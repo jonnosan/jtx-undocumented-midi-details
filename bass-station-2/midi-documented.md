@@ -69,7 +69,7 @@ not publish the patch dump's byte layout; it is in [file-formats.md](file-format
 | ID | message | function | since |
 |---|---|---|---|
 | T1 | `F0 7F <id> 08 02 tt ll [kk xx yy zz] …` | real-time single-note retuning into table tt (0–8), ll notes | v2.5 |
-| T2 | `B0 64 03 65 00 06 tt …` | select the current tuning table by RPN (tt 0–9) | v2.5 |
+| T2 | `B0 64 03 65 00 06 tt …` | select the current tuning table by RPN (tt 0–8; 9 is taken as 8, though Novation's note says 0–9) | v2.5 |
 
 9 tuning tables, the last 8 saveable. Scala-style retuning is possible.
 
@@ -86,7 +86,7 @@ not publish the patch dump's byte layout; it is in [file-formats.md](file-format
 
 | ID | Point | Detail | Tag |
 |---|---|---|---|
-| W1 | SysEx `48` is not quite "save tuning" | In the code, command `48` under class `0x33` clears four tuning state bits; the actual tuning-table transfer and save is a separate message class (`0x74`), not a `0x33` command | code |
+| W1 | SysEx `48` | stores tuning tables 1–8, as documented; the panel's SAVE on the tuning page runs the same code | code |
 | W2 | The documented AFX overlay set stops at `0x4F` | The firmware has a further command `0x50` (SysEx bank-select) and, in v4.15, `0x51`–`0x58` — none documented ([midi-undocumented.md](midi-undocumented.md)) | code |
-| W3 | Transport | The guide does not mention Start/Stop/Continue or Song Position; the arp/sequencer is started by notes, and neither transport nor SPP is acted on | documented; code |
+| W3 | Transport | The guide does not mention Start/Stop/Continue or Song Position; the arp/sequencer is started by notes, and neither transport nor SPP is acted on. The unit can send it: FUNCTION + ARP ON sends Start or Stop, and clock while started | documented; code |
 | W4 | Panel transmit | Every panel edit is transmitted as the CC or NRPN that sets it (CC via `B0`, NRPN via CC 98 then 6), plus pitch bend and channel pressure | code |

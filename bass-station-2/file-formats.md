@@ -13,8 +13,10 @@ update [code].
 |---|---|---|---|---|
 | S1 | Patches | flash patch store, 128 patches (0–63 factory, 64–127 user) | Program Change; On-Key Dump; SysEx `40`/`41`/`00`/`01` | code; documented |
 | S2 | AFX overlays | 8 banks in flash at `(bank+0x41)*0x800`, 2,048 bytes/bank | AFX SysEx `49`–`4F`; key recall; NRPN 0:112 bank-select | code |
-| S3 | Tuning tables | 9 tables (last 8 saveable), in RAM, saved to flash | MTS SysEx; class-`0x74` transfer; `48` save | code; documented |
-| S4 | Settings / greeting | persistent flash pages | SysEx `45` (settings), `47` (greeting), `04`/`44` (a 16-byte config block) | code |
+| S3 | Tuning tables | 9 tables in RAM, 1–8 stored in flash | MTS SysEx; saved by `48` or SAVE on the tuning page | code; documented |
+| S4 | Globals: MIDI channel, tune, input gain, wheel calibration | 16-byte records at `0x0801F000` | the On-Key global pages, NRPN 64:n, SysEx `04`/`44` (**don't send `04`**, [midi-undocumented.md](midi-undocumented.md)) | code |
+| S5 | Greeting | `0x08020800` | SysEx `47` | code; documented |
+| S6 | Analogue calibration | 32 bytes at `0x0801A800` | the power-on calibration; SysEx classes `0x74`/`0x75` (**do not send**) | code |
 
 ## Formats
 
@@ -39,15 +41,15 @@ parameter names are inferred]:
 | O3 | SysEx body | the `4E`/`4F` frame is **106 bytes**: 8-byte header + **96 bytes of standard MIDI 7-bit packing** (12 blocks of [1 high-bits byte + 7 data bytes]) + `F7`, decoding to the 81-byte slot |
 | O4 | Bank layout | 8 banks, 25 slots each (25 × 81 = 2,041 ≤ 2,048); current bank in RAM, loaded on bank change; bank select = NRPN 0:112 / SysEx `50`, write-protect = NRPN 0:116 |
 | O5 | Key recall | MIDI notes 48–72 (C2–C4, 25 keys) map to overlay 0–24; an empty slot is initialised from the current patch |
-| O6 | Index quirk | the import/export SysEx accepts slot index 0–25 (26 values) but key/panel recall bounds at 0–24; a 26th slot is addressable over SysEx yet unreachable by key and overflows the bank |
+| O6 | Index quirk | export accepts slots 0–25; import, copy, move and clear do **not check** the number, and above 24 they write past the bank in RAM. Use 0–24 only |
 
 ### v4.15 overlay-config table
 
 v4.15 adds a separate **25 × 16-byte overlay-config table** (400 bytes) managed by SysEx `51`–`58`: clear-all,
-clear-one, write-16, read-16-back, set-flag, select, read-state-byte (see [midi-undocumented.md](midi-undocumented.md),
+clear-one, write-16, read-16-back, set one value, select, read the MIDI channel (see [midi-undocumented.md](midi-undocumented.md),
 D6) [code].
 
 ### Tuning tables
 
-9 tables of per-note retuning, written by MTS real-time SysEx or the class-`0x74` bulk transfer (264-byte message =
-128 14-bit values), saved to flash by `48` [code; documented].
+9 tables of per-note retuning, written by MTS real-time SysEx; tables 1–8 are saved to flash by `48` or by SAVE on the
+tuning page. Table 0 is reset at every power-on [code; documented].
