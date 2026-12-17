@@ -1,0 +1,43 @@
+# KP3+
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Korg |
+| I2 | Model(s) covered | KAOSS PAD KP3+ |
+| I3 | Firmware studied | System Updater **1.04** (8 July 2016, the last release) — the `KORG SYSTEM FILE` VSB image read in full. Addresses are for build 1.04 |
+| I4 | Units examined | the documented dumps were captured and validated on a unit (15 December 2026); the undocumented service protocol was **not** sent to any unit |
+| I5 | Findings as of | 17 December 2026 |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete: the dump/request/status set and the CC/note control map; the firmware's own validation table confirms the documented receive set is the whole of it | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | a channel-independent `F0 42 21 … 7F` service protocol — a DSP load/reset channel and a two-stage effect-parameter editor — all code-read, write-only over MIDI | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | H8S/2215 control CPU + a TMS320VC5501 DSP, from the code (no schematic) | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | the `KORG SYSTEM FILE` VSB container, a plain public updater, the DSP program streamed from the H8S flash at boot | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | the `.p3a` all-data file and the SysEx dump-payload maps | [file-formats.md](file-formats.md) |
+
+## Main findings
+
+- **An undocumented, channel-independent service protocol**: `F0 42 21 … 7F <sub> …` (the maker's documented header is
+  `F0 42 3g 00 01 1A`, channel-matched). It carries five sub-commands that **load and reset the second-processor DSP
+  over its host port** and a **two-stage effect-parameter editor**. The whole protocol is **write-only over MIDI** —
+  no handler on it reaches any MIDI-out path — so it loads the DSP but cannot read it back out over MIDI. [code]
+- **`0x72` is a single-parameter editor** the documented protocol has no message for: a `GROUP ITEM VALUE` selector
+  plus a 14-bit data value, validated at three levels, that writes a RAM shadow and posts a mailbox message to the
+  DSP. [code; what each item *is* is inferred]
+- **`0x71` sets a 21-bit address then streams data to external memory at `0x200000`** — a host-port window with a
+  reset line and a ready flag, i.e. a DSP access channel tunnelled over MIDI. [code; the host-port identity inferred]
+- **The documented receive path is complete**: the firmware looks up incoming function codes in a validation table
+  that holds exactly the eight documented codes and nothing else. [code]
+- The pad, level, FX depth, HOLD and the eight program buttons are reachable by plain **Control Change**, so basic
+  remote control needs no SysEx. [documented; dumps validated on a unit, measured (15 December 2026)]
+- **No remote front panel over MIDI**: the pad-LED display is not exposed to the host, and no message injects a key
+  press; the only host-readable text is *stored* data returned by the documented dumps. [code]
+
+Provenance tags are explained in the [top-level README](../README.md#provenance).
+
+## Sources
+
+[sources.md](sources.md).
