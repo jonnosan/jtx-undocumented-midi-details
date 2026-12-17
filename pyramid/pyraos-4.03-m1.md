@@ -21,6 +21,10 @@ Like our [EOS 4.63](../e6400/eos-4.63.md) patch for the E-mu E6400, this is dist
 your own stock image, never as an image. The approach of shipping a patch for owners to apply themselves follows
 [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta), an unofficial EOS for the E-mu Ultra models.
 
+A ready host CLI that builds and flashes this patch and then drives the unit (press keys, read the screen, peek
+memory) is [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) — its `pyramid` plugin. The patcher below
+is the self-contained reference.
+
 ## Status
 
 Built off line, then flashed and exercised on one MK1. The unit runs 4.03-M1 with both tees off (dormant); stock
