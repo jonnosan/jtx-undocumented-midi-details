@@ -26,6 +26,10 @@ No schematic, and no board was opened, so only what the code addresses is listed
 The self-test tells the two outputs apart: it sends on C1 while it asks for MIDI IN to be cabled to MIDI A, and on C2 for
 MIDI B, and reads both on C2. [code]
 
+The panel scanner hands every control (the 8 menu pads, 27 large pads, 6 push encoders, touchpad and tilt of H5)
+to one dispatcher at `0x0802C7E8` as a `(type, code)` pair; the code for each control is tabulated in
+[midi-undocumented.md](midi-undocumented.md), "Panel key codes". The display is drawn into the framebuffer at N6. [code]
+
 ## Memory map
 
 From the code; the image is linked at `0x08010000`.
