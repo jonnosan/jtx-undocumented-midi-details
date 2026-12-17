@@ -21,12 +21,36 @@ matches the part's 16 KB of RAM. [code]
 separate flash or the SD card. The `0x71` MIDI service command (see [midi-undocumented.md](midi-undocumented.md))
 exposes the same host-port load mechanism. [code; the host-port identity inferred]
 
+## Buttons held at power-on
+
+Early in the start-up (`0x0E40`) the firmware reads all the buttons and looks the pattern up in a table at `0x1E7A`: a tag
+and three bytes, one bit per button, 0 = pressed. The pattern must match exactly; the power button and the CONNECTION
+switch are left out. With no match the unit starts normally. [code]
+
+| ID | Held | What it opens | Tag |
+|---|---|---|---|
+| P1 | SAMPLING + SAMPLE BANK C + D | the update loader at `0x334`, display "IPL" | documented (the updater's ReadMe); code |
+| P2 | SHIFT | the auto power-off setting | documented (owner's manual); code |
+| P3 | TAP/RANGE + PROGRAM MEMORY 1 to 7 | the factory test program at `0xDA1A`, with seven choices of where it starts and what it leaves out; nothing happens until CONNECTION is at SEND | code |
+| P4 | TAP/RANGE + SAMPLING | the system version, with CONNECTION at SEND | code |
+| P5 | PROGRAM MEMORY 1 + 2 + SAMPLING | "PrLd": SAMPLE BANK D **writes the factory defaults**, including a standard touch pad calibration; C leaves without | code |
+| P6 | TAP/RANGE + PROGRAM MEMORY 8 | checks the touch pad's calibration, stores nothing | code |
+| P7 | PROGRAM MEMORY 7 + 8 + SAMPLING | calibrates the touch pad **and stores it** | code |
+| P8 | AUTO BPM + SAMPLING | the same, then shows the four values | code |
+| P9 | PROGRAM MEMORY 1 | a test of the DSP's memory; ends only at power-off | code |
+| P10 | PROGRAM MEMORY 2 | a program for the DSP that shows "thru"; ends only at power-off | code |
+| P11 | HOLD + SAMPLE BANK A + B | LED patterns | code |
+
+What each page shows, its keys and the list of tests are in [menu-map.md](menu-map.md). Korg's
+[KP3 service manual](https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=7) lists P1, P3, P4, P5 and P7 for the older KP3.
+
 ## Firmware update
 
 The update is a plain public download from the maker (no form, no login); the Windows updater sends the `.VSB`
-payload to the unit, which writes it to flash. The image carries no CRC or signature field of its own. [code / documented]
+payload to the unit, which writes it to flash. The image carries no CRC or signature field of its own, but its 16-bit words add up to zero, and test 2 of the factory
+test program checks that. [code / documented]
 
 ## Open questions
 
-- Whether a power-on key combination opens a hidden service or test mode (not established from the code).
+- What the power-on combinations look like on a unit; none has been tried.
 - The exact SD-card interface and its command path.

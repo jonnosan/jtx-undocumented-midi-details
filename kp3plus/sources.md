@@ -28,3 +28,4 @@ image is **never** stored in this repo.
 | ID | Project | What it covers |
 |---|---|---|
 | PA1 | [JoseJX/KaossPad](https://github.com/JoseJX/KaossPad) | a C parser for the `.p3a` all-data card file: the `KP3F`/`GLOB`/`PROG`/`SMPL` block structure and the raw 48 kHz 16-bit stereo sample audio (it maps the samples and leaves the settings fields open) |
+| PA2 | [Korg KP3 service manual](https://www.manualslib.com/manual/1061558/Korg-Kp3.html?page=7) | the older KP3: its power-on combinations, the test program with its error codes and cables, the preset load and the pad calibration; the same scheme as in the KP3+, with differences |

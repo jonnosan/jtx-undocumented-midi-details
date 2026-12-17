@@ -52,6 +52,19 @@ flag — the signature of a host-port interface to the TMS320VC5501 DSP (see [ha
 firmware *can* read that window back internally (`0x20000A`), but no code on the `0x21` service path transmits, so
 the read-back is not exposed over MIDI.
 
+**What the factory test program sends.** With the [test program](menu-map.md#the-factory-test-program) running, the unit reports on its serial MIDI port (the MIDI OUT
+socket, inferred), with a third header, `F0 42 22 00 01 1A`. The messages are sent from `0xE20A`–`0xE2A4`:
+
+| ID | Message | When | Tag |
+|---|---|---|---|
+| R1 | `F0 42 22 00 01 1A 6E nn F7` | one of tests 0–7 starts (those that check the unit by itself); `nn` = the test plus 1 | code |
+| R2 | `F0 42 22 00 01 1A 6F nn F7` | one of tests 8 and up starts (those that need a person); `nn` = the test less 7 | code |
+| R3 | `F0 42 22 00 01 1A 6D ss F7` | a step inside the test | code |
+| R4 | `F0 42 22 00 01 1A 6C ss rr F7` | a step's result | code |
+
+The code also holds a receive routine for this header (`0xE0E2`), but nothing found in this version calls it, so the tests
+can't be started over MIDI as far as the code shows.
+
 ## How it was found
 
 Read from the 1.04 image with Ghidra (the H8S processor module) and confirmed against the raw disassembly. The
