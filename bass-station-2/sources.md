@@ -20,7 +20,7 @@ Images are never in this repo (the firmware is the maker's). Listed for identifi
 | B4 | **v4.15** (build 696) | 75,895 B | `d192776e3869ebe2cb52dd4641292540d1d97c31801ab38916a4f017fe873910` | Novation Components firmware catalog |
 
 The distribution files are SysEx streams (see [boot-and-firmware.md](boot-and-firmware.md)); each decodes to a flat
-ARM Cortex-M image at `0x08000000`. Novation Components exposes a public firmware catalogue over HTTPS that lists
+ARM Cortex-M image at `0x08003020`. Novation Components exposes a public firmware catalogue over HTTPS that lists
 every build and a per-build download; no account is needed to read it.
 
 ## Tools

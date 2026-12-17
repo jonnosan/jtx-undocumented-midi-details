@@ -26,22 +26,22 @@ image unless tagged otherwise.
 
 ## Memory map
 
-The firmware image loads at flash `0x08000000`. Offsets below are image offsets (= flash address − `0x08000000`).
+The application starts at flash `0x08003000`, above the bootloader. Offsets below are offsets in the decoded file, whose
+first byte belongs at `0x08003020`; the file's last 32 bytes are the start of the vector table and belong at `0x08003000`.
 
 | ID | Address | Contents | Tag |
 |---|---|---|---|
-| A1 | `0x08000000`–~`0x0800DAA0` | the application image (build 675: 55,968 bytes; the pre-AFX build: 53,600) | code |
-| A2 | image `+0x000`–`+0x10F` | a handler-pointer table (the same handler addresses as the vector table, with the SP/reset slots zeroed) | code |
-| A3 | image `+0x110` | a version word (pre-AFX `0x0605`, build 675 `0x0705`) | code |
-| A4 | image `+0x114` | ASCII `"Main"` — the application-partition name | code |
-| A5 | image `+0x118` | the live Cortex-M vector table: initial SP `0x2000C000`, reset handler (675 `0x080034C1`; v4.15 recompiles to `0x080032C5`) | code |
+| A1 | `0x08003000`–`0x08010A9F` | the application (build 675; 673 ends at `0x08010A7F`, 696 at `0x0801077F`, the pre-AFX build at `0x0801015F`) | code |
+| A2 | `0x08003020`–`0x0800312F` (image `+0x000`–`+0x10F`) | the live vector table from entry 8 on. Entries 0 to 7, with the SP and reset vector, are the file's last block | code |
+| A3 | `0x08003130` (image `+0x110`) | the version word, which is the build number: 605 = `0x0605`, 673 = `0x0673`, 675 = `0x0675`, 696 = `0x0696` | code |
+| A4 | `0x08003134` (image `+0x114`) | ASCII `"Main"` — the application-partition name | code |
+| A5 | `0x08003138` (image `+0x118`) | a second copy of the vector table: initial SP `0x2000C000`, reset handler (675 `0x080034C1`; 696 `0x080032C5`). In the live table at `0x08003000` the reset entry is `0x08003475` (696: `0x08003271`) | code |
 | A6 | SRAM `0x20000000` | 48 KB; the stack top is `0x2000C000`; the MIDI parser keeps two per-port receive structs here | code |
-| A7 | flash above the app | persistent pages for settings, the greeting string and tuning tables (e.g. near `0x0801F000`), written in place and not part of the firmware file | code |
-| A8 | flash, AFX overlays | 8 banks at `(bank+0x41)*0x800`, 2,048 bytes each, 25 overlay slots of 81 bytes per bank ([file-formats.md](file-formats.md)) | code |
+| A7 | flash above the app | not part of the firmware file: `0x0801A800` analogue calibration; `0x0801B000` patches, 128 × 128 bytes; `0x0801F000` globals; `0x0801F800` the four sequences; `0x08020000` tuning tables 1–8; `0x08020800` greeting | code |
+| A8 | flash, AFX overlays | 8 banks at `(bank+0x41)*0x800`, bank 1–8, so `0x08021000`–`0x08024FFF`, 2,048 bytes each, 25 overlay slots of 81 bytes per bank ([file-formats.md](file-formats.md)); v4.15 adds a 400-byte table per bank at `(bank+0x49)*0x800` | code |
 
 The SysEx header templates and the Identity-Reply template are constant data in flash (the Identity template reads
-directly in every build); some constant tables sit above the end of the application image, in flash the firmware
-update does not rewrite.
+directly in every build).
 
 ## Sources
 
