@@ -1,6 +1,6 @@
 # Roland TR-606: boot and firmware
 
-Read from the image; no unit. The image was run on a µCOM-43 board model to confirm the loader's control flow (see the [README](README.md)).
+Read from the image; no unit. The image was run in a µCOM-43 model of the board (see the [README](README.md)).
 
 ## Firmware images
 
@@ -38,10 +38,11 @@ From `$000` (code):
 driven, so no key held at power-on is seen; there is no RAM test and no diagnostic LED pattern (code). The 606's
 own service procedure is analogue (clock, interrupt and tempo trimming), not a firmware mode.
 
-The two hidden paths are not user-reachable and are both in [midi-undocumented.md](midi-undocumented.md):
+The three hidden paths can't be reached from the panel and are all in [midi-undocumented.md](midi-undocumented.md):
 
 - the **factory RAM loader** (a fixture holding port B bit 0 high at reset; `$0F7` → `$0F9` `JMP $7C0`), which
-  writes the pattern RAM one-way and then rejoins normal flow at `$133`;
+  writes the pattern RAM one-way and then rejoins normal flow at `$133`. Port B bit 0 is wired to DIN SYNC pin 2;
+- **two memory walks** entered from the SCALE switch's column by lines no switch drives, one of which overwrites all memory;
 - the **unreached 49-byte tail** (`$7CF`–`$7FF`), which nothing jumps to.
 
 ### Compared with the TR-808
@@ -52,7 +53,7 @@ unreached tail. They differ in three ways visible at boot and run time:
 
 | ID | Item | TR-606 | TR-808 | Tag |
 |---|---|---|---|---|
-| C1 | Loader address order | PF → PD → PE | PF → PD → PE (same) | code |
+| C1 | Loader address order | PF → PD → PE | PF → PE → PD | code |
 | C2 | After the loader | clears flag F1 and **rejoins normal flow at `$133`** | **halts** in a one-instruction loop | code |
 | C3 | Trigger timing | raised **inside the ~1.8 ms interrupt** (quantised to the scan grid) | pulsed from the main loop | code |
 
@@ -75,4 +76,4 @@ uPD650C-socket replacement boards, for comparison only (none examined here):
 |---|---|---|
 | Q1 | Is the `$7CF`–`$7FF` tail NEC's test code? | compare other µPD650C images (the TB-303's `d650c-133`) and the related µPD553 for the same bytes; see [../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md) |
 | Q2 | Was there ever a second 606 mask code? | a dump from a late unit |
-| Q3 | How Roland's fixture fed the factory loader (DIN SYNC / status lines plus a PB0 strobe is inferred) | a 606 schematic; a board photo |
+| Q3 | The levels and timing Roland's fixture used. Every line the loader uses is on the DIN SYNC socket (documented: schematic) | the fixture, or a Roland document |

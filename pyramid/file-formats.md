@@ -61,7 +61,7 @@ Values that have been worked out:
 |---|---|---|---|
 | D1 | `BPM` | tempo × 10 | measured, 5 December 2026 |
 | D2 | `Track`, `Sequence` | the selected track and sequence, from 1 | measured (`Track`); inferred |
-| D3 | `Mode` | the open mode; 0 is LIVE | inferred, from the code |
+| D3 | `Mode` | the open mode; 0 is LIVE. Loading the project opens that mode | code |
 | D4 | `Midi_A_mode` | 0 out, 1 thru, 2 out + thru, 3 off, 4 to 8 TURBO x2, x4, x5, x6.7, x8 | code |
 | D5 | `Filter_Sysex` | TRANSMIT SYSEX: 0 off, 1 MIDI A, 2 MIDI B, 3 both | code |
 | D6 | `Pyramid_Channel_In` | the PYRAMiDi channel, from 0; 16 is off | code |

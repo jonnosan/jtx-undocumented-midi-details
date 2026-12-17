@@ -16,11 +16,11 @@ backup/restore protocol. The homage is in the sound, not the firmware.
 |---|---|---|---|---|
 | C1 | Controller | NEC **µPD650C-128**, 4-bit µCOM-43, 2 KB **mask ROM** (unchangeable) | runs Cyclone's **RezOSDrum v1.0**, an updatable OS (the chip was not identified; firmware not read) | code / documented |
 | C2 | Analogue voices | **7**: BD, SD, Low/High Tom, Cymbal, Open/Closed HH, + a shared Accent | **9**: the same seven plus **Rim Shot (RS) and Clap (CP)** | documented |
-| C3 | Pattern memory | **32 patterns**, 16 steps, chained into **8 songs**, in two battery-backed SRAMs | **64 patterns** (4 pages × 16), **1–64 steps each with a fill**, **9 tracks** of up to 240 bars | documented |
+| C3 | Pattern memory | **32 patterns**, 16 steps, and **8 tracks** of 64 bars (up to 256 by using the next tracks' memory), in two battery-backed SRAMs | **64 patterns** (4 pages × 16), **1–64 steps each with a fill**, **9 tracks** of up to 240 bars | documented |
 | C4 | Inter-device link | **DIN sync in/out** + trigger outputs; **no MIDI** | **DIN MIDI** IN and OUT/THRU; per-voice outputs | code / documented |
 | C5 | External access to patterns | **none** — the only non-panel path is a write-only factory loader needing a bench fixture (C7) | a **full MIDI SysEx backup/restore** protocol: connect, TAP-held unlock, stream patterns; 597/597 packets, confirmed on a unit | code / measured |
 | C6 | Note numbering over MIDI | **not applicable** (no MIDI) | triggered over MIDI; the manual has **RS and CP swapped** (note 37 = clap, 39 = rimshot) | code / measured |
-| C7 | Hidden / factory access | a reset **write-only key-gated loader** fills pattern RAM from the input port under an external strobe (shared design with the TR-808/TB-303) | the backup/restore protocol is serial-number-locked and refuses a restore unless TAP is held; the packet after the unlock is dropped | code / measured |
+| C7 | Hidden / factory access | a **write-only loader**, entered by a line held high at reset, fills pattern RAM from the input port under an external strobe (shared design with the TR-808/TB-303) | the backup/restore protocol is serial-number-locked and refuses a restore unless TAP is held; the packet after the unlock is dropped | code / measured |
 | C8 | Updatability | **mask ROM — not updatable** | RezOSDrum is field-updatable (not studied here) | code / — |
 
 ## What the clone kept

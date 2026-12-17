@@ -37,18 +37,17 @@ From `$000`, read from the code and watched in MAME:
 
 **None reachable from the panel.** Before the main loop the program reads only port B bit 0, with no panel column
 driven, so no key held at power-on is seen, and there is no alternate key-combo boot, RAM test or LED self-test
-(`$0AB`–`$0C9`; emulated (MAME 0.289), boot coverage). The one hidden path at reset is the **service loader**,
-entered only by a fixture holding port B bit 0 high — a panel key cannot raise that line with the status gate open
+(`$0AB`–`$0C9`; emulated (MAME 0.289), boot coverage). The one hidden path at reset is the **service loader**, entered
+only if port B bit 0 is high at power-on. By the Service Notes' diagram that line is SYNC pin 2, which the unit itself ties to
+ground through 22 ohms, so it takes a fixture on the SYNC jack; no panel key can raise it
 ([midi-undocumented.md](midi-undocumented.md) L1–L6). The unreached tail (`$7D0`–`$7FF`) has no entry at all.
 
-### Operating-mode state machine
+### Modes and LEDs
 
-Once running, a second dispatcher `sub_6BB` (`DI`; … ; `JPA` at `$6C8`, index = RAM `$1F` + 3) has 13 reachable
-slots, each writing one constant mode-flag bit into RAM `$0C`/`$0E`/`$0F` then `EI; RT`. Those same cells are read
-out to the LED matrix in the interrupt, so the **mode flags are the mode LEDs**; a MAME run confirmed that pressing
-**Pitch Mode** drives RAM `$0E` 0→1 (and RAM `$02` → 4) and releasing it clears the bit. The foreground then
-selects a run/edit engine on RAM `$04` (the H2-row port-A snapshot): bit 2 (Pitch Mode) → `loc_700`, bit 3 (Time
-Mode) → `loc_770` — i.e. the pitch-write and time-write handlers. (code; emulated (MAME 0.289))
+There is no stored mode: the program reads the MODE knob and the keys as it goes. From the stopped loop, PITCH MODE (RAM `$04`
+bit 2) enters `loc_700` and TIME MODE (bit 3) enters `loc_770`, the pitch-write and time-write handlers. The mode LEDs are RAM
+`$02`, sent out on port C: bit 3 NORMAL MODE, 2 PITCH MODE, 0 TIME MODE (bit 1 is the A# key). `sub_6BB` lights one of the 13
+note-key LEDs, chosen by RAM `$1F` (0–12 = C to C'). (code; documented)
 
 ## Firmware update
 
@@ -67,6 +66,6 @@ Boards that drop into the µPD650C socket, for comparison only (none examined he
 
 | ID | Question | What would settle it |
 |---|---|---|
-| Q1 | The real hardware condition that pulls port B bit 0 high at power-on to reach the service loader (test jig, held key or board link), and what it loads | trace port B bit 0 on the schematic off line; on a unit, a board photo |
+| Q1 | What fixture Roland used with the service loader, and what it loaded | factory documents |
 | Q2 | Is the `$7D0`–`$7FF` tail NEC's mask-ROM chip test, as the shared bytes suggest? | compare further µPD650 / µPD553 images for the same bytes (the family comparison) |
 | Q3 | Was there ever a second 303 mask code? | a dump from another production run |

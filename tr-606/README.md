@@ -13,27 +13,27 @@ with its own firmware and its own write-up at [../tt606/](../tt606/).
 | I1 | Maker | Roland (1981) |
 | I2 | Model(s) covered | the stock TR-606 Drumatix (CPU NEC **µPD650C-128**). uPD650C-socket replacement firmwares are listed for comparison only |
 | I3 | Firmware studied | the **µPD650C-128** mask program (2,048-byte image; the part is rated 2,000 bytes). Addresses in this folder are byte addresses in that image (`$000`–`$7FF`); `sub_xxx` is the routine at `$xxx`, `$nn` a cell of the CPU's internal 4-bit RAM. Roland's TR-808 program (µPD650C-085) was read alongside for comparison ([../tr-808/](../tr-808/)) |
-| I4 | Units examined | **none**: no unit is owned and nothing was sent to or measured on any device. The image was run on a µCOM-43 board model to confirm the loader's control flow (see below) |
+| I4 | Units examined | **none**: no unit is owned and nothing was sent to or measured on any device. The program was run in a model of the board (see below) |
 | I5 | Findings as of | 17 Dec 2026 |
 
 No unit is owned and nothing was sent to or measured on any device. The **TR-606 Service Notes** (Roland,
-January 1982) document the µPD650C port map, the STATUS / SYNC inputs and the INSTRUMENT-DATA (voice-slot) layout,
-so those are now **documented**, not inferred. The firmware behaviour is read from the ROM image; MAME's TR-606
-driver is a port-less skeleton (`MACHINE_NOT_WORKING | NO_SOUND`, no INPUT_PORTS, no I/O map), confirming only
-CPU/instruction execution. Running the image on a µCOM-43 board model additionally confirmed the hidden factory
-loader's control flow (PB0 held high at reset enters the loader; a normal boot reaches the main loop). The
-remaining switch-position→function detail — which selector code is which user mode — is still **inferred**; every
-fact here is tagged **documented**, **code**, **inferred** or **reported**.
+January 1982) document the µPD650C port map, the switch codes, the STATUS / SYNC inputs and the INSTRUMENT-DATA
+(voice-slot) layout. The firmware behaviour is read from the ROM image; MAME's TR-606 driver is a port-less skeleton
+(`MACHINE_NOT_WORKING | NO_SOUND`, no INPUT_PORTS, no I/O map), confirming only CPU/instruction execution. The image was also
+run in a µCOM-43 model of the board wired from the service notes' schematic, which is how the panel, the memory map and the
+hidden loader were followed; such facts are tagged **code**. Every fact here is tagged **documented**, **code**, **inferred**
+or **reported**.
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | **none: the TR-606 has no MIDI.** The DIN SYNC socket, trigger outputs and pedal start restated instead, with where the program differs from the documents | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | no MIDI surface. Undocumented: a **factory RAM loader on the sync/status lines**, an unreached chip-test-like tail, **triggers quantised to the ~1.8 ms interrupt**, the mode decode, and the battery-RAM data model the manual never states | [midi-undocumented.md](midi-undocumented.md) |
+| S2 | Undocumented MIDI | no MIDI surface. Undocumented: a **factory RAM loader on the sync/status lines**, an unreached chip-test-like tail, **triggers quantised to the ~1.8 ms interrupt**, and the battery-RAM data model the manual never states | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | the port map **documented** by the TR-606 Service Notes (the CPU has no address bus), the interrupt, the internal RAM, the two external SRAMs | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | complete from the image: reset sequence, the loader's entry, no power-on keys, no update path (mask ROM) | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the battery-RAM model as the code drives it (patterns, the per-pattern parameter block, tracks); the slot→voice map now **documented** by the service notes | [file-formats.md](file-formats.md) |
+| S5 | File and filesystem formats | the battery-RAM map: patterns, tracks, the D.C. and D.S. bars, scale, last step and group | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete: every mode, button and held view, from the manual and the program; nothing seen on a unit | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
@@ -42,9 +42,9 @@ fact here is tagged **documented**, **code**, **inferred** or **reported**.
    a common analog trigger. There is no serial routine, no tape save/load routine and no CPU-generated DIN-sync-out
    routine in the ROM. (documented; code)
 2. **A hidden factory RAM loader, the same mechanism as the TR-808.** At reset, if port line PB0 is held high (by a
-   fixture; no panel key can do it with the status gate open), the CPU never enables its interrupt and instead
+   fixture on DIN SYNC pin 2; no panel key can do it), the CPU never enables its interrupt and instead
    writes the pattern RAM one nibble per PB0 strobe from the status lines, then rejoins normal flow at `$133` (the
-   808 halts in a one-instruction loop instead). Write-only: nothing is read back. (code; that Roland loaded the
+   808 halts in a one-instruction loop instead). Write-only. Two more memory walks, reached only by lines no panel switch drives, sit beside it. (code; that Roland loaded the
    factory patterns this way is inferred by direct analogy to the 808)
 3. **An unreached 49-byte tail** at `$7CF`–`$7FF`, byte-identical to the TR-808 image (and all but the first byte
    of the TB-303's), that reads like a chip test; nothing jumps to it. (code; purpose inferred)
@@ -53,22 +53,22 @@ fact here is tagged **documented**, **code**, **inferred** or **reported**.
    grid — unlike the 808, which pulses its common trigger from the main loop. A real 606/808 difference. (code)
 5. **No user-reachable test/service/calibration mode, no power-on key combination, no remote-panel path.** Before
    the main loop the program reads only PB0. (code)
-6. **The port map is documented by the TR-606 Service Notes.** The service notes' µPD650C functional description
-   and the main-board schematic give the port→pin assignments, and they match how the ROM drives each port; only
-   the switch-position→function detail (which selector code is which user mode) is still inferred. (documented; code)
-7. **The battery-RAM data model**: one step is 2 nibbles (7 voices plus a shared accent) across two µPD444C SRAMs,
-   2,048 nibbles in all. The slot→voice identity is now **documented** by the service notes' INSTRUMENT-DATA
-   labelling: port D bits 0–3 = CH, OH, CY, HT and port F bits 0–3 = LT, SD, BD, AC (accent). (documented; code; the
-   address decomposition inferred)
+6. **The port map and switch codes are documented by the TR-606 Service Notes**, and match how the ROM drives each port.
+   MODE is a 2-bit code: PATTERN PLAY 0, PATTERN WRITE 1, TRACK PLAY 2, TRACK WRITE 3. (documented; code)
+7. **The battery-RAM map**: one step is 2 nibbles (7 voices plus a shared accent) in two halves of one µPD444C; the other
+   holds 12 blocks of 64 track bars and the settings. Port E bits 0–3 = CH, OH, CY, HT and port F bits 0–3 = LT, SD, BD, AC
+   (accent). (documented; code)
+8. **Turning MODE while running acts at once**, unlike on the TR-808. Deleting or inserting a bar past a track's last bar shifts
+   the following tracks too. See [menu-map.md](menu-map.md). (code)
 
 ## Standing goals
 
 | ID | Goal | TR-606 |
 |---|---|---|
-| G1 | Factory / test / service modes | **present, not user-reachable**: the factory RAM loader (a fixture on PB0 at reset). **Absent** as a panel or power-on test mode; the unreached tail is NEC's, not reachable (code; inferred) |
+| G1 | Factory / test / service modes | **present, not user-reachable**: the factory RAM loader (a fixture on PB0, DIN pin 2, at reset) and two memory walks beside it. **Absent** as a panel or power-on test mode; the unreached tail is NEC's, not reachable (code; inferred) |
 | G2 | Remote panel: read the screen | **absent**: no MIDI/serial, no screen, and nothing sends LED or memory state out (code) |
 | G3 | Remote panel: inject a key | **absent**: the only externally drivable inputs are the sync/status lines and the write-only loader (a fixture on PB0) (code) |
-| G4 | Anything else undocumented | yes: triggers quantised to the ~1.8 ms interrupt; port-A bit 1 is the TAP input and bit 2 carries no signal (the 606 has no RESET line, unlike the 808); no tape or CPU DIN-sync-out routine in the ROM. See [midi-undocumented.md](midi-undocumented.md) (documented; code) |
+| G4 | Anything else undocumented | yes: triggers quantised to the ~1.8 ms interrupt; port-A bit 1 is the TAP input and bit 2 (DIN pin 5) is wired but ignored by the sequencer (the 606 has no RESET line, unlike the 808); no tape or CPU DIN-sync-out routine in the ROM. See [midi-undocumented.md](midi-undocumented.md) (documented; code) |
 
 ## Sources
 

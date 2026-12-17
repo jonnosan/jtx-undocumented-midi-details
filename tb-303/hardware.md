@@ -1,11 +1,11 @@
 # Roland TB-303: hardware
 
-The hardware model is taken from MAME 0.289's complete TB-303 driver
-([`roland_tb303.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp)) and
-confirmed against the ROM where noted; the chip complement, the CV D/A, the gate level, the clock and interrupt
-periods and the rear SYNC-jack pinout are **documented** in the TB-303 Service Notes ([sources.md](sources.md)).
-"emulated (MAME 0.289)" is explained in the [README](README.md). The CPU has **no external address bus**: the SRAM
-and the panel both hang off the nine ports, so the "address" of everything is a set of port lines.
+The hardware model is taken from the TB-303 Service Notes and from MAME 0.289's TB-303 driver ([`roland_tb303.cpp`](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tb303.cpp)), and checked
+against the ROM where noted ([sources.md](sources.md)). The driver models the CPU, the key and LED matrix, the RAM decode and
+the interrupt; in 0.289 pattern memory never reads back, and the tempo clock, the pitch latch, the gate, four panel LEDs and
+the battery LED are not modelled. "emulated (MAME 0.289)" is explained in the [README](README.md). The CPU has **no
+external address bus**: the SRAM and the panel both hang off the nine ports, so the "address" of everything is a set of port
+lines.
 
 ## Specifications
 
@@ -18,13 +18,13 @@ and the panel both hang off the nine ports, so the "address" of everything is a 
 | H5 | Pattern / track memory | **three** NEC **µPD444C** 1024×4 static CMOS SRAMs (IC5, IC3, IC4) = **3072 nibbles**, battery-backed | documented; reported (MAME); code |
 | H6 | Sound engine | a monophonic analogue bass voice (oscillator, 24 dB ladder filter, envelope), with accent and slide. The program drives a **pitch-CV D/A and a gate**; the voice itself is analogue and not in the program | documented; code (the program's outputs) |
 | H7 | I/O | **CV/GATE** out: the pitch control voltage from an **R-2R ladder D/A** (R74–90) and the **GATE** (ON = +12 V). **No MIDI, no tape or cartridge port** | documented; code (no such routine); reported (MAME) |
-| H8 | Rear SYNC jack | a sync connector carrying the transport/clock as the sequencer's STATUS lines — pin 1 **RUN/STOP**, pin 2 **GND**, pin 3 **TEMPO CLOCK**, pin 4 **TAP**. It is the same sync connector the TR-606 uses — a 303 and a 606 sync through it — and the CPU reads these signals on the port-A STATUS group. No MIDI | documented; code (the STATUS lines) |
+| H8 | Rear SYNC jack | a DIN **sync input** carrying the transport as the sequencer's STATUS lines: pin 1 **RUN/STOP** (PA0), pin 2 **GND**, pin 3 **TEMPO CLOCK** (PA3), pin 4 **TAP** (PA1). Pin 5 is wired to PA2, which the program never tests. The same connector as the TR-606's. No MIDI | documented; code (the STATUS lines) |
 
 ## Chips
 
 | ID | Ref | Part | Role | Ports | Tag |
 |---|---|---|---|---|---|
-| C1 | IC8 | NEC µPD650C-133 | the CPU: panel scan, pattern and track memory, the pitch-CV + gate, the mode flags | — | documented; reported (MAME); code |
+| C1 | IC8 | NEC µPD650C-133 | the CPU: panel scan, LEDs, pattern and track memory, pitch CV and gate | — | documented; reported (MAME); code |
 | C2 | IC3–IC5 | µPD444C, 1024×4 static CMOS, three of them | pattern and track memory, battery-backed | data PC; address PD, PF, PE0–1; select PE2–3 | documented; reported (MAME); code |
 | C3 | IC2 | 4556 decoder | decodes port-E bits 2,3 to one SRAM chip-enable: 0 = none, 1 = IC5, 2 = IC3, 3 = IC4 | PE2–3 | documented; reported (MAME) |
 | C4 | — | LC oscillator (TI S74230) | the CPU clock | — | reported (MAME) |
@@ -38,15 +38,15 @@ the interrupt period come from MAME's driver and the Service Notes.
 
 | ID | Port | Dir | Use | Tag |
 |---|---|---|---|---|
-| P1 | A | in | multiplexed key/switch inputs; with the mux (port H) selecting it (H = 15, active-low), the **STATUS group**: Run/Stop, Tap and the tempo/step clock (the rear SYNC-jack signals) | code; documented; reported (MAME) |
-| P2 | B | in | multiplexed key/switch inputs (the high nibble of the scan); **bit 0** is also the reset service-loader strobe | code |
-| P3 | C | i/o | external SRAM data nibble | code |
-| P4 | D | out | SRAM A0–A3, **and** the pitch-CV low nibble (latched by port I bit 1) | code |
-| P5 | E | out | SRAM A8/A9 (bits 0,1) and the SRAM chip-enable (bits 2,3 → 4556); bit 0 is also an octave/range line | code |
-| P6 | F | out | SRAM A4–A7 (bit 3 / A7 reused as a **step-plane select**), **and** the pitch-CV high nibble | code |
+| P1 | A | in | multiplexed key/switch inputs; with H = 15, the **STATUS group**: PA0 run/stop, PA1 TAP, PA2 SYNC pin 5 (unused), PA3 tempo clock | documented; code |
+| P2 | B | in | multiplexed key inputs; with H = 15, **bit 0** is SYNC pin 2, normally ground: the reset service-loader line | documented; code |
+| P3 | C | i/o | external SRAM data nibble; between accesses, four LEDs: bit 0 TIME MODE, 1 A#, 2 PITCH MODE, 3 NORMAL MODE | documented; code |
+| P4 | D | out | SRAM A0–A3, **and** pitch bits 0–3 (latched by port I bit 1) | documented; code |
+| P5 | E | out | SRAM A8/A9 (bits 0, 1) and the chip select (bits 2, 3 → 4556); bit 0 is also the **ACCENT** line, latched with the pitch | documented; code |
+| P6 | F | out | SRAM A4–A7 (bit 3 / A7 selects the note or the flag plane), **and** pitch bits 4–5 on bits 0–1 | documented; code |
 | P7 | G | out | the 4×4 LED-matrix rows (driven from RAM `$0C`–`$0F`) | code; reported (MAME) |
 | P8 | H | out | the input/LED **mux select, active-low** (MAME inverts it); H = 15 selects the port-A STATUS group | code; reported (MAME) |
-| P9 | I | out | **bit 0** SRAM /WE (low = write), **bit 1** the pitch-data latch strobe, **bit 2** the **GATE** | code |
+| P9 | I | out | **bit 0** SRAM write (high = write, inverted by a transistor to /WE), **bit 1** the pitch and accent latch; held high it is also **SLIDE** on, **bit 2** the **GATE** | documented; code |
 
 ### Panel and matrix
 
@@ -62,26 +62,26 @@ scan matrix, from MAME's input ports cross-checked to the scan row each key is r
 | K2 | H1 | Track / Pattern-Group (3 bits) | 5/G, 6/A, 7/B, 8/C | reported (MAME); code |
 | K3 | H2 | Pattern Clear, Function, Pitch Mode, Time Mode | 9/Step, 0/3n, 100/A, 200/B | reported (MAME); code |
 | K4 | H3 | — | F#, G#, A#, Back | reported (MAME); code |
-| K5 | mux 0 (H = 15) | STATUS group: Run/Stop, Tap (and the tempo/step clock) | — | code; reported (MAME) |
+| K5 | mux 0 (H = 15) | STATUS group: PA0 run/stop, PA1 TAP, PA2 SYNC pin 5 (unused), PA3 tempo clock | — | code; reported (MAME) |
 
 ### CPU internal RAM
 
 | ID | Cells | Use | Tag |
 |---|---|---|---|
-| N1 | `$00`–`$06`, `$09` | the scanned key/switch snapshot, one group per scan row | code |
+| N1 | `$00`, `$01`, `$03`–`$06`, `$09` | the scanned key/switch snapshot, one group per scan row | code |
 | N2 | `$04` | the H2-row port-A snapshot (Pattern Clear / Function / Pitch Mode / Time Mode): the run-engine select | code |
-| N3 | `$07` | the 8-bit pitch byte built for the DAC | code |
-| N4 | `$0A` / `$0B` / `$0D` | the note base / the current-step flags / the next-step flags (the mechanism slide/portamento uses) | code |
-| N5 | `$0C` / `$0E` / `$0F` | the mode flags, read straight back out to the LED matrix: **the mode flags are the mode LEDs** | code; emulated (MAME 0.289) |
-| N6 | `$12` | a mod-10 bar/measure counter | code |
-| N7 | `$14`, `$15`, `$13` | the **EDIT** pointer into pattern SRAM (A0–3, A4–7, port E) | code |
-| N8 | `$1B` | the STATUS edge shadow; follows the Run/Stop key | code; emulated (MAME 0.289) |
+| N3 | `$07` | the upper part of the 6-bit pitch (bits 4–5); the lower four bits go straight to port D | code |
+| N4 | `$0A` / `$0B` | the note / the step's flags: bit 0 DOWN, 1 UP, 2 ACCENT, 3 SLIDE | code |
+| N5 | `$0E`, `$0F`, `$0D`, `$0C`, `$02` | **the LEDs**: the four matrix rows (keys 1–4; 5–8; DOWN, UP, ACCENT, SLIDE; C#, D#, F#, G#) and, on port C, TIME MODE, A#, PITCH MODE, NORMAL MODE | code |
+| N6 | `$10` / `$11` / `$12` | the bar number's decimal digits: hundreds, tens, units | code |
+| N7 | `$13`, `$14`, `$15` | the current track bar: bar >> 4, bar & 15, track | code |
+| N8 | `$1B` | the last STATUS reading: bit 0 run/stop, 1 TAP, 3 clock; rising edges of TAP and clock set CPU flags | code |
 | N9 | `$1C` | the scan-slot counter (init 15), the interrupt's `JPA` index | code |
-| N10 | `$1F` | the pending mode code: the index into the mode dispatcher | code |
+| N10 | `$1F` | the note key whose LED is to be lit, 0–12 (C to C'); also the bar's transpose | code |
 | N11 | `$25`, `$2C`, `$2D` | the **PLAY** pointer into pattern SRAM (port E, A0–3, A4–7) | code |
 | N12 | `$2C`–`$2F` ↔ `$3C`–`$3F` | the shadow-pointer swap that saves the read cursor around edits | code |
-| N13 | `$2F` | accent/slide handling for the current step | code |
-| N14 | `$35` / `$36` | pattern length / bar count (set 7 / 3 on wrap) | code |
+| N13 | `$2F` | the transpose, added to every note while it is switched on | code |
+| N14 | `$35` / `$36` | metronome and LED-flash phase: `$36` counts clocks 0–5, `$35` counts sixteenths 0–7 | code |
 
 ### Interrupt
 
@@ -94,7 +94,7 @@ watched in a MAME run (the machine lands in the `$04E`/`$050` scan page and the 
 
 ## Sources
 
-MAME's TB-303 driver (the port map, the three uPD444C + 4556, the 4×4 matrix, the pitch-CV latch, the gate, the
-interrupt and the ROM hashes), the TB-303 Service Notes (the chip list including IC8/IC2, the R-2R CV D/A, the
+MAME's TB-303 driver (the port map, the three uPD444C + 4556, the 4×4 matrix, the interrupt and the ROM hashes), the TB-303
+Service Notes (the schematic's port, SYNC, accent and slide lines, the chip list including IC8/IC2, the R-2R CV D/A, the
 +12 V gate, the 2.2 µs clock and 1.8 ms interrupt, and the SYNC-jack pinout), NEC's µCOM-43 data for the CPU, and
 the owner's manual for the panel. No board was examined. See [sources.md](sources.md).

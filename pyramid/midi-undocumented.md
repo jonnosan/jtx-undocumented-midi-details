@@ -51,7 +51,8 @@ mode, which gets every byte that arrives. Nothing looks at the contents (`0x0807
 
 ### Loading files over MIDI
 
-There is none. Saving (`0x0807E178`) and loading (`0x08081024`) are reached only through panel command `0x6A`, apart from the
+There is none. Saving (`0x0807E178`) and loading (`0x08081024`) are reached only through panel command `0x6A` (the CLICK on the
+SAVE/LOAD page), apart from the
 load at start-up. Panel commands are queued in words marked `0xF5`. Received messages are queued under their own status
 byte, and the few `0xF5` words that the MIDI handlers build never carry `0x6A`. The SD card is the only way to bring in a
 project. [code]
