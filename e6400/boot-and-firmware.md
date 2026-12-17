@@ -97,7 +97,7 @@ prints the clock and time constant, moves the vector base to 0xFFC000, and runs 
 |---|---|---|---|
 | U1 | Route | **floppy only** on the Classic: power on with the OS floppy in the drive; the boot block finds it (B4) and asks "Update FLASH from floppy?". EXIT skips, ENTER updates | code; documented (EOS manual) |
 | U2 | What it writes | erases and programs **0x10000 up to min(flash size, 0x140000)** in 256 KB chunks through a buffer at RAM 0xE00000 ("Erasing FLASH…", "Updating FLASH…"). The boot sectors and Resident Flash are never touched | code |
-| U3 | Checks | the update itself doesn't check the floppy image's checksum; B5 does, at the next boot, so a bad image fails safe into B6 | code |
+| U3 | Checks | the update itself doesn't check the floppy image's checksum; B5 does, at the next boot, so a bad image is found only after the old OS is gone, and the unit then waits in B6 for a good disk | code |
 | U4 | Recovery | because the boot block is never rewritten and loops on B4/B6, **any good OS floppy recovers a unit whose OS is broken**, as long as the boot block itself is intact | code; measured 17 Dec 2026 (after U10) |
 | U5 | Errors | "Prog err", "Erase error", "Floppy read err" → B7 | code |
 | U6 | Afterwards | initialise the EEPROM and recalibrate (Master → Utils → Tests) | documented (technical documents) |
