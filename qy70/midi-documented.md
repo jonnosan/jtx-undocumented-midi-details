@@ -39,8 +39,10 @@ Details and links in [sources.md](sources.md).
 
 | ID | Message | Function | Source | Tag |
 |---|---|---|---|---|
-| X1 | `F0 43 2n 4C <addr hi mid lo> <data…> F7` | XG **parameter change**: set one XG parameter by its three-byte address | D1, D4 | documented |
-| X2 | `F0 43 3n 4C <addr…> <data…> F7` | XG **bulk dump / block**: a block of XG parameter memory | D1, D4 | documented |
+| X1 | `F0 43 1n 4C <addr hi mid lo> <data> F7` | XG **parameter change**: set one XG parameter by its three-byte address | D1, D4 | documented |
+| X2 | `F0 43 0n 4C <count> <addr> <data> <checksum> F7` | XG **bulk dump**: a block of XG parameter memory | D1, D4 | documented |
+| X3 | `F0 43 2n 4C <addr> F7` | XG **dump request** | D1, D4 | documented |
+| X4 | `F0 43 3n 4C <addr> F7` | XG **parameter request** | D1, D4 | documented |
 
 `n` is the device-number nibble. The `4C` model and its address map are the standard XG set shared with Yamaha's
 other XG instruments of the period.
@@ -49,7 +51,7 @@ other XG instruments of the period.
 
 | ID | Message | Function | Source | Tag |
 |---|---|---|---|---|
-| Q1 | `F0 43 <device> 5F <addr…> <data…> F7` | the QY70's own **song / pattern / phrase** data: parameter change and bulk dump in **147-byte SEQ blocks**, the format the QY Data Filer backs up and restores | D1, D3 | documented |
+| Q1 | `F0 43 <device> 5F <addr…> <data…> F7` | the QY70's own **song / pattern / phrase** data: parameter change and bulk dump in **147-byte SEQ blocks**, the format the QY Data Filer backs up and restores. Third byte: `0n` bulk dump, `1n` parameter change, `2n` dump request, `3n` parameter request | D1, D3 | documented |
 
 The List Book gives the `5F` address table and the SEQ block layout; this is the format a librarian uses to save
 and reload a unit's user memory.
@@ -59,6 +61,7 @@ and reload a unit's user memory.
 | ID | Message | Function | Tag |
 |---|---|---|---|
 | U1 | Identity Reply `F0 7E 7F 06 02 43 00 41 02 55 00 00 00 01 F7` | the QY70's answer to a Universal Device Inquiry: Yamaha manufacturer `43`, followed by the device-family and member bytes | documented |
+| U2 | `F0 43 7E 00 ss 7F F7`, **Section Control**: `ss` = `08` INTRO, `09` MAIN A, `0A` MAIN B, `0B` FILL AB, `0C` FILL BA, `0D` ENDING, `0E` BLANK (song mode only) | changes section like the white keys; it can't press any other key | documented; code |
 
 ## Where the unit differs from the documents
 
@@ -66,6 +69,6 @@ Nothing has been measured on a unit. From the Ver 1.10 code and from [ryanmgilmo
 
 | ID | Item | Finding | Tag |
 |---|---|---|---|
-| W1 | XG requests | A quirk is reported for this family: the QY70 accepts XG (`4C`) data but does not answer `4C` dump or parameter **requests**, while the native `5F` sequencer dump does respond. Worth confirming against the dispatch code | reported ([ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor)); to confirm against code |
-| W2 | Extra SysEx | Besides `4C`, `5F`, the identity reply and a `7E`-form message, the receive dispatch has one more branch — an undocumented factory **test-mode entry** — see [midi-undocumented.md](midi-undocumented.md) | code |
+| W1 | XG requests | The unit is reported not to answer XG requests. The code answers them only when `XG PARM OUT` is on, and a factory reset turns it off | reported ([ryanmgilmore/schwung-qy70-editor](https://github.com/ryanmgilmore/schwung-qy70-editor)); code |
+| W2 | Extra SysEx | Besides the documented messages the dispatch has two undocumented ones, the **test-mode entry** and the gated **screen dump**, and one undocumented sequencer command that clears all user memory: see [midi-undocumented.md](midi-undocumented.md) | code |
 | W3 | TO HOST rate | The serial rate on the computer link is set from the HOST SELECT switch position; the code selects one of two baud-rate divisors accordingly | code |

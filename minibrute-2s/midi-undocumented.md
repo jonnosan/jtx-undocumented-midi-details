@@ -2,115 +2,107 @@
 
 ## Summary
 
-Arturia ship no MIDI implementation chart and no SysEx specification for the MiniBrute 2/2S, yet the firmware
-implements the modern Arturia **"MCC v2" SysEx control protocol** in full. Reading the receive dispatch out of
-the `1.0.18.73` image gives:
+Arturia ship no MIDI implementation chart and no SysEx specification for the MiniBrute 2/2S, yet the firmware implements the modern
+Arturia **"MCC v2" SysEx control protocol** in full. From the code of `1.0.18.73`:
 
-- the complete command set, including commands no document describes;
-- a parameter page (`0x41`) whose valid control-ids are a **strict superset** of the map published by the
-  [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) editor — with **five extra undocumented slots**;
-- an **undocumented remote-LED command** that lights a panel LED over SysEx;
-- a universal **Identity Reply**;
-- and the safety-relevant negative that **no flash / erase / bootloader command is in this dispatch**.
+- **some commands erase or write flash** (U4, U5, U7, U11, U23): don't send unknown commands to a unit you care about;
+- the command set, with what each command does on this device;
+- the settings page (`41`): the 56 ids published by [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls), five more, and a
+  panel lock;
+- pattern transfer by bank, pattern and step;
+- messages for single LEDs, all LEDs, display segments and a factory test;
+- the **Identity Reply**.
 
-Everything here is read from the firmware. Nothing was sent to a unit, so no item is "measured"; the items whose
-real-world effect depends on hardware are flagged.
+Nothing was sent to a unit, so no item is "measured".
 
 ## Frame
 
-`F0 00 20 6B <dev> 42 <cmd> <pr> <p> <c> [value…] F7` (code). The manufacturer id `00 20 6B` is matched
-byte-by-byte by the parser (it never appears as a contiguous constant in the image). `<dev>` is the stored device
-id, or `7F` for all-call; `42` is a fixed sub-ID; then the command, a "pr" byte, a page `<p>`, a control-id
-`<c>`, and value byte(s). In a reply the `<dev>` byte is the unit's **own** stored id, not `7F`; the reply
-serializer emits `F0`, `00 20 6B <devid> 42`, cmd, pr, p, c, value(s), `F7` (recall / store / ACK emit only cmd
-and pr).
+`F0 00 20 6B <dev> 42 <cmd> <pr> <p> <c> [value…] F7` (code). `<dev>` is the stored device id (default `10`) or `7F`. Messages are
+accepted on USB and on DIN; **all answers leave on USB only**. Answers carry `7F` in the `<dev>` place; no code that changes it was
+found. After a read, and after a write with two or more values, an ACK follows: `F0 00 20 6B 7F 42 1C 00 F7`. A write with one value
+gets none. Several `<c> <value>` pairs can follow one another in one write. (code)
 
-The parser is a 42-state byte machine (`0x0800D0AA`, jump table `0x0800D0BE`); it finalises each message through
-a handler installed at an object field (`+0x7C`), which for the parameter port is `0x0800C5C4`. A second per-port
-handler, `0x0801DAC0`, takes the wide / 16-bit value writes (the realtime/transport live-control path).
+The parser is a 42-state machine (`0x08010DBC`, jump table `0x08010DD0`, byte input `0x08011938`). Messages are dispatched at
+`0x08010498`; writes are handled at `0x080102F4`, reads at `0x08010200`. (code)
 
 ## Messages
 
-### Commands (the `42` dispatch)
+### Commands
 
-| ID | Cmd | Function | Tag |
+| ID | Cmd | Function | Flash | Tag |
+|---|---|---|---|---|
+| U1 | `01` | read a setting: `01 <pr> 41 <c>`, answered by `02 <pr> 41 <c> <v>` and the ACK | – | code |
+| U2 | `02` | write; the page decides what (next table) | depends | code |
+| U3 | `03` | `03 <pr> 6D 10` reads the USB serial text; answered with command `04` | – | code |
+| U4 | `04` | `04 <pr> 6D 10 <text> 00` **writes the USB serial text**. Every other page, `41` and `60` included, does nothing | **writes** | code |
+| U5 | `06` | `06 41` stores the 16 pad thresholds, `06 40` the MiniBrute 2 wheel and strip calibration | **writes** | code |
+| U6 | `08` | `08 <pr> 32 <70–7F>` takes the present reading of one pad as its threshold, until power-off unless U5 follows; pages `32`–`34` with `41`/`42` do the same for the MiniBrute 2 wheel and strip | – | code |
+| U7 | `0B` / `0C` | read / write pattern data (below) | **saves patterns** | code |
+| U8 | `05` `07` `09` `0A` `0F` | accepted, no action | – | code |
+| U9 | `1C` | the ACK the unit sends; ignored when received | – | code |
+| U10 | `20`–`25` | answered with the ACK, no other action | – | code |
+| U11 | **`26`** | the same action as `F0 5A 57 6E 28 3C 4E 44 F7`: erases a page of the unit's program flash and writes the update marker, see [boot-and-firmware.md](boot-and-firmware.md). **Don't send** | **erases and writes** | code |
+
+`0D` and `0E` are parsed but not dispatched. Commands whose last byte is a value: `02 0A 0C 21 23 25` (table `0x08010D5A`). (code)
+
+### Pages of command `02`
+
+| ID | Message after `42` | Function | Tag |
 |---|---|---|---|
-| U1 | `0x01` | read-control request → reply `0x02 <pr><p><c><value>` then ACK `1C 00` | code |
-| U2 | `0x02` | write-control (one value) | code |
-| U3 | `0x03`, `0x07`, `0x0d`, `0x0e` | read-like; exact semantics not determined | code |
-| U4 | `0x04` | write-string: pages `0x41` (preset name) and `0x6d` (the string sink the handler actually drives, via `0x0801CBD8`); page `0x60` "display text" is accepted by the parser (`0x0800D440`) but **has no handler action** on this device | code |
-| U5 | `0x05` / `0x06` | recall / store preset (one id byte) | code |
-| U6 | `0x0a` | value-carrying write (single-byte, in the value-width table `0x0800D048`) | code |
-| U7 | `0x0b` / `0x0c` | 14-bit value write (`v0 | v1<<7`), via a dedicated multi-byte path | code |
-| U8 | `0x0f` | 16-bit value write, via a dedicated multi-byte path | code |
-| U9 | `0x1C` | ACK (`1C 00`) | code |
-| U10 | `0x20`–`0x25` | v3 "4-byte-id" variants (value-byte counts 1/1/2/2/3/3; value-carrying = `0x21`,`0x23`,`0x25`) | code |
-| U11 | `0x26` | internal identity dispatch — generated by the parser for a universal inquiry, not a byte a controller sends | code |
+| U19 | `02 00 41 <c> <v>` | write a setting; the block goes to flash 1 s after the last change. Ids `02` and `7C` are validity marks: changing one brings factory defaults at the next power-on | code |
+| U20 | `02 00 41 7D <v>` | panel lock: `01` on, `00` off; off after every power-on | code; untried |
+| U21 | `02 00 10 <led> <v>` | set one LED or group: `15`–`18`, `57`, `5B`–`5E`, `70`–`7F` (the 16 pads), `6A` (5 LEDs), `6E` (4), `6B` (all 60 display segments) | code; untried |
+| U17 | `02 7D 7D 0B <v>` | **all** LEDs and display segments on (`v` not 0) or off (`00`) | code; untried |
+| U22 | `02 7D 7D 09 <v>`, `v` above `40` | factory test until power-off: CV outputs and LEDs off, panel lock on, and every button, encoder and knob sent as a CC, the pads as notes from `24` and channel pressure, on USB channel 1 | code; untried |
+| U23 | **`02 00 0F <c> <v>`** | self test of the pattern flash. **Erases pattern D-01.** Answers `B0 02 0F` if good. **Don't send** | code |
+| U24 | `02 00 4E`–`54` | production tests: clock and gate toggles, DIN and pin loopbacks (answers `B0 02 50` to `B0 02 53`), CV outputs | code; untried |
 
-The single-byte value-carrying set is exactly `{0x02, 0x0a, 0x0c, 0x21, 0x23, 0x25}`; `0x0b`/`0x0f` carry their
-values through the multi-byte paths instead. `0x16` is a **page** (string / non-standard, like `0x41`/`0x60`/
-`0x6d`), not a command.
+### Pattern data
 
-### Parameter page `0x41` and the five undocumented slots
+`0B <pr> <p> <n> <n+1 index bytes> <len>` reads and `0C`, with `<len>` data bytes added, writes. `<n>` is 0 to 3. The index gives bank
+(`4D` B, `4E` C, `4F` D, anything else A), pattern from 1, and first step from 1. Page `5F` selects a bank, `60`–`6B` are per-track
+values, `6C`–`76` blocks of 16 step values, `77`–`79` the tempo, `7A` the empty/used mark [code].
 
-The handler reads the control-id `<c>` generically and pushes a "control changed" event; the set of valid ids is
-therefore defined by the settings-object layout (`0x08006A8A`, where control-id == byte offset), not by a switch.
-That set is a **strict superset** of the ~44-entry `0x06..0x66` map published by [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) (every one of its
-ids is present in the firmware). The firmware additionally initialises these ids, absent from the published map:
+**Even a read changes the unit.** The first message stops playback, leaves record mode and locks the panel. Two seconds after the
+last one the unit saves every non-empty pattern of the loaded bank and reloads the bank. Edited patterns you had left are therefore
+saved over the old ones, and unsaved edits of the current pattern are lost [code].
 
-| ID | Control-id | Note | Tag |
-|---|---|---|---|
-| U12 | `0x16` | undocumented page-`0x41` parameter slot (semantics unknown; likely reserved) | code / inferred |
-| U13 | `0x18` | undocumented page-`0x41` parameter slot | code / inferred |
-| U14 | `0x24` | undocumented page-`0x41` parameter slot | code / inferred |
-| U15 | `0x3A` | undocumented page-`0x41` parameter slot | code / inferred |
-| U16 | `0x51` | undocumented page-`0x41` parameter slot | code / inferred |
+### Five more settings
 
-A read-control sweep of these ids on a unit (`F0 00 20 6B 7F 42 01 00 41 <c> F7`, reading the `0x02` replies)
-would say whether they carry live values or are inert. A sequence (pads/steps/velocity/gate) has **no** per-step
-control-id; it moves as a whole preset via `0x05`/`0x06`, the step bytes inside the opaque preset dump.
+The defaults constructor (`0x0800A904`) sets 61 ids: the 56 in the [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) map and
+these five.
 
-### Remote-LED set
-
-| ID | Message | Function | Tag |
-|---|---|---|---|
-| U17 | `F0 00 20 6B <dev> 42 02 7D 7D 0B <led-index> F7` | Lights a panel LED. The value byte is a physical LED index; it reaches the LED painter (`0x0800BBD0`) and the LED primitive (`0x08017BAA`). A one-way LED *write* — not a panel-state read, not a scan-event inject. | code (visible effect not tried on a unit) |
-
-The LED index space (`0x15`–`0x18`, `0x57`, `0x5B`–`0x5E`, `0x6A`, `0x6B`, `0x6E`, `0x70`–`0x7F`, via a table at
-`0x0800BD6C`) is **physical panel/LED indices carried as this command's value** — not page-`0x41` parameters.
+| ID | Id | Default | Note | Tag |
+|---|---|---|---|---|
+| U12 | `16` | 0 | no code that uses it was found | code |
+| U13 | `18` | 0 | response curve of keyboard pressure on the MiniBrute 2: 0 square, 2 cube, else linear | code |
+| U14 | `24` | 1 | no code that uses it was found | code |
+| U15 | `3A` | 0 | pick-up behaviour of the MiniBrute 2's tempo knob | code |
+| U16 | `51` | 0 | no code that uses it was found | code |
 
 ### Identity
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| U18 | `F0 7E 7F 06 01 F7` → `F0 7E <dev> 06 02 00 20 6B <famL famH> <memL memH> <v1 v2 v3 v4> F7` | Universal Identity Reply. The frame (manufacturer 3 + family 2 + member 2 + version 4) is read from the builder/pump code; the family / member / version **values** are assembled at runtime and are not a readable constant in the image | code |
+| U18 | `F0 7E 7F 06 01 F7` → `F0 7E 7F 06 02 00 20 6B 04 00 04 01 49 12 00 01 F7` | Family `04 00`, member `04 01`, version low byte first (1.0.18.73). Constants in the code, the same for both models | code |
 
-## What is NOT present (remote-panel)
+## What is NOT present
 
-- **No command reads panel state** — not the pad/encoder/button scan, not the LED buffer. (code)
-- **No command injects a panel scan event** (a synthetic pad/encoder/button press). The scan path is
-  hardware-interrupt driven and no SysEx message writes it. (code)
-- **No "display text"** reaches anything on the 2S: the page-`0x60` branch buffers the string and calls the
-  handler, which has no page-`0x60` action, and the device has no character display. (code/inferred)
-
-So the only remote-panel capability is the one-way LED write (U17).
+- No command asks for panel, LED or display state. The factory test (U22) does send panel events as they happen. (code)
+- No command injects a key press. Keys are read from shift registers over SPI, and nothing received writes there. (code)
+- No message writes a text on the display. Page `60` text is parsed and dropped; only raw segments can be set. (code)
+- Program change is ignored. (code)
 
 ## How it was found
 
-The receive state machine (`0x0800D0AA`) and its jump table were disassembled directly (the flat decompiler
-desynchronises around the dispatch), and the value-width table at `0x0800D048` read to separate the value-
-carrying commands from the read-like ones. The installed message handler was identified behaviourally
-(`0x0800C5C4` is the only function with the exact parsed-message argument layout and the unique `0x26` identity
-branch); an earlier candidate was ruled out as the LED painter. The control-id set was taken from the
-settings-defaults constructor (`0x08006A8A`) and compared against the [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) map. The absence of any
-flash/bootloader command was confirmed by reading the full command list.
+The file was unpacked record by record and loaded at `0x08004000`. The receive machine, its tables and the dispatch were read in the
+disassembly, and each command was followed to its action. The settings were taken from the defaults constructor (`0x0800A904`) and
+compared with the [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) map.
 
 ## Open questions
 
-- The exact byte values of the Identity Reply's family / member / version fields (they are run-time assembled) —
-  a single `F0 7E 7F 06 01 F7` on a unit returns them.
-- Whether the five extra page-`0x41` slots (`0x16/0x18/0x24/0x3A/0x51`) carry live values or are reserved — a
-  read-control sweep on a unit settles it.
-- Whether the remote-LED command (U17) and a page-`0x60` string produce any visible effect — one-shot probes on
-  a unit.
-- The semantics of the read-like commands `0x03`/`0x07`/`0x0d`/`0x0e`.
+| ID | Question |
+|---|---|
+| Q1 | Do `16`, `24` and `51` do anything? |
+| Q2 | Do U17, U20, U21 and U22 work on a unit as read? |
+| Q3 | Does clearing the panel lock during the factory test bring the buttons back while they are still sent? By the code it should |

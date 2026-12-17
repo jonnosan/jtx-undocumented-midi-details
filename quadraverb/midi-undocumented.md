@@ -1,51 +1,47 @@
 # Alesis QuadraVerb Plus: undocumented MIDI
 
-What the Plus firmware does with MIDI beyond what the addendum spells out. The headline is that the firmware
-receives MIDI notes, and that is the mechanism behind playing the Resonators. **Nothing here has been tried on a
-unit; it is read from the code.**
+What the code of 2.03 does with MIDI beyond the manual and the addendum. **Read from the code, untried on a unit.**
 
 ## Summary
 
-- The MIDI message dispatcher (around `0x6E00`) branches on the status byte and handles **Note On (`0x90`) and
-  Note Off (`0x80`)** as well as Program Change, Control Change and SysEx [code].
-- Note On has its own handler at `0x6A90`. This is what lets the Plus **Resonators be played from MIDI notes** —
-  the addendum only says the Resonators "generate a pitch"; the firmware shows they are driven by note-on [code].
-- The handler derives the resonator value by a **ROM table lookup indexed by the note number** (an 8051 `MOVC`
-  read of a table near `0x1300`), so the note → pitch mapping is a **stored table, not computed**. The exact table
-  contents (whether it is 12-TET across the range, and any velocity term) are **not yet decoded** [code; open].
-- **No remote-panel command.** The SysEx surface is only the documented program-data format: there is **no
-  screen-read** (nothing transmits the character LCD) and **no button-inject** (nothing feeds a synthetic key into
-  the panel scan). Fitting a 1989 design, the QuadraVerb has no panel-remote hook [code].
+- **Any page can be opened by SysEx** without changing a value (N11) [code].
+- **Half a remote panel**: pages can be opened and values set, but nothing reads the display, the page or the bypass state, nothing
+  presses a button, and the panel's STORE can't be triggered (command `02` writes a location instead) [code].
+- **Dumps are written as they arrive**, with no question and no checksum, and any number from `65` up means all 100 programs (N13) [code].
+- **The resonators' notes**: five at once, pitch from a table of 61 steps, velocity as input level in MIDI GATED mode (N2–N5) [code].
 
 ## Messages
 
-### MIDI dispatch
+Every SysEx message starts `F0 00 00 0E 02`; the commands `01`–`03` are described by [Bob Page, 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy).
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| N1 | Status-byte dispatcher | the receive path feeds a dispatcher (around `0x6E00`) that branches on the MIDI status byte | code (`0x6E00`) |
-| N2 | Note On (`0x90`) | handled by a dedicated routine; the mechanism behind the Plus Resonators (and, per the addendum, the Sampling configuration) responding to played notes | code (`0x6A90`) |
-| N3 | Note Off (`0x80`) | handled; consistent with the MIDI-gated resonator behaviour the addendum describes (a resonator takes input only while its note is held, then rings out on release) | code |
-| N4 | Program Change | handled in the same dispatcher (documented; see [midi-documented.md](midi-documented.md)) | code; documented |
-| N5 | Control Change | handled in the same dispatcher, feeding the per-program modulation routings (documented) | code; documented |
-| N6 | SysEx (`0xF0`) | handled in the same dispatcher; implements the program dump format [Bob Page documented in 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) (147-byte programs, 7-to-8 bit packing) | code; documented |
+| N1 | any | status byte dispatcher at `0xB91E`, jump table at `0xB92A`; system messages at `0xBBF3` | code |
+| N2 | Note On (`0xB9B8`) | on the unit's channel, or any in OMNI. Velocity 0 counts as Note Off. Up to five held notes take the five resonators in turn; **a sixth is ignored**. Also feeds the sampler, between its low and high limit, and the MOD sources note number and velocity | code |
+| N3 | Note Off (`0xB942`) | in MIDI GATED the resonator's input closes; in CONTINUOUS the pitch stays | code |
+| N4 | resonator pitch (`0xCF07`, table `0xD021`) | step = note + Tune − 36 (Tune in semitones as displayed), limited to 0–60. With Tune 0, notes 36–96 play; notes outside stay at the end step. The table holds whole-number lengths from 319 to 8 in equal-tempered steps: within about 15 cents over the lower half, about 30 up to step 54, the last six increasingly sharp | code; inferred (the cents) |
+| N5 | velocity | in MIDI GATED it sets the resonator's input level (velocity + 4, at most 127); in CONTINUOUS the level is fixed | code |
+| N6 | Program Change (`0xBA99`) | with PROGRAM CHANGE ON, 100–127 load 00–27 | code |
+| N7 | Control Change (`0xBA56`), channel pressure (`0xBAEC`), pitch bend (`0xBB1A`) | reach only the MOD slots | documented; code |
+| N8 | polyphonic aftertouch | ignored and not echoed | code |
+| N9 | MIDI THRU | echoes channel messages except polyphonic aftertouch, Song Position, clock, start, continue and stop. Not SysEx, time code, song select, tune request, active sensing or reset | code |
+| N10 | SysEx (`0xBC34`) | commands `01`–`04`, only with SYSEX ENABLE ON | reported ([Bob Page, 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy)); code |
+| N11 | **`F0 00 00 0E 02 01 gg pp F7`** | without a value: **opens page `pp` of section `gg` and changes nothing**. Ignored if the present configuration has no such page. Section and page numbers are in [menu-map.md](menu-map.md) | code; untried |
+| N12 | two-byte values in command `01` | this software takes and sends the **low byte first**; [Bob Page, 1989](https://discmaster.textfiles.com/view/5646/audioversion4.94knowledgemediaresourcelibraryoctober1994.iso/unix/midi_doc/qdrvrbsy) gives the high byte first | code; reported |
+| N13 | commands `02` and `03`, program number | any number from `65` to `7F` means **all programs**. Received data is written as it arrives, before the F7, so a dump cut short leaves a half-overwritten program | code |
+| N14 | command `04` | raw bytes into the effects chip's registers; the effect is unpredictable until the next program load or parameter change. Don't send it | code |
 
 ## How it was found
 
-- The Plus OS EPROM (v2.03, 64 KB) was loaded into Ghidra's built-in 8051 module and about 412 functions were
-  recovered. It is not a debug build: there are no readable strings (the display text is packed), so routines were
-  followed by their behaviour, not by names [code].
-- The MIDI serial-receive path leads to the status-byte dispatcher around `0x6E00`. Its branch table shows arms for
-  Program Change, Control Change, SysEx (`0xF0`), **Note On (`0x90`) and Note Off (`0x80`)** [code].
-- The Note On arm calls the handler at `0x6A90`. That the Plus accepts notes at all is the point: it is the
-  firmware-level confirmation of the addendum's "play the Resonators from a keyboard" feature. The addendum
-  describes the feature only as the Resonators generating a pitch [code; documented].
+The archived dumps have their low eight address lines reversed. They were put back in order first, confirmed by the display texts, the
+reset and interrupt vectors, and the ROM's checksum. The code was then followed from the serial interrupt (`0x0023`) to the dispatcher
+[code].
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The exact note-number → resonator-pitch mapping inside the `0x6A90` handler (how up to five held notes are assigned to the five resonators, and how per-resonator Tune offsets combine with the note number) |
-| Q2 | Velocity response of the note handler, if any |
-| Q3 | How the Sampling configuration's note handling (base note 60 at original pitch) shares, or differs from, the same code path |
-| Q4 | Whether anything is transmitted in response to received notes |
+| Q1 | Does N11 work on a unit? |
+| Q2 | What do the resonators' top six steps and the sample pitch steps sound like? |
+
+Notes are only echoed (with MIDI THRU on); nothing else is sent in answer to them [code].

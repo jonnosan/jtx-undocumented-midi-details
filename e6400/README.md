@@ -5,7 +5,7 @@
 | I1 | Maker | E-mu Systems (1997–) |
 | I2 | Model(s) covered | the E6400 rack. The E4XT and E-Synth Rack share its main board (AP524) and parts list, and the E4X is the same board with 4 MB of CPU RAM; all run the same Classic EOS, so most of this should apply to them [documented: parts list, schematic; inferred for behaviour]. The Ultra models (E4 Ultra, E6400 Ultra…) are a different board and CPU (ColdFire) and are **not** covered, except where compared |
 | I3 | Firmware studied | **EOS 4.62 for Classic units** (the last Classic OS) and **boot block v2.0a**. All firmware addresses in this folder are for these two builds. EOS 4.10a (Classic) and 4.61 (Ultra) were compared for the SysEx surface |
-| I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (seen at power-on), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–14 Dec 2026; everything tagged "measured" was tried on it |
+| I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (seen at power-on), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–17 Dec 2026; everything tagged "measured" was tried on it. The menu walk of 17 Dec ran on the same unit with our patched [EOS 4.63](eos-4.63.md) |
 | I5 | Findings as of | 17 Dec 2026 |
 
 ## Status
@@ -18,6 +18,7 @@
 | S4 | Boot and firmware update | the boot block read in full (every reachable path); the floppy update and image format known | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the `.E4B` bank (every chunk 4.62 uses), the EMU3 disk filesystem, EOS and DOS floppies, read from the code and checked against real banks; a few preset and zone bytes that 4.62 never reads, and Resident Flash, open | [file-formats.md](file-formats.md) |
 | S6 | Our patched OS, **EOS 4.63** | built and running on one unit: a SysEx monitor (peek, poke, call), four RAM hooks and a reserved RAM block, with the source and a script that turns your own 4.62 OS floppy image into an installer | [eos-4.63.md](eos-4.63.md) |
+| S7 | Menu map | every screen, soft-key row and dialog known; the first two levels walked on the unit, the rest from the manual and the code. A script can press every key and read the screen | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
