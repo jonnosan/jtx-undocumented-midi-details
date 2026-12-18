@@ -13,8 +13,8 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | the manual's chart (program change + 11 CCs; it marks SysEx and clock ✕), restated and checked against the code | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | **an undocumented SysEx set** `F0 00 20 32 dd 07 cc F7` — identify, a live read of the two output meters, a state read, and a **whole-unit dump on request**; all from the code | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the 8051 family part, the DSP host port, the display/key hardware and the serial EEPROM, from the code | [hardware.md](hardware.md) |
+| S2 | Undocumented MIDI | **an undocumented SysEx set** `F0 00 20 32 dd 07 cc F7` — identify, a live read of the two output meters, a state read, and a **whole-unit dump on request**, which the panel's receive mode loads back; all from the code | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | the 8051 family part, the DSP host port and its commands, the DSP programs, the **DSP address behind every panel parameter** (the delay time decoded), the key codes, the display and the serial EEPROM, and ~1.9 KB of unused EPROM; from the code | [hardware.md](hardware.md) |
 | S4 | Boot and firmware | the EPROM, the boot sequence and **two power-on key combinations** (a factory reset and an undocumented version display); no in-field update | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the 1 KB serial EEPROM holds all 100 presets and the settings; that is what the dump transmits | [file-formats.md](file-formats.md) |
 | S6 | Menu map | the whole front panel from the code and the manual; **no script can drive it** (stock firmware exposes no panel command) | [menu-map.md](menu-map.md) |
@@ -30,21 +30,29 @@
    marker `AllOK` [code].
 3. **`44` reads the two output level meters** — the DSP words at 0xFA and 0xFB, the same two values that drive
    the front-panel L/R LED ladders [code].
-4. **SysEx is send-only**: the one SysEx handler answers only those four query commands and rejects an
-   incoming dump; there is no 7→8 unpacker and no bulk EEPROM-write loop anywhere in the image, so the
-   manual's dump **receive** mode appears unimplemented in this build (one panel handler left to confirm)
-   [code; inferred]. The way back in is **per-preset CCs**: the unit answers a received program change with that
-   preset as CCs ending in CC 28 = its own slot, and with store enable on, playing them back stores each preset
-   where it came from. The manual's own archive recipe (choose presets with the wheel) does not send the CCs in
-   this build [code].
+4. **A `4F` dump loads back, but only from the panel**: no SysEx command writes anything, yet the manual's dump
+   **receive** mode (MIDI page `d` = 1, then STORE) is a full receiver for exactly the `4F` stream. It unpacks
+   it, writes the whole 1 KB EEPROM and restarts. It **ignores the device byte** (a dump from one unit loads into
+   another) and checks no checksum or end marker [code]. A second way back in is **per-preset CCs**: the unit
+   answers a received program change with that preset as CCs ending in CC 28 = its own slot, and with store
+   enable on, playing them back stores each preset where it came from. The manual's own archive recipe (choose
+   presets with the wheel) does not send the CCs in this build [code].
 5. **No undocumented channel-voice messages**: only control change (CC 20–30 exactly) and program change
    (0–99 exactly) are acted on; real-time bytes, including clock, are dropped in the UART interrupt [code].
-6. **Two power-on key combinations**: EFFECT + STORE held ~2 s is the documented factory reset; a **single
-   button held at power-on shows "1.0"**, an **undocumented version display** the manual never mentions. There
+6. **Two power-on key combinations**: EFFECT + STORE held ~2 s is the documented factory reset; **EFFECT alone
+   held at power-on shows "1.0"**, an **undocumented version display** the manual never mentions. There
    is **no test, self-test or service mode** anywhere in the image [code].
 7. **No remote panel in stock firmware** — no SysEx reads the panel or injects a key — but both halves exist in
    RAM: the full panel state (the 2½-digit number, both L/R ladders and the button LEDs) is a 16-byte buffer,
-   and the key state is a 2-byte latch. Reaching them needs custom firmware [code; inferred].
+   and the key state is a 2-byte latch (every key code is in [hardware.md](hardware.md#keys)). Reaching them
+   needs custom firmware [code; inferred].
+8. **Every panel parameter's DSP address is in the firmware's tables**, for all 32 effects: one routine per
+   effect and parameter writes known DSP parameter words. The delay time is decoded in full: a length in
+   **samples at 46.875 kHz** (12 MHz / 256) at DSP addresses `0x4B` (left) / `0x4C` (right), with a short gain
+   dip around each change [code; the sample rate inferred]. That is what a tempo-synced delay in custom firmware
+   would write.
+9. **The EPROM is not full**: 1,957 bytes at `0x6377`–`0x6B1B` are unused (filled with `0x00`, not `0xFF`) — room
+   for a patch without removing anything [code].
 
 ## Sources
 

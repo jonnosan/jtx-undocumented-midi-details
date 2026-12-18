@@ -38,14 +38,68 @@ DSP2024P has the same scramble [code].
 
 | ID | Space | Range / address | Contents | Tag |
 |---|---|---|---|---|
-| M1 | code | `0x0000`–`0x7FFF` | the 32 KB program: 8051 code to about `0x62EA`, then the DSP's microcode/coefficient tables up to `0x7FFF`. The image is full (no erased bytes) | code |
+| M1 | code | `0x0000`–`0x7FFF` | the 32 KB program: 8051 code `0x0000`–`0x6376` (the per-effect parameter routines take most of `0x3300` up), **unused `0x6377`–`0x6B1B`** (1,957 bytes, filled with `0x00` rather than `0xFF`, reached by no code), then the DSP programs `0x6B1C`–`0x7FFF` | code |
 | M2 | internal RAM | `0x00`–`0xFF` | the only CPU RAM: a 16-byte MIDI receive ring at `0x80`–`0x8F`, working and preset buffers up to `0xB2`–`0xFF`, the stack at `0xD0+`, the display segment buffer at `0x44`–`0x4B` with a blink overlay at `0x4C`–`0x53`, the key latch at `0x12`/`0x13` | code |
-| M3 | external (MOVX) | XDATA `0x00` / `0x10` / `0x20` | the DSP host port: `0x00` status (bit 0 read-busy, bit 1 write-ready), `0x10` data, `0x20` command (`0xFE` set up a read, `0xEA` set up a write) | code |
+| M3 | external (MOVX) | XDATA `0x00` / `0x10` / `0x20` | the DSP host port: `0x00` status (bit 0 read-busy, bit 1 write-ready), `0x10` data, `0x20` command: `0xFE` read a word, `0xEA` write parameter words, `0x62` load coefficients, `0x66` load a program, `0x6F` / `0xEF` end a load | code |
 | M4 | external (MOVX) | XDATA `0x30` / `0x31` | the display latch: `0x30` the one-hot digit strobe, `0x31` the segment byte | code |
 | M5 | I²C | device at a fixed address | the 1 KB EEPROM: 100 presets and the settings, `0x000`–`0x3FF` | code |
 
 The CPU's A15 line (port P2 bit 7) is used to select the external peripherals (the firmware sets `P2 = 0x80`); it
 is not an address line into the 32 KB EPROM [code; inferred].
+
+## Keys
+
+The ten keys are a matrix: a key's code is its row bit (high nibble) plus its column bit (low nibble), latched in
+internal RAM `0x12` (current) / `0x13` (new press). Two keys in one row read as the OR of their codes, which is
+how the combinations arise [code]:
+
+| ID | Code | Key | ID | Code | Key or combination |
+|---|---|---|---|---|---|
+| K1 | `0x28` | EFFECT | K8 | `0x41` | ENGINE R |
+| K2 | `0x24` | VARIATION | K9 | `0x22` | IN/OUT |
+| K3 | `0x18` | EDIT A | K10 | `0x21` | STORE |
+| K4 | `0x14` | EDIT B | K11 | `0x43` | ENGINE L + R (couple) |
+| K5 | `0x12` | EQ LO | K12 | `0x13` | EQ LO + EQ HI (Mix; held longer, toggles the Mix mode) |
+| K6 | `0x11` | EQ HI | K13 | `0x23` | IN/OUT + STORE (held: the MIDI menu) |
+| K7 | `0x42` | ENGINE L | K14 | `0x29` | EFFECT + STORE (at power-on: factory reset) |
+
+The keys were named from what each one's handler changes (the effect number, the variation, each Edit and EQ
+value, the engine side) and from the combinations the manual documents [code].
+
+## DSP programs
+
+The DSP is loaded over the host port: a coefficient table (256 words of 4 bytes, stored sparse as runs of
+`[index, count, data]`, the rest zero) and a program (258 words of 3 bytes). Six effect programs fill the end of
+the EPROM [code]:
+
+| ID | Program at | Effects |
+|---|---|---|
+| D1 | `0x7CFA` | the reverbs (1–9, 12 gated, 13 reverse) |
+| D2 | `0x79F4` | 10 delay, 11 echo, 17 pitch, 18 flanger, 19 chorus, 20 tremolo & delay, 30–32 (pitch, flanger or chorus / echo) |
+| D3 | `0x76EE` | 16 vocoder |
+| D4 | `0x73E8` | 21–29 (an effect with a reverb, in series or split L/R) |
+| D5 | `0x70E2` | 14 vocal distortion |
+| D6 | `0x6DDC` | 15 rotary speaker |
+
+Three short 64-word programs sit below them: one loaded at boot (`0x6D1C`), one before every effect change
+(`0x6C1C`), and one that turns the DSP's memory into a 1 KB buffer during a dump receive (`0x6B1C`) [code].
+
+## DSP parameters
+
+Each effect has a routine per panel parameter (variation, Edit A, Edit B, EQ low, EQ high and mix, for the left
+and the right engine), found through three per-effect tables in the firmware; each writes fixed DSP parameter
+addresses. A parameter word is 4 bytes, most significant first, written after the `0xEA` command and the address
+[code]. Decoded so far:
+
+| ID | Effects | Parameter | DSP address | Value | Tag |
+|---|---|---|---|---|---|
+| DP1 | 10 delay, 11 echo | delay time, left / right (variation + Edit A) | `0x4B` / `0x4C` | the delay length **in samples at 46.875 kHz**: a per-variation base (0 to 210,000 samples) plus Edit A × 234.375 (5 ms), doubled for variations 11–32 (10 ms). The right value also carries `0x40000` | code; the sample rate inferred (12 MHz / 256, which makes every step and range in the manual exact) |
+| DP2 | 10 delay, 11 echo | a gain dip around a time change | `0xD2` / `0xD3` | eight steps down and back up, so a change doesn't click | code |
+| DP3 | 10 delay / 11 echo | feedback (Edit B), left and right | `0x04`, `0x08` / `0x05`, `0x07` | not decoded | code |
+| DP4 | the D2 effects and 15 rotary | EQ low / high, left and right | `0xB4` / `0xB7`, `0xBC` / `0xBF` | not decoded | code |
+| DP5 | the D2 effects and 15 rotary | mix, left / right | `0xC8`–`0xC9` / `0xCA`–`0xCB` | two words, faded in steps | code |
+
+One beat of delay at a given tempo is therefore 46875 × 60 / BPM samples [inferred].
 
 ## Interrupts
 
