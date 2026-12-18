@@ -21,9 +21,11 @@ DSP over the host port, then reads the front-panel keys **once** and acts on the
 | K1 | EFFECT + STORE (~2 s) | **factory reset**: rewrites all 100 presets from a default table in the EPROM, counting the numbers up on the display. Documented | documented; code |
 | K2 | EFFECT alone | **shows "1.0"** on the display and holds it until the key is released — an **undocumented version display**; the manual describes no such thing | code |
 
-There is **no test, self-test, diagnostic or service mode** anywhere in the image: the only fixed display
-patterns are this version string and the Mix-mode two-dash display. Normal running shows the current preset
-number [code].
+The last step of the reset sequence is a **delay-memory test** [code]: the CPU loads the DSP's boot program, has
+it write a test pattern into its delay RAM and read it back, and checks the result. If it doesn't match, the unit
+stops for good showing **"rr"** on the two full digits — a fault display the manual does not mention. There is no
+user-reachable test or service mode: the only other fixed display patterns are the version string and the
+Mix-mode two-dash display. Normal running shows the current preset number [code].
 
 ## Firmware update
 
@@ -35,5 +37,5 @@ number [code].
 
 ## Open questions
 
-- What each DSP program does in detail: they disassemble as TI TMS57002 code ([hardware.md](hardware.md#which-dsp)),
-  but have not been worked through.
+- Whether the DSP applies its overflow-mode switches within their own instruction word, as the programs' LFOs
+  need ([hardware.md](hardware.md#what-the-dsp-programs-do)): to settle on a unit.

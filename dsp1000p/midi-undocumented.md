@@ -6,10 +6,10 @@ All of this is **read from the code and untested on a unit**.
 ## Summary
 
 - An undocumented **SysEx command set** — `F0 00 20 32 dd 07 cc F7`, five bytes from `F0` to `F7`, no arguments
-  — with four commands: `40` identify, `44` read the two output meters, `45` read the state, `4F` dump the whole
+  — with four commands: `40` identify, `44` read the two level meters, `45` read the state, `4F` dump the whole
   unit [code].
 - `4F` is a **whole-unit backup on request**, needing no panel action [code].
-- `44` reads the **two output level meters live** (the values behind the front-panel L/R ladders) [code].
+- `44` reads the **two level meters live** (the values behind the front-panel L/R ladders). Every DSP program meters its **inputs**, not its outputs ([hardware.md](hardware.md#what-the-dsp-programs-do)) [code].
 - Every SysEx **command** is a query the unit answers; none writes a setting, presses a key or reads the panel
   [code]. But a `4F` dump **can be loaded back**: the panel's dump-receive mode (MIDI page `d` = 1, then STORE)
   takes exactly that stream, from any unit ([below](#loading-a-dump-back)). Presets can also be restored one at a
@@ -26,7 +26,7 @@ model**, so `7F` reaches any unit. Replies carry the unit's own channel − 1 as
 |---|---|---|---|---|
 | X1 | `F0 00 20 32 7F 07 40 F7` | `F0 00 20 32 dd 07 00 01 01 F7` | **identify**: subcommand `00`, then `01 01` — likely a version/revision (the power-on display shows "1.0", the label says REV 1.0a) | code; the meaning inferred |
 | X2 | `F0 00 20 32 7F 07 45 F7` | `F0 00 20 32 dd 07 05 aa bb F7` | **read the state** (fields below) | code |
-| X3 | `F0 00 20 32 7F 07 44 F7` | `F0 00 20 32 dd 07 04` + 8 bytes `F7` | **read the two output level meters**: the DSP words at 0xFA and 0xFB, packed, then three zero pad bytes. These are the same two values that drive the front-panel L/R LED ladders (the panel meter update reads the same two addresses) | code |
+| X3 | `F0 00 20 32 7F 07 44 F7` | `F0 00 20 32 dd 07 04` + 8 bytes `F7` | **read the two level meters** (input level, see above): the DSP words at 0xFA and 0xFB, packed, then three zero pad bytes. These are the same two values that drive the front-panel L/R LED ladders (the panel meter update reads the same two addresses) | code |
 | X4 | `F0 00 20 32 7F 07 4F F7` | `F0 00 20 32 dd 07 0F` + 1,176 bytes `F7` (1,184 in all) | **dump the whole unit**: the 1 KB serial EEPROM (all 100 presets and the settings) as **147 blocks of 7 bytes packed into 8**, the last block ending with the ASCII marker `AllOK`. The panel's MIDI page `d` = 2 sends the same thing, and page `d` = 1 loads it back | code |
 
 ### The `45` state reply fields
