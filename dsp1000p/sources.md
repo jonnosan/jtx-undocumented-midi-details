@@ -23,6 +23,7 @@ repo.
 | T1 | An EPROM programmer | reading the socketed chip |
 | T2 | A short Python filter | swapping data bits 3 and 4 back (the board's scramble) |
 | T3 | Ghidra 12.2 with its built-in 8051 processor | decompiling the 32 KB image |
+| T4 | [MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002) (its instruction list and host interface), with a short Python disassembler built on its instruction table | identifying the DSP and reading its programs |
 
 ## Prior art
 

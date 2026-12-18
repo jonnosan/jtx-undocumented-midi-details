@@ -12,7 +12,7 @@ firmware drives them.
 | H3 | Program memory | a 32 KB EPROM, socketed, 28-pin DIP, labelled "DSP1000P REV 1.0a" | code (the image); the socket observed |
 | H4 | CPU RAM | 256 bytes on-chip; **no external RAM** (every `MOVX` is memory-mapped I/O, never a RAM) | code |
 | H5 | Non-volatile store | a 1 KB I²C serial EEPROM, bit-banged, holding all 100 presets and the settings (0x000–0x3FF) | code |
-| H6 | Audio engine | a separate DSP, driven over a host port on the CPU's external bus; not identified on this unit (the sibling DSP2024P uses a TI TMS57002) | code (the host-port protocol); the part inferred |
+| H6 | Audio engine | a **TI TMS57002** audio DSP, driven over a host port on the CPU's external bus; identified from the code (the tests under [DSP programs](#dsp-programs)), not read off the chip. The sibling DSP2024P's chip is a TMS57002 too | code (the part identified from the code, not seen) |
 | H7 | Display | a 2½-digit 7-segment LED readout plus two 8-LED L/R level ladders and per-button LEDs, all multiplexed from one segment buffer | code |
 | H8 | Panel input | a 10-button key matrix on port P1 and a quadrature data wheel on the two external-interrupt pins | code |
 | H9 | MIDI | DIN in/out/thru on a small opto-isolated interface board, on the CPU's UART | code; the board observed |
@@ -30,7 +30,7 @@ DSP2024P has the same scramble [code].
 |---|---|---|---|---|
 | C1 | 8051-family MCU (8032-class) | the host: panel, MIDI, DSP and EEPROM control | — | code |
 | C2 | 32 KB EPROM ("REV 1.0a") | the program | code space `0x0000`–`0x7FFF` | code |
-| C3 | the audio DSP | all audio processing | external bus, host port at XDATA `0x00`/`0x10`/`0x20` | code; the part not identified |
+| C3 | TI TMS57002 audio DSP | all audio processing; 1M words of DRAM delay memory | external bus, host port at XDATA `0x00`/`0x10`/`0x20` | code (identified from the code, not seen) |
 | C4 | 1 KB I²C serial EEPROM | presets and settings | two bit-banged GPIO lines | code |
 | C5 | a display latch | segment and strobe outputs | XDATA `0x30` (digit strobe) / `0x31` (segments) | code |
 
@@ -83,6 +83,21 @@ the EPROM [code]:
 
 Three short 64-word programs sit below them: one loaded at boot (`0x6D1C`), one before every effect change
 (`0x6C1C`), and one that turns the DSP's memory into a 1 KB buffer during a dump receive (`0x6B1C`) [code].
+
+### Which DSP
+
+The chip was not read by eye. The programs and the traffic identify it as a **TI TMS57002**, tested against
+[MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002):
+
+| ID | Test | Result | Tag |
+|---|---|---|---|
+| W1 | host protocol | the TMS57002's exactly: a program load is 3-byte words whose first two are the status registers ST0/ST1 (hence 258 = 2 + 256), a coefficient load is 4-byte words, and a live update is an address byte then 4 bytes (the parameter write) | code |
+| W2 | timing | the TMS57002 runs its 256 instructions once per sample: 12 MHz / 256 = 46.875 kHz, the same rate the delay-time arithmetic gives on its own | code |
+| W3 | setup | every program block starts with the same ST0/ST1, decoding to a coherent setup: 1M words of DRAM delay memory, room for both 5.1 s delay lines | code |
+| W4 | decoding | all 1,536 words of the six effect programs decode as TMS57002 instructions, none unknown | code |
+| W5 | cross-check | 148 of the 151 coefficient slots the CPU writes as parameters are read by the matching program (the other three sit behind a computed coefficient pointer), each by the expected instruction: the delay times by `rde` (read delay memory at that address), the feedback amounts by `mac` (multiply-accumulate) | code |
+
+So the parameter addresses below are TMS57002 coefficient-memory slots.
 
 ## DSP parameters
 

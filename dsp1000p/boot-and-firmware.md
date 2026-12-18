@@ -35,5 +35,5 @@ number [code].
 
 ## Open questions
 
-- The DSP's instruction set: the programs' layout is known, the meaning of their 3-byte words is not (the DSP
-  is not identified on this unit).
+- What each DSP program does in detail: they disassemble as TI TMS57002 code ([hardware.md](hardware.md#which-dsp)),
+  but have not been worked through.

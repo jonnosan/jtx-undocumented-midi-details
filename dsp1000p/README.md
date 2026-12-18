@@ -14,7 +14,7 @@
 |---|---|---|---|
 | S1 | Documented MIDI | the manual's chart (program change + 11 CCs; it marks SysEx and clock ✕), restated and checked against the code | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | **an undocumented SysEx set** `F0 00 20 32 dd 07 cc F7` — identify, a live read of the two output meters, a state read, and a **whole-unit dump on request**, which the panel's receive mode loads back; all from the code | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | the 8051 family part, the DSP host port and its commands, the DSP programs, the **DSP address behind every panel parameter** (the delay time decoded), the key codes, the display and the serial EEPROM, and ~1.9 KB of unused EPROM; from the code | [hardware.md](hardware.md) |
+| S3 | Hardware and memory map | the 8051 family part, the **DSP (a TI TMS57002, identified from the code)**, its host port and programs, the **DSP address behind every panel parameter** (the delay time decoded), the key codes, the display and the serial EEPROM, and ~1.9 KB of unused EPROM; from the code | [hardware.md](hardware.md) |
 | S4 | Boot and firmware | the EPROM, the boot sequence and **two power-on key combinations** (a factory reset and an undocumented version display); no in-field update | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the 1 KB serial EEPROM holds all 100 presets and the settings; that is what the dump transmits | [file-formats.md](file-formats.md) |
 | S6 | Menu map | the whole front panel from the code and the manual; **no script can drive it** (stock firmware exposes no panel command) | [menu-map.md](menu-map.md) |
