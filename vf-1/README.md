@@ -1,0 +1,47 @@
+# BOSS VF-1
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | BOSS (Roland Corporation) |
+| I2 | Model(s) covered | the **VF-1** 24-bit multiple effects processor (half-rack, 1999), all its system versions: 1.00, 1.10, 1.12 and 1.13 [documented; reported] |
+| I3 | Firmware studied | **none read.** The 1.13 update (Standard MIDI Files `vf1-01` … `vf1-16`, of which 15 exist) was parsed for its container format only; no code was disassembled [code]. Addresses in this folder are SysEx addresses, not CPU addresses |
+| I4 | Units examined | none. Nothing here has been sent to a unit; every fact comes from BOSS and Roland documents, owners' reports, or our reading of the update files |
+| I5 | Findings as of | 18 Dec 2026 |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete from the MIDI Implementation v1.10 and the owner's manual: the whole Roland address map (utility, user patches, edit buffer, the two request triggers), every algorithm's block layout, the PC map, bulk dump and load. Where the documents disagree with themselves, said so | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | **not yet studied (no firmware read).** What is known beyond the documents comes from the update files (the update is itself SysEx under the VF-1's model ID) and from owners' reports (the dump format changed in 1.12) | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | specifications only. No chip identified: the documents name only a custom DSP, with no part number. No memory map | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | versions and what each changed; the update procedure and both power-on key combinations (from Roland's readmes); the update file format (from the files); reported failures and their causes | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | the patch and utility records as they appear in dumps; where the unit stores them is not known | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete at the level of pages, from the owner's manual; nothing watched on a unit. A script can't navigate it: no button press and no display read are known | [menu-map.md](menu-map.md) |
+
+## Main findings
+
+1. **The system update is SysEx under the VF-1's own model ID.** Each update file is 513 Roland DT1 messages
+   (`F0 41 00 00 23 12`), with a **four-byte** address (the documented map uses three). 512 of them carry 64 KiB as
+   nibbles into one fixed window, `10 00 00 00` … `10 07 7E 00`; the last one, to `10 08 00 00`, carries the piece
+   number and a 16-bit value that is **the two's complement of the 16-bit sum of the file's 64 KiB** [code]. Whether
+   the loader checks it is not known [inferred].
+2. **Two power-on key combinations** are documented, both in Roland's update readmes and not in the owner's manual:
+   WRITE + PARAMETER ◄ opens `Flash Update`, and EFFECTS/ENTER shows the version for about five seconds
+   [documented]. No test or diagnostic mode is described anywhere [documented (absence)].
+3. **There is no update file 15.** Every set seen has files 01 to 14 and 16; Roland US's readme counts 15 files,
+   owners updated successfully without one, and the last file's piece number wraps to `0` [documented; reported;
+   code]. So one 64 KiB piece of the flash is probably not part of the update [inferred].
+4. **Everything is in one Roland address map**: user patches at `00 00 00` and `04 00 00` (101 slots each), utility
+   at `08 00 00`, the edit buffer at `10 00 00`, a write-only live area at `20 00 00`, and two trigger addresses (sound
+   change `60 00 00`, write to memory `70 00 00`). Values travel as 4-bit nibbles. Data requests and bulk writes
+   to user patches work only on the MIDI BULK LOAD page [documented].
+5. **From 1.12 a patch dump sends the common area twice** (585 bytes a patch instead of 410), so dumps from 1.00,
+   1.10 and 1.12+ differ in size [reported ([owners' group thread 1107](https://synth-diy.org/yg-archives2/group/BOSSVF1/thread/1107/))].
+6. **The documents have errors that matter to a programmer**: the Bank Select value for User B is printed as `03`
+   (the Preset B value; `05` by the pattern) and the two NUMBER U/D tables use different patch numberings
+   [documented; inferred].
+
+## Sources
+
+[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
