@@ -148,6 +148,32 @@ step count and **3 bytes per step**, a pattern reference:
 Then a u16 tempo-change count and 4 bytes each: the step index, the beat within the step, and a u16 whose bits 0–8
 are the tempo in BPM (30–300) [code]. Then the file checksum.
 
+### Factory (ROM) patterns and songs
+
+The 182 preset patterns and the demo song are not files on the serial flash — they live in the parallel-flash sound
+ROM, in its `PATT TBL` and `SONG TBL` directories ([sound-rom.md](sound-rom.md)). Their on-ROM layout has a compact
+fixed header instead of the filesystem's block header, but the **event encoding is identical** (E1–E3 above), so a
+preset pattern reads out as the same 12 tracks of notes.
+
+A preset pattern is a 48-byte (0x30) header, then the tracks:
+
+| ID | Bytes | Field | Tag |
+|---|---|---|---|
+| R1 | 0–0x0F | format string `LD32 PATT V0.04` | measured (ROM read 19 Dec 2026) |
+| R2 | 0x10–0x17 | time signature / length in bars (same meaning as A2) | code; inferred |
+| R3 | 0x18–0x1B | u32 total length: this header + the 12 track headers + every event | measured (ROM read 19 Dec 2026) |
+| R4 | 0x1C–0x23 | name, 8 characters (`Rock 1`, `Blues 1`, `Funk 1`, …) | measured (ROM read 19 Dec 2026) |
+
+Then **12 tracks** — drums, perc, bass, each as A, A fill, B, B fill — each a 4-byte header whose bytes 2–3 are a
+u16 event count, then that many **6-byte events in the same encoding as a backup pattern's notes** (E1): a u16
+time/tag word (bits 2–15 the time in ticks, 96 per quarter note), then the pad (0–11 on drums and perc, a MIDI note
+on the bass), the velocity and a u16 length. All 182 preset patterns decode with R3's length accounting for every
+byte [measured, ROM read 19 Dec 2026].
+
+`SONG TBL` holds a single preset song, `SR18DEMO`: a flag byte, the 8-character name, then a list of
+pattern-reference steps with tempo, in the spirit of the backup song (type 3) above [code]. The exact step-record
+layout is not yet pinned.
+
 ### Drum kit and bass program files (types 4 and 5)
 
 A 16-byte header [code]: byte 0 format, 3 (1 and 2 are also read; in format 1 the tune and assign mode were stored
