@@ -27,6 +27,10 @@ Facts read from code and then confirmed on a unit are tagged `measured`; the res
 | X10 | **The backup dump has no MIDI trigger**: only the System Setup page starts it | code |
 | X11 | **Hidden effect-edit pages** (reverb, compressor, EQ) send a `07` batch of their effect's properties; unreachable in this build | code |
 
+Everything above is the **stock** surface. An unofficial build adds a command `0x08` **monitor** that gives the
+read path X6 lacks (peek/poke/call) and, host-side over it, the remote key injection X9 rules out and a reflash
+X7 rules out — see [firmware-v2.07.md](firmware-v2.07.md). [measured 18 Dec 2026]
+
 ## Messages
 
 ### Headers
