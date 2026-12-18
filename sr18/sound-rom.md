@@ -82,6 +82,26 @@ So the whole sound set is enumerable from a dump: **634 named sounds built from 
 and which program (kit) and multisample use each sample can be followed by name. [Provenance: code; measured
 18 Dec 2026.]
 
+### Inside a keymap zone
+
+Each of the 16 zones is 18 bytes: the 8-byte sample-ID, then nine parameter bytes. Read from the dump (a
+velocity-layered drum and a key-split, detuned bass sound) and the voice code:
+
+| ID | Byte | Field |
+|---|---|---|
+| Z1 | 0–7 | sample-ID (8 ASCII hex; all-zero = empty zone) |
+| Z2 | 9 | level, 0–99 (default 99) |
+| Z3 | 10 / 11 | velocity low / high |
+| Z4 | 12 / 13 | key low / high |
+| Z5 | 14–15 | fine tune, signed 16-bit little-endian (a bass "chorus" sound used +8 / −8 on one sample for a detuned unison) |
+| Z6 | 16 | **root** key |
+
+A voice's pitch is `cents = (playedKey − root) × 100`, so **playedKey == root plays the sample unpitched**; a
+per-sound pitch-track flag (in the descriptor's four trailing bytes — set on a pitched bass sound, clear on a drum)
+turns key-tracking off, in which case every key plays at native pitch. Bytes 8 and 17 read zero on the sounds seen.
+[Provenance: code (the pitch calc, `voices/vmain.c`, `vparam.c`); measured 19 Dec 2026 (the field layout, from the
+dump — two sounds; the fine-tune units and the trailing flag bytes are not fully pinned).]
+
 ## Writing a sample
 
 The NOR is an AMD/Spansion-command-set parallel flash of **256 uniform 128 KB erase sectors** (32 MB) — the erase
