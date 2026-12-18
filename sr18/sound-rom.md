@@ -19,6 +19,7 @@ number shifted left 8 (`bank << 8`); a byte write of `[0x00, bank]` to `0x201000
 | R1 | `SR18.select_bank(n)` | make bank `n` (0–31) visible |
 | R2 | `SR18.read_flash(off, len)` | read `len` bytes from absolute NOR offset `off`, crossing banks as needed |
 | R3 | `SR18.read_bank(n)` | download one whole 1 MB bank |
+| R4 | `jtx-remote sr18 catalogue` / `get-sample ID` / `get-sound NAME` | list the samples, sounds and kits from the live ROM (or a dump), and export a sample — or a sound's samples — as a WAV |
 
 `read_bank(0)` is the boot loader + app; the sound ROM is banks 1–31 plus the directory at bank-0 offset
 `0x80000`. Reading is slow — the monitor returns peek data as nibble pairs over MIDI (31250 baud), ~1.4 KB/s, so a
@@ -80,3 +81,25 @@ At the sample's data is a **12-byte header**, with the 16-bit PCM following inli
 So the whole sound set is enumerable from a dump: **634 named sounds built from 498 raw samples, in 182 patterns**,
 and which program (kit) and multisample use each sample can be followed by name. [Provenance: code; measured
 18 Dec 2026.]
+
+## Writing a sample
+
+The NOR is an AMD/Spansion-command-set parallel flash of **256 uniform 128 KB erase sectors** (32 MB) — the erase
+granularity read directly from the chip by a **CFI query** over the monitor (a CFI/autoselect command poked into
+the flash window, then read back; non-destructive). A sector is erased with the 6-cycle unlock-and-erase
+(`AA→0x555, 55→0x2AA, 80→0x555, AA→0x555, 55→0x2AA, 30→sector`) and written in **32-byte (16-word) write-buffer
+pages** (`AA→0x555, 55→0x2AA, 25→page, (n−1)→page, <words>, 29→page`), with status polled by DQ6 toggle — the
+sequences read from the boot loader's own flash driver. [Provenance: code (the sequences); measured 19 Dec 2026
+(CFI geometry).]
+
+The application cannot write the flash (its flash driver only reads, and a running image can't reliably erase the
+NOR it may read for samples), so the write runs from a **small flash routine poked into RAM and invoked by the
+monitor's `call`**, with interrupts masked around each erase/program so no audio/MIDI interrupt reads the busy NOR.
+
+Because the erase unit is 128 KB and samples are packed tightly, a write is a **read-modify-write of the whole
+128 KB sector**: read the sector, splice in the new sample's bytes, erase, reprogram every page, then read back and
+verify. A **full dump is kept as the reference and restore net** — any mis-write is repaired by rewriting the
+sector from the dump. The method is **proven on a unit**: a 128 KB sector was erased, reprogrammed over MIDI from
+the dump, and verified byte-for-byte by a separate read [measured 19 Dec 2026]. Keeping a replacement **no larger
+than the sample it overwrites** leaves every other sample's offset — and the binary-search name order — unchanged,
+so no reference has to move. Installing a working custom sample on top of this is the remaining step.

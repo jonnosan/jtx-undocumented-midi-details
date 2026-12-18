@@ -49,9 +49,12 @@
 7. **No read path at all, on stock firmware.** Nothing in the stock SysEx surface replies with memory or parameters,
    and the only bulk send is the whole-memory backup, which **only the panel starts** [code]. Factory patterns, kits
    and samples can't be got out over MIDI on stock [code]. (An unofficial build adds one — finding 10.)
-8. **Power-on keys**: besides the documented restore and factory reset, holding SYSTEM SETUP shows a hidden version
-   page with an **undocumented second page giving the sound ROM's version**; there is no test or diagnostic mode
-   [code].
+8. **Power-on key modes**, several undocumented: besides the documented restore and factory reset, holding SYSTEM
+   SETUP shows a hidden version page with an **undocumented second page giving the sound ROM's version**, and the
+   **boot loader has a factory Diagnostics self-test menu** — hold `[1]+[2]+[3]` at power-up — with twelve tests
+   (LCD, LEDs, switches, pads, footswitch, jog, audio, MIDI, flash, EEPROM, board, version). The application image
+   itself carries no test/diagnostic strings; the diagnostics live in the boot loader [code; reported
+   ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0))].
 9. **The update file uses an unusual packing**: a continuous MSB-first bitstream of 7-bit groups, not either common
    group-of-eight scheme; its per-block checksum is the XOR of the decoded bytes including the trailing `05`, so
    stock rebuilds byte for byte; and the stock running firmware refuses the update command (`03`), so only the boot
@@ -60,10 +63,14 @@
     into stock V1.02 — the first custom firmware for this platform — reads and writes any address over MIDI. Built
     on top of it, host-side: **setting a layer's MIDI channel** (panel-only on stock), and **reflashing the
     application flash over MIDI from normal running mode with a watchdog self-reboot**, writing only the app region
-    so the boot loader's recovery path stays intact. The flash is a **banked 32 MB parallel NOR** at `0x20000000`
-    (bank 0 = boot loader + app; the other banks = the factory samples) plus a separate serial SPI flash for the user
-    filesystem. Flashed and **verified on a unit** [measured 18 Dec 2026]; it is distributed as a patcher you apply
-    to your own stock image ([firmware-v2.07.md](firmware-v2.07.md)).
+    so the boot loader's recovery path stays intact; and **reading and writing the factory sound ROM** — its whole
+    directory and sounds read out and decoded ([sound-rom.md](sound-rom.md)), and a **128 KB sound-ROM sector
+    erased, reprogrammed over MIDI by a RAM-resident flash writer, and verified** against the unit's own contents
+    [measured 19 Dec 2026], the groundwork for installing a custom sample. The flash is a **banked 32 MB parallel
+    NOR** at `0x20000000` with **128 KB uniform erase sectors** (AMD/Spansion command set, confirmed by a live CFI
+    query; bank 0 = boot loader + app, the other banks = the factory samples) plus a separate serial SPI flash for
+    the user filesystem. Flashed and **verified on a unit** [measured 18 Dec 2026]; it is distributed as a patcher
+    you apply to your own stock image ([firmware-v2.07.md](firmware-v2.07.md)).
 
 ## Sources
 
