@@ -10,8 +10,10 @@ All of this is **read from the code and untested on a unit**.
   unit [code].
 - `4F` is a **whole-unit backup on request**, needing no panel action [code].
 - `44` reads the **two output level meters live** (the values behind the front-panel L/R ladders) [code].
-- The surface is **send-only**: every command is a query the unit answers; nothing writes a setting, presses a
-  key or reads the panel, and an incoming dump is rejected [code; inferred].
+- The SysEx surface is **send-only**: every command is a query the unit answers; nothing writes a setting, presses
+  a key or reads the panel, and an incoming dump is rejected [code; inferred]. Presets can be restored over MIDI
+  only as CCs, one at a time (documented, and present in the code:
+  [midi-documented.md](midi-documented.md#backing-up-and-restoring-presets-as-ccs)).
 
 ## Messages
 
@@ -35,7 +37,7 @@ model**, so `7F` reaches any unit. Replies carry the unit's own channel − 1 as
 |---|---|---|---|
 | F1 | `aa` bit 0 | IN/OUT (bypass) active (the flag inverted) | code |
 | F2 | `aa` bit 1 | Mix mode (the flag inverted) | code |
-| F3 | `bb` bit 5 | SysEx (MIDI page `d`) enabled | code |
+| F3 | `bb` bit 5 | store enable (MIDI page `S`: CC 28 may store; off at power-on) | code |
 | F4 | `bb` bit 4 | Omni on | code |
 | F5 | `bb` bits 3–2 | program-change mode (0 off, 1 rx, 2 tx, 3 both) | code |
 | F6 | `bb` bits 1–0 | controller mode (0 off, 1 rx, 2 tx, 3 both) | code |
