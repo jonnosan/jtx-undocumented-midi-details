@@ -30,9 +30,13 @@
    marker `AllOK` [code].
 3. **`44` reads the two output level meters** — the DSP words at 0xFA and 0xFB, the same two values that drive
    the front-panel L/R LED ladders [code].
-4. **Send-only over MIDI**: the one SysEx handler answers only those four query commands and rejects an
+4. **SysEx is send-only**: the one SysEx handler answers only those four query commands and rejects an
    incoming dump; there is no 7→8 unpacker and no bulk EEPROM-write loop anywhere in the image, so the
-   manual's dump **receive** mode appears unimplemented in this build (one panel handler left to confirm) [code; inferred].
+   manual's dump **receive** mode appears unimplemented in this build (one panel handler left to confirm)
+   [code; inferred]. The way back in is **per-preset CCs**: the unit answers a received program change with that
+   preset as CCs ending in CC 28 = its own slot, and with store enable on, playing them back stores each preset
+   where it came from. The manual's own archive recipe (choose presets with the wheel) does not send the CCs in
+   this build [code].
 5. **No undocumented channel-voice messages**: only control change (CC 20–30 exactly) and program change
    (0–99 exactly) are acted on; real-time bytes, including clock, are dropped in the UART interrupt [code].
 6. **Two power-on key combinations**: EFFECT + STORE held ~2 s is the documented factory reset; a **single

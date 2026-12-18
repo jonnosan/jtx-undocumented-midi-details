@@ -19,7 +19,7 @@ just a flat 1 KB array.
 |---|---|---|---|
 | C1 | the **whole-unit dump** (`4F` reply / panel page `d` = 2) | the entire 1 KB EEPROM, sent as **147 blocks of 7 bytes packed into 8** (a continuous MSB-first bitstream), the last block ending with the ASCII marker `AllOK`. Unpacking the stream gives the raw 1 KB back | code |
 | C2 | a **preset** | one of 100 slots in that 1 KB (so on the order of ten bytes each): the algorithm number, its variation, the two Edit parameters, the two EQ values and the engine/mix flags. The per-slot byte layout was not separately decoded | code; inferred |
-| C3 | the **settings** | the MIDI channel, Omni, controller and program-change modes, store-enable and the SysEx-enable flag — the same fields the `45` state reply exposes ([midi-undocumented.md](midi-undocumented.md)) | code |
+| C3 | the **settings** | the MIDI channel, Omni, and the controller and program-change modes; the `45` state reply exposes these and the store-enable flag (which is off at every power-on) ([midi-undocumented.md](midi-undocumented.md)) | code |
 
 Note the marker is `AllOK` as five ASCII bytes at the very end of the dump; it is the one printable string in the
 whole image, and a way to tell a complete dump from a truncated one.

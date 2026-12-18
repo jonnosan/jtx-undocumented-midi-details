@@ -12,12 +12,12 @@ prints a route.
 
 | ID | Control | What it does | Remote | Tag |
 |---|---|---|---|---|
-| P1 | WHEEL | in `preset`, scrolls the preset 1–100; in a menu page, sets that page's value | program change; CC 20 | documented; code |
-| P2 | EFFECT | selects the effect algorithm; also "any other key" that leaves the MIDI or Mix menu | none | documented; code |
-| P3 | EDIT A | sets the first editable parameter of the preset (the delay time on the delay presets) | CC 21 | documented; code |
-| P4 | EDIT B | sets the second editable parameter (feedback on the delay presets) | CC 23 | documented; code |
-| P5 | EQ LO / EQ HI | set the low / high EQ of the preset; **pressed together, enter Mix mode** | CC 24–27 | documented; code |
-| P6 | ENGINE L / ENGINE R | pick which channel EDIT A/B change; both together = COUPLE | none | documented |
+| P1 | WHEEL | in `preset`, scrolls the preset 1–100; in a menu page, sets that page's value | program change | documented; code |
+| P2 | EFFECT | selects the effect algorithm; also "any other key" that leaves the MIDI or Mix menu | CC 20 | documented; code |
+| P3 | EDIT A | sets the first editable parameter of the preset (the delay time on the delay presets) | CC 23 | documented; code |
+| P4 | EDIT B | sets the second editable parameter (feedback on the delay presets) | CC 24 | documented; code |
+| P5 | EQ LO / EQ HI | set the low / high EQ of the preset; **pressed together, enter Mix mode** (the mix itself is CC 27) | CC 25 / CC 26 | documented; code |
+| P6 | ENGINE L / ENGINE R | pick which channel EDIT A/B change; both together = COUPLE | CC 22 | documented; code |
 | P7 | IN/OUT | bypass or mute; steps the pages inside the MIDI menu | CC 29 | documented; code |
 | P8 | STORE | save to a preset (press, pick a location with the wheel, press again); starts a dump send or receive on the MIDI `d` page | CC 28 (store-enable on) | documented; code |
 | P9 | POWER | on/off; held key combinations at power-on select the modes below | none | documented |
@@ -81,7 +81,8 @@ stateDiagram-v2
 | T1 | back up the whole unit over MIDI | `midi.dump` | set the value to 2 and press STORE, or just send `4F` by SysEx | documented; code |
 | T2 | reset all presets to factory defaults | `factory-reset` | hold EFFECT + STORE while switching on, ~2 s | documented; code |
 | T3 | see the firmware version | `version` | hold the version button while switching on | code |
-| T4 | let a sequencer overwrite presets by CC 28 | `midi.store-enable` | set it to 1 (it turns itself off at power-off) | documented |
+| T4 | let a sequencer overwrite presets by CC 28 | `midi.store-enable` | set it to 1 (it turns itself off at power-off) | documented; code |
+| T5 | back up or restore presets as CCs | `midi.program`, `midi.controller`, `midi.store-enable` | back up: `P` = 1, `C` = 2 or 3, then send program changes; restore: `C` = 1 or 3, `S` = 1, then play the CCs back ([midi-documented.md](midi-documented.md#backing-up-and-restoring-presets-as-ccs)) | code |
 
 ## Take care
 
@@ -109,6 +110,6 @@ firmware ([hardware.md](hardware.md)).
 
 - The exact button (EFFECT or STORE alone) that shows the version at power-on.
 - How Mix mode is left (MV4 assumes "any other key", as the MIDI menu documents for itself).
-- Whether `receive` (MIDI page `d` = 1) is implemented at all: no code path unpacks an incoming dump and writes
-  it to the EEPROM in this build, so it may not restore. The manual also calls the MIDI menu five pages in one
+- Whether `receive` (MIDI page `d` = 1) is implemented at all: no code path unpacks an incoming SysEx dump and
+  writes it to the EEPROM in this build, so it may not restore (presets can still be restored as CCs, T5). The manual also calls the MIDI menu five pages in one
   place and then describes the sixth (`d`); the code has all six.
