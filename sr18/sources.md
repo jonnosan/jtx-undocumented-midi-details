@@ -9,6 +9,7 @@
 | W3 | Owner reports on the 1.02 update | | an Alesis drummers' forum thread; [talkbass.com](https://www.talkbass.com/threads/alesis-sr-18-firmware-update-1-02-problem.973524/); [homerecording.com](https://homerecording.com/bbs/threads/sr-18-firmware-update-unit-is-dead.360106/) | version, date, procedure, "Download Ready", the failure reports |
 | W4 | Alesis, *SR18 Preset Pattern & Sound List* | 2 pages | Alesis' own document CDN, linked from the SR18 product page's downloads; the CDN copy is gone, archive.org has it: [Wayback Machine](https://web.archive.org/web/20220524101200/https://7132afa424c2f1a2ab6d-54d68a14e2e7c1f76563a2d8c3e9fd82.ssl.cf2.rackcdn.com/919/documents/sr18_patternsoundlist.pdf) | the factory content's names (below) |
 | W5 | Alesis, *SR18 Quick Start Guide* | rev C | [Wayback Machine](https://web.archive.org/web/20210818224700/https://7132afa424c2f1a2ab6d-54d68a14e2e7c1f76563a2d8c3e9fd82.ssl.cf2.rackcdn.com/919/documents/sr18_quickstart_guide_revc.pdf) | lists no kits, patterns or sounds |
+| W6 | "Accumulated info on the SR18" (an owners' compilation) | 2023 | [alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0) | the power-up key combos, the diagnostics menu entry (`[1]+[2]+[3]`) and its test list, `SOUNDROM V1.04`; a reply quoting the `NBytesPerSample == 2` assert from a bricked unit |
 
 **What the Preset Pattern & Sound List (W4) holds**, so you know whether you need it: every preset pattern's name,
 tempo and meter (P00–P99, plus 76 marked "U"); the names of 101 drum kits (000–100) and 50 bass programs (000–049);
@@ -39,6 +40,7 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | T1 | GNU binutils 2.43.1 built for `bfin-elf` (`objdump`, `as`, `ld`, `objcopy`) | spot disassembly (code the decompiler missed), and assembling the monitor and flash-writer in [firmware-v2.07.md](firmware-v2.07.md) |
 | T2 | Our own Python | the update-file unpacker (checks every block), the boot-stream block lister and address converter, the MIDI receive-table printer, string extraction, the property-table finder, the backup decoder and a decoder/builder for every backup file type |
 | T3 | Ghidra 12.2 with the Blackfin module from [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (a fork of [geepot/ghidra-blackfin](https://github.com/geepot/ghidra-blackfin)) | decompiling and cross-references, with a pre-script that maps every boot-stream block at its header's runtime address. Another module exists, [sualk/ghidra-blackfin](https://github.com/sualk/ghidra-blackfin) |
+| T4 | [jtx-remote](https://github.com/jonnosan/jtx-remote) (our own) | the host-side driver for the V2.07 monitor: ping/peek/poke/call, and `read_flash`/`read_bank` to download the banked NOR (boot loader, app, sample banks) — see [sound-rom.md](sound-rom.md) |
 
 ## Prior art
 

@@ -38,6 +38,16 @@ note capacity, about 150,000, fits 1 MB (16,384 × 60 bytes ÷ 6 bytes per note 
 | C5 | product sense | a probe in L1 instruction memory, result stored at 0x42EBE4 (0 = Alesis SR18, else Akai XR20), tested in about 16 places | written at image 0x023BC, read at image 0x03878 | code |
 | C6 | footswitch inputs | two port-F inputs (mask 0xC000, read at runtime 0xFFA08CCC) sampled into the key state at boot and on every scan | GPIO | code (inputs); inferred (that they are the footswitch jacks) |
 
+### The panel keys, named
+
+The boot loader's Diagnostics `Switch` test names every panel key (switch → name table at runtime `0xFFA097C4`,
+strings based at `0xFF8044C0`). In its index order the keys are: 1–12 `Pad1`–`Pad12`; 13 `Stop`, 14 `Play`,
+15 `Rec`, 16 `A`, 17 `B`, 18 `Fill`, 19 `Mute`, 20 `NotRep` (Note Repeat), 21 `Roll`, 22 `TapTem` (Tap Tempo),
+23 `Copy`, 24 `Erase`, 25 `RecSet`, 26 `SysSet` (System Setup), 27–36 `0`–`9`, 37 `<Page`, 38 `Page>`, 39 `Dec`,
+40 `Inc`, 41 `Preset`, 42 `PatSng`, 43 `PatPly`, 44 `DrmSet`, 45 `Effect`, 46 `StpEdt` (Step Edit), 47–51
+`Drum`/`1Shot`/`Perc`/`Synth`/`Bass`, then `Count`/`Start`. (This is the boot-loader index numbering; the running
+application scans the same matrix but numbers its key ids differently.) [code]
+
 ## Memory map
 
 The update file loads 327,632 bytes at 0x00020000–0x0006FFD0, but that is the loader's staging area. **The image is
