@@ -43,8 +43,8 @@ is 1 or 3 [code].
 
 The manual describes archiving presets by recording the CCs the unit sends for a preset, and restoring them by
 playing those CCs back, then storing on the panel or letting CC 28 store them [documented]. The firmware has this
-path, one preset at a time; it is the only way back in over MIDI (there is no SysEx restore, see
-[midi-undocumented.md](midi-undocumented.md)). All read from the code, untested on a unit.
+path, one preset at a time. (A whole-unit dump can also be loaded back, through the panel's receive mode: see
+[midi-undocumented.md](midi-undocumented.md#loading-a-dump-back).) All read from the code, untested on a unit.
 
 | ID | Step | Settings | What happens | Tag |
 |---|---|---|---|---|
@@ -65,5 +65,5 @@ path, one preset at a time; it is the only way back in over MIDI (there is no Sy
 |---|---|---|---|
 | D1 | the chart marks SysEx ✕ sent and received | the firmware answers four undocumented SysEx commands and can transmit a whole-unit dump ([midi-undocumented.md](midi-undocumented.md)) | code |
 | D2 | the "MIDI menu" has five pages | there are **six**: the manual itself describes a sixth page `d` for the SysEx dump after saying there are five | documented (the sixth page is described); code |
-| D3 | page `d` = 1 receives a SysEx dump | no code path receives and stores an incoming SysEx dump in this build (no `0F` handler, no 7→8 unpacker, no bulk EEPROM-write loop); the SysEx dump appears **send-only**. Presets can still be restored one at a time as CCs (B2, B3) | code; inferred |
+| D3 | page `d` = 1 receives a SysEx dump | it does, and more than the manual says: it accepts a dump made on **any** unit (the device byte is not checked), writes all 1 KB (every preset and the MIDI settings), checks no checksum, and restarts the unit when done ([midi-undocumented.md](midi-undocumented.md#loading-a-dump-back)) | code |
 | D4 | to archive presets, set program-change mode 0 and controller mode 3, then choose each preset with the wheel: it sends its parameters as CCs | choosing a preset on the panel sends at most a program change, and changing the effect on the panel a lone CC 20; the full CC set is sent **only in reply to a received program change**, with program-change mode 1 and controller mode 2 or 3 (B1). With program-change mode 0 a program change is never received, so the manual's recipe sends no CCs | code |

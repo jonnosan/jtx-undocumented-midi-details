@@ -20,6 +20,7 @@ prints a route.
 | P6 | ENGINE L / ENGINE R | pick which channel EDIT A/B change; both together = COUPLE | CC 22 | documented; code |
 | P7 | IN/OUT | bypass or mute; steps the pages inside the MIDI menu | CC 29 | documented; code |
 | P8 | STORE | save to a preset (press, pick a location with the wheel, press again); starts a dump send or receive on the MIDI `d` page | CC 28 (store-enable on) | documented; code |
+| P10 | VARIATION | picks a variation of the effect (1–32; on the delays, the range the delay time sits in) | CC 21 | documented; code |
 | P9 | POWER | on/off; held key combinations at power-on select the modes below | none | documented |
 
 ## Overview
@@ -37,6 +38,7 @@ stateDiagram-v2
     mix --> preset
     midi --> preset
     midi --> receive
+    receive --> off
     midi --> sending
 ```
 
@@ -53,9 +55,9 @@ stateDiagram-v2
 | S7 | `midi.program` | `P` and 0–3 | `IN/OUT+STORE, IN/OUT x3` | program-change mode (wheel) | documented; code |
 | S8 | `midi.store-enable` | `S` and 0/1 | `IN/OUT+STORE, IN/OUT x4` | whether CC 28 may overwrite a preset (wheel) | documented; code |
 | S9 | `midi.dump` | `d` and 0/1/2 | `IN/OUT+STORE, IN/OUT x5` | the SysEx mode: 0 off, 1 receive, 2 send (wheel) | documented; code |
-| S10 | `receive` | flashing dots, the MIDI LED flashing | `IN/OUT+STORE, IN/OUT x5, STORE` | — (waits for an incoming dump; see the note under Take care) | documented |
+| S10 | `receive` | flashing dots, both level ladders lit | `IN/OUT+STORE, IN/OUT x5, STORE` | — (waits for a whole-unit dump; on its end the unit writes it and restarts) | documented; code |
 | S11 | `sending` | audio muted while it transmits | `IN/OUT+STORE, IN/OUT x5, STORE` | — (sends the whole-unit dump) | documented; code |
-| S12 | `version` | `1.0` | `power-on: STORE` | — (held until the key is released) | code |
+| S12 | `version` | `1.0` | `power-on: EFFECT` | — (held until the key is released) | code |
 | S13 | `factory-reset` | the preset numbers counting up | `power-on: EFFECT+STORE` | — (rewrites all 100 presets to defaults) | documented; code |
 
 ## Moves
@@ -69,9 +71,11 @@ stateDiagram-v2
 | MV5 | `preset` | IN/OUT+STORE | `midi.channel` | held ~2 s | none | documented; code |
 | MV6 | `midi.*` | IN/OUT | next | steps to the next page | none | documented; code |
 | MV7 | `midi.*` | EFFECT | `preset` | any other key leaves the MIDI menu | none | documented; code |
-| MV8 | `midi.dump` | STORE | `receive` | the page shows 1 | none | documented |
+| MV8 | `midi.dump` | STORE | `receive` | the page shows 1 | none | documented; code |
+| MV12 | `receive` | any key | off | while waiting: the unit restarts, nothing written | none | code |
+| MV13 | `receive` | (a complete dump arrives) | off | the unit writes the dump and restarts | the dump itself | code |
 | MV9 | `midi.dump` | STORE | `sending` | the page shows 2 | SysEx `4F` sends the same dump without the panel | documented; code |
-| MV10 | off | power-on: STORE | `version` | held at switch-on | none | code |
+| MV10 | off | power-on: EFFECT | `version` | held at switch-on | none | code |
 | MV11 | off | power-on: EFFECT+STORE | `factory-reset` | held ~2 s at switch-on | none | documented; code |
 
 ## Tasks
@@ -80,7 +84,8 @@ stateDiagram-v2
 |---|---|---|---|---|
 | T1 | back up the whole unit over MIDI | `midi.dump` | set the value to 2 and press STORE, or just send `4F` by SysEx | documented; code |
 | T2 | reset all presets to factory defaults | `factory-reset` | hold EFFECT + STORE while switching on, ~2 s | documented; code |
-| T3 | see the firmware version | `version` | hold the version button while switching on | code |
+| T3 | see the firmware version | `version` | hold EFFECT while switching on | code |
+| T6 | restore a whole-unit dump | `receive` | set `midi.dump` to 1, press STORE, then play the dump in; a dump from any unit is accepted | code |
 | T4 | let a sequencer overwrite presets by CC 28 | `midi.store-enable` | set it to 1 (it turns itself off at power-off) | documented; code |
 | T5 | back up or restore presets as CCs | `midi.program`, `midi.controller`, `midi.store-enable` | back up: `P` = 1, `C` = 2 or 3, then send program changes; restore: `C` = 1 or 3, `S` = 1, then play the CCs back ([midi-documented.md](midi-documented.md#backing-up-and-restoring-presets-as-ccs)) | code |
 
@@ -89,7 +94,7 @@ stateDiagram-v2
 | ID | Where | What happens | Tag |
 |---|---|---|---|
 | TC1 | `factory-reset` | rewrites all 100 user presets with the factory defaults — every stored preset is lost | documented; code |
-| TC2 | `receive` | arming receive and feeding a dump would overwrite all presets and settings; and **this receive path appears unimplemented in this build** (see Open questions), so it may simply wait forever | code; inferred |
+| TC2 | `receive` | a completed dump overwrites **all** presets and the MIDI settings, with no checksum and no device check: a dump from another unit, or a damaged one that still ends in `F7`, is written as it stands | code |
 | TC3 | `sending` | audio is muted for the whole transmission | documented |
 
 Setting the `midi.store-enable` page to 1 is a further hazard that is not a navigation state: with it on, any CC 28
@@ -108,8 +113,6 @@ firmware ([hardware.md](hardware.md)).
 
 ## Open questions
 
-- The exact button (EFFECT or STORE alone) that shows the version at power-on.
 - How Mix mode is left (MV4 assumes "any other key", as the MIDI menu documents for itself).
-- Whether `receive` (MIDI page `d` = 1) is implemented at all: no code path unpacks an incoming SysEx dump and
-  writes it to the EEPROM in this build, so it may not restore (presets can still be restored as CCs, T5). The manual also calls the MIDI menu five pages in one
-  place and then describes the sixth (`d`); the code has all six.
+- The manual calls the MIDI menu five pages in one place and then describes the sixth (`d`); the code has all
+  six.
