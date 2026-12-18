@@ -12,7 +12,7 @@
 | F6 | Image | addresses run 0x00020000 to 0x0006FFD0 in steps of 0xC0, no gaps or overlaps; the last message carries 80 bytes. So **327,632 bytes loaded at 0x20000**, a staging area. The boot loader below 0x20000 is **not** in the file (but has since been read off the unit's flash — see [The flash and the boot loader](#the-flash-and-the-boot-loader-read-off-the-unit)) | code |
 | F7 | **Image format** | a **Blackfin BF53x boot stream** of 260 blocks, each with a 10-byte header giving its runtime address, byte count and flags; the boot loader scatters them into SDRAM and L1 SRAM. The runtime map is in [hardware.md](hardware.md) | code |
 | F8 | Build | a **debug build**: asserts with `__FILE__`, line and expression, `__func__` names, about 70 source files (`midi/`, `sequence/`, `song/`, `pattern/`, `program/`, `property/`, `page/`, `ui/`, `voices/`, `effects/`, `drivers/`, `file/`, `panel/`, `message/`, `tables/`, `utils/`) | code |
-| F9 | Hidden modes | **no test, factory or diagnostic mode**. The only hidden things are a power-on version page (B3 below) and three effect-edit pages that no code can reach ([midi-undocumented.md](midi-undocumented.md)) | code |
+| F9 | Hidden modes | the **application** has no test/factory/diagnostic mode (no such strings in the app image), but the **boot loader has a factory Diagnostics self-test menu** — hold `[1]+[2]+[3]` at power-up (see "Boot-loader diagnostics" below). The app's own hidden things are the power-on version page (B3) and three effect-edit pages no code can reach ([midi-undocumented.md](midi-undocumented.md)) | code; reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)) |
 
 ## Boot sequence
 
@@ -146,11 +146,53 @@ Because the NOR is memory-mapped, the monitor reads any of it — app, boot load
 peek. **Recovery is unaffected**: an unofficial build writes only the app region, never the boot loader, so the
 hold-REC → `Download Ready` path (U1) always brings a unit back with stock `ld32-app-1.02.syx`.
 
+## Boot-loader diagnostics and power-up modes
+
+The boot loader's three Blackfin boot streams (D3) are three separate DXEs (executables) that load to the same L1
+address, so only one runs: a **first-stage** loader (RAM test, reads the power-up keys), the **updater**
+(`Download`/`Baud`, the firmware download), and a **diagnostics** self-test menu. Which runs is chosen by the key
+combo held at power-up. The first-stage loader reads the panel — the timer-scanned key matrix
+([hardware.md](hardware.md), C4) plus two direct port-F GPIOs (REC = bit `0x200`, footswitch = bits `0xC000`) —
+so these are plain key combos, no case opening.
+
+| ID | Hold at power-up | Mode | Tag |
+|---|---|---|---|
+| M1 | `[1]` + `[2]` + `[3]` | **Diagnostics** self-test menu (`Diags LCD`) | reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)); matches our firmware read |
+| M2 | `[REC]` | firmware **download** (`DOWNLOAD READY` → `MIDI Baud`; `[INC]` steps the baud rate, a manufacturing option) | reported; code |
+| M3 | `[PLAY]` | **RAM test** (`RAM Test Wait..` → `Passed`/`Failed`) | reported; code (the `RAM Test`/`Wait..`/`Passed`/`Failed` strings) |
+| M4 | `[SYSTEM SETUP]` | application **version** page (`VERSION Vn.nn`, `SOUNDROM V1.04`) — the `HIDDEN` page (B3) | reported; code |
+| M5 | `[SAVE/COPY]` + `[ERASE]` | factory reset (`SYSTEM REINIT`) — (B2) | reported; code |
+| M6 | `[SAVE/COPY]` | MIDI restore (`RESTORE MIDI`) — (B1) | reported; code |
+
+In the Diagnostics menu, `[PLAY]` runs the selected test, `[STOP]` exits it, and `[PAGE UP]`/`[PAGE DOWN]` select
+the next/previous test; exit by power-cycling. The twelve tests — **read independently from the boot-loader image
+(the menu table and each handler) and matching the reported list exactly**:
+
+| ID | Test | What it does |
+|---|---|---|
+| T1 | `LCD` | all LCD segments on |
+| T2 | `LED` | both LEDs on |
+| T3 | `Switch` | press each upper-panel button; names it, `Passed` when all seen |
+| T4 | `Pads` | press each pad; shows pad number + velocity, `Passed` when all seen |
+| T5 | `Footsw` | operate both footswitches (`Count`/`Start`) |
+| T6 | `Jog` | rotate the data dial both ways |
+| T7 | `Audio` | output a tone; `[PAGE]` selects All / MainL / MainR / AuxL / AuxR |
+| T8 | `MIDI` | loop MIDI OUT→IN; `Passed`/`Failed` |
+| T9 | `Flash` | `FLASH Write 100% Passed` (no user data overwritten) |
+| T10 | `EEPROM` | `EEPROM Passed` (no user data overwritten) |
+| T11 | `Board` | `BOARD ID Passed` (checks two internal boards are compatible) |
+| T12 | `Vers.` | `BootVers 1.00` (the boot-loader version) |
+
+Our firmware read gave the same twelve tests, in this order, and the same `BootVers 1.00`; the diagnostics menu
+code is the renderer at runtime `0xFFA0B304`, its table at `0xFF80412C`, and the key-index→name table at
+`0xFFA097C4`. (The exact internal routing that selects a DXE from the key combo is not yet read out; the combos
+above are the observable behaviour.)
+
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | Whether the factory **sample ROM** (the other NOR banks, D2) can be read out and rebuilt: the format of its table and sample descriptors is not yet decoded |
+| Q1 | The factory **sample ROM** (the other NOR banks, D2) is read out and its layout decoded ([sound-rom.md](sound-rom.md)); open is whether a **custom sample can be written back** (a NOR flash write via the D5 protocol, not yet attempted) and play correctly |
 | Q3 | Whether the XR20's release is the same image (no second image is known to exist) |
 | Q4 | Whether a pattern, song or kit built off line restores and plays as built; the layouts are proven only on files the unit wrote |
 | Q5 | The range of bass notes the pattern player accepts: the firmware checks a bass note plus transpose against bounds not yet read |
