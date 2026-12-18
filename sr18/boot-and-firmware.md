@@ -192,7 +192,7 @@ above are the observable behaviour.)
 
 | ID | Question |
 |---|---|
-| Q1 | The factory **sample ROM** (the other NOR banks, D2) is read out and its layout decoded ([sound-rom.md](sound-rom.md)); open is whether a **custom sample can be written back** (a NOR flash write via the D5 protocol, not yet attempted) and play correctly |
+| Q1 | The factory **sample ROM** (the other NOR banks, D2) is read out and its layout decoded, and the **write path is proven** — a 128 KB sound-ROM sector was erased, reprogrammed over MIDI and verified against the unit's own contents ([sound-rom.md](sound-rom.md), "Writing a sample"). Open is installing a **different** sample ≤ its slot and confirming it plays correctly |
 | Q3 | Whether the XR20's release is the same image (no second image is known to exist) |
 | Q4 | Whether a pattern, song or kit built off line restores and plays as built; the layouts are proven only on files the unit wrote |
 | Q5 | The range of bass notes the pattern player accepts: the firmware checks a bass note plus transpose against bounds not yet read |
