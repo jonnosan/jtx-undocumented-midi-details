@@ -30,12 +30,13 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | R1 | V1.02 update zip | `sr18-fw-1.02.zip` | 228,060 | `d0d9c08ba78aacd1869b6d4e0fcb6f12f378b452fd0e4a6c403995df89c8ef3f` | an owner's copy, attached in an owners' forum thread |
 | R2 | its one file | `ld32-app-1.02.syx` (dated 26 July 2008) | 407,845 | `01ab6ea6a5001d3afa3959c51eccc6de570aaa6baa3f1110c3422dc606197429` | inside R1 |
 | R3 | R2 unpacked (F4–F6 in [boot-and-firmware.md](boot-and-firmware.md)): the boot-stream image the addresses refer to | | 327,632 | `52488e8dd5e2cf06f917bc309edf5eea95fe93270535f7bd6382dfa02f706805` | made from R2 |
+| R4 | our unofficial **V2.07** build (stock V1.02 + the SysEx monitor; [firmware-v2.07.md](firmware-v2.07.md)) | `ld32-app-v2.07.syx` | 407,845 | `34f7b0349015a55680b8173fa92b26cb1d0a11cc14e4abb371537890addddb0a` | built from R2 by the patcher on that page |
 
 ## Tools
 
 | ID | Tool | Use |
 |---|---|---|
-| T1 | GNU binutils 2.43.1 built for `bfin-elf` (`objdump`) | spot disassembly, including code the decompiler did not reach |
+| T1 | GNU binutils 2.43.1 built for `bfin-elf` (`objdump`, `as`, `ld`, `objcopy`) | spot disassembly (code the decompiler missed), and assembling the monitor and flash-writer in [firmware-v2.07.md](firmware-v2.07.md) |
 | T2 | Our own Python | the update-file unpacker (checks every block), the boot-stream block lister and address converter, the MIDI receive-table printer, string extraction, the property-table finder, the backup decoder and a decoder/builder for every backup file type |
 | T3 | Ghidra 12.2 with the Blackfin module from [Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) (a fork of [geepot/ghidra-blackfin](https://github.com/geepot/ghidra-blackfin)) | decompiling and cross-references, with a pre-script that maps every boot-stream block at its header's runtime address. Another module exists, [sualk/ghidra-blackfin](https://github.com/sualk/ghidra-blackfin) |
 
@@ -44,4 +45,4 @@ None of these files are in this repo. Check your own copy against the SHA-256.
 | ID | Project | What it covers |
 |---|---|---|
 | Y1 | [Sound Quest MIDI Quest 13](https://www.squest.com/Products/MidiQuest13/Instruments/AlesisSR-18/index.html) | lists the SR18 (the documented dump) |
-| Y2 | none found | no public firmware analysis of the SR18 or XR20 |
+| Y2 | none found | no public firmware analysis, and no custom firmware, for the SR18, the XR20 or the LD32 board. The V2.07 monitor ([firmware-v2.07.md](firmware-v2.07.md)) is the first |

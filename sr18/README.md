@@ -5,17 +5,18 @@
 | I1 | Maker | Alesis (2007–) |
 | I2 | Model(s) covered | the SR18 drum machine. **The Akai XR20 is the same board ("LD32") and very probably the same firmware**: one image carries both identities and picks one from a sensed hardware flag [code] |
 | I3 | Firmware studied | **V1.02** (the only update ever released, 1 Oct 2008; the file is dated 26 July 2008). The decoded image is a **Blackfin boot stream** whose 260 block headers give every block's runtime address, so the whole runtime memory map is known ([hardware.md](hardware.md)). Addresses in these pages are either **image offsets** in that build or **runtime** addresses; each table or section says which. For SDRAM code, runtime = image offset − 0x14 below image 0x10016 and − 0x1E above it |
-| I4 | Units examined | one SR18. **The undocumented SysEx has been sent to it and verified** (15 Dec 2026), and its firmware reports **V1.02** in its own backup header, matching the image studied |
-| I5 | Findings as of | 16 Dec 2026 |
+| I4 | Units examined | one SR18. **The undocumented SysEx has been sent to it and verified** (15 Dec 2026), and its firmware reports **V1.02** in its own backup header, matching the image studied. An **unofficial build with a SysEx monitor was also flashed and run on it** (18 Dec 2026), which is how the flash and boot loader were read ([firmware-v2.07.md](firmware-v2.07.md)) |
+| I5 | Findings as of | 18 Dec 2026 |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete from the reference manual; the chart is wrong in several places. **Factory defaults measured on a reset unit** (the manual states none). **Every received message type traced through the firmware**, so what each one does, and under which setting, is known from the code | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the SysEx surface is mapped completely, **the 63 property IDs are recovered** and the parameter interface is **verified on a unit**. **There is no remote front panel**: no key injection and no screen read, read from the code | [midi-undocumented.md](midi-undocumented.md) |
+| S2 | Undocumented MIDI | the SysEx surface is mapped completely, **the 63 property IDs are recovered** and the parameter interface is **verified on a unit**. On stock firmware there is **no remote front panel and no read path** of any kind, read from the code | [midi-undocumented.md](midi-undocumented.md) |
+| S2a | Unofficial firmware | an **unofficial build adds a SysEx monitor** (ping/peek/poke/call) — the read path stock lacks, the first custom firmware for the LD32 platform. It reaches a layer's MIDI channel (panel-only on stock) and can reflash the app over MIDI; **flashed and verified on a unit** | [firmware-v2.07.md](firmware-v2.07.md) |
 | S3 | Hardware and memory map | CPU confirmed from the code (Blackfin; the L1 layout fits an ADSP-BF531); **the full runtime map from the boot-stream headers**; storage split, MIDI receive path, key matrix and message bus located | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | the update file's format and the boot-stream image decoded; **every power-on key read from the code**; **the backup filesystem and all five backup file types (setup, pattern, song, drum kit, bass program) decoded**, and a configuration built off line written into a unit. The boot loader itself isn't in the file | [boot-and-firmware.md](boot-and-firmware.md) |
+| S4 | Boot and firmware update | the update file's format and the boot-stream image decoded (checksum solved, stock rebuilds byte for byte); **every power-on key read from the code**; **the backup filesystem and all five backup file types (setup, pattern, song, drum kit, bass program) decoded**, and a configuration built off line written into a unit. **The boot loader and the two flash devices have since been read off the unit** through the monitor, and the NOR flash-write protocol disassembled | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | complete: the filesystem and all five file types | [file-formats.md](file-formats.md) |
 | S6 | Menu map | complete for the panel, from the code and the manual; no remote navigation, but MIDI can start, stop and set most values | [menu-map.md](menu-map.md) |
 
@@ -45,15 +46,24 @@
 6. **It is a debug build**: asserts are compiled in with file, line and expression, which give away the source tree
    (about 70 `.c` files) and the command names. A failed assert halts the unit, scrolling the failing expression on
    its LCD until it is power cycled [code].
-7. **No read path at all.** Nothing in the SysEx surface replies with memory or parameters, and the only bulk send
-   is the whole-memory backup, which **only the panel starts** [code]. Factory patterns, kits and samples can't be
-   got out over MIDI [code].
+7. **No read path at all, on stock firmware.** Nothing in the stock SysEx surface replies with memory or parameters,
+   and the only bulk send is the whole-memory backup, which **only the panel starts** [code]. Factory patterns, kits
+   and samples can't be got out over MIDI on stock [code]. (An unofficial build adds one — finding 10.)
 8. **Power-on keys**: besides the documented restore and factory reset, holding SYSTEM SETUP shows a hidden version
    page with an **undocumented second page giving the sound ROM's version**; there is no test or diagnostic mode
    [code].
 9. **The update file uses an unusual packing**: a continuous MSB-first bitstream of 7-bit groups, not either common
-   group-of-eight scheme; and the running firmware refuses the update command (`03`), so only the boot loader takes
-   updates [code].
+   group-of-eight scheme; its per-block checksum is the XOR of the decoded bytes including the trailing `05`, so
+   stock rebuilds byte for byte; and the stock running firmware refuses the update command (`03`), so only the boot
+   loader takes updates [code].
+10. **An unofficial firmware adds the read path and more.** A small **SysEx monitor** (ping/peek/poke/call) spliced
+    into stock V1.02 — the first custom firmware for this platform — reads and writes any address over MIDI. Built
+    on top of it, host-side: **setting a layer's MIDI channel** (panel-only on stock), and **reflashing the
+    application flash over MIDI from normal running mode with a watchdog self-reboot**, writing only the app region
+    so the boot loader's recovery path stays intact. The flash is a **banked 32 MB parallel NOR** at `0x20000000`
+    (bank 0 = boot loader + app; the other banks = the factory samples) plus a separate serial SPI flash for the user
+    filesystem. Flashed and **verified on a unit** [measured 18 Dec 2026]; it is distributed as a patcher you apply
+    to your own stock image ([firmware-v2.07.md](firmware-v2.07.md)).
 
 ## Sources
 
