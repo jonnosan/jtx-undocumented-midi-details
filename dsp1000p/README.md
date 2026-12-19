@@ -5,29 +5,31 @@
 | I1 | Maker | Behringer (Music Tribe) |
 | I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble and the 8051 + DSP design |
 | I3 | Firmware studied | the program EPROM labelled **REV 1.0a** (the only build seen), read in full. All addresses in this folder are for that build |
-| I4 | Units examined | none over MIDI: **every MIDI finding here is read from the firmware, untested on a unit**. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
-| I5 | Findings as of | 18 December 2026 |
+| I4 | Units examined | one unit, over MIDI and audio (19 Dec 2026), running our [firmware 2.0](firmware-2.0.md), which handles the stock messages unchanged. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
+| I5 | Findings as of | 19 December 2026 |
 
 ## Status
 
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | the manual's chart (program change + 11 CCs; it marks SysEx and clock ✕), restated and checked against the code | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | **an undocumented SysEx set** `F0 00 20 32 dd 07 cc F7` — identify, a live read of the two level meters, a state read, and a **whole-unit dump on request**, which the panel's receive mode loads back; all from the code | [midi-undocumented.md](midi-undocumented.md) |
+| S2 | Undocumented MIDI | **an undocumented SysEx set** `F0 00 20 32 dd 07 cc F7` — identify, a live read of the two level meters, a state read, and a **whole-unit dump on request**, which the panel's receive mode loads back; read from the code, the four replies confirmed on a unit | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | the 8051 family part, the **DSP (a TI TMS57002, identified from the code)**, its host port, **what each of its six programs does**, the **DSP address and value encoding behind every panel parameter** (ranges, EQ, mix, reverb times), the key codes, the display and the serial EEPROM, and ~1.9 KB of unused EPROM; from the code | [hardware.md](hardware.md) |
-| S4 | Boot and firmware | the EPROM, the boot sequence and **two power-on key combinations** (a factory reset and an undocumented version display), a **power-on delay-RAM test with an undocumented "rr" fault display**; no in-field update | [boot-and-firmware.md](boot-and-firmware.md) |
+| S4 | Boot and firmware | the EPROM, the boot sequence and **two power-on key combinations** (a factory reset and an undocumented version display), a **power-on delay-RAM test with an undocumented "rr" fault display**; no in-field update, but a socketed EPROM: our **[firmware 2.0](firmware-2.0.md)** is built and running | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the 1 KB serial EEPROM holds all 100 presets and the settings; that is what the dump transmits | [file-formats.md](file-formats.md) |
-| S6 | Menu map | the whole front panel from the code and the manual; **no script can drive it** (stock firmware exposes no panel command) | [menu-map.md](menu-map.md) |
+| S6 | Menu map | the whole front panel from the code and the manual; stock firmware exposes no panel command, so **no script can drive a stock unit**; on 2.0 the monitor reads the display and presses keys | [menu-map.md](menu-map.md) |
+| S7 | Custom firmware | **2.0**: tempo sync of every delay and LFO to MIDI clock, freeze, tap tempo, half / double time, a SysEx monitor (memory, EEPROM and DSP read/write, a remote panel) and a meter stream; source and a patcher for your own chip; tested on a unit | [firmware-2.0.md](firmware-2.0.md) |
 
 ## Main findings
 
 1. **An undocumented SysEx command set** the manual's chart denies (it marks SysEx ✕ both ways): frame
    `F0 00 20 32 dd 07 cc F7`, model byte `07`, and four commands — `40` identify, `44` read the two level
    meters live, `45` read the state flags, `4F` **dump the whole unit on request** [code]. `dd` low nibble is
-   the channel − 1, bit 5 = any channel, bit 6 = any model, so `7F` addresses any unit [code].
+   the channel − 1, bit 5 = any channel, bit 6 = any model, so `7F` addresses any unit [code; the four replies measured].
+   With the unit's MIDI channel set to `-`, it answers no SysEx at all [measured].
 2. **`4F` is a whole-unit backup with no panel action**: it sends the 1 KB EEPROM (all 100 presets and the
    settings) as 147 blocks of 7 bytes packed into 8 (a continuous MSB-first bitstream), ending in the ASCII
-   marker `AllOK` [code].
+   marker `AllOK` [code; measured: 1,184 bytes ending `AllOK`].
 3. **`44` reads the two level meters** — the DSP words at 0xFA and 0xFB, the same two values that drive
    the front-panel L/R LED ladders [code]. Every DSP program meters its **inputs**, not
    its outputs [code].
@@ -47,12 +49,13 @@
 7. **No remote panel in stock firmware** — no SysEx reads the panel or injects a key — but both halves exist in
    RAM: the full panel state (the 2½-digit number, both L/R ladders and the button LEDs) is a 16-byte buffer,
    and the key state is a 2-byte latch (every key code is in [hardware.md](hardware.md#keys)). Reaching them
-   needs custom firmware [code; inferred].
+   needs custom firmware [code; inferred]: on [firmware 2.0](firmware-2.0.md#a-remote-panel-through-the-monitor) the
+   monitor reads the display and presses keys through them [measured].
 8. **Every panel parameter's DSP address is in the firmware's tables**, for all 32 effects: one routine per
    effect and parameter writes known DSP parameter words. The delay time is decoded in full: a length in
    **samples at 46.875 kHz** (12 MHz / 256) at DSP addresses `0x4B` (left) / `0x4C` (right), with a short gain
-   dip around each change [code; the sample rate inferred]. That is what a tempo-synced delay in custom firmware
-   would write.
+   dip around each change [code; the sample rate measured: delays set from it time to within 0.5 ms on the unit].
+   That is what [firmware 2.0](firmware-2.0.md)'s tempo sync writes.
 9. **What the six DSP programs do, and every parameter's value** [code; reverb times also checked on an emulator]: 14-comb
    reverbs with a gate in every one; a delay family whose Delay/Echo difference is a straight vs crossed feedback
    matrix plus a filter; a 10-band vocoder; a hard-clip vocal distortion with a built-in noise gate; a three-line
@@ -61,6 +64,10 @@
    crossfade, and **IN/OUT in External mode mutes** rather than bypasses ([hardware.md](hardware.md#what-the-dsp-programs-do)).
 10. **The EPROM is not full**: 1,957 bytes at `0x6377`–`0x6B1B` are unused (filled with `0x00`, not `0xFF`) — room
    for a patch without removing anything [code].
+11. **Custom firmware works**: [firmware 2.0](firmware-2.0.md) adds MIDI-clock sync of every delay time and LFO
+   rate, freeze on CC 64, tempo by CC 31 and by tapping, half / double time, a SysEx monitor and a meter stream,
+   in that free space and in zero words the DSP-program loaders can make instead of read. Burned and tested on a
+   unit [measured].
 
 ## Sources
 
