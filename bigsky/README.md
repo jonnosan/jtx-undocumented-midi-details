@@ -1,0 +1,36 @@
+# Strymon BigSky
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Strymon (Damage Control Engineering) |
+| I2 | Model(s) covered | BigSky (2013), the original stereo reverb pedal: 12 reverb machines, 300 presets, MIDI IN and OUT on 5-pin DIN. **Not** the BigSky MX (2023), which is a different platform |
+| I3 | Firmware studied | the update files for **1.11, 1.15, 1.19, 1.23, 1.44 and 1.49** (all issued by Strymon), read **for their SysEx framing only**: the image inside has not been unpacked or disassembled, so this folder has no addresses. The command set comes from Strymon's own open-source librarian, [strymon/spl](https://github.com/strymon/spl) |
+| I4 | Units examined | one unit, panel only (Globals menu items seen, 30 Nov 2026); program change from a sequencer confirmed. No SysEx sent to it yet |
+| I5 | Findings as of | 20 Dec 2026 |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete: the user manual's MIDI specification (CCs, program change, banks), restated | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | the whole Strymon SysEx set, from Strymon's own librarian source: preset read and write, private commands (reset, re-initialise, serial number) and the boot loader's update protocol. Nothing tried on a unit | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | the maker's specifications only; no chip identified, no memory map | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | the update file format at message level, the boot-loader protocol with its two firmware banks, power-on keys, every release and what it changed; a test mode exists, entry unknown; the image itself not unpacked | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | the 650-byte preset message (the only stored item seen off the unit) | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete at the level of pages, from the manual, with the Globals labels seen on a unit; a script can't see the screen, but presets, footswitches and knobs have MIDI | [menu-map.md](menu-map.md) |
+
+## Main findings
+
+| ID | Finding | Tag |
+|---|---|---|
+| F1 | Strymon published the source of its own librarian ([strymon/spl](https://github.com/strymon/spl), 2013–2020): it names every SysEx opcode the TimeLine, Mobius and BigSky use, including ones no manual mentions | code |
+| F2 | **Preset read and write over SysEx**: request `F0 00 01 55 12 03 63 hi lo F7`, write with `62`, a 650-byte message with the name at bytes 632–647 and a checksum at 648 | code |
+| F3 | **Private commands** in the pedal's namespace: private reset `1B`, boot option `1C`, replace factory presets from RAM `1D`, re-initialise presets `1F`, write and read the serial number `20`/`21`, current state `22`, write a factory preset `65` | code (names; not tried) |
+| F4 | **A boot loader with its own SysEx address (`42`) and two firmware banks**: bank info, activate and deactivate a bank, enable recovery, write a firmware packet, leave boot code | code |
+| F5 | Every update file is a recording of that protocol: private reset, 1,279 × enable recovery, then 1,199 firmware packets of 319 bytes (1.49) and leave boot code | code (the files) |
+| F6 | **A test mode exists** (the 1.15 release notes add a level test to it), but how to enter it is not known. No screen read or key press is known. The documented power-on keys are A+C (restore factory presets) and TYPE (reset Globals) | documented; entry not known |
+| F7 | All six releases are still published by Strymon in a public file store, beside the TimeLine's and Mobius's; the current updater ships the same 1.49 file byte for byte | inferred (compared 20 Dec 2026) |
+
+## Sources
+
+[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
