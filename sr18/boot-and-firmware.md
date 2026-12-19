@@ -188,6 +188,40 @@ code is the renderer at runtime `0xFFA0B304`, its table at `0xFF80412C`, and the
 `0xFFA097C4`. (The exact internal routing that selects a DXE from the key combo is not yet read out; the combos
 above are the observable behaviour.)
 
+## Recovering a sound-ROM sector
+
+The download mode (hold `[REC]` at power-on → `Download Ready`, M2) is **bank-aware**, so it can rewrite any sector
+of the 32 MB flash, not only the application. This is the way back from a **sound-ROM sector write that is
+interrupted**: an unfinished write leaves the sector erased, and the application then asserts at boot on the blank
+sample's header and never reaches its command loop — so an in-application monitor cannot repair it, but the boot
+loader, which runs first, still can.
+
+Send a firmware-update `.syx` (F3–F5) whose blocks carry the sector's correct bytes, each block's **load address
+being that byte's physical NOR offset**. What the updater does with a block (read from the updater code, confirmed
+on a unit):
+
+| ID | Step | Detail | Provenance |
+|---|---|---|---|
+| C1 | Bank select | the updater reads the bank from the load address and writes the bank latch at `0x20100000`, then addresses within the 1 MB window — so a sound-ROM address is written to its own bank, not bank 0 | code |
+| C2 | Sector erase | the per-page writer is called with a **word** address, so its `address & 0xFFFF == 0` erase test is a **128 KB** byte boundary: the 128 KB sector is erased once, by the block at the sector base, and later blocks only program | code; measured 19 Dec 2026 |
+| C3 | Page program | 32-byte pages, `0xFF`-padding a short final page; the write length is the block's own | code |
+| C4 | Checksum | each block's XOR (F5) is re-checked, and on a mismatch the loader prints `download csum!` and **stops** — it never writes a bad block | code; measured |
+
+Three constraints on the `.syx` follow, each of which shows on the unit if broken:
+
+| ID | Rule | Symptom if broken | Provenance |
+|---|---|---|---|
+| C5 | Use the stock **192-image-byte** block size only | a larger block overflows the receive buffer and the counter stays at `Download 0k` | measured 19 Dec 2026 |
+| C6 | No short final block with a zero-padded 7-bit tail | it mis-decodes and fails the checksum (`download csum!`) | measured 19 Dec 2026 |
+| C7 | The checksum is the full **8-bit** XOR (F5), not masked to 7 bits | every block fails the checksum | code |
+
+Because 192 bytes does not divide a 128 KB sector, tile the sector with 192-byte blocks and let the **final block
+overlap** its neighbour so it ends exactly on the sector boundary; the overlap reprograms identical bytes, which is
+idempotent on this NOR. On the unit the write-address counter then climbs to the sector end with no `csum!`;
+power-cycle normally afterwards, and the rebuilt sector reads back byte-identical to its source. **The source must
+be that unit's own bytes** for the sector (from a prior read-back of the same unit) — banks differ between units
+and firmware builds.
+
 ## Open questions
 
 | ID | Question |
