@@ -25,8 +25,11 @@ pages, naming, sampling) can be done by stepping through the screens.
 ### Remote front panel: product `7F` (`F0 18 7F dd ss cc … F7`)
 
 E-mu called this protocol **PEPtalk** and described it in a 1996 document that has not been published
-[reported: [lentferj/eosed](https://github.com/lentferj/eosed)]. None of E-mu's public EOS documents covers it. Its
-everyday commands were worked out from traffic before this page, mostly on Ultra units:
+[reported: [lentferj/eosed](https://github.com/lentferj/eosed)]. None of E-mu's public EOS documents covers it.
+[Ray Bellis](https://www.emu.tools/#/e-remote) has since reverse-engineered and extended that document against EOS
+firmware (his updated *SMDIPepTalk*, W14 in [sources.md](sources.md)); the fuller decode of the graphics commands
+(P5, [below](#graphics-commands-30)) is from it. Its everyday commands were worked out from traffic before this
+page, mostly on Ultra units:
 
 | ID | Earlier public work | What it covers |
 |---|---|---|
@@ -53,17 +56,17 @@ commands those clients don't use.
 | P2 | `01 ch note vel` | note on, straight to the voice allocator | code |
 | P3 | `10` | **open a session**: turns on the panel mirror (below) and sets a flow-control window of 0x400 bytes. Replies at once `F0 18 7F ss dd 7F 11 00 08 F7`, in 8–40 ms | measured 11 and 14 Dec 2026 |
 | P4 | `11` | close the session | code; measured |
-| P5 | `30 …` | **draw on the LCD**: a stream of graphics operations (opcode + 14-bit arguments, each starting with a surface ID) run by EOS's own drawing code (0x3736A). Opcodes seen: `03`, `06` (bitmap blit, ≤ 256 bytes), `0B`, `0D` (text in a rectangle: rectangle, font, flags, NUL-terminated string), `0E`, `0F`, `10`, `11`, `13`, `18`; the rest not decoded | code |
+| P5 | `30 …` | **draw on the LCD** (E-mu's "Graphics Command"): a stream of canvas drawing operations — a 14-bit sub-command then 14-bit arguments, most starting with a canvas ID — run by EOS's own canvas code. The sub-command set is detailed [below](#graphics-commands-30). **Confirmed on our unit**: a filled or outlined rectangle drawn on canvas 1 appears on the live 240×64 screen and reads back through the `51` dump | code; decode [Ray Bellis, W14](sources.md); measured 19 Dec 2026 |
 | P6 | **`40 kL kH p`** | **press (p = 1) or release (p = 0) front-panel key k** (14-bit, codes in the table below). Press then release is a real button press; there is no auto-repeat. Nothing is sent back for remote presses | measured 11 Dec 2026 (Master, soft keys, EXIT, cursors, Inc/Dec, and many more since) |
 | P7 | `41 00 00 dL dH` | turn the **data wheel** by d (only the low 8 bits, signed, are used) | code |
 | P8 | `41 01 00 vL vH` | set a 14-bit level (also reachable as `F0 18 21 dd 03`); probably the volume setting | code |
-| P9 | `42 n f` | front-panel **LED** bit n of the LED latch: f = 0 sets the bit, f = 1 clears it (which state lights the LED is not checked) | code |
+| P9 | `42 n f` | front-panel **LED** bit n of the LED latch: **f = 0 sets the bit, f = 1 clears it** (`f = 2` is inert; which bit value lights the LED is not checked). [Ray Bellis's doc (W14)](sources.md) models `42` instead as `<led-id> <Off/On/Flash>`, but reading the latch back with `60` shows plain set/clear on our unit | code; measured 19 Dec 2026 |
 | P10 | `43 c vL vH` | post a **data-entry event** with code c and a signed 14-bit value (c = 1 is the data wheel) | code |
 | P11 | **`51`** | **screen dump**. Reply `F0 18 7F ss dd 50 01 01 xL xH yL yH wL wH hL hH <bitmap> F7`, 2,212 bytes: x 0, y 0, w 240, h 64 as 14-bit LSB-first pairs, then the 240×64 bitmap as a stream of **7 bits per byte, MSB first, row by row**, 1 = dark pixel. Complete 0.73–0.75 s after the request on an idle unit (MIDI speed) | measured 11 and 14 Dec 2026 |
 | P12 | `52` | compressed screen dump: same header; the bitmap as run lengths of alternating colour (`FF` = run continues) or the raw bitmap if that is smaller, 7-in-8 packed. A busy screen doesn't compress (2,212 bytes, 0.90 s) | code; measured 14 Dec 2026 |
 | P13 | `60` | read the LEDs: reply `… 61 lL lH F7` | measured 11 and 14 Dec 2026 |
 | P14 | `62` | read the level: reply `… 63 vL vH F7` | measured 14 Dec 2026 |
-| P15 | `7F 00` / `7F 01` | **take over** the panel (local key and wheel events are dropped) / give it back | code |
+| P15 | `7F 00` / `7F 01` | toggle the panel's **input-event forwarding** flag (`0xF023D6` on our 4.63 build; reads `01` after `7F 00`, `00` after `7F 01`). [Ray Bellis's doc (W14)](sources.md) describes it as forwarding the unit's own key/wheel events back to the remote (the panel mirror, Q1/Q2); the mirror with keys pressed *on the unit* is still unobserved (Q9) | code; measured 19 Dec 2026 |
 | P16 | `7F 09 v n ms` | repeat a data-wheel step n times, ms apart. v: bits 4–5 = step size 0–3, bit 6 = direction (set = up) | code |
 | P17 | `7F 0B <text>` | show a **message box** with the text (< 128 characters) | code |
 | P18 | `7F 0C` | close the message box | code |
@@ -75,7 +78,7 @@ commands those clients don't use.
 |---|---|---|
 | Q1 | `F0 18 7F ss dd 40 kL kH p F7` | every key press and release **on the unit's own panel** (the panel mirror) |
 | Q2 | `F0 18 7F ss dd 43 class vL vH F7` | every wheel or other UI event on the unit |
-| Q3 | `F0 18 7F ss dd 7F 11 nL nH F7` | flow control, after more than 0x200 bytes received |
+| Q3 | `F0 18 7F ss dd 7F 11 nL nH F7` | flow control: the unit sums `(message length + 2)` over received messages and sends this once the total passes 512, with `n` = the accumulated count, then resets (measured `n` = 518). The mechanism is detailed in [Ray Bellis's doc (W14)](sources.md) | code; measured 19 Dec 2026 |
 
 **Front-panel key codes** (rack model; from the key table at 0xDDB2A and the Panel Test names) [code; the mode keys,
 soft keys, ENTER, EXIT, cursors and Inc/Dec measured 11–14 Dec 2026]:
@@ -95,6 +98,44 @@ soft keys, ENTER, EXIT, cursors and Inc/Dec measured 11–14 Dec 2026]:
 The buttons are read by E-mu's keyboard scanner chip as key numbers 80–127 of a keyboard matrix (see
 [hardware.md](hardware.md)). Transport, Sequencer and Controls/FX events exist for the keyboard models but have no
 button on the rack [code].
+
+#### Graphics commands (`30`)
+
+The `30` command is a general drawing interface to EOS's own canvas code: `F0 18 7F dd ss 30 <sub-command> <args…>
+F7`, where the sub-command and every argument are 14-bit, LSB first. The sub-command set below is from
+[Ray Bellis's updated *SMDIPepTalk*](sources.md) (W14), reverse-engineered against EOS firmware; the rows marked
+*confirmed* were checked on our own unit (EOS 4.63) by drawing and reading the result back with the `51` screen dump.
+
+Most sub-commands take a leading **canvas ID**; shape commands then take a **mode** (0 = erase with the background
+pattern, 1 = outline with the pen pattern, 2 = fill with the fill pattern) and coordinates. A separate
+**compositing mode** (copy, OR, invert, XOR, AND) and the three 8-byte fill/pen/background patterns can be set first.
+
+| Sub | Draws | Tag |
+|---|---|---|
+| `02` | box around the canvas rectangle | Ray's doc (W14) |
+| `03` | rectangle (mode, xmin, ymin, xmax, ymax) | **confirmed** (fill and outline) |
+| `04` | line (mode, x0, y0, x1, y1) | Ray's doc (W14) |
+| `05` | ellipse (mode, cx, cy, w, h) | Ray's doc (W14) |
+| `06` | pixel line (packed 1-bit-per-pixel data) | Ray's doc (W14) |
+| `07` / `16` | 32×32 / 16×16 bitmap (inline, or a firmware bitmap by index) | **confirmed** (inline) |
+| `08` / `09` / `0A` | set the fill / pen / background pattern (8-byte tile) | Ray's doc (W14) |
+| `0B` | set the canvas font | Ray's doc (W14) |
+| `0C` | draw a string (canvas, x, y, text) | **confirmed** — with the default font; setting font 0 (`0B`) blanks it |
+| `0D` | word-wrapped string in a rectangle (alignment, compositing override) | Ray's doc (W14) |
+| `0E` | set the compositing mode | Ray's doc (W14) |
+| `0F` | delete a canvas | Ray's doc (W14) |
+| `10` | lock / unlock a screen for update (screen 1–3) | Ray's doc (W14); **optional** for a single draw on our unit |
+| `11` | create a canvas (screen, canvas ID, rectangle) | Ray's doc (W14) |
+| `12` | set the canvas clip rectangle | Ray's doc (W14) |
+| `13` | rounded rectangle (mode, rectangle, corner radii) | Ray's doc (W14) |
+| `17` / `18` | define a 32×32 / 16×16 user bitmap | Ray's doc (W14) |
+
+On our unit the visible 240×64 screen is **canvas 1**: a fill drawn there appears and reads back, while the same
+draw on canvas 0, canvas 2–4 or a freshly created canvas changed nothing. A scribble stays until a screen change
+repaints the whole LCD (a cursor key only repaints the region it touches). Confirmed on our unit: rectangles (fill
+and outline), the string (`0C`, with the default font — setting font 0 blanks it), and the 16×16 and 32×32 bitmaps;
+the lock/unlock (`10`) is not needed for a single draw. Not yet checked: the `17`/`18` user-bitmap definitions, and
+whether `30` behaves the same on stock EOS 4.62 (ours ran 4.63).
 
 ### Remote disk: product `21`, commands `05`–`07` (`F0 18 21 dd cc sub …`)
 
@@ -206,7 +247,7 @@ stubs, 0xB37DC/E4/EC) looks like the sending half of P5, removed from release bu
 
 | ID | Question |
 |---|---|
-| Q4 | The P5 graphics opcodes not yet decoded, and whether P5 can draw on top of a stock screen usefully |
+| Q4 | The `30` user-bitmap definitions (`17`/`18`), not yet drawn on our unit, and whether `30` behaves the same on stock EOS 4.62 (confirmed on 4.63) |
 | Q5 | Which LED each P9 bit drives, and whether 0 or 1 lights it |
 | Q6 | What P8/H3's level is (master volume is the likely answer) |
 | Q7 | The remote disk commands (X2) and the SCSI path (X7) have not been tried on a unit |
