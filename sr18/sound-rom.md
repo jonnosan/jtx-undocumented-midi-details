@@ -120,6 +120,12 @@ Because the erase unit is 128 KB and samples are packed tightly, a write is a **
 128 KB sector**: read the sector, splice in the new sample's bytes, erase, reprogram every page, then read back and
 verify. A **full dump is kept as the reference and restore net** — any mis-write is repaired by rewriting the
 sector from the dump. The method is **proven on a unit**: a 128 KB sector was erased, reprogrammed over MIDI from
-the dump, and verified byte-for-byte by a separate read [measured 19 Dec 2026]. Keeping a replacement **no larger
-than the sample it overwrites** leaves every other sample's offset — and the binary-search name order — unchanged,
-so no reference has to move. Installing a working custom sample on top of this is the remaining step.
+the dump and verified byte-for-byte, and a custom sample read back exactly as written [measured 19 Dec 2026].
+Keeping a replacement **no larger than the sample it overwrites** leaves every other sample's offset — and the
+binary-search name order — unchanged, so no reference has to move.
+
+**A written sample does not play until the sample cache reloads.** The firmware caches the active kit's samples in
+RAM (`tables/cache.c`), so a sound-ROM write is invisible to playback until the cache is refilled — by
+**reselecting the kit or power-cycling**. Verified: a full-scale tone written to a current-kit sample, confirmed on
+the NOR by readback, was silent on every pad until a reload; the cached original kept playing [measured 19 Dec
+2026]. So a custom-sample install is: write the sample(s), then reload (kit/pattern reselect, or a power cycle).
