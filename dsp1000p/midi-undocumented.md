@@ -1,7 +1,8 @@
 # Behringer DSP1000P: undocumented MIDI
 
 Everything the firmware accepts or sends that the manual's chart does not describe (it marks SysEx ✕ both ways).
-All of this is **read from the code and untested on a unit**.
+Read from the code; the four SysEx replies were then **confirmed on a unit** (19 Dec 2026). The dump's load-back
+has not been tried.
 
 ## Summary
 
@@ -11,7 +12,7 @@ All of this is **read from the code and untested on a unit**.
 - `4F` is a **whole-unit backup on request**, needing no panel action [code].
 - `44` reads the **two level meters live** (the values behind the front-panel L/R ladders). Every DSP program meters its **inputs**, not its outputs ([hardware.md](hardware.md#what-the-dsp-programs-do)) [code].
 - Every SysEx **command** is a query the unit answers; none writes a setting, presses a key or reads the panel
-  [code]. But a `4F` dump **can be loaded back**: the panel's dump-receive mode (MIDI page `d` = 1, then STORE)
+  [code]. Our [firmware 2.0](firmware-2.0.md) adds a command `48`, a monitor that does all three. But a `4F` dump **can be loaded back**: the panel's dump-receive mode (MIDI page `d` = 1, then STORE)
   takes exactly that stream, from any unit ([below](#loading-a-dump-back)). Presets can also be restored one at a
   time as CCs ([midi-documented.md](midi-documented.md#backing-up-and-restoring-presets-as-ccs)).
 
@@ -24,10 +25,10 @@ model**, so `7F` reaches any unit. Replies carry the unit's own channel − 1 as
 
 | ID | Send | Reply | Function | Tag |
 |---|---|---|---|---|
-| X1 | `F0 00 20 32 7F 07 40 F7` | `F0 00 20 32 dd 07 00 01 01 F7` | **identify**: subcommand `00`, then `01 01` — likely a version/revision (the power-on display shows "1.0", the label says REV 1.0a) | code; the meaning inferred |
-| X2 | `F0 00 20 32 7F 07 45 F7` | `F0 00 20 32 dd 07 05 aa bb F7` | **read the state** (fields below) | code |
-| X3 | `F0 00 20 32 7F 07 44 F7` | `F0 00 20 32 dd 07 04` + 8 bytes `F7` | **read the two level meters** (input level, see above): the DSP words at 0xFA and 0xFB, packed, then three zero pad bytes. These are the same two values that drive the front-panel L/R LED ladders (the panel meter update reads the same two addresses) | code |
-| X4 | `F0 00 20 32 7F 07 4F F7` | `F0 00 20 32 dd 07 0F` + 1,176 bytes `F7` (1,184 in all) | **dump the whole unit**: the 1 KB serial EEPROM (all 100 presets and the settings) as **147 blocks of 7 bytes packed into 8**, the last block ending with the ASCII marker `AllOK`. The panel's MIDI page `d` = 2 sends the same thing, and page `d` = 1 loads it back | code |
+| X1 | `F0 00 20 32 7F 07 40 F7` | `F0 00 20 32 dd 07 00 01 01 F7` | **identify**: subcommand `00`, then `01 01` — likely a version/revision (the power-on display shows "1.0", the label says REV 1.0a) | code; measured (reply `00 01 01`); the meaning inferred |
+| X2 | `F0 00 20 32 7F 07 45 F7` | `F0 00 20 32 dd 07 05 aa bb F7` | **read the state** (fields below) | code; measured |
+| X3 | `F0 00 20 32 7F 07 44 F7` | `F0 00 20 32 dd 07 04` + 8 bytes `F7` | **read the two level meters** (input level, see above): the DSP words at 0xFA and 0xFB, packed, then three zero pad bytes. These are the same two values that drive the front-panel L/R LED ladders (the panel meter update reads the same two addresses) | code; measured |
+| X4 | `F0 00 20 32 7F 07 4F F7` | `F0 00 20 32 dd 07 0F` + 1,176 bytes `F7` (1,184 in all) | **dump the whole unit**: the 1 KB serial EEPROM (all 100 presets and the settings) as **147 blocks of 7 bytes packed into 8**, the last block ending with the ASCII marker `AllOK`. The panel's MIDI page `d` = 2 sends the same thing, and page `d` = 1 loads it back | code; measured (1,184 bytes, unpacking to 1,029 bytes ending `AllOK`) |
 
 ### The `45` state reply fields
 
@@ -69,7 +70,11 @@ receive is not reached from the SysEx parser at all: it is the panel handler for
 panel's state × key table), and its unpacker is reached by a jump rather than a call, so a search for callers of
 a 7→8 unpacker finds nothing — a pitfall worth knowing on this firmware.
 
-Nothing was sent to a unit: every row above is the firmware's behaviour as read, not as measured.
+The four requests were then sent to a unit (19 Dec 2026): each reply came back as the code says. The unit runs
+our [firmware 2.0](firmware-2.0.md), whose parser hook passes these five-byte frames to the stock code unchanged.
+
+**Practical**: the unit answers SysEx only while its MIDI channel (menu page `c`) is a number. With channel `-`
+(MIDI off) it answers nothing, not even `7F` [measured].
 
 ## Open questions
 
