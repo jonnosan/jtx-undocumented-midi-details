@@ -2,9 +2,10 @@
 
 Read from the v1.3 program with a recursive-descent disassembly over
 [MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). About a
-third of the 32 KB program is reached that way; the rest is data tables, the ADSP-2181 download image, and code
-reached only through jump tables not yet followed. All code lives in `0x0000`–`0x7FFF` and the program space is
-big-endian (see [hardware.md](hardware.md)); data addresses are the CPU's internal/RAM space.
+about 40% of the 32 KB program is reached that way (seeding the main loop's task table as well as the vectors);
+the rest is data tables, the ADSP-2181 download image, and code reached only through further indirect jumps. All
+code lives in `0x0000`–`0x7FFF` and the program space is big-endian (see [hardware.md](hardware.md)); data
+addresses are the CPU's internal/RAM space.
 
 ## Summary
 
@@ -15,9 +16,10 @@ big-endian (see [hardware.md](hardware.md)); data addresses are the CPU's intern
   code: `0x22` (single-program dump) and `0x11` (bulk dump). Each is both received and transmitted, but
   transmission is triggered only from the panel's dump function, not by any received message, so there is **no
   dump-request command and the unit does not reply to one** (code).
-- Against the usual targets, in the MIDI/SysEx and boot paths examined: **test/service mode** — none found;
-  **screen read** — none (the display is two 7-segment digits and eight LEDs, multiplexed from RAM);
-  **button-press inject** — none. A jump table not yet followed could hide a service entry (inferred).
+- Against the usual targets: **test/service mode** — none found, after checking the four places one could live
+  (the power-on key test, the SysEx command set, the key decoder, and the main loop's task scheduler — see
+  [boot-and-firmware.md](boot-and-firmware.md)); **screen read** — none (the display is two 7-segment digits and
+  eight LEDs, multiplexed from RAM); **button-press inject** — none (code).
 
 ## Messages
 
@@ -41,14 +43,17 @@ A state machine consumes the SysEx bytes two at a time and checks a fixed header
 | H3 | `02 01` | fixed bytes after the ID (a model / protocol pair); any other value makes the handler ignore the message | code (20 Dec 2026) |
 | H4 | `<command>` | the command byte (below) | code (20 Dec 2026) |
 
-Anything that fails a header check puts the handler into an "ignore until EOX" state (code).
+The header is matched in **pairs** — `00 20`, then `29 02`, then `01 <command>` — and anything that fails a check
+puts the handler into an "ignore until EOX" state. At the command step only one value is tested, `0x22`; **any
+other command byte is treated as the bulk dump**. So the receive side has exactly two shapes (single program and
+bulk) and no further command is looked for — there is no hidden or test SysEx command (code).
 
 #### Commands
 
 | ID | Command | Payload | Notes | Tag |
 |---|---|---|---|---|
 | U1 | `0x22` | **140 data bytes**, nibble-split → a 288-byte wire message (`F0 00 20 29 02 01 22` + 140×2 nibble bytes + `F7`). This is exactly the one published dump. | a single program. On receive it lands in a RAM buffer; at EOX the program number is checked against 25 (`0x19`, the factory/user slot boundary) and stored only into a user slot | code (20 Dec 2026) |
-| U2 | `0x11` | **2048 data bytes**, nibble-split | a bulk / all-programs dump (the manual's "SA" save type carries the MIDI channels too) | code (20 Dec 2026) |
+| U2 | `0x11` | **2048 data bytes**, nibble-split | a bulk / all-programs dump (the manual's "SA" save type carries the MIDI channels too). `0x11` is the byte the transmitter sends; on receive, bulk is the "not `0x22`" default | code (20 Dec 2026) |
 
 Each command has both a receive path and a transmit routine, but they are **independent**: the receive path
 stores an incoming dump into RAM at EOX, and the transmit routines are each called from exactly one place — the
@@ -72,6 +77,5 @@ throw the listing out of step. Nothing was sent to a unit.
 
 | ID | Question |
 |---|---|
-| Q1 | Whether any further SysEx commands exist beyond `0x22`/`0x11` (only a third of the ROM is reached by direct flow; the rest is behind indirect jump tables), and whether a test or service mode is among them |
-| Q2 | The byte layout inside the 140-byte program and the 2048-byte bulk dump |
-| Q3 | What the receive path does with the System Real-Time bytes it dispatches immediately (clock / start / stop), given the unit has no sequencer |
+| Q1 | The byte layout inside the 140-byte program and the 2048-byte bulk dump |
+| Q2 | What the receive path does with the System Real-Time bytes it dispatches immediately (clock / start / stop), given the unit has no sequencer |
