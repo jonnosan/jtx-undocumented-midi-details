@@ -4,7 +4,7 @@
 |---|---|---|
 | I1 | Maker | Novation |
 | I2 | Model(s) covered | the 1U Drum Station rack module: the "classic" first version (1995/96), the V2 (1997, orange lettering) and the D-Station (2002, a new panel on the same design). One owner's manual covers them all |
-| I3 | Firmware studied | **v1.3**: both EPROMs of one unit read (hashes only, in [sources.md](sources.md)); not yet disassembled. The hardware and addresses in this folder come from [MAME's driver](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp), which uses a v1.2 program ROM |
+| I3 | Firmware studied | **v1.3**, read and disassembled: both EPROMs of one unit read (hashes only, in [sources.md](sources.md)), and the 32 KB program disassembled with a recursive-descent pass over [MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). The 1.2 → 1.3 difference is six bytes; the sample ROM did not change |
 | I4 | Units examined | one rack unit with OS 1.3, opened to read its chips; nothing was sent to it over MIDI |
 | I5 | Findings as of | 20 Dec 2026 |
 
@@ -13,10 +13,10 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete: the owner's manual and its 1996 addendum, restated (notes, CC map, program change, SysEx save, clock) | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | not yet studied (no firmware read); the SysEx header seen in one program dump | [midi-undocumented.md](midi-undocumented.md) |
-| S3 | Hardware and memory map | chips and the CPU's data-space map, as [MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp) models them | [hardware.md](hardware.md) |
-| S4 | Boot and firmware update | ROMs and versions; the power-on version display; no field update | [boot-and-firmware.md](boot-and-firmware.md) |
-| S5 | File and filesystem formats | the stored data described; no layout decoded | [file-formats.md](file-formats.md) |
+| S2 | Undocumented MIDI | the MIDI-in path and the SysEx handler read from the program: the receive interrupt and buffer, the running-status parser, and the two SysEx dump commands with their byte values | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | chips and the CPU's data-space map from [MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp); the program-space layout read from the code | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | ROMs and versions; the start-up; the AUDITION power-on branch; the six bytes that changed 1.2 → 1.3; no field update | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | the stored data and the nibble-split SysEx dump format | [file-formats.md](file-formats.md) |
 | S6 | Menu map | complete at the level of modes and utility pages, from the owner's manual; no script can navigate it | [menu-map.md](menu-map.md) |
 
 ## Main findings
@@ -24,12 +24,13 @@
 | ID | Finding | Tag |
 |---|---|---|
 | F1 | **MAME emulates the unit** (working since 26 Oct 2026). Its driver gives the main chips: a **Panasonic MN1880-family CPU** (8 MHz), an **Analog Devices ADSP-2181 DSP** whose program the CPU loads over the DSP's IDMA port, a 32 KB program ROM, a 512 KB sample ROM, an **Atmel AT28C64 EEPROM** for user data (a 2 KB Microchip 28C17 on the unit we opened) and four **AD1859 DACs** | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
-| F2 | The CPU's data-space I/O map: IDMA latches at `0x8000`/`0x8800`, a control latch at `0x9000`, key and switch row select at `0x9800`, LEDs at `0xA000`, display segments at `0xA800`, the EEPROM at `0xB000`–`0xB7FF` | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
-| F3 | The SysEx program dump uses **Novation's manufacturer ID `00 20 29`**; one dump begins `F0 00 20 29 02 01 22 07` | inferred (from one dump file, [Zoe Blade's](https://notebook.zoeblade.com/Downloads/SysEx_files/Novation_DrumStation.syx)) |
-| F4 | Every byte after that header is `00`–`0F`, so the program data looks **split into 4-bit halves** | inferred (same file) |
-| F5 | The manual says the OS version shows when AUDITION is held at power-on; the final version is **1.3**, in ROM, with no update over MIDI. On the 1.3 unit we opened, holding AUDITION at power-on showed no version: it came up on the last program | documented; measured (20 Dec 2026, one unit) |
+| F2 | The CPU has **no MMU** (MAME builds it as an MN1880023 with the MMU off), so the program space is a flat 16 bits. With one 32 KB ROM on that bus, **A15 is not decoded and the ROM repeats across `0x8000`–`0xFFFF`**: the start-up calls routines at `0xE050`/`0xE80D`/`0xD259`, which are the same bytes as `0x6050`/`0x680D`/`0x5259` | code (20 Dec 2026); inferred (the mirror, from the no-MMU flat space, the single ROM, and those calls resolving to real code) |
+| F3 | **MIDI in** is interrupt-driven: the UART-receive interrupt stores each byte in a 32-byte ring buffer, handling System Real-Time bytes (`0xF8`–`0xFF`) at once without buffering; a running-status parser then splits status, data-1 and data-2 | code (20 Dec 2026) |
+| F4 | The **SysEx handler** checks a fixed header `F0 00 20 29 02 01 <command>` (`00 20 29` = Novation's manufacturer ID) and reassembles a **nibble-split** payload (each data byte sent as two MIDI bytes, high nibble first). Two commands exist: **`0x22`** a single-program dump (140 data bytes — the 288-byte wire message of the one published dump) and **`0x11`** a bulk dump (2048 data bytes). Both are accepted *and* sent, so the device replies | code (20 Dec 2026) |
+| F5 | The **1.2 → 1.3 change is six bytes**: three per-voice parameter-table entries (`1C`→`19`, 28→25), a two-byte immediate on the AUDITION power-on branch that tracks the version number (`0C`→`0D`, 12→13), and one per-voice state byte (`FF`→`FE`). The polyphony fix the V2 is noted for is the parameter and state bytes; the version bytes are cosmetic | code (20 Dec 2026); inferred (which byte does what) |
+| F6 | **AUDITION held at power-on** takes a special branch in the code, which writes the version-tracking bytes above. The manual describes holding AUDITION at power-on as showing the OS version on the two-digit display | code (20 Dec 2026); documented |
 | F7 | **Both ROMs are socketed EPROMs**, labelled "DRUM V1.3". The 512 KB sample ROM of 1.3 is **byte-identical to MAME's v1.2 `u28`**; the 32 KB 1.3 program differs from MAME's v1.2 `u15`, so 1.2 → 1.3 changed the program only | measured (20 Dec 2026, one unit, two identical reads per chip) |
-| F6 | No test or service mode, factory-reset key combination, SysEx specification or service manual has been published that we could find | inferred (searched 20 Dec 2026) |
+| F8 | Against the usual targets: **no screen-read and no key-inject over MIDI** were found (the display is two 7-segment digits and eight LEDs), so a remote panel looks absent; **no test or service mode** surfaced in the reached code, though a jump table not yet followed could hide one | code (20 Dec 2026); inferred |
 
 ## Sources
 

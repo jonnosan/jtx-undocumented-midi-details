@@ -1,8 +1,9 @@
 # Novation Drum Station: hardware
 
-No unit was opened and no schematic or service manual is public. Almost everything below is how
+No schematic or service manual is public. The chip list and the CPU's data-space map below are how
 [MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp) models the board; that driver marks the clocks and the DAC wiring as unverified, and its source calls the CPU
-"custom silkscreen", so the part number is MAME's identification.
+"custom silkscreen", so the part number is MAME's identification. Chip markings and the program-space layout were
+read from one opened unit and its program ROM.
 
 ## Specifications
 
@@ -48,6 +49,32 @@ The CPU's data space, as MAME's driver maps it (found by the driver's authors; n
 CPU ports: keys on port 9 (four rows: digits 0–9, the −/COMPARE/SAVE TYPE and +/WRITE/SAVE buttons, MODE, and the
 two kit buttons), switches on port 8 (each section's Select switch and the WRITE switch), AUDITION on port 2 (reported
 ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp))).
+
+## Program space — no MMU, the ROM repeats
+
+MAME builds this CPU as an **MN1880023 with the MMU disabled**, so the program space is a **flat 16-bit space**
+and the register file at data `0x00`–`0x5F` is ordinary registers, not bank registers (the start-up writes to
+`0x40`/`0x44` are plain register init, not banking). There is one 32 KB program ROM. The start-up unconditionally
+calls routines at `0xE050`, `0xE80D` and `0xD259` — above the 32 KB — so **A15 is not decoded and the ROM repeats
+into `0x8000`–`0xFFFF`**: a fetch of `ADDR` reads image offset `ADDR & 0x7FFF`. Thus `0xE050`/`0xE80D`/`0xD259`
+are the same bytes as `0x6050`/`0x680D`/`0x5259` (the last is a clean subroutine, which is the check). Reading the
+program depends on this mirror (code; the mirror itself inferred from the flat no-MMU space, the single ROM and the
+calls resolving to real code).
+
+### Program-space landmarks (code, 20 Dec 2026)
+
+| ID | Address | What |
+|---|---|---|
+| G1 | `0x0000`–`0x003F` | interrupt/reset vector table (big-endian words, two CPU contexts); reset → `0x0EC0` |
+| G2 | `0x0EC0` | reset start-up: stack, RAM clear, device init, then the AUDITION power-on test |
+| G3 | `0x3252` | UART-receive interrupt (MIDI in): byte at data `0x1B` → 32-byte ring buffer at data `0x0200` |
+| G4 | `0x2E33` | System Real-Time handler (`0xF8`–`0xFF`), called from the receive interrupt |
+| G5 | `0x3289` | MIDI running-status parser (status/data-1/data-2 kept in data `0x77`/`0x78`/`0x79`) |
+| G6 | `0x58E8`–`0x59E7` | SysEx handler; `0x58B5` transmits the single-program dump, `0x5880` the bulk dump; `0x4C58` sends one MIDI byte |
+| G7 | `0x0DB3` | display multiplex: segment patterns from data `0x3702`/`0x3802`, digit select and LEDs at data `0x00A0` |
+
+Interrupts vector through the big-endian word at `0x0004 + 2n` for level n (second context at `+0x20`); the MIDI
+receive is level 9 (vector `0x0016` → `0x3252`).
 
 ## Sources
 

@@ -1,50 +1,77 @@
 # Novation Drum Station: undocumented MIDI
 
-**No firmware has been read for this device yet**, so nothing here comes from the code. This page records the one
-undocumented detail seen so far, the shape of the SysEx program dump, and what a firmware read should look for.
+Read from the v1.3 program with a recursive-descent disassembly over
+[MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). About a
+third of the 32 KB program is reached that way; the rest is data tables, the ADSP-2181 download image, and code
+reached only through jump tables not yet followed. Addresses are program addresses (physical = logical AND
+`0x7FFF`, since the ROM repeats across the top half — see [hardware.md](hardware.md)). Data addresses are the
+CPU's internal/RAM space.
 
 ## Summary
 
-- The manual says only that programs can be saved and loaded as SysEx ("voice parameters"); it gives no format
-  (documented).
-- A single-program dump begins `F0 00 20 29 02 01 22 07`: Novation's manufacturer ID, then four bytes whose meaning
-  is not known. The data after them looks split into 4-bit halves (inferred, from one file).
-- Against the usual targets: **test mode**: none known; **screen read**: none known (the display is two 7-segment
-  digits and eight LEDs); **button press**: none known. **Not yet looked**: none of these can be settled without
-  reading the 32 KB program.
+- MIDI in is handled by a UART-receive interrupt that fills a 32-byte ring buffer; a running-status parser
+  consumes it (code).
+- SysEx uses Novation's manufacturer ID `00 20 29` after a fixed `F0 00 20 29 02 01 <command>` header, and a
+  nibble-split payload (each image byte sent as two MIDI bytes, high nibble first). Two commands are read from the
+  code: `0x22` (single-program dump) and `0x11` (bulk dump); both can be received and transmitted (code).
+- Against the usual targets, within the code reached: **test/service mode** — none found; **screen read** — none
+  (the display is two 7-segment digits and eight LEDs, multiplexed from RAM); **button-press inject** — none. A
+  jump table not yet followed could hide a service entry (inferred).
 
 ## Messages
 
-### Program dump (seen in a file)
+### MIDI receive path (code)
 
-One dump, [Zoe Blade's `Novation_DrumStation.syx`](https://notebook.zoeblade.com/Downloads/SysEx_files/Novation_DrumStation.syx)
-(288 bytes, a program edited from the factory "Classic TR-808 V1", per
-[her guide](https://notebook.zoeblade.com/DrumStation_guide.html)):
-
-| ID | Bytes | What | Tag |
+| ID | Item | What | Tag |
 |---|---|---|---|
-| U1 | `F0` | start of SysEx | documented (MIDI) |
-| U2 | `00 20 29` | Novation's manufacturer ID | inferred (the ID Novation uses on later products) |
-| U3 | `02` | not known; on later Novation products the byte after the ID names a product family | inferred |
-| U4 | `01 22 07` | not known: a model, message type or program number are the likely candidates | inferred |
-| U5 | 279 bytes, each `00`–`0F` | the program, apparently one 4-bit half per byte (about 140 bytes of data) | inferred |
-| U6 | `F7` | end of SysEx | documented (MIDI) |
+| R1 | Receive interrupt | the UART-receive ISR reads the incoming byte and, if it is `<= 0xF7`, stores it in a **32-byte ring buffer** (separate write and read pointers, power-of-two wrap, an overflow flag) | code (20 Dec 2026) |
+| R2 | Real-time bypass | bytes `> 0xF7` (System Real-Time, `0xF8`–`0xFF`) are **not buffered**: they are dispatched immediately from the ISR, so clock and start/stop are handled even inside a SysEx stream | code (20 Dec 2026) |
+| R3 | Parser | the main loop pulls one byte at a time and runs a **running-status** state machine: a status byte is saved; a flag selects one or two following data bytes (one for `0xC0`–`0xDF`, two otherwise); a completed message raises a "ready" flag | code (20 Dec 2026) |
+| R4 | Note to voice | a Note-On is mapped through a small RAM table and a ROM table to pick the drum voice (the percussion map) | code (20 Dec 2026) |
 
-The all-programs dump (save type `SA`) also carries the MIDI receive and transmit channels (documented); no copy
-of one was examined.
+### SysEx handler (code)
+
+A state machine consumes the SysEx bytes two at a time and checks a fixed header before any command byte:
+
+| ID | Header bytes | Meaning | Tag |
+|---|---|---|---|
+| H1 | `F0` | start of SysEx | documented (MIDI) |
+| H2 | `00 20 29` | Novation's manufacturer ID | code (checked byte-by-byte) |
+| H3 | `02 01` | fixed bytes after the ID (a model / protocol pair); any other value makes the handler ignore the message | code (20 Dec 2026) |
+| H4 | `<command>` | the command byte (below) | code (20 Dec 2026) |
+
+Anything that fails a header check puts the handler into an "ignore until EOX" state (code).
+
+#### Commands
+
+| ID | Command | Direction | Payload | Notes | Tag |
+|---|---|---|---|---|---|
+| U1 | `0x22` | received **and** sent | **140 data bytes**, nibble-split → a 288-byte wire message (`F0 00 20 29 02 01 22` + 140×2 nibble bytes + `F7`). This is exactly the one published dump. | a single program. On receive it lands in a RAM buffer; the program number is range-checked against 25 (`0x19`) before it is stored | code (20 Dec 2026) |
+| U2 | `0x11` | received **and** sent | **2048 data bytes**, nibble-split | a bulk / all-programs dump (the manual's "SA" save type carries the MIDI channels too) | code (20 Dec 2026) |
+
+Both commands have a transmit routine as well as a receive path, so the unit **replies** with the same format
+(code). A separate **dump-request** command — a short message that makes the unit send without first receiving —
+most likely exists (the transmit routines must be reached somehow), but they are reached through a jump table the
+disassembly does not follow yet, so its command byte is **not pinned** (inferred).
+
+#### Nibble split (code)
+
+Each image byte is carried as **two MIDI bytes, high nibble first**, each in the range `0x00`–`0x0F`. The handler
+rebuilds a byte by swapping the nibbles of the first and OR-ing the second (`xch4` then `or`), which is why every
+payload byte of a dump file is `0x00`–`0x0F`. The layout is in [file-formats.md](file-formats.md).
 
 ## How it was found
 
-By looking at the bytes of a published dump file. No firmware was disassembled and nothing was sent to a unit.
+By disassembling the v1.3 program ROM (read from one unit's EPROM) from its interrupt and reset vectors with a
+recursive-descent pass over MAME's MN1880 decoder, following calls and branches so data between routines does not
+throw the listing out of step. Nothing was sent to a unit.
 
 ## Open questions
 
 | ID | Question |
 |---|---|
-| Q1 | The meaning of the four bytes after the manufacturer ID, and the layout of the program data |
-| Q2 | Does the unit answer a **dump request**, or does it send only from its Save mode? The manual describes no request |
-| Q3 | Is there a test or service mode (a power-on key combination, or a SysEx)? |
-| Q4 | Can the display or LEDs be read, or a key pressed, over MIDI? |
-| Q5 | What else the MIDI receive routine accepts beyond the chart (the chart marks Local, All Notes Off, Active Sensing and Reset as not recognised) |
-
-Answering these needs the program ROM: MAME disassembles the MN1880, but no Ghidra processor module for it is known.
+| Q1 | The exact command byte of a **dump request** (the transmit routines are reached through a jump table not yet followed) |
+| Q2 | Any further SysEx commands hiding behind the same jump table, and whether a test or service mode is among them |
+| Q3 | The byte layout inside the 140-byte program and the 2048-byte bulk dump |
+| Q4 | What the AUDITION power-on branch puts on the display (it writes the version-tracking bytes; see [boot-and-firmware.md](boot-and-firmware.md)) |
+| Q5 | What the receive path does with the System Real-Time bytes it dispatches immediately (clock / start / stop), given the unit has no sequencer |
