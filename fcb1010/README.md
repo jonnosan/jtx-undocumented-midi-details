@@ -1,0 +1,36 @@
+# Behringer FCB1010 (MIDI foot controller)
+
+| ID | Item | Value |
+|---|---|---|
+| I1 | Maker | Behringer |
+| I2 | Model(s) covered | FCB1010: 10 numbered footswitches, UP and DOWN, two expression pedals, a 3-digit LED display, MIDI IN and OUT, and two relay jacks (SWITCH 1 and 2) |
+| I3 | Firmware studied | **none read.** The facts here come from Behringer's manual and SysEx-structure document, from a from-scratch firmware project, [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib), and from the documents of the replacement firmwares. This folder has no firmware addresses; the addresses given are the 8051's external data space and the dump's memory image |
+| I4 | Units examined | none |
+| I5 | Findings as of | 20 Dec 2026 |
+
+## Status
+
+| ID | Part | Status | File |
+|---|---|---|---|
+| S1 | Documented MIDI | complete: the manual's chart and functions, and Behringer's SysEx dump format, restated | [midi-documented.md](midi-documented.md) |
+| S2 | Undocumented MIDI | not yet studied (no firmware read); what to look for is listed | [midi-undocumented.md](midi-undocumented.md) |
+| S3 | Hardware and memory map | the 8051 board's peripheral map, as reported by [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib); no schematic | [hardware.md](hardware.md) |
+| S4 | Boot and firmware update | firmware on a one-time PROM; every documented power-on key combination, including a self-test; the replacement firmwares | [boot-and-firmware.md](boot-and-firmware.md) |
+| S5 | File and filesystem formats | the stored memory image (presets, channels) from Behringer's document | [file-formats.md](file-formats.md) |
+| S6 | Menu map | complete for the stock firmware, from the manual; no script can navigate it on stock firmware | [menu-map.md](menu-map.md) |
+
+## Main findings
+
+| ID | Finding | Tag |
+|---|---|---|
+| F1 | **Behringer documented the SysEx dump**: `F0 00 20 32 <global channel> 0C …`, device ID `0x0C` = FCB1010, then 8-byte packets (seven data bytes with their top bits cleared, then one byte carrying those seven top bits). Decoded, it is an image of the unit's memory: 100 presets × 16 bytes from `0x000`, the per-function channels at `0x7E0`–`0x7E9` | documented |
+| F2 | **The two relay states live in the top bits of the two controller-value bytes** of each preset, which a 7-bit MIDI value can't reach; that is why the dump needs the 8th-byte packing | documented |
+| F3 | **A factory self-test is documented**: hold 1+3 at power-on; it lights every LED, waits for every switch, clicks the relays, and checks a MIDI OUT→IN loop (`A1` if looped, `F1` if not), then runs the pedal calibration | documented |
+| F4 | The board is an 8051 with external program PROM, a 2 KB I²C EEPROM (24C16), an ADC0832 for the pedals, and six latches in external data space at `0x1FF8`–`0x1FFF` that drive the display, the LEDs, the key-matrix columns and the relays | reported ([jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib)) |
+| F5 | The dump's 2 KB image is the whole 24C16 | inferred (the document's addresses reach `0x7E9`; the EEPROM holds 2 KB) |
+| F6 | **Four replacement firmwares** exist for this board ([UnO, UnO2, UnO4Kemper, FCB-505](https://www.fcb1010.eu/uno.html) and [EurekaPROM](https://sites.google.com/a/eurekasound.com/www/eurekaprom)), plus the unfinished [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib); UnO2 adds remote footswitch presses over MIDI | reported; documented (UnO2 manual) |
+| F7 | No stock firmware image, schematic or service manual is public that we could find; Behringer's own firmware version numbers are mentioned only in its manual (calibration by 1+5 from version 1.4) | documented (1.4); inferred (searched 20 Dec 2026) |
+
+## Sources
+
+[sources.md](sources.md). Provenance tags are explained in the [top-level README](../README.md#provenance).
