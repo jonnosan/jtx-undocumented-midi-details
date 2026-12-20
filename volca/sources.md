@@ -1,4 +1,4 @@
-# Korg volca bass and volca beats: sources
+# Korg volca (first generation): sources
 
 ## Documents
 
@@ -12,6 +12,9 @@
 | D6 | volca beats MIDI implementation chart and text | v1.00 / rev 0.01, 2013 | korg.com support | notes per part, CC numbers, the "nothing transmitted / no SysEx" rows |
 | D7 | [volca sample2 MIDI implementation](https://www.korg.com/us/support/download/manual/0/867/4951/) | Korg | korg.com support | status replies and the 7-bit packing (its own function bytes differ) |
 | D8 | [volca fm2 MIDI implementation](https://www.korg.com/us/support/download/manual/0/892/4952/) | Korg | korg.com support | the same four function bytes as these two models, documented |
+| D9 | [volca fm MIDI implementation](https://www.korg.com/us/support/download/manual/0/558/2963) (text) and [chart](https://www.korg.com/us/support/download/manual/0/558/2974) | 8 Apr 2016 | korg.com support | the fm's receive set ([volca-fm.md](volca-fm.md)) |
+| D10 | volca fm owner's manual ([third-party copy](https://www.manualslib.com/manual/1423127/Korg-Volca-Fm.html)) | 2016 | korg.com support | the fm's power-on keys |
+| D11 | [volca fm System Updater 1.07](https://www.korg.com/us/support/download/software/0/558/3012/) | 10 Sep 2019 | korg.com support | the maker's latest fm firmware (not read) |
 
 ## Firmware builds read
 
@@ -52,6 +55,11 @@ correct decode gives 65,536 bytes for the bass and 32,768 for the beats, with ev
 | P10 | [Utopian Labs, "Korg volca beats MIDI out"](http://blog.utopianlabs.com/2013/09/korg-volca-beats-midi-out/) | the beats' transmit pad and what a fitted MIDI OUT sends |
 | P11 | [mosynthkey/volca-seq-editor](https://github.com/mosynthkey/volca-seq-editor) | a sequence editor for volca keys and bass that works by playing notes into real-time record, on the stated basis that they have no SysEx |
 | P12 | [Gearspace, "Volca (sample) firmware hack?"](https://gearspace.com/threads/volca-sample-firmware-hack.1232112/) | reported to mention undocumented SysEx pattern dumps on several volcas; known here from search excerpts only |
+| P13 | [Emil's Projects, January 2018](https://uglyduck.vajn.icu/ep/archive/2018/01/) | the volca fm's CPU (MB9BF164L) and flash layout from a J-Link session; the fm update files decoded and re-encoded |
+| P14 | [Unofficial volca fm firmware 1.08/1.09](https://www.reddit.com/r/volcas/comments/dj7f7v/volca_fm_firmware_108_unofficial_velocity_on_note/) ([altstrument](https://altstrument.org/firmware/korg-volca-fm/pajen-volca-fm)) | a modified fm firmware: velocity, DX7/Dexed SysEx, CC program and pattern load |
+| P15 | [pajen/volcafmpatchdecoder](https://github.com/pajen/volcafmpatchdecoder) | the fm's audio program export decoded to DX7 SysEx |
+| P16 | [hj-oja/vdcf](https://github.com/hj-oja/vdcf) | custom firmware for the volca drum; its update boot loader is separate and never overwritten |
+| P17 | [altstrument: volca fm](https://altstrument.org/devices/korg-volca-fm) | the catalogue of the fm's unofficial firmware and tools |
 
 No published description of the SysEx pattern functions on these two models, of the beats pattern layout, or of
 the per-step bass layout was found; neither was a transcription of either model's factory patterns. Several forum
