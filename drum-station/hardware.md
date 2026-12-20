@@ -50,28 +50,30 @@ CPU ports: keys on port 9 (four rows: digits 0–9, the −/COMPARE/SAVE TYPE an
 two kit buttons), switches on port 8 (each section's Select switch and the WRITE switch), AUDITION on port 2 (reported
 ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp))).
 
-## Program space — no MMU, the ROM repeats
+## Program space — no MMU, flat 16-bit, big-endian
 
 MAME builds this CPU as an **MN1880023 with the MMU disabled**, so the program space is a **flat 16-bit space**
-and the register file at data `0x00`–`0x5F` is ordinary registers, not bank registers (the start-up writes to
-`0x40`/`0x44` are plain register init, not banking). There is one 32 KB program ROM. The start-up unconditionally
-calls routines at `0xE050`, `0xE80D` and `0xD259` — above the 32 KB — so **A15 is not decoded and the ROM repeats
-into `0x8000`–`0xFFFF`**: a fetch of `ADDR` reads image offset `ADDR & 0x7FFF`. Thus `0xE050`/`0xE80D`/`0xD259`
-are the same bytes as `0x6050`/`0x680D`/`0x5259` (the last is a clean subroutine, which is the check). Reading the
-program depends on this mirror (code; the mirror itself inferred from the flat no-MMU space, the single ROM and the
-calls resolving to real code).
+and the register file at data `0x00`–`0x5F` is ordinary registers, not bank registers. There is one 32 KB program
+ROM at `0x0000`–`0x7FFF`, and **all code and every branch/call target lives in that range** — there is no high
+half and no ROM mirror.
+
+The program space is **big-endian**: the reset vector is bytes `0E C0` at `0x0000`, read as `0x0EC0`, and that is
+a valid instruction start. This matters when reading the code, because the 16-bit operand of an absolute `br`/`call`
+is big-endian too; decoding it little-endian invents targets above the ROM (e.g. an operand `50 E0` reads as the
+real `0x50E0`, not `0xE050`). Read correctly, the start-up's absolute calls all land inside `0x0000`–`0x7FFF`.
 
 ### Program-space landmarks (code, 20 Dec 2026)
 
 | ID | Address | What |
 |---|---|---|
 | G1 | `0x0000`–`0x003F` | interrupt/reset vector table (big-endian words, two CPU contexts); reset → `0x0EC0` |
-| G2 | `0x0EC0` | reset start-up: stack, RAM clear, device init, then the AUDITION power-on test |
-| G3 | `0x3252` | UART-receive interrupt (MIDI in): byte at data `0x1B` → 32-byte ring buffer at data `0x0200` |
-| G4 | `0x2E33` | System Real-Time handler (`0xF8`–`0xFF`), called from the receive interrupt |
-| G5 | `0x3289` | MIDI running-status parser (status/data-1/data-2 kept in data `0x77`/`0x78`/`0x79`) |
-| G6 | `0x58E8`–`0x59E7` | SysEx handler; `0x58B5` transmits the single-program dump, `0x5880` the bulk dump; `0x4C58` sends one MIDI byte |
-| G7 | `0x0DB3` | display multiplex: segment patterns from data `0x3702`/`0x3802`, digit select and LEDs at data `0x00A0` |
+| G2 | `0x0EC0` | reset start-up: stack, device init, then the AUDITION power-on test |
+| G3 | `0x3252` | SIO-receive interrupt (MIDI in): byte at data `0x1B` → 32-byte ring buffer at data `0x0200` |
+| G4 | `0x33AE` | System Real-Time handler (`0xF8`–`0xFF`), called from the receive interrupt |
+| G5 | `0x3289` | MIDI running-status parser; status dispatched at `0x2FAA` (`0xF0`/`0xF7` to the SysEx handlers) |
+| G6 | `0x584C` | send one MIDI byte: wait for UART transmit-ready, then write the byte to the SIO data register (data `0x1A`) |
+| G7 | `0x58B5` / `0x585C` | transmit the single-program dump / the bulk dump (each called only from the panel dump function) |
+| G8 | `0x0DB3` | display multiplex: segment patterns from data `0x3702`/`0x3802`, digit select and LEDs at data `0x00A0` |
 
 Interrupts vector through the big-endian word at `0x0004 + 2n` for level n (second context at `+0x20`); the MIDI
 receive is level 9 (vector `0x0016` → `0x3252`).

@@ -34,7 +34,7 @@ R4 is byte-identical to R2 below. For reference, the dump that
 |---|---|---|
 | T1 | [MAME](https://github.com/mamedev/mame)'s `drumsta.cpp` driver source | the hardware and data-space memory map (read, not run) |
 | T2 | [MAME](https://github.com/mamedev/mame)'s [MN1880 CPU core](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880.cpp) and [disassembler](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp) | the CPU variant (no MMU) and decoding instructions; there is no Ghidra processor module for the MN1880 |
-| T3 | a recursive-descent disassembler built on T2's decoder | following the program from its vectors through calls and branches (with the A15 mirror), so data between routines does not derail the listing |
+| T3 | a recursive-descent disassembler built on T2's decoder | following the program from its vectors through calls and branches (reading the big-endian program space), so data between routines does not derail the listing |
 | T4 | a GQ-4X EPROM programmer | reading the two EPROMs (read only) |
 
 ## Prior art
