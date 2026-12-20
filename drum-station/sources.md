@@ -13,8 +13,15 @@ DrumStation throughout and its MIDI chart is the 1996 one, so it fits the first 
 
 ## Firmware builds read
 
-None. For reference, the dump that [MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)
-uses (not read by us, not linked):
+Our own reads of one unit's EPROMs (20 Dec 2026, two identical reads each; not published):
+
+| ID | ROM | Size | CRC32 | SHA-1 | SHA-256 |
+|---|---|---|---|---|---|
+| R3 | v1.3 program (28-pin EPROM) | 32,768 bytes | `37fae871` | `abffd483dc24fe2c5a92d56513488d6633d9aee3` | `3b5f864fd2138f09d5a0e890387760eddea7bed9336a2786b20335b5cc67a992` |
+| R4 | v1.3 samples (32-pin EPROM) | 524,288 bytes | `dbbc9cfe` | `61474c0bc6cfff3efe95527c57e4891f886b02aa` | `990e8e617df09793b98502f568490340659792f0036210bd4e3ed9722d10b90a` |
+
+R4 is byte-identical to R2 below. For reference, the dump that
+[MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp) uses (not read by us, not linked):
 
 | ID | ROM | Size | CRC32 | SHA-1 |
 |---|---|---|---|---|
@@ -27,13 +34,14 @@ uses (not read by us, not linked):
 |---|---|---|
 | T1 | [MAME](https://github.com/mamedev/mame)'s driver source | the hardware and memory map (read, not run) |
 | T2 | a hex viewer | the SysEx dump's header and byte range |
+| T3 | a GQ-4X EPROM programmer | reading the two EPROMs (read only) |
 
 ## Prior art
 
 | ID | Project | What it covers |
 |---|---|---|
 | A1 | [MAME's `drumsta.cpp` driver](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp) (R. Belmont, AJR) | a working emulation since [26 Oct 2026](https://github.com/mamedev/mame/commit/6ec57cdad9): chips, data-space map, keys, knobs, DSP loading, DACs, the v1.2 ROMs |
-| A2 | [polynominal.com: Drum Station](https://www.polynominal.com/novation-drum-station/index.html) and [Drum Station V2](https://polynominal.com/novation-drum-station-v2/index.html) | the versions, OS 1.3 in the V2, ADSP-2181 and AD1859; lists the service manual and an EPROM dump as wanted |
+| A2 | [polynominal.com: Drum Station](https://www.polynominal.com/novation-drum-station/index.html) and [Drum Station V2](https://polynominal.com/novation-drum-station-v2/index.html) | the versions, OS 1.3 in the V2, ADSP-2181 and AD1859; both pages list the service manual as wanted, and the first-version page an EPROM dump (no version given) |
 | A3 | [Zoe Blade's notebook: DrumStation](https://notebook.zoeblade.com/DrumStation.html) and [her guide](https://notebook.zoeblade.com/DrumStation_guide.html) | the first manual and addendum, a program dump file and how to load it |
 | A4 | [Sonicstate: Novation Drumstation](https://sonicstate.com/synth/novation_drumstation/) | owners' notes (an undersized early power supply, voice stealing) and a Windows SysEx editor, whose link is dead |
 | A5 | [Sound On Sound's review](https://www.soundonsound.com/reviews/novation-drumstation) (1996) | the original unit and its polyphony |
