@@ -392,10 +392,11 @@ def build():
             if p.stem.startswith("compare-"):
                 idx.append(f'<li><a href="/{d["slug"]}/{p.stem}/">{html.escape(first_heading(p) or p.stem)}</a></li>')
     write("topics/index.html", page("/topics/", "Topics", f"<h1>Topics</h1><ul>{''.join(idx)}</ul>", "Cross-device comparisons"))
-    for src, url, t in (("README.md", "/about/", "About"), ("CONTRIBUTING.md", "/contributing/", "Contributing")):
-        pm, _ = last_change(ROOT / src)
-        write(url.strip("/") + "/index.html", page(url, t, render((ROOT / src).read_text(encoding="utf-8"), "", 0, ROOT, page_map), t, pm))
-        write(url.strip("/") + "/index.md", (ROOT / src).read_text(encoding="utf-8"))
+    for text, srcs, url, t in ((about_text(), ("site/about.md", "README.md"), "/about/", "About"),
+                               ((ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8"), ("CONTRIBUTING.md",), "/contributing/", "Contributing")):
+        pm, _ = last_change(*[ROOT / s for s in srcs])
+        write(url.strip("/") + "/index.html", page(url, t, render(text, "", 0, ROOT, page_map), t, pm))
+        write(url.strip("/") + "/index.md", text)
         sitemap.append((url, pm))
 
     # agents and crawlers
@@ -416,6 +417,21 @@ def build():
     subprocess.run([sys.executable, "-m", "pagefind", "--site", str(OUT), "--silent"], check=True)
     print(f"built {OUT.relative_to(ROOT)}/: {len(devices)} devices, {len(makers)} makers, "
           f"{len(caps.get('capabilities', {}))} capabilities, {len(topics)} topics, {len(sitemap)} sitemap entries")
+
+
+def readme_section(name):
+    """One '## name' section of the top-level README, heading included."""
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    m = re.search(rf"^## {re.escape(name)}\n.*?(?=^## |\Z)", text, re.M | re.S)
+    if not m:
+        raise SystemExit(f"site/about.md wants README section '{name}', which isn't there")
+    return m.group(0).strip()
+
+
+def about_text():
+    """site/about.md, with each '<!-- README: Section -->' line replaced by that README section."""
+    text = (ROOT / "site" / "about.md").read_text(encoding="utf-8")
+    return re.sub(r"^<!-- README: (.+?) -->$", lambda m: readme_section(m.group(1)), text, flags=re.M)
 
 
 def first_heading(p):
