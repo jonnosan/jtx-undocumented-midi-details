@@ -52,6 +52,7 @@ Every device gets one folder, laid out the same way (see [Device folders](#devic
 | D37 | [electribe 2](electribe-2/) | Korg | **none read by us**: a guide to others' work ([hacktribe](https://github.com/bangcorrupt/hacktribe), [freetribe](https://github.com/bangcorrupt/freetribe), [GELUMPE](https://github.com/KuhlerBuhler/kuhlers-gelumpe)) | TI AM1802 (ARM926) + Blackfin ADSP-BF523 (reported) | yes: Korg's MIDI implementation and manuals | others': extended MIDI and a remote panel in patched firmware | reported | SYSTEM.VSB from SD, not encrypted; JTAG recovery (reported); 8 alternative firmwares and tools | 20 Dec 2026 |
 | D38 | [Octatrack](octatrack/) | Elektron | **none read by us**: a guide to others' work ([octamax](https://github.com/mxldyn/octamax), [octalab](https://github.com/nordseele/octalab), [octabam](https://github.com/sambanks/octabam)) | ColdFire + DSP56xxx (reported) | yes: the manual's CC/NRPN tables | others': many firmware mods on OS 1.40C | reported (MKII) | OS file obfuscated, not signed (reported); **FUNC at power-on: TEST MODE** and others; 34 alternative firmwares and tools | 20 Dec 2026 |
 | D39 | [AVE-100](ave-100/) | Audota (firmware by Mooer) | V1.2.0 read in full; Audota's macOS updater read | NXP i.MX RT10xx (Arm Cortex-M7) | none: the unit has no MIDI | **no remote channel at all** (USB audio only, no HID, no vendor requests); a **hidden power-on test mode** (C+B) that rewrites the pads' calibration; **seven scales in the firmware that the panel can't select**; the correction limited to about ±1.15 semitones; where AUX and USB playback go in the mix. Read from the code, partly run in an emulator; no unit tried | yes (from the image: memory, audio path, pitch-correction chain) | Mooer `.mr` update format and HID update protocol, no checksum or signature found; boot loader unread | 22 Dec 2026 |
+| D40 | [SQ-1](sq-1/) | Korg | **none read**: the firmware is in the CPU's own flash; Korg never published an update | Cypress/Spansion FM3 (Arm Cortex-M3), part number unknown (reported) | yes: Korg's MIDI implementation, chart and FAQ (notes and clock out; notes in over USB drive the CV outputs; identity SysEx only) | none found; no firmware read | no | the manual names USB as the update path, but no updater exists; SWD or the FM3 boot ROM with the case open (inferred) | 22 Dec 2026 |
 ## What is never here
 
 - **No firmware images**, stock or decoded, and no factory samples or presets. Where we read an image we give its
@@ -142,6 +143,7 @@ python3 menumap.py json orbit-9090                      # the whole map as data
 | MM37 | [electribe 2](electribe-2/menu-map.md) | edit menu, utilities and global pages, from Korg's manuals | no on stock firmware (a patched firmware adds a remote panel) |
 | MM38 | [Octatrack](octatrack/menu-map.md) | main menus and the startup menu at page level, from the manual | no |
 | MM39 | [AVE-100](ave-100/menu-map.md) | complete from the manual and the code | no |
+| MM40 | [SQ-1](sq-1/menu-map.md) | complete at the level of LED pages, from the manual and FAQ; nothing watched on a unit | no: Start, Stop, clock and notes over USB, but no page change or page read |
 
 [`TEMPLATE/`](TEMPLATE/) has the skeletons; `python3 check.py` checks that every device folder follows them.
 
@@ -149,7 +151,17 @@ python3 menumap.py json orbit-9090                      # the whole map as data
 
 The research is done in Jonno's home studio: firmware read in Ghidra, findings tried on the studio's own units over
 MIDI. The reverse engineering and the writing are done by Claude (Anthropic's AI model) working in Claude Code
-sessions, directed by Jonno. Treat untagged or "inferred" claims accordingly, and corrections are welcome as issues.
+sessions, directed by Jonno. Treat untagged or "inferred" claims accordingly. Corrections and additions are welcome, as issues or pull requests:
+see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Contributors
+
+People whose pull requests are in this repo, with the devices they worked on. Each device's `sources.md` credits them
+too.
+
+| ID | Contributor | Devices |
+|---|---|---|
+| K1 | none yet | |
 
 ## License
 
