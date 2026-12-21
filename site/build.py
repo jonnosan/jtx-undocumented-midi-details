@@ -221,7 +221,7 @@ def page(path, title, body, description="", modified=None, extra_head="", search
 <link rel="canonical" href="{canon}"><style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{extra_head}</head><body>
 <header><b><a href="/">{TITLE}</a></b> — {TAGLINE}
-<nav><a href="/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 {search_box}</header>
 <main data-pagefind-body>{body}</main>
 <footer>CC0 · source: <a href="{REPO}">{REPO.removeprefix('https://')}</a> · built {nice_date(BUILD_DATE)} from {BUILD_COMMIT}</footer>
@@ -338,6 +338,12 @@ def build():
     write("index.html", page("/", f"{TITLE}: {TAGLINE}", home, "Undocumented MIDI, hardware and firmware details of music "
                              "gear, with a provenance tag on every fact.", BUILD_DATE))
     sitemap.append(("/", BUILD_DATE))
+
+    # devices: one list, full names
+    lst = "".join(f'<li><a href="/{d["slug"]}/">{html.escape(d["maker"] + " " + d["name"])}</a></li>'
+                  for d in sorted(devices, key=lambda x: (x["maker"] + " " + x["name"]).lower()))
+    write("devices/index.html", page("/devices/", "Devices", f"<h1>Devices ({len(devices)})</h1><ul>{lst}</ul>", "Every device, by full name"))
+    sitemap.append(("/devices/", BUILD_DATE))
 
     # makers
     makers = {}
