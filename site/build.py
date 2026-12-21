@@ -39,6 +39,7 @@ SECTIONS = [("README.md", "overview", "Overview"), ("midi-documented.md", "midi-
             ("boot-and-firmware.md", "boot-and-firmware", "Boot and firmware"),
             ("file-formats.md", "file-formats", "File formats"), ("menu-map.md", "menu-map", "Menu map"),
             ("sources.md", "sources", "Sources")]
+TITLES = {}   # site URL (with a section anchor for device files) -> readable name, filled by build()
 TAGS = ["documented", "code", "measured", "reported", "inferred"]
 TAG_COLUMNS = {"tag", "tags", "conf.", "provenance"}
 
@@ -168,13 +169,27 @@ def rewrite_links(html_text, here_dir, page_map, own_prefix=""):
     return re.sub(r'(href)="([^"]+)"', fix, html_text)
 
 
+def name_links(html_text, titles):
+    """'<a href="/sr18/firmware-v2.07/">firmware-v2.07.md</a>' reads as the page's title instead of its file name."""
+    def fix(m):
+        url, text = m.group(1), m.group(2)
+        key = url if url in titles else url.split("#")[0]
+        if "#" in url and url not in titles:   # a heading inside a section: name the section
+            base, frag = url.split("#", 1)
+            key = next((k for k in titles if k.startswith(base + "#") and frag.startswith(k.split("#")[1] + "-")), key)
+        if text.endswith(".md") and key in titles:
+            return f'<a href="{url}">{html.escape(titles[key])}</a>'
+        return m.group(0)
+    return re.sub(r'<a href="([^"]+)">([^<]+)</a>', fix, html_text)
+
+
 def render(md_text, anchor_prefix, demote, here_dir, page_map, heading_prefix=""):
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
                            extension_configs={"toc": {"slugify": lambda v, s: (heading_prefix + slugify(v))}})
     body = md.convert(prepare(md_text, anchor_prefix))
     if demote:
         body = re.sub(r"<(/?)h([1-5])", lambda m: f"<{m.group(1)}h{int(m.group(2)) + demote}", body)
-    return rewrite_links(body, here_dir, page_map, heading_prefix)
+    return name_links(rewrite_links(body, here_dir, page_map, heading_prefix), TITLES)
 
 
 # ---------- page shell ----------
@@ -260,6 +275,14 @@ def build():
         if p.name not in ("README.md", "CONTRIBUTING.md"):
             topics.append(p)
             page_map[p.name] = (f"/topics/{p.stem}/", "")
+    for d in devices:
+        for fname, sec, name in SECTIONS[1:]:
+            TITLES[f"/{d['slug']}/#{sec}"] = name
+            TITLES[f"/{d['slug']}/"] = d["name"]
+        for p in extras[d["slug"]]:
+            TITLES[f"/{d['slug']}/{p.stem}/"] = first_heading(p) or p.stem
+    for p in topics:
+        TITLES[f"/topics/{p.stem}/"] = first_heading(p) or p.stem
     page_map["README.md"] = ("/about/", "")
     page_map["CONTRIBUTING.md"] = ("/contributing/", "")
 
@@ -297,7 +320,10 @@ def build():
                 f' · last changed {nice_date(mod)} ({commit}) · <a id="report" data-title="{html.escape(d["name"])}" href="{issue}">Report a problem</a>'
                 f' · <a href="{REPO}/tree/main/{slug}">GitHub</a> · <a href="/{slug}/index.md">Markdown</a>'
                 + (f' · <a href="/data/{slug}/menu-map.json">menu map JSON</a>' if (folder / "menu-map.md").exists() else "")
-                + f'</p><p class="meta">Contents: {toc}</p>' + filt)
+                + f'</p><p class="meta">Contents: {toc}</p>'
+                + (f'<p><b>Pages of their own:</b> ' + " · ".join(
+                    f'<a href="/{slug}/{p.stem}/">{html.escape(first_heading(p) or p.stem)}</a>' for p in extras[slug]) + "</p>"
+                   if extras[slug] else "") + filt)
         more = f"<h2>More pages</h2><ul>{extra_links}</ul>" if extra_links else ""
         write(f"{slug}/index.html", page(f"/{slug}/", title, head + "".join(parts) + more, desc, mod))
         write(f"{slug}/index.md", "\n\n".join(p.read_text(encoding="utf-8") for p in files))
