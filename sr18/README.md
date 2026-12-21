@@ -5,8 +5,8 @@
 | I1 | Maker | Alesis (2007–) |
 | I2 | Model(s) covered | the SR18 drum machine. **The Akai XR20 is the same board ("LD32") and very probably the same firmware**: one image carries both identities and picks one from a sensed hardware flag [code] |
 | I3 | Firmware studied | **V1.02** (the only update ever released, 1 Oct 2008; the file is dated 26 July 2008). The decoded image is a **Blackfin boot stream** whose 260 block headers give every block's runtime address, so the whole runtime memory map is known ([hardware.md](hardware.md)). Addresses in these pages are either **image offsets** in that build or **runtime** addresses; each table or section says which. For SDRAM code, runtime = image offset − 0x14 below image 0x10016 and − 0x1E above it |
-| I4 | Units examined | one SR18. **The undocumented SysEx has been sent to it and verified** (15 Dec 2026), and its firmware reports **V1.02** in its own backup header, matching the image studied. An **unofficial build with a SysEx monitor was also flashed and run on it** (18 Dec 2026), which is how the flash and boot loader were read ([firmware-v2.07.md](firmware-v2.07.md)) |
-| I5 | Findings as of | 18 Dec 2026 |
+| I4 | Units examined | one SR18. **The undocumented SysEx has been sent to it and verified** (15 Dec 2026), and its firmware reports **V1.02** in its own backup header, matching the image studied. An **unofficial build with a SysEx monitor was also flashed and run on it** (18 Dec 2026), which is how the flash and boot loader were read ([firmware-v2.07.md](firmware-v2.07.md)). With it, songs built from MP3s were written into the unit and played, with nobody at the panel (19–21 Dec 2026) |
+| I5 | Findings as of | 21 Dec 2026 |
 
 ## Status
 
@@ -14,11 +14,11 @@
 |---|---|---|---|
 | S1 | Documented MIDI | complete from the reference manual; the chart is wrong in several places. **Factory defaults measured on a reset unit** (the manual states none). **Every received message type traced through the firmware**, so what each one does, and under which setting, is known from the code | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | the SysEx surface is mapped completely, **the 63 property IDs are recovered** and the parameter interface is **verified on a unit**. On stock firmware there is **no remote front panel and no read path** of any kind, read from the code | [midi-undocumented.md](midi-undocumented.md) |
-| S2a | Unofficial firmware | an **unofficial build adds a SysEx monitor** (ping/peek/poke/call) — the read path stock lacks, the first custom firmware for the LD32 platform. It reaches a layer's MIDI channel (panel-only on stock) and can reflash the app over MIDI; **flashed and verified on a unit** | [firmware-v2.07.md](firmware-v2.07.md) |
+| S2a | Unofficial firmware | an **unofficial build adds a SysEx monitor** (ping/peek/poke/call) — the read path stock lacks, the first custom firmware for the LD32 platform. It reaches a layer's MIDI channel (panel-only on stock), reflashes the app over MIDI, rewrites the sound ROM and the user memory, presses keys, reads the screen and runs the transport; **flashed and verified on a unit** | [firmware-v2.07.md](firmware-v2.07.md) |
 | S3 | Hardware and memory map | CPU confirmed from the code (Blackfin; the L1 layout fits an ADSP-BF531); **the full runtime map from the boot-stream headers**; storage split, MIDI receive path, key matrix and message bus located | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | the update file's format and the boot-stream image decoded (checksum solved, stock rebuilds byte for byte); **every power-on key read from the code**; **the backup filesystem and all five backup file types (setup, pattern, song, drum kit, bass program) decoded**, and a configuration built off line written into a unit. **The boot loader and the two flash devices have since been read off the unit** through the monitor, and the NOR flash-write protocol disassembled | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | complete: the filesystem and all five file types | [file-formats.md](file-formats.md) |
-| S6 | Menu map | complete for the panel, from the code and the manual; no remote navigation, but MIDI can start, stop and set most values | [menu-map.md](menu-map.md) |
+| S6 | Menu map | complete for the panel, from the code and the manual; on stock no remote navigation, but MIDI can start, stop and set most values (the unofficial build adds key presses and a screen read) | [menu-map.md](menu-map.md) |
 
 ## Main findings
 
@@ -37,7 +37,7 @@
 3. **No remote front panel, and no MIDI path to pattern or song selection.** Keys reach the firmware only from the
    key-matrix scanner, and nothing transmits the display. Received MIDI can play notes, select kits (Program
    Change), run the transport and SPP (with CLOCK IN on), bend the bass, and set properties; Song Select is
-   ignored and only CC 0/32 are read [code].
+   ignored and only CC 0/32 are read [code]. (On stock: the unofficial build adds both — finding 11.)
 4. **The chart is wrong in both directions**: Start/Stop/Continue are received (with CLOCK IN on) [code; Start
    measured 26 Nov 2026], and so is **Song Position Pointer**, while stopped [code]. And a **firmware bug** takes
    MTC quarter frames as program changes on channel 2 [code, untested].
@@ -66,11 +66,23 @@
     so the boot loader's recovery path stays intact; and **reading and writing the factory sound ROM** — its whole
     directory and sounds read out and decoded ([sound-rom.md](sound-rom.md)), and a **128 KB sound-ROM sector
     erased, reprogrammed over MIDI by a RAM-resident flash writer, and verified** against the unit's own contents
-    [measured 19 Dec 2026], the groundwork for installing a custom sample. The flash is a **banked 32 MB parallel
+    [measured 19 Dec 2026]. The flash is a **banked 32 MB parallel
     NOR** at `0x20000000` with **128 KB uniform erase sectors** (AMD/Spansion command set, confirmed by a live CFI
     query; bank 0 = boot loader + app, the other banks = the factory samples) plus a separate serial SPI flash for
     the user filesystem. Flashed and **verified on a unit** [measured 18 Dec 2026]; it is distributed as a patcher
     you apply to your own stock image ([firmware-v2.07.md](firmware-v2.07.md)).
+11. **A unit can be loaded with a new song and played with nobody at it** [measured 19–21 Dec 2026]. Sound-ROM
+    sectors are rewritten by a read-modify-write on the unit itself, checked by hash before the erase and after the
+    write (57 sectors, a 106-sample bank, in 81 minutes over DIN); the user memory is written straight into the
+    serial flash without RESTORE mode; keys are pressed by posting the main loop's own key message, the screen
+    text is read from RAM, and songs start from the top on the unit's own tempo by calling the transport routines
+    ([firmware-v2.07.md](firmware-v2.07.md#operating-a-unit-remotely)). With a keymap's fixed-pitch flag, a new
+    sample plays at its own pitch from any pad, so vocal phrases go on the PERC pads ([sound-rom.md](sound-rom.md)).
+    [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) turns an MP3 into such a song and installs it:
+    [step by step](https://github.com/jonnosan/jtx-remote/blob/main/docs/sr18-your-own-song.md).
+12. **Drum and perc pads are one-shot unless DECAY is 0**: with DECAY 1–99 a note-off is ignored and the whole
+    sample plays; at 0 the pad is gated. The DECAY curve and assign-group choke are measured
+    ([file-formats.md](file-formats.md)) [code; measured 20 Dec 2026].
 
 ## Sources
 

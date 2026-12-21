@@ -106,7 +106,7 @@ python3 menumap.py json orbit-9090                      # the whole map as data
 | MM2 | [TR-808](tr-808/menu-map.md) | complete | no |
 | MM3 | [A-Station](a-station/menu-map.md) | complete | no |
 | MM4 | [DEQ2496](deq2496/menu-map.md) | complete | yes: every menu page but auto-EQ, with screen reads |
-| MM5 | [SR18](sr18/menu-map.md) | complete | no |
+| MM5 | [SR18](sr18/menu-map.md) | complete | no on stock; on the unofficial V2.07, key presses and a screen read |
 | MM6 | [Studio Bridge](studio-bridge/menu-map.md) | complete except the test pages | key presses only, without seeing the screen; not tried as a whole |
 | MM7 | [TT-606](tt606/menu-map.md) | complete | no |
 | MM8 | [volca bass and beats](volca/menu-map.md) | complete except the beats' factory test | only inside the bass's factory test |

@@ -10,7 +10,7 @@ route.
 
 ## Panel
 
-No control has a MIDI message: **there is no remote panel** (see [Remote navigation](#remote-navigation)). In this
+No control has a MIDI message: **on stock firmware there is no remote panel** (see [Remote navigation](#remote-navigation)). In this
 page `hold X` is pressing X and keeping it down, and `release X` is letting go; `X+Y` is holding X and pressing Y.
 
 | ID | Control | What it does | Remote | Tag |
@@ -353,9 +353,12 @@ only while its button is held**. Letting go cancels a question; while REC is als
 
 ## Remote navigation
 
-**No.** Nothing received over MIDI presses a button, and nothing sends the display or the LEDs
+**Not on stock firmware.** Nothing received over MIDI presses a button, and nothing sends the display or the LEDs
 ([midi-undocumented.md](midi-undocumented.md), X9, N5, N6). A script can't move through these pages or learn which one
-shows. What it can do instead, without the panel:
+shows. **On the unofficial V2.07 it can**: keys are pressed by posting the main loop's own key message, with the
+key codes measured, and the screen text is read from RAM, so a script can walk these pages and see where it is
+([firmware-v2.07.md](firmware-v2.07.md#operating-a-unit-remotely)) [measured 19 Dec 2026]. On stock, what a script
+can do without the panel:
 
 | ID | Rule for a script | Tag |
 |---|---|---|
@@ -366,7 +369,7 @@ shows. What it can do instead, without the panel:
 | N5 | **Set a page's value without opening the page**: `F0 00 00 0E 2D 07 02 <id> v0 v1 v2 F7` covers Record Setup pages 1–6, System Setup 5–9, 13 and 15, Drum Set 3–12 and the pad settings in Effects. Drum Set and Effects values go to the **current pad**: choose it first with ID `26` ([midi-undocumented.md](midi-undocumented.md)). It isn't saved, and nothing answers | code; measured 15 Dec 2026 (MIDITHRU, OUTPUT) |
 | N6 | The MIDI channels, NOTE MAP, SET MODE, names, saving, erasing and the pages in Record Setup after VELOCITY need the panel | code |
 | N7 | **A known state needs a hand**: power-on always ends on `pattern.stopped`. From a running unit, STOP, then PATTERN/SONG until `PATTERN` shows with the tempo bottom right | code; documented (the signs) |
-| N8 | A whole setup can be written by a restore, but `restore` has to be entered at power-on, by hand | code; measured 15 Dec 2026 |
+| N8 | A whole setup can be written by a restore, but `restore` has to be entered at power-on, by hand (V2.07 writes the user memory directly instead) | code; measured 15 Dec 2026 |
 
 ## Open questions
 
