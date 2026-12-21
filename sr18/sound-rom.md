@@ -97,10 +97,17 @@ velocity-layered drum and a key-split, detuned bass sound) and the voice code:
 | Z6 | 16 | **root** key |
 
 A voice's pitch is `cents = (playedKey − root) × 100`, so **playedKey == root plays the sample unpitched**; a
-per-sound pitch-track flag (in the descriptor's four trailing bytes — set on a pitched bass sound, clear on a drum)
-turns key-tracking off, in which case every key plays at native pitch. Bytes 8 and 17 read zero on the sounds seen.
-[Provenance: code (the pitch calc, `voices/vmain.c`, `vparam.c`); measured 19 Dec 2026 (the field layout, from the
-dump — two sounds; the fine-tune units and the trailing flag bytes are not fully pinned).]
+per-sound pitch-track flag turns key-tracking off, in which case every key plays at native pitch (when the flag is
+0 the voice code never computes the delta). Bytes 8 and 17 read zero on the sounds seen. [Provenance: code (the
+pitch calc, `voices/vmain.c`, `vparam.c`); measured 19 Dec 2026 (the field layout, from the dump — two sounds; the
+fine-tune units are not pinned).]
+
+The flag's carrier in the flash is the descriptor's byte **290** (the third of its four trailing bytes, after the 16 zones' 288): 1 on a
+pitched bass sound, 0 on a drum. That mapping is inferred from the dump rather than traced through the code, but
+it holds in use: 38 new samples, each the one full-range zone of a drum sound with byte 290 = 0, all played at
+their own pitch from whatever key or pad played them [inferred; measured 19 Dec 2026]. So there are two ways to
+make a sample play unpitched: a fixed-pitch (0) sound with one full-range zone, or a tracking (1) sound with
+`root = key` in each zone.
 
 ## Writing a sample
 
@@ -123,6 +130,18 @@ sector from the dump. The method is **proven on a unit**: a 128 KB sector was er
 the dump and verified byte-for-byte, and a custom sample read back exactly as written [measured 19 Dec 2026].
 Keeping a replacement **no larger than the sample it overwrites** leaves every other sample's offset — and the
 binary-search name order — unchanged, so no reference has to move.
+
+The fast way to do that read-modify-write is **on the unit**: copy the sector to RAM, check a hash of the copy,
+poke only the bytes that change, check a hash of the result, then erase and program the sector in one call and
+check its hash. That needs no full read-back over MIDI (about 110 s a sector) and took 73 s for a heavily changed
+sector, against about 8.5 minutes page by page; a whole bank of 106 samples and 88 keymaps (57 sectors) went in
+81 minutes [measured 19 Dec 2026]. The routine and the hash are in
+[firmware-v2.07.md](firmware-v2.07.md#operating-a-unit-remotely).
+
+**Samples are shared between sounds.** A factory sample is used by every sound (multisample) that lists it, so
+overwriting it changes all of them: a 61-sample bank changed what 88 factory sounds play. A later bank that uses
+one of those sounds plays the earlier bank's sample unless that sector is first put back from the dump
+[measured 19 Dec 2026].
 
 **A written sample does not play until the sample cache reloads.** The firmware caches the active kit's samples in
 RAM (`tables/cache.c`), so a sound-ROM write is invisible to playback until the cache is refilled — by

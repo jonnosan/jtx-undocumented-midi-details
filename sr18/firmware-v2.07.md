@@ -23,8 +23,9 @@ Squarp Pyramid, V2.07 is distributed as a **patch you apply to your own stock im
 [patcher](#the-patcher) below holds only our added bytes, the addresses they go to, and SHA-256 hashes, and it
 needs your own copy of Alesis' stock `ld32-app-1.02.syx`. The approach of shipping a patch for owners to apply
 themselves follows [rfidmusic/EOS-4.71-beta](https://github.com/rfidmusic/EOS-4.71-beta), an unofficial EOS for
-the E-mu Ultra samplers. A ready host CLI that talks to the monitor (ping/peek/poke/call and the channel-set) is
-[jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote)'s `sr18` plugin; the patcher below is the
+the E-mu Ultra samplers. A ready host CLI that talks to the monitor is [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote)'s
+`sr18` plugin: ping/peek/poke/call and the channel-set, building and sending this firmware from your stock file,
+copying the sound ROM, writing samples and user data, and the remote panel. The patcher below is the
 self-contained reference.
 
 > **Flashing anything here can brick the unit.** Alesis' *own* V1.02 update bricked units mid-transfer for
@@ -49,6 +50,9 @@ reflashes at any time (see [Installing](#installing)).
 | T6 | Channel set | a guest layer's receive channel set over MIDI, with nobody at the panel, and made to survive a power-cycle | measured |
 | T7 | Reflash over MIDI | one app flash sector reprogrammed over MIDI from normal running mode (no keys held), read back and verified, and the unit rebooted onto the new build by the watchdog — fully hands-free | measured |
 | T8 | Off line | the monitor was assembled, disassembled, and run in a Blackfin simulator before it was flashed; the flash writer was proven against a simulated AMD/Spansion NOR before any hardware | code (simulated) |
+| T9 | Sound-ROM write on the unit | 128 KB sectors rewritten by an on-unit read-modify-write and checked by hash: 57 sectors (a 106-sample bank and 88 keymaps) in 81 minutes over DIN, and the whole 32 MB sound ROM compared with a dump in 27 s ([below](#operating-a-unit-remotely)) | measured 19-20 Dec 2026 |
+| T10 | User memory written directly | a restore image (patterns, songs, Drum Sets, setup) written into the serial flash with no RESTORE mode at the panel; it mounted at the next boot with every block kept | measured 19 Dec 2026 |
+| T11 | Remote panel | screen text read, keys pressed, and a song played from the top on the unit's own tempo, with nobody at the unit | measured 19 Dec 2026 |
 
 ## Checking which version is running
 
@@ -69,6 +73,10 @@ is unrelated to the `V2.07` version string. [measured]
    screen reads `Download Ready`, then send the `.syx` from a computer (SysEx Librarian on a Mac, MIDI-OX on
    Windows) over a **clean USB-MIDI link** — not a noisy DIN run.
 4. Confirm it took: **ping** answers (above), and SYSTEM SETUP shows `V2.07`.
+
+[jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) does steps 2 and 3 as `sr18 firmware-build STOCK OUT`
+(the same edits, checked the same way) and `sr18 firmware-send FILE` (stock 1.02 or V2.07 only, paced to the DIN
+line); the same pacing has flashed a unit over DIN interfaces as well as over USB.
 
 **Recovery.** The update runs in the **boot loader**, below the application and untouched by V2.07, so a bad app is
 always re-flashable: put stock `ld32-app-1.02.syx` back on and flash it the same way. If the user filesystem is
@@ -203,7 +211,9 @@ it; then reboot.
 **The reboot.** `RAISE 1` (the usual software way to force the reset event) **hangs this firmware**, so the
 self-reboot uses the **watchdog** ([`wdreset.S`](#the-watchdog-reboot-wdresets)): set a short `WDOG_CNT`
 (`0xFFC00204`), then `WDOG_CTL` (`0xFFC00200`) `= 0x0000` (reset event, enabled), and the chip resets a few ms
-later and re-runs the boot ROM — independent of the reset vector. The watchdog registers are ordinary system
+later and re-runs the boot ROM — independent of the reset vector. It is **not fully reliable**: in about one in
+three or four uses the unit came back to a frozen page with every button dead and needed a power-cycle
+[measured 19-20 Dec 2026, about 7 uses]. A power-cycle is the dependable way to reboot after a write. The watchdog registers are ordinary system
 registers (`0xFFC002xx`), safe to touch; the Blackfin **core** registers (`0xFFE00000`+) are not — a byte access
 there faults and halts the firmware, so the monitor's host library refuses that region.
 
@@ -212,6 +222,63 @@ it never writes the boot loader (`0x0`–`0x1FFFF`) or the sample banks. A botch
 the boot loader's hold-REC → `Download Ready` path working, so resending stock `ld32-app-1.02.syx` always recovers.
 Verify-before-reboot means a bad write aborts with the unit still in that recoverable state. Erasing or
 programming flash is the single most dangerous thing here; do it only on a spare unit.
+
+## Operating a unit remotely
+
+With the monitor and the flash writer above (ops 3-8), a unit can be loaded and played with nobody at it. Every
+fact here is from the firmware and was checked on one unit on 19-20 Dec 2026 unless its tag says otherwise.
+
+**RAM to use, and to avoid.** Storing to about `0x200210`-`0x20023F` stops the monitor answering (it needs a
+power-cycle): 11 pokes in a row from `0x200000` were stored and confirmed, the 12th, at `0x200210`, never replied;
+from `0x300000` all 2,731 pokes of a 128 KB image went in back to back and read back exactly. Nothing in the image
+explains what lives there. `0x300000`-`0x31FFFF` is the 128 KB buffer used below. The unloaded SDRAM between the
+app's blocks is not all free: the sequencer's event pool is `0x1E9B8`-`0x1F35B8`. [measured; code (the pool)]
+
+**The sound ROM, one 128 KB sector at a time** ([sound-rom.md](sound-rom.md)): copy the sector into the RAM buffer
+(op 4), check the copy's hash (op 5) is the one expected for what is there, poke only the 48-byte chunks that
+change, check the buffer's hash, erase (op 0), program the whole buffer in one call (op 3), and check the sector's
+hash. Any mismatch before the erase leaves the flash as it was. Hashing 128 KB on the unit takes about 0.3 s
+against about 110 s to read it back over MIDI, so the whole 32 MB can be compared with a dump in 27 s. A sector
+with 1,598 changed chunks took 73 s; writing page by page from the host took about 8.5 minutes. Playing samples
+re-latches the flash bank, so keep the sequencer stopped and send no notes during a write. [measured]
+
+**User memory without RESTORE mode.** The patterns, songs, Drum Sets and setup live in a separate serial flash of
+16,384 blocks of 64 bytes (1 MB; the filesystem pointer is at `0x42EBE0`, its block count at +4). What the stock
+SysEx restore does is write packet *n*'s 64 bytes at offset *n* × 64 through the firmware's page writer
+(`0x100EE`: it reads each 256-byte page, skips it if equal, else programs or erase-writes it), then fill every
+later block with `0xFF`. Op 6 calls the same writer from a RAM image, op 7 reads the result back for hashing, and
+at the next boot the unit mounts it as if restored. [code; measured]
+
+**Keys.** The main loop posts a key as the message broadcast `0xFFA09A8C(0x200000, code)` for down and
+`(0x200001, code)` for up; op 8 makes the same call. The code is the key matrix row × 8 + column + 1 (the scan
+interrupt keeps one byte per row at `0x42EF34`). Pressed one at a time from the Pattern Play page of a freshly
+booted unit, reading the screen after each: [measured; names inferred from the screen]
+
+| ID | Code | What it did |
+|---|---|---|
+| K1 | 1 | PRESET / USER |
+| K2 | 2 | PATTERN / SONG (to the Song page) |
+| K3 | 3-7, 11-15 | the digits 1-5 and 6-9, 0 |
+| K4 | 8 | no visible change |
+| K5 | 9 | **froze the unit** (every button dead; power-cycle). Its page is the song-demo one: probably SONG DEMO [inferred] |
+| K6 | 10 | DRUM SET page |
+| K7 | 16 | next pattern (INC, or the dial) |
+| K10 | 17 (`0x11`) | EFFECTS page |
+| K11 | 18 (`0x12`) | ERASE: no visible change |
+| K8 | 0x13 | STOP: stops; on a stopped song, continues |
+| K9 | 0x14 | PLAY: did not start a stopped song from position 0 (open) |
+
+Other codes named by their page handlers [code]: `0x11` EFFECTS, `0x12` ERASE, `0x18` SAVE/COPY, `0x19` SYSTEM
+SETUP, `0x29` REC. Some handlers also test the debounced key bitmap (`0x42EF44`) to see whether a key is still
+held; with an injected press it isn't.
+
+**Screen.** The display's text is kept at `0x42EB30` (a copy at `0x42EB60`). [measured]
+
+**Transport by direct call.** Locate `0x153A0(0, ticks)` (only while stopped), start `0x15276(0)`, stop
+`0x1530E(0)`, continue `0x1534E(0)`, each through op 8. Argument 0 is the panel's own path, so it skips the CLOCK IN
+check and the song runs on the unit's own tempo; locate 0 then start plays the current song or pattern from the top.
+(A MIDI Start instead needs CLOCK IN on and then waits for clock: [midi-documented.md](midi-documented.md), R8.)
+[measured]
 
 ## Source of the added code
 
@@ -394,97 +461,281 @@ _dec2:					/* 2 bytes at P0 -> R0; P0 += 2 */
 
 ### The flash writer (`flashwrite.S`)
 
-Poked into SDRAM scratch and invoked by **call** during a reflash. Op, flash offset, source pointer and word count
-come from a poked parameter block; interrupts are masked across each operation.
+Poked into SDRAM at `0x00425D00` and invoked by **call**, both for a reflash and for the
+[remote operations](#operating-a-unit-remotely). Op, offset, source pointer and count come from a poked parameter
+block at `0x00426000`; interrupts are masked across each flash erase or program. Assembled, it is 656 bytes.
 
 ```asm
 /*
- * flashwrite.S -- self-contained AMD/Spansion NOR writer for the F7 reflash, poked into SDRAM and run via `call`.
- * The firmware's own flash helpers are not resident in normal mode, so the command writes, delays and DQ6 poll
- * are inlined here. The NOR is memory-mapped at 0x20000000 (app region in bank 0, no bank switch). Unlock cycles
- * at word 0x555/0x2AA = byte 0x20000AAA/0x20000554. Replicated from the boot loader's erase/program; our RE.
+ * flashwrite.S -- a self-contained flash and helper routine, poked into SDRAM at 0x00425D00 and run by the monitor's
+ * `call`. The firmware's own NOR helpers are not resident in normal running mode, so the AMD/Spansion command
+ * writes, delays and DQ6 poll are inlined here (replicated from the boot loader's erase and program; our RE). The
+ * NOR is memory-mapped at 0x20000000, 1 MB at a time; the host selects the bank (latch 0x20100000) first.
+ * Unlock cycles at word 0x555/0x2AA = byte 0x20000AAA/0x20000554.
  *
- * Params @ FW_PARAMS = 0x00426000 (LE u32): +0 op (0 erase, 1 program, 2 reboot) ; +4 flash_off (app 0x20000..) ;
- * +8 src RAM ptr (program) ; +12 nwords (program; page = 16 words = 32 bytes).
+ * Params @ FW_PARAMS = 0x00426000 (LE u32): +0 op ; +4 off ; +8 src ; +12 n.
+ *   op 0  erase the 128 KB sector at off              op 1  program one 32-byte page (n = 16 words) from src
+ *   op 2  reboot by RAISE 1 (hangs this firmware)     op 3  program n bytes from RAM src, page by page
+ *   op 4  copy n bytes of NOR (window + off) to src   op 5  hash n bytes at absolute address src -> d0
+ *   op 6  write the serial flash (user memory)        op 7  read the serial flash into RAM
+ *   op 8  call the firmware function at off with R0 = src, R1 = n -> d0
+ *   any other op: return at once (a cheap `call`)
+ * Interrupts are masked across each NOR erase/program, so no ISR reads the busy flash.
  */
 	.text
 	.global	_flashop
 _flashop:
-	LINK 0x0;
+	LINK 0x0;			/* saves RETS/FP across our internal CALLs */
 	[--SP] = (R7:4, P5:3);
-	P5.L = 0x6000; P5.H = 0x0042;	/* FW_PARAMS @ 0x00426000 */
+	P5.L = 0x6000;			/* FW_PARAMS @ 0x00426000 */
+	P5.H = 0x0042;
 	R4 = [P5 + 0x0];		/* op */
 	R5 = [P5 + 0x4];		/* flash_off */
-	R0.L = 0x0000; R0.H = 0x2000;	/* FLASHBASE 0x20000000 */
+	R0.L = 0x0000; R0.H = 0x2000;	/* FLASHBASE 0x20000000; target = base + flash_off */
 	R0 = R0 + R5;
-	P3 = R0;			/* target = base + flash_off */
+	P3 = R0;			/* P3 = target mem address */
+
 	CC = R4 == 0; IF CC JUMP .Lerase;
 	R0 = 1; CC = R4 == R0; IF CC JUMP .Lprog;
 	R0 = 2; CC = R4 == R0; IF CC JUMP .Lreboot;
-	JUMP .Lret;
+	R0 = 3; CC = R4 == R0; IF CC JUMP .Lprogbuf;
+	R0 = 4; CC = R4 == R0; IF CC JUMP .Lcopy;
+	R0 = 5; CC = R4 == R0; IF CC JUMP .Lhash;
+	R0 = 6; CC = R4 == R0; IF CC JUMP .Lsfw;
+	R0 = 7; CC = R4 == R0; IF CC JUMP .Lsfr;
+	R0 = 8; CC = R4 == R0; IF CC JUMP .Lfcall;
+	JUMP .Lret;			/* unknown op: no-op (used as a cheap `call` to break a run of pokes) */
+
 .Lreboot:
-	RAISE 1;			/* (RAISE 1 hangs this firmware; the watchdog path is used instead) */
+	RAISE 1;			/* force the reset event (EVT1 -> boot ROM); reloads the app. not reached */
 	JUMP .Lret;
+
+/* ---- erase the sector containing `target` ---------------------------------------------------------------- */
 .Lerase:
 	CLI R7;				/* mask interrupts; R7 = old IMASK */
 	CALL .Lwp_on;
-	R0 = 0xaa (X); CALL .Lcmd_aa;
-	R0 = 0x55 (X); CALL .Lcmd_55;
-	R0 = 0x80 (X); CALL .Lcmd_aa;
-	R0 = 0xaa (X); CALL .Lcmd_aa;
-	R0 = 0x55 (X); CALL .Lcmd_55;
+	R0 = 0xaa (X); CALL .Lcmd_aa;	/* AA -> 0x20000AAA */
+	R0 = 0x55 (X); CALL .Lcmd_55;	/* 55 -> 0x20000554 */
+	R0 = 0x80 (X); CALL .Lcmd_aa;	/* 80 -> 0x20000AAA */
+	R0 = 0xaa (X); CALL .Lcmd_aa;	/* AA -> 0x20000AAA */
+	R0 = 0x55 (X); CALL .Lcmd_55;	/* 55 -> 0x20000554 */
 	R0 = 0x30 (X); W[P3] = R0; CALL .Ldelay;	/* 30 -> sector (erase confirm) */
-	CALL .Lpoll;
-	CALL .Lwp_off; STI R7;
+	CALL .Lpoll;			/* wait for DQ7 = 1 (erased -> 0xFFFF) */
+	CALL .Lwp_off;
+	STI R7;
 	JUMP .Lret;
+
+/* ---- program one page (nwords words from src to target) ------------------------------------------------- */
 .Lprog:
 	CLI R7;
 	CALL .Lwp_on;
-	R0 = 0xaa (X); CALL .Lcmd_aa;
-	R0 = 0x55 (X); CALL .Lcmd_55;
+	R0 = 0xaa (X); CALL .Lcmd_aa;	/* AA -> 0x20000AAA */
+	R0 = 0x55 (X); CALL .Lcmd_55;	/* 55 -> 0x20000554 */
 	R0 = 0x25 (X); W[P3] = R0; CALL .Ldelay;	/* 25 -> page (write to buffer) */
 	R6 = [P5 + 0xc];		/* nwords */
-	R0 = R6; R0 += -1;
-	W[P3] = R0; CALL .Ldelay;	/* (nwords - 1) */
+	R0 = R6;			/* word count - 1 */
+	R0 += -1;
+	W[P3] = R0; CALL .Ldelay;
 	P1 = [P5 + 0x8];		/* src RAM ptr */
-	P2 = P3; R2 = R6;
+	P2 = P3;			/* dest = target */
+	R2 = R6;			/* loop counter */
 .Lpw_loop:
 	CC = R2 == 0; IF CC JUMP .Lpw_done;
-	R0 = W[P1++] (Z); W[P2++] = R0;
-	R2 += -1; JUMP .Lpw_loop;
+	R0 = W[P1++] (Z);
+	W[P2++] = R0;
+	R2 += -1;
+	JUMP .Lpw_loop;
 .Lpw_done:
-	R0 = 0x29 (X); W[P3] = R0; CALL .Ldelay;	/* 29 -> page (program confirm) */
+	R0 = 0x29 (X); W[P3] = R0; CALL .Ldelay;	/* 29 -> page (program buffer confirm) */
 	CALL .Lpoll;
-	CALL .Lwp_off; STI R7;
+	CALL .Lwp_off;
+	STI R7;
 	JUMP .Lret;
+
+/* ---- program a whole buffer: op 3, program [P5+0xc]=nbytes from [P5+8]=src to flash [P5+4]=off, 16-word pages,
+   looping on the device so the host does ONE call per sector instead of one per 32-byte page. Each page is masked
+   on its own (CLI/STI) so interrupts are only off briefly; the caller sets the bank once and keeps the unit
+   quiescent so no ISR re-latches it between pages. R4=off, P1=src, R6=remaining bytes, R5=32 survive the helper
+   calls (they clobber only R0-R3, P0). nbytes must be a multiple of 32 (pad with 0xFF = no-op after erase). ---- */
+.Lprogbuf:
+	R4 = [P5 + 0x4];		/* off (flash byte offset) */
+	P1 = [P5 + 0x8];		/* src RAM ptr */
+	R6 = [P5 + 0xc];		/* nbytes remaining */
+	R5 = 32;			/* bytes per page */
+.Lpb_loop:
+	CC = R6 == 0; IF CC JUMP .Lret;
+	R0.L = 0x0000; R0.H = 0x2000;	/* P3 = 0x20000000 + off */
+	R0 = R0 + R4;
+	P3 = R0;
+	CLI R7;
+	CALL .Lwp_on;
+	R0 = 0xaa (X); CALL .Lcmd_aa;	/* unlock */
+	R0 = 0x55 (X); CALL .Lcmd_55;
+	R0 = 0x25 (X); W[P3] = R0; CALL .Ldelay;	/* 25 -> page: write to buffer */
+	R0 = 15; W[P3] = R0; CALL .Ldelay;		/* word count - 1 (16-word page) */
+	P2 = P3;
+	R2 = 16;
+.Lpb_copy:
+	CC = R2 == 0; IF CC JUMP .Lpb_cdone;
+	R0 = W[P1++] (Z);
+	W[P2++] = R0;
+	R2 += -1;
+	JUMP .Lpb_copy;
+.Lpb_cdone:
+	R0 = 0x29 (X); W[P3] = R0; CALL .Ldelay;	/* 29 -> program-buffer confirm */
+	CALL .Lpoll;
+	CALL .Lwp_off;
+	STI R7;
+	R4 = R4 + R5;			/* off += 32 */
+	R6 = R6 - R5;			/* nbytes -= 32 */
+	JUMP .Lpb_loop;
+
+/* ---- op 4: copy [P5+0xc]=nbytes from the NOR window (target = 0x20000000 + off, bank latched by the host) to
+   RAM at [P5+8]. READ-ONLY on the NOR (plain reads; no command cycles). The device-side half of a sector
+   read-modify-write: the host then pokes only the bytes that change. nbytes even. ---- */
+.Lcopy:
+	P1 = [P5 + 0x8];		/* dst RAM ptr */
+	R6 = [P5 + 0xc];		/* nbytes */
+	R6 >>= 1;			/* -> words */
+.Lc_loop:
+	CC = R6 == 0; IF CC JUMP .Lret;
+	R0 = W[P3++] (Z);
+	W[P1++] = R0;
+	R6 += -1;
+	JUMP .Lc_loop;
+
+/* ---- op 5: hash [P5+0xc]=nbytes at the ABSOLUTE address [P5+8] (RAM, or the NOR window 0x20000000+) and return
+   it in R0 (the monitor's `call` replies with it as d0). h = 5381; per little-endian 16-bit word w:
+   h = h*33 + w (mod 2^32). Lets the host check a RAM image before an erase and a sector after programming
+   without reading 128 KB back over MIDI. nbytes even. Read-only. ---- */
+.Lhash:
+	P1 = [P5 + 0x8];		/* address */
+	R6 = [P5 + 0xc];		/* nbytes */
+	R6 >>= 1;
+	R0.L = 0x1505; R0.H = 0x0000;	/* 5381 */
+.Lh_loop:
+	CC = R6 == 0; IF CC JUMP .Lh_done;
+	R1 = W[P1++] (Z);
+	R2 = R0 << 5;
+	R0 = R0 + R2;			/* h * 33 */
+	R0 = R0 + R1;			/* + w */
+	R6 += -1;
+	JUMP .Lh_loop;
+.Lh_done:
+	(R7:4, P5:3) = [SP++];		/* the common exit, keeping R0 as the result */
+	UNLINK;
+	RTS;
+
+/* ---- op 6: SERIAL-flash write (the user filesystem, not the NOR). For each of npages = ([P5+0xc] & 0x7FFFFFFF)
+   >> 8 pages: the firmware's own sflash writer FUN_000100ee(R0 = src, R1 = off, R2 = 256) at runtime 0x100ee,
+   which reads the page, skips it if equal, and programs (SPI 0x02) or erase-writes (0x0A) it (drivers/sflash.c).
+   off = [P5+4] (byte offset, page aligned), src = [P5+8]. Bit 31 of [P5+0xc] = FILL: write the same
+   256 B from src to every page (the restore's CLEANUP of the unused blocks to 0xFF). Firmware C calls clobber
+   R0-R3/P0-P2 and may spill R0-R2 into 12 bytes the caller reserves, so loop state lives in R4-R7 and the
+   area is reserved around each call. ---- */
+.Lsfw:
+	R4 = [P5 + 0x4];		/* off */
+	R6 = [P5 + 0x8];		/* src */
+	R5 = [P5 + 0xc];
+	R7 = R5 >> 31;			/* fill flag */
+	R5 <<= 1;
+	R5 >>= 9;			/* npages = (n & 0x7FFFFFFF) >> 8 */
+.Lsfw_loop:
+	CC = R5 == 0; IF CC JUMP .Lret;
+	R0 = R6;
+	R1 = R4;
+	R2.L = 0x0100; R2.H = 0x0000;
+	P1.L = 0x00ee; P1.H = 0x0001;	/* FUN_000100ee */
+	SP += -12;
+	CALL (P1);
+	SP += 12;
+	R0.L = 0x0100; R0.H = 0x0000;
+	R4 = R4 + R0;			/* off += 256 */
+	CC = R7 == 0; IF !CC JUMP .Lsfw_next;
+	R6 = R6 + R0;			/* src += 256 unless FILL */
+.Lsfw_next:
+	R5 += -1;
+	JUMP .Lsfw_loop;
+
+/* ---- op 7: SERIAL-flash read: spi_flash_read(R0 = dest [P5+8], R1 = off [P5+4], R2 = nbytes [P5+0xc]) at runtime
+   0xfecc (SPI 0x03). Read-only. Hash the result with op 5. ---- */
+.Lsfr:
+	R0 = [P5 + 0x8];
+	R1 = [P5 + 0x4];
+	R2 = [P5 + 0xc];
+	P1.L = 0xfecc; P1.H = 0x0000;
+	SP += -12;
+	CALL (P1);
+	SP += 12;
+	JUMP .Lret;
+
+/* ---- op 8: call the firmware C function at [P5+4] with R0 = [P5+8], R1 = [P5+0xc], R2 = 0; its R0 comes back as
+   d0. For example FUN_ffa09a8c, the message broadcast the main loop posts key presses with (R0 = 0x200000 down /
+   0x200001 up, R1 = key code), or the transport routines. ---- */
+.Lfcall:
+	P1 = [P5 + 0x4];
+	R0 = [P5 + 0x8];
+	R1 = [P5 + 0xc];
+	R2 = 0;
+	SP += -12;
+	CALL (P1);
+	SP += 12;
+	JUMP .Lh_done;			/* keep R0 */
+
 .Lret:
-	(R7:4, P5:3) = [SP++]; UNLINK; RTS;
-/* helpers */
-.Lcmd_aa:
-	[--SP] = RETS; P0.L = 0x0aaa; P0.H = 0x2000; W[P0] = R0; CALL .Ldelay; RETS = [SP++]; RTS;
-.Lcmd_55:
-	[--SP] = RETS; P0.L = 0x0554; P0.H = 0x2000; W[P0] = R0; CALL .Ldelay; RETS = [SP++]; RTS;
-.Lwp_on:				/* FIO_FLAG_S (0xFFC00708) = 1; dummy read for bus sync */
-	P0.L = 0x0708; P0.H = 0xffc0; R0 = 1 (X); W[P0] = R0;
-	P0.L = 0x0014; P0.H = 0xffc0; R0 = [P0]; RTS;
+	R0 = 0;				/* ops 0-4 and no-op: d0 = 0 */
+	(R7:4, P5:3) = [SP++];
+	UNLINK;
+	RTS;
+
+/* ---- helpers (leaves: no nested CALLs) ------------------------------------------------------------------ */
+.Lcmd_aa:				/* W[0x20000AAA] = R0.L, then settle (saves RETS across the inner CALL) */
+	[--SP] = RETS;
+	P0.L = 0x0aaa; P0.H = 0x2000;
+	W[P0] = R0; CALL .Ldelay;
+	RETS = [SP++]; RTS;
+.Lcmd_55:				/* W[0x20000554] = R0.L, then settle */
+	[--SP] = RETS;
+	P0.L = 0x0554; P0.H = 0x2000;
+	W[P0] = R0; CALL .Ldelay;
+	RETS = [SP++]; RTS;
+
+.Lwp_on:				/* FIO_FLAG_S (0xFFC00708) = 1; dummy CHIPID read for bus sync */
+	P0.L = 0x0708; P0.H = 0xffc0;
+	R0 = 1 (X); W[P0] = R0;
+	P0.L = 0x0014; P0.H = 0xffc0; R0 = [P0];
+	RTS;
 .Lwp_off:				/* FIO_FLAG_C (0xFFC00704) = 1 */
-	P0.L = 0x0704; P0.H = 0xffc0; R0 = 1 (X); W[P0] = R0;
-	P0.L = 0x0014; P0.H = 0xffc0; R0 = [P0]; RTS;
-.Ldelay:
+	P0.L = 0x0704; P0.H = 0xffc0;
+	R0 = 1 (X); W[P0] = R0;
+	P0.L = 0x0014; P0.H = 0xffc0; R0 = [P0];
+	RTS;
+
+.Ldelay:				/* short settle loop between command writes (generous; HW needs ~ns). R3 only. */
 	R3.L = 0x0400; R3.H = 0x0000;
-.Ld0:	R3 += -1; CC = R3 == 0; IF !CC JUMP .Ld0; RTS;
-.Lpoll:					/* DQ6 toggle poll, capped so a stuck chip can't hang */
-	R1.L = 0xffff; R1.H = 0x0010;
-.Lp0:	R0 = W[P3] (Z);
-	P0.L = 0x0014; P0.H = 0xffc0; R3 = [P0];	/* bus-sync read between status reads */
-	R2 = W[P3] (Z);
-	R3 = 0x40 (X);			/* DQ6 */
-	R0 = R0 & R3; R2 = R2 & R3;
-	CC = R0 == R2; IF CC JUMP .Lp_done;	/* stable -> done */
-	R1 += -1; CC = R1 == 0; IF CC JUMP .Lp_done;
+.Ld0:
+	R3 += -1;
+	CC = R3 == 0;
+	IF !CC JUMP .Ld0;
+	RTS;
+
+.Lpoll:					/* DQ6 toggle poll: done when DQ6 stops toggling; capped so a stuck chip can't hang */
+	R1.L = 0xffff; R1.H = 0x0010;	/* iteration cap ~ 0x100ffff */
+.Lp0:
+	R0 = W[P3] (Z);			/* status read 1 */
+	P0.L = 0x0014; P0.H = 0xffc0; R3 = [P0];	/* dummy CHIPID read -- bus sync between status reads */
+	R2 = W[P3] (Z);			/* status read 2 */
+	R3 = 0x40 (X);			/* DQ6 (bit 6) */
+	R0 = R0 & R3;
+	R2 = R2 & R3;
+	CC = R0 == R2; IF CC JUMP .Lp_done;	/* DQ6 stable across the two reads -> operation complete */
+	R1 += -1;
+	CC = R1 == 0; IF CC JUMP .Lp_done;
 	JUMP .Lp0;
-.Lp_done: RTS;
+.Lp_done:
+	RTS;
 	.end
+
 ```
 
 ### The watchdog reboot (`wdreset.S`)

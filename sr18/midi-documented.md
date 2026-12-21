@@ -80,7 +80,7 @@ bus, and the subsystems listening for that message act on it.
 | R5 | Program change (`Cn`) | kit or bass program selection, as D7 (`0xF6F2`, `0xA9A8`) | Setup p8 (`0x42EED7`) |
 | R6 | Pitch bend (`En`) | a bend for the bass voices, if the bass layer's channel matches | bass channel |
 | R7 | Clock `F8` | advances the sequencer 4 ticks (96 ppq) | CLOCK IN on, and only after a Start or Continue |
-| R8 | Start `FA`, Continue `FB`, Stop `FC` | transport for the current pattern or song player (`0x15276`, `0x1534E`, `0x1530E`); Continue only while stopped | CLOCK IN on (`0x42EED4`); with it off all three are ignored |
+| R8 | Start `FA`, Continue `FB`, Stop `FC` | transport for the current pattern or song player (`0x15276`, `0x1534E`, `0x1530E`); Continue only while stopped. **After a Start the sequencer waits for `F8`** (transport state `0x42F0B4` = 1) and never falls back to its own tempo, even if CLOCK IN is then switched off: running, display frozen, silent until clock arrives [measured 19 Dec 2026] | CLOCK IN on (`0x42EED4`); with it off all three are ignored |
 | R9 | Song Position Pointer `F2` | position in 16ths × 24 ticks; locates the song (`0x10C6C`) or the pattern, modulo its length (`0x932E`) | CLOCK IN on, only while stopped |
 | R10 | Song Select `F3` | nothing | — |
 | R11 | MTC quarter frame `F1` | the program-change action on channel 2 (D9) | as R5 |

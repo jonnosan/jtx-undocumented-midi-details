@@ -195,3 +195,22 @@ checksum. Each field is the byte its `PROGRAM_*` property writes in the pad's vo
 | K7 | 14, 15 | attack, release (`AMPLATK`, `AMPLREL`) — **bass program only** | 0–99 |
 
 The value names (single/multi/group, the pan positions) are the panel's own value tables [code].
+
+**How a pad sounds** (drum and perc pads):
+
+- **One-shot unless DECAY is 0** [code]. With DECAY 1-99 the voice starts straight in its release stage, falling at
+  the DECAY rate (99: no fall, the sample plays as it is), and a note-off acts only on voices that haven't reached
+  that stage (the note-off path `0x1BE22` → `0xFFA0B65A`), so the whole sample plays however long the pad or note is
+  held. With **DECAY 0** the voice starts held flat and a note-off releases it at a fixed fast rate: the pad is
+  **gated** and sounds only while held. So a recorded note's length matters to a drum or perc pad only at DECAY 0.
+  Programs with the full attack/decay/release envelope (K7) take a third path, chosen by a flag in the program: the
+  bass [inferred].
+- **DECAY in milliseconds** [measured 20 Dec 2026; set live with the `07` batch, a closed-hat sample whose own ring
+  is about 80 ms, time to −20 dB above 7 kHz, ±5 ms]:
+
+  | ID | DECAY | 99 | 80 | 60-40 | 30 | 20 | 10 | 0 |
+  |---|---|---|---|---|---|---|---|---|
+  | DC1 | ms | 80 | 70 | 64-66 | 61 | 44 | 19 | as long as the note is held (50 in this test) |
+
+- **Assign group** (K4, 2-9 = group 1-8): two pads in the same group cut each other. An open hat in group 1 was cut
+  by the next closed hat in group 1 after 106-108 ms, against its own ring of about 280 ms [measured 20 Dec 2026].
