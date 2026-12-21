@@ -85,6 +85,14 @@ frameless leaf routines such as `memcpy` and the divide helpers), and all 63 pro
 | R9 | 0x42EED4, 0x42EED6, 0x42EED7 | the CLOCK IN, MIDITHRU and PROG CHANGE flags the receive path tests |
 | R10 | 0x42EB2C | the flag that would open the hidden effect-edit pages (never written) |
 
+**SDRAM: 2 MB in each 4 MB bank, mirrored** [code; not yet seen on a unit]. The boot loader's memory test checks
+only `0x000000`-`0x1FFFFF`, `0x400000`-`0x5FFFFF`, `0x800000`-`0x9FFFFF` and `0xC00000`-`0xDFFFFF`, and every
+buffer and heap in the app stops at its bank's base + 2 MB, so the upper half of each bank repeats the lower:
+`0x200000` reads and writes `0x000000`, `0x300000` is `0x100000`, `0x62EB30` is `0x42EB30` [inferred mechanism:
+the controller is set for 16 MB with 8-bit columns, `EBIU_SDBCTL = 0x0001`, which takes row address bits up to A21,
+and a 64 Mbit part has one row line fewer]. The low 2 MB holds the app's code, then the sequencer's event pool
+(`0x1E9B8`-`0x1F35B8`, 1,920,000 bytes); only `0x1F35B8`-`0x1FFFFF` (about 48 KB) is used by nothing [code].
+
 What the 320 KB image holds, by content [code]:
 
 | ID | Image offset | Size | Contents |

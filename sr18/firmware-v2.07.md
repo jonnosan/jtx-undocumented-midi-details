@@ -228,16 +228,23 @@ programming flash is the single most dangerous thing here; do it only on a spare
 With the monitor and the flash writer above (ops 3-8), a unit can be loaded and played with nobody at it. Every
 fact here is from the firmware and was checked on one unit on 19-20 Dec 2026 unless its tag says otherwise.
 
-**RAM to use, and to avoid.** Storing to about `0x200210`-`0x20023F` stops the monitor answering (it needs a
-power-cycle): 11 pokes in a row from `0x200000` were stored and confirmed, the 12th, at `0x200210`, never replied;
-from `0x300000` all 2,731 pokes of a 128 KB image went in back to back and read back exactly. Nothing in the image
-explains what lives there. `0x300000`-`0x31FFFF` is the 128 KB buffer used below. The unloaded SDRAM between the
-app's blocks is not all free: the sequencer's event pool is `0x1E9B8`-`0x1F35B8`. [measured; code (the pool)]
+**RAM to use, and to avoid.** The SDRAM is 2 MB in each 4 MB bank, and the upper half of each bank repeats the
+lower ([hardware.md](hardware.md)) [code; not yet seen on a unit]. So `0x200000` is the app's own code: 11 pokes in
+a row from `0x200000` were stored and confirmed, and the 12th, at `0x200210`, never replied and left the monitor
+dead until a power-cycle [measured] — it had overwritten the battery-message handler at `0x212`, which the main
+loop runs every 10 ticks, while the first eleven had only overwritten backup code that doesn't run while idle
+[code]. Likewise `0x300000` is `0x100000`, inside the sequencer's event pool (`0x1E9B8`-`0x1F35B8`) [code]. The only
+SDRAM nothing uses is `0x1F35B8`-`0x1FFFFF`, about 48 KB [code]: stage there, 32 KB at a time
+(`0x1F4000`-`0x1FBFFF`). A quick read-only check of the mirror: `0x62EB30` and `0x42EB30` should both hold the
+screen text.
 
-**The sound ROM, one 128 KB sector at a time** ([sound-rom.md](sound-rom.md)): copy the sector into the RAM buffer
-(op 4), check the copy's hash (op 5) is the one expected for what is there, poke only the 48-byte chunks that
-change, check the buffer's hash, erase (op 0), program the whole buffer in one call (op 3), and check the sector's
-hash. Any mismatch before the erase leaves the flash as it was. Hashing 128 KB on the unit takes about 0.3 s
+**The sound ROM, one 128 KB sector at a time** ([sound-rom.md](sound-rom.md)): check the sector's hash (op 5) is the
+one expected for what is there (else nothing is erased), erase it (op 0), then for each 32 KB piece stage the new
+bytes in RAM (poking only the 48-byte chunks that differ from what the buffer already holds), check the buffer's
+hash, program the piece (op 3) and check its hash in the flash; finally check the whole sector. A stop after the
+erase leaves the sector part-written, to be written again (the host has the image) or rebuilt from a dump. The
+measurements below were made staging whole sectors at `0x300000`, which works but, by the mirror, borrows part of
+the event pool until the next reboot. Hashing 128 KB on the unit takes about 0.3 s
 against about 110 s to read it back over MIDI, so the whole 32 MB can be compared with a dump in 27 s. A sector
 with 1,598 changed chunks took 73 s; writing page by page from the host took about 8.5 minutes. Playing samples
 re-latches the flash bank, so keep the sequencer stopped and send no notes during a write. [measured]

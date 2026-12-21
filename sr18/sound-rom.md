@@ -95,19 +95,35 @@ velocity-layered drum and a key-split, detuned bass sound) and the voice code:
 | Z4 | 12 / 13 | key low / high |
 | Z5 | 14–15 | fine tune, signed 16-bit little-endian (a bass "chorus" sound used +8 / −8 on one sample for a detuned unison) |
 | Z6 | 16 | **root** key |
+| Z7 | 17 | **velocity to tune**, 0–100 (nonzero, 2–20, on 98 of the 1,191 zones in use) |
 
-A voice's pitch is `cents = (playedKey − root) × 100`, so **playedKey == root plays the sample unpitched**; a
-per-sound pitch-track flag turns key-tracking off, in which case every key plays at native pitch (when the flag is
-0 the voice code never computes the delta). Bytes 8 and 17 read zero on the sounds seen. [Provenance: code (the
-pitch calc, `voices/vmain.c`, `vparam.c`); measured 19 Dec 2026 (the field layout, from the dump — two sounds; the
-fine-tune units are not pinned).]
+Byte 8 is not read (the sample-ID's terminator; always 0). The loader (`tables/tbl.c`) builds a 16-byte runtime
+record per zone from these and finds the sample by a binary search on its ID [code; the zone values measured from
+the dump]. Fine tune is limited to ±3600, cents by its use [inferred].
 
-The flag's carrier in the flash is the descriptor's byte **290** (the third of its four trailing bytes, after the 16 zones' 288): 1 on a
-pitched bass sound, 0 on a drum. That mapping is inferred from the dump rather than traced through the code, but
-it holds in use: 38 new samples, each the one full-range zone of a drum sound with byte 290 = 0, all played at
-their own pitch from whatever key or pad played them [inferred; measured 19 Dec 2026]. So there are two ways to
-make a sample play unpitched: a fixed-pitch (0) sound with one full-range zone, or a tracking (1) sound with
-`root = key` in each zone.
+After the 16 zones (288 bytes) come four bytes for the whole sound [code; values measured from the dump]:
+
+| ID | Byte | Field |
+|---|---|---|
+| D1 | 288 | **velocity to sample start**, 0–100: velocity moves where the sample starts. 0 on most sounds; 2-25 on 90 drum sounds |
+| D2 | 289 | **velocity to filter**, 0–100. Nonzero only on drum sounds, mostly kicks (60 or 99) |
+| D3 | 290 | **the melodic flag**: 1 on exactly the 49 bass sounds, 0 on the 585 others |
+| D4 | 291 | not read; 0 on every sound |
+
+**The melodic flag (D3) decides how the sound behaves** [code]:
+
+- **Pitch:** with 1 a voice's pitch is `cents = (playedKey − root) × 100`, so the zone's root plays the sample as it
+  is and other keys transpose it; with 0 the voice never computes that, and every key plays the sample at its own
+  pitch.
+- **Envelope:** with 1 the pad's attack, decay and release apply as a full envelope; with 0 it is the drum
+  envelope, one-shot unless DECAY is 0 ([file-formats.md](file-formats.md)).
+- **Where it can be picked:** the firmware sorts the sound table by the flag and the Drum Set page offers the
+  flag-0 sounds on the drum and perc layers and the flag-1 sounds on the bass. Programs name their sounds, so the
+  order never breaks a kit.
+
+In use: 38 new samples, each the one full-range zone of a drum sound (flag 0), all played at their own pitch from
+whatever pad or key played them, and as one-shots [measured 19 Dec 2026]. So there are two ways to make a sample
+play unpitched: a flag-0 sound with one full-range zone, or a flag-1 sound with `root = key` in each zone.
 
 ## Writing a sample
 

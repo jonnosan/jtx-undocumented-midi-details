@@ -125,8 +125,8 @@ a tag [code]. Then the file checksum.
 
 | ID | Tag | Event | Bytes | Tag (provenance) |
 |---|---|---|---|---|
-| E1 | 1 | **note**: tag word, pad, velocity (> 0), u16 length in ticks. On drums and perc "pad" is the pad index 0–11; on the bass it is a MIDI note | 6 | code; inferred (bass: from the values and the bass-only note + transpose range check) |
-| E2 | 2 | **bass pitch bend**: tag word, signed u16; legal only on the bass track. The voice scales it by 200/8192, so ±8192 ≈ ±200 cents | 4 | code; inferred (the unit) |
+| E1 | 1 | **note**: tag word, pad, velocity (> 0), u16 length in ticks. On drums and perc "pad" is the pad index 0–11; on the bass it is a **MIDI note**: playback adds the pattern's transpose (−12…+12) and drops a result outside 0–127, and the note picks the zone and the pitch. The bass pads play notes 52–63 (bottom row 53 55 57 59 60 62, top row 52 54 56 58 61 63), an octave up or down by the octave setting | 6 | code |
+| E2 | 2 | **bass pitch bend**: tag word, s16 = the MIDI pitch-wheel value − 8192 (−8192…+8191), stored as received; legal only on the bass track. The voice adds value × 200 / 8192 cents, so the bend range is a fixed ±2 semitones; a pattern start resets it | 4 | code (not yet heard) |
 | E3 | 0 | a note without its length; read, never written by V1.02 | 4 | code |
 
 The length grows every tick while a recorded pad is held [code]. Step-entered notes in a dump have lengths of 19–21
@@ -179,8 +179,10 @@ layout is not yet pinned.
 A 16-byte header [code]: byte 0 format, 3 (1 and 2 are also read; in format 1 the tune and assign mode were stored
 doubled); 1, zero; 2, the pad count (bits 0–5: 24 for a kit, 1 for a bass program); 3, bytes per pad (14 for a kit,
 16 for a bass program); 4, the **EQ/compressor preset** (0 off, *n* = the *n*-th); 5, the **reverb type** (0 off);
-6 and 7, two levels 0–99 (by the manual's Drum Set page 2, the layer volumes: drums and perc in a kit, the bass in a
-bass program [inferred]); 8–15, the name. Then the pad records (drums are pads 1–12, perc 13–24) and the file
+6 and 7, the **layer volumes** of the Drum Set's VOLUME page, 0–99: in a kit, 6 is the drums and 7 the perc; in a
+bass program, 6 is the bass and 7 is unused [code; the factory presets' values measured]. The voice applies it as a
+gain ahead of the pad's pan and reverb send: 99 is 0 dB, 93 −3.8 dB, 78 −9.2 dB, 50 −19.8 dB, 10 −41.5 dB, and
+0 is silent [code: the curve read from its table]. Format 1 and 2 files take 99 for both. 8–15, the name. Then the pad records (drums are pads 1–12, perc 13–24) and the file
 checksum. Each field is the byte its `PROGRAM_*` property writes in the pad's voice record
 ([midi-undocumented.md](midi-undocumented.md), S3), packed as follows [code]:
 
