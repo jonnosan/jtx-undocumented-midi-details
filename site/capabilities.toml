@@ -1,51 +1,213 @@
-# The wiki's "By capability" and "By CPU" lists (site/build.py). Kept by hand; check.py makes sure every slug is a
-# device folder and every device has a CPU family. Each list is a summary of the device pages: the facts, with their
-# provenance tags, are on those pages.
+# The wiki's lists (site/build.py), kept by hand. check.py makes sure every slug is a device folder, every device has a
+# CPU family, and every note's row or heading exists on its page. Each line is a summary: the facts, with their
+# provenance tags, are on the device pages, and the wiki shows the tag of the row a note links to.
+#
+# [capabilities.KEY]        title, about, devices (in the order shown)
+# [capabilities.KEY.notes]  per device: note (12 words at most), file (a file in its folder), anchor (a row ID or a heading)
+# [aliases]                 other names people search for: spellings and sibling models the device's pages name
+# [cpu-family]              one family per device
 
 [capabilities.remote-panel]
 title = "Remote front panel"
 about = "Buttons can be pressed and/or the display read over MIDI or USB: on stock firmware, by the maker's document, or by the code (see each page for which, and whether it was tried on a unit)."
-devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "iconnectivity", "sr18", "qy70"]
+devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70"]
+
+[capabilities.remote-panel.notes]
+e6400 = { note = "Stock EOS: every key, the wheel, the screen and LEDs over SysEx", file = "midi-undocumented.md", anchor = "X1" }
+orbit-9090 = { note = "SysEx presses switches and dumps the LCD, cursor and LEDs", file = "menu-map.md", anchor = "Remote navigation" }
+deq2496 = { note = "Every menu page but auto-EQ opened by SysEx; screen dump", file = "menu-map.md", anchor = "Remote navigation" }
+pcm80 = { note = "Code has button presses, knob turns and display read; untried", file = "midi-undocumented.md", anchor = "R1" }
+rev2496 = { note = "Documented NRPN keys and encoders, plus screen read; untried on a unit", file = "midi-documented.md", anchor = "Remote panel (NRPN, on the combination channel; receive only)" }
+studio-bridge = { note = "Virtual front-panel key press over USB; screen cannot be read", file = "midi-undocumented.md", anchor = "X3" }
+sr18 = { note = "Unofficial V2.07 only: screen read and keys pressed; stock has neither", file = "firmware-v2.07.md", anchor = "T11" }
+qy70 = { note = "Screen dump over SysEx after a three-key start; no key press", file = "midi-undocumented.md", anchor = "U6" }
 
 [capabilities.any-page-by-message]
 title = "Every page or parameter reachable by message"
 about = "No key presses, but messages set every page, parameter or preset."
-devices = ["quadraverb", "bass-station-2", "bigsky", "opsix", "sr18", "tr-8", "minibrute-2s"]
+devices = ["quadraverb", "bass-station-2", "bigsky", "sr18", "minibrute-2s", "iconnectivity"]
+
+[capabilities.any-page-by-message.notes]
+quadraverb = { note = "Any page opens by SysEx; display cannot be read back", file = "menu-map.md", anchor = "N2" }
+bass-station-2 = { note = "Every page's setting has its own CC or NRPN", file = "menu-map.md", anchor = "N1" }
+bigsky = { note = "Presets, knobs and footswitches by MIDI; globals only by private commands", file = "menu-map.md", anchor = "Remote navigation" }
+sr18 = { note = "63 property IDs set effects, per-pad mix and setup menus", file = "midi-undocumented.md", anchor = "X8" }
+minibrute-2s = { note = "Every MIDI Control Center setting set by one SysEx message", file = "menu-map.md", anchor = "N1" }
+iconnectivity = { note = "Configuration protocol reads and writes every setting and the mode", file = "menu-map.md", anchor = "Remote navigation" }
 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "octatrack", "ave-100", "bass-station-2", "volca", "orbit-9090"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090"]
+
+[capabilities.service-mode.notes]
+studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
+sr18 = { note = "Boot loader Diagnostics menu on keys 1+2+3 at power-on; reported", file = "boot-and-firmware.md", anchor = "M1" }
+deq2496 = { note = "GEQ + PEQ + DEQ at power-on: factory test of panel, hardware", file = "boot-and-firmware.md", anchor = "K4" }
+opsix = { note = "REC + DUP. + STEP 1 at power-on: Factory Test, and more", file = "boot-and-firmware.md", anchor = "K2" }
+qy70 = { note = "Reported: SONG + PATTERN + forward at power-on opens test mode", file = "boot-and-firmware.md", anchor = "E1" }
+tr-707 = { note = "PATTERN CLEAR + INST SELECT at power-on: test mode", file = "boot-and-firmware.md", anchor = "K1" }
+tr-8 = { note = "Steps 14 + 16 at power-on: factory test menu M-1 to M-9", file = "boot-and-firmware.md", anchor = "B1" }
+pyramid = { note = "Encoder 1 at power-on starts a self-test; untried on a unit", file = "boot-and-firmware.md", anchor = "B4" }
+bigsky = { note = "Release notes add a level test to a test mode; entry unknown", file = "boot-and-firmware.md", anchor = "B2" }
+iconnectivity = { note = "Reports a test mode (operating mode 3); way in undocumented", file = "boot-and-firmware.md", anchor = "K7" }
+ave-100 = { note = "C + B at power-on: hidden test mode that rewrites pad calibration", file = "boot-and-firmware.md", anchor = "B3" }
+bass-station-2 = { note = "Save + both patch arrows at power-on: bootloader calibration menu; reported", file = "boot-and-firmware.md", anchor = "B3" }
+volca = { note = "PLAY + REC + VCO2 at power-on: bass factory test; beats too", file = "boot-and-firmware.md", anchor = "B11" }
+orbit-9090 = { note = "Two buttons held at power-on open diagnostics; unconfirmed on a unit", file = "boot-and-firmware.md", anchor = "B2" }
 
 [capabilities.reset-loader]
 title = "Hidden factory loader at reset"
 about = "Code that loads memory or runs a cartridge at reset, for the factory."
 devices = ["tr-808", "tr-606", "tb-303", "tr-909", "tr-707"]
 
+[capabilities.reset-loader.notes]
+tr-808 = { note = "PB0 high at reset runs a factory RAM loader, not the sequencer", file = "boot-and-firmware.md", anchor = "R4" }
+tr-606 = { note = "Port B bit 0 high at reset enters a factory RAM loader", file = "boot-and-firmware.md", anchor = "R4" }
+tb-303 = { note = "Port B bit 0 held high at reset enters a service loader", file = "boot-and-firmware.md", anchor = "R4" }
+tr-909 = { note = "At reset, runs code on a ROM test cartridge if present", file = "boot-and-firmware.md", anchor = "K4" }
+tr-707 = { note = "Test-mode keys with a cartridge in run code from cartridge RAM", file = "boot-and-firmware.md", anchor = "K2" }
+
 [capabilities.field-update]
 title = "Firmware updatable by the owner"
 about = "The maker issued updates an owner can install (by SysEx, USB, card, floppy, audio or a web page)."
 devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge"]
+
+[capabilities.field-update.notes]
+e6400 = { note = "OS update from floppy, offered by the boot block at power-on", file = "boot-and-firmware.md", anchor = "U1" }
+a-station = { note = "OS update sent as SysEx to MIDI IN after K1", file = "boot-and-firmware.md", anchor = "U4" }
+td-3 = { note = "SysEx 03 30 restarts into the update loader", file = "boot-and-firmware.md", anchor = "U4" }
+deq2496 = { note = "SysEx update file, from the boot loader or the running application", file = "boot-and-firmware.md", anchor = "U1" }
+opsix = { note = "Korg System Updater over the USB network connection", file = "boot-and-firmware.md", anchor = "U1" }
+tr-8 = { note = "Update file copied over USB mass storage in update mode", file = "boot-and-firmware.md", anchor = "Firmware update" }
+minibrute-2s = { note = "Update installed with MIDI Control Center over USB", file = "boot-and-firmware.md", anchor = "Firmware update" }
+volca = { note = "FUNC + PLAY at power-on enters firmware update mode", file = "boot-and-firmware.md", anchor = "B9" }
+bass-station-2 = { note = "One SysEx restarts into the update bootloader; update sent as SysEx", file = "boot-and-firmware.md", anchor = "U1" }
+pyramid = { note = "PyraOs.bin on SD card, loaded with the menu encoder held", file = "boot-and-firmware.md", anchor = "P2" }
+kp3plus = { note = "Maker's Windows updater sends the public update to the unit", file = "boot-and-firmware.md", anchor = "Firmware update" }
+rev2496 = { note = "Hold SETUP at power-on and send the SysEx update; reported", file = "boot-and-firmware.md", anchor = "U1" }
+vf-1 = { note = "WRITE + PARAMETER ◄ at power-on waits for update files on MIDI", file = "boot-and-firmware.md", anchor = "K2" }
+bigsky = { note = "Updates over MIDI from Strymon Update or any SysEx sender", file = "boot-and-firmware.md", anchor = "F1" }
+iconnectivity = { note = "Maker's app resets into the boot loader and sends the file", file = "boot-and-firmware.md", anchor = "U1" }
+motu-828mk3 = { note = "MOTU's updater application over FireWire", file = "boot-and-firmware.md", anchor = "U1" }
+kordbot = { note = "Browser updater over WebUSB writes the published image", file = "boot-and-firmware.md", anchor = "U1" }
+midigal = { note = "Boot loader takes SysEx update files on MIDI IN", file = "boot-and-firmware.md", anchor = "U1" }
+electribe-2 = { note = "SD card: DATA UTILITY > SOFTWARE UPDATE", file = "boot-and-firmware.md", anchor = "U1" }
+octatrack = { note = "OS upgrade from the card, or over MIDI from the startup menu", file = "boot-and-firmware.md", anchor = "U1" }
+ave-100 = { note = "Updates come inside the maker's desktop updater", file = "boot-and-firmware.md", anchor = "F1" }
+sr18 = { note = "Hold REC at power-on, then send the .syx; reported", file = "boot-and-firmware.md", anchor = "U1" }
+studio-bridge = { note = "SD-card update with STOP + REW at power-on", file = "boot-and-firmware.md", anchor = "U1" }
 
 [capabilities.recoverable]
 title = "Protected boot loader (a bad update is recoverable)"
 about = "A loader or factory image the update does not overwrite, so a failed update can be redone."
 devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix"]
 
+[capabilities.recoverable.notes]
+e6400 = { note = "Boot block never rewritten; any good OS floppy recovers a broken OS", file = "boot-and-firmware.md", anchor = "U4" }
+a-station = { note = "Flash writer never overwrites the factory OS image", file = "boot-and-firmware.md", anchor = "F7" }
+pyramid = { note = "Boot loader does updates, so a broken PyraOS probably still takes one", file = "boot-and-firmware.md", anchor = "P3" }
+td-3 = { note = "Owners report recovering units left in the loader; reported", file = "boot-and-firmware.md", anchor = "U6" }
+kordbot = { note = "DFU loader in the chip's ROM; failed writes probably repeatable", file = "boot-and-firmware.md", anchor = "U3" }
+bass-station-2 = { note = "Bootloader probably keeps a failed update from trapping the unit", file = "boot-and-firmware.md", anchor = "U4" }
+bigsky = { note = "Updater's recovery path reaches the boot loader with a dead application", file = "boot-and-firmware.md", anchor = "F4" }
+deq2496 = { note = "Updates never touch the boot loader; failed update redone; reported", file = "boot-and-firmware.md", anchor = "U3" }
+midigal = { note = "AVR boot-section loader not rewritten; probably recoverable", file = "boot-and-firmware.md", anchor = "U5" }
+opsix = { note = "USB Boot Mode through Korg's USB Boot Utility", file = "boot-and-firmware.md", anchor = "U3" }
+
 [capabilities.rom-only]
-title = "ROM or EPROM only (no field update)"
+title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
 devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "fcb1010", "zillion", "su200"]
+
+[capabilities.rom-only.notes]
+orbit-9090 = { note = "Two EPROMs; no flash or software update, chips only", file = "boot-and-firmware.md", anchor = "U1" }
+qy70 = { note = "Mask ROM with no loader; cannot be reflashed", file = "boot-and-firmware.md", anchor = "U1" }
+pcm80 = { note = "Host program boots from a socketed EPROM; no in-field update", file = "boot-and-firmware.md", anchor = "U1" }
+quadraverb = { note = "Socketed 27C512 EPROM; no update message or loader", file = "boot-and-firmware.md", anchor = "U1" }
+tr-707 = { note = "No loader; an update is an EPROM or mask ROM swap", file = "boot-and-firmware.md", anchor = "Firmware update" }
+tr-808 = { note = "Mask ROM in the CPU; no loader or update path", file = "boot-and-firmware.md", anchor = "Firmware update" }
+tr-909 = { note = "No update path; Roland's updates replaced the ROM chip", file = "boot-and-firmware.md", anchor = "Firmware update" }
+tr-606 = { note = "Mask ROM in the CPU; no loader or update path", file = "boot-and-firmware.md", anchor = "Firmware update" }
+tb-303 = { note = "Mask ROM in the CPU; no loader or update path", file = "boot-and-firmware.md", anchor = "Firmware update" }
+dsp2024p = { note = "Socketed EPROM; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "F2" }
+dsp1000p = { note = "Socketed EPROM; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "F2" }
+drum-station = { note = "No firmware files; upgrades were new chips from the dealer", file = "boot-and-firmware.md", anchor = "B4" }
+fcb1010 = { note = "One-time PROM in a socket; update means a chip swap; reported", file = "boot-and-firmware.md", anchor = "U1" }
+zillion = { note = "New OS means swapping the processor chip at U2", file = "boot-and-firmware.md", anchor = "U1" }
+su200 = { note = "Firmware in the CPU's on-chip flash; no owner update route found", file = "boot-and-firmware.md", anchor = "W1" }
 
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
 devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca"]
 
+[capabilities.alternative-firmware.notes]
+e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
+sr18 = { note = "Our unofficial V2.07 adds a SysEx ping/peek/poke/call monitor", file = "firmware-v2.07.md", anchor = "SR-18 / XR20 \"V2.07\": an unofficial firmware with a SysEx monitor" }
+electribe-2 = { note = "Hacktribe, Freetribe and other community firmware are listed", file = "boot-and-firmware.md", anchor = "AF2" }
+octatrack = { note = "octabam and other community OS mods are listed", file = "boot-and-firmware.md", anchor = "AF1" }
+fcb1010 = { note = "UnO, UnO2 and other replacement firmwares, sold as PROMs", file = "boot-and-firmware.md", anchor = "B4" }
+midigal = { note = "Runs the open-source MIDIpal firmware; custom builds possible", file = "boot-and-firmware.md", anchor = "B4" }
+pyramid = { note = "Our patched PyraOS 4.03-M1 adds a SysEx monitor and remote panel", file = "pyraos-4.03-m1.md", anchor = "PyraOS 4.03-M1: a patched PyraOS with a SysEx monitor and remote panel" }
+volca = { note = "Community firmware patches exist: REWORKD, BEATROOTS, a velocity patch", file = "boot-and-firmware.md", anchor = "Custom firmware (feasibility only)" }
+
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but no firmware read for undocumented behaviour yet."
 devices = ["rev2496", "fcb1010", "motu-828mk3", "kordbot", "zillion", "midigal", "vf-1", "sq-1"]
+
+[capabilities.not-yet-studied.notes]
+rev2496 = { note = "No code read; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
+fcb1010 = { note = "No firmware read; what to look for is listed", file = "README.md", anchor = "S2" }
+motu-828mk3 = { note = "None of our own; Linux drivers are the protocol reference", file = "README.md", anchor = "S2" }
+kordbot = { note = "No firmware read yet", file = "README.md", anchor = "S2" }
+zillion = { note = "No firmware read yet", file = "README.md", anchor = "S2" }
+midigal = { note = "Not studied; MidiSizer firmware is closed", file = "README.md", anchor = "S2" }
+vf-1 = { note = "No firmware read; only update files and owner reports", file = "README.md", anchor = "S2" }
+sq-1 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
+
+[aliases]
+a-station = ["A Station", "AStation", "K-Station"]
+ave-100 = ["AVE100", "AVE 100"]
+bass-station-2 = ["Bass Station 2", "BS2", "AFX Station", "Bass Station II Swifty Edition"]
+bigsky = ["Big Sky", "Strymon BigSky"]
+deq2496 = ["DEQ 2496", "DEQ-2496", "Ultracurve Pro", "Ultracurve"]
+drum-station = ["DrumStation", "D-Station", "Drumstation"]
+dsp1000p = ["DSP 1000P", "DSP-1000P", "Virtualizer Pro"]
+dsp2024p = ["DSP 2024P", "DSP-2024P", "Virtualizer Pro"]
+e6400 = ["E-6400", "E6400 Classic", "Emulator IV", "EIV", "E4XT", "E-Synth"]
+electribe-2 = ["electribe 2", "electribe2", "electribe sampler", "e2"]
+fcb1010 = ["FCB 1010", "FCB-1010"]
+iconnectivity = ["mio4", "iConnectMIDI4+", "iConnectMIDI4 plus", "mio 4"]
+kordbot = ["KordBot+", "Kord Bot"]
+kp3plus = ["KP3+", "KP3 Plus", "Kaoss Pad KP3+", "KAOSS PAD 3+"]
+midigal = ["MidiGAL", "MIDIpal", "Midi GAL"]
+minibrute-2s = ["MiniBrute 2S", "MiniBrute 2", "Minibrute2S"]
+motu-828mk3 = ["828 mk3", "828mkIII", "828mk3 Hybrid"]
+octatrack = ["Octatrack MKII", "Octatrack MKI", "DPS-1", "OT"]
+opsix = ["op6", "opsix SE", "opsix mk II", "opsix module"]
+orbit-9090 = ["Orbit", "Orbit V2", "Orbit 9095", "Dance Planet", "Orbit9090"]
+pcm80 = ["PCM 80", "PCM-80"]
+pyramid = ["Pyramid MK1", "PyraOS"]
+quadraverb = ["QuadraVerb Plus", "Quadraverb+", "Quadra Verb"]
+qy70 = ["QY-70", "QY 70"]
+rev2496 = ["REV 2496", "REV-2496", "V-Verb Pro", "Ultraverb Pro"]
+sq-1 = ["SQ1", "SQ 1"]
+sr18 = ["SR-18", "SR 18", "XR20", "XR-20", "LD32"]
+studio-bridge = ["Studio Bridge", "StudioBridge", "Model 24"]
+su200 = ["SU-200", "SU 200"]
+tb-303 = ["TB303", "TB 303", "Bass Line"]
+td-3 = ["TD3", "TD 3"]
+tr-606 = ["TR606", "TR 606", "Drumatix"]
+tr-707 = ["TR707", "TR 707", "TR-727"]
+tr-8 = ["TR8", "TR 8", "AIRA TR-8"]
+tr-808 = ["TR808", "TR 808"]
+tr-909 = ["TR909", "TR 909"]
+tt606 = ["TT-606", "TT 606", "Drum Drone", "TT-78"]
+vf-1 = ["VF1", "VF 1"]
+volca = ["volca bass", "volca beats", "volca keys", "volca fm"]
+zillion = ["Future Retro Zillion"]
 
 [cpu-family]
 a-station = "Hitachi H8"
@@ -88,3 +250,7 @@ tt606 = "Not identified"
 vf-1 = "Not identified"
 volca = "Arm Cortex-M"
 zillion = "Not identified"
+
+# Firmware this project patched or wrote: the wiki's "Patched firmware" page, in this order.
+[patched-firmware]
+pages = ["e6400/eos-4.63.md", "sr18/firmware-v2.07.md", "pyramid/pyraos-4.03-m1.md", "dsp1000p/firmware-2.0.md"]
