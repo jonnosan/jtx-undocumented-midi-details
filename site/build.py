@@ -39,6 +39,14 @@ SECTIONS = [("README.md", "overview", "Overview"), ("midi-documented.md", "midi-
             ("boot-and-firmware.md", "boot-and-firmware", "Boot and firmware"),
             ("file-formats.md", "file-formats", "File formats"), ("menu-map.md", "menu-map", "Menu map"),
             ("sources.md", "sources", "Sources")]
+SECTION_ABOUT = {"overview": "what the device is, the firmware studied, the state of each part",
+                 "midi-documented": "the maker's MIDI documents restated, and where the unit differs",
+                 "midi-undocumented": "what the firmware accepts or sends beyond the documents",
+                 "hardware": "specifications, chips, memory map",
+                 "boot-and-firmware": "flash layout, boot, power-on keys, update and recovery",
+                 "file-formats": "files and data the device stores or exchanges",
+                 "menu-map": "every panel state and the moves between them",
+                 "sources": "documents, firmware builds read, prior art"}
 TITLES = {}   # site URL (with a section anchor for device files) -> readable name, filled by build()
 TAGS = ["documented", "code", "measured", "reported", "inferred"]
 TAG_COLUMNS = {"tag", "tags", "conf.", "provenance"}
@@ -67,6 +75,10 @@ def slugify(text):
     """GitHub's heading anchors: lower case, punctuation dropped, each space a hyphen."""
     text = re.sub(r"<[^>]+>", "", text).lower()
     return re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
+
+
+def section_url(slug, fname, sec):
+    return f"/{slug}/" if fname == "README.md" else f"/{slug}/{sec}/"
 
 
 def maker_slug(name):
@@ -140,11 +152,9 @@ def prepare(md_text, anchor_prefix):
 
 def rewrite_links(html_text, here_dir, page_map, own_prefix=""):
     """Turn repo-relative links into site URLs. page_map: repo path (relative to ROOT) -> (site URL, section).
-    Heading IDs on a device page carry their section's prefix, so fragments are prefixed to match."""
+    """
     def fix(m):
         attr, url = m.group(1), m.group(2)
-        if url.startswith("#") and own_prefix and not url[1:].startswith(own_prefix):
-            return f'{attr}="#{own_prefix}{url[1:]}"'
         if re.match(r"^[a-z]+:|^#|^/", url):
             return m.group(0)
         path, _, frag = url.partition("#")
@@ -159,11 +169,7 @@ def rewrite_links(html_text, here_dir, page_map, own_prefix=""):
             rel = rel.rstrip("/") + "/README.md"
         if rel in page_map:
             site_url, section = page_map[rel]
-            on_device = site_url.count("/") == 2 and not site_url.startswith(("/topics/", "/about/", "/contributing/"))
-            if frag and on_device:
-                anchor = f"{section or 'overview'}-{frag}"
-            else:
-                anchor = frag or section
+            anchor = frag or section
             return f'{attr}="{site_url}' + (f"#{anchor}" if anchor else "") + '"'
         return f'{attr}="{REPO}/blob/main/{rel}' + (f"#{frag}" if frag else "") + '"'
     return re.sub(r'(href)="([^"]+)"', fix, html_text)
@@ -174,13 +180,21 @@ def name_links(html_text, titles):
     def fix(m):
         url, text = m.group(1), m.group(2)
         key = url if url in titles else url.split("#")[0]
-        if "#" in url and url not in titles:   # a heading inside a section: name the section
-            base, frag = url.split("#", 1)
-            key = next((k for k in titles if k.startswith(base + "#") and frag.startswith(k.split("#")[1] + "-")), key)
         if text.endswith(".md") and key in titles:
             return f'<a href="{url}">{html.escape(titles[key])}</a>'
         return m.group(0)
     return re.sub(r'<a href="([^"]+)">([^<]+)</a>', fix, html_text)
+
+
+MERMAID = ('<script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";'
+           'm.initialize({startOnLoad:true,securityLevel:"strict",'
+           'theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script>')
+
+
+def mermaid(body):
+    """Mermaid diagrams drawn in the browser: the fenced source becomes a <pre class="mermaid"> block."""
+    return re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>',
+                  lambda m: f'<pre class="mermaid">{m.group(1)}</pre>', body, flags=re.S)
 
 
 def render(md_text, anchor_prefix, demote, here_dir, page_map, heading_prefix=""):
@@ -189,7 +203,7 @@ def render(md_text, anchor_prefix, demote, here_dir, page_map, heading_prefix=""
     body = md.convert(prepare(md_text, anchor_prefix))
     if demote:
         body = re.sub(r"<(/?)h([1-5])", lambda m: f"<{m.group(1)}h{int(m.group(2)) + demote}", body)
-    return name_links(rewrite_links(body, here_dir, page_map, heading_prefix), TITLES)
+    return mermaid(name_links(rewrite_links(body, here_dir, page_map, heading_prefix), TITLES))
 
 
 # ---------- page shell ----------
@@ -206,7 +220,7 @@ th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{back
 .t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
 .rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
 #toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em}#filter button.on{font-weight:bold}
-.hide{display:none}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
+.hide{display:none}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 """
 
 JS = """
@@ -240,7 +254,7 @@ def page(path, title, body, description="", modified=None, extra_head="", search
 {search_box}</header>
 <main data-pagefind-body>{body}</main>
 <footer>CC0 · source: <a href="{REPO}">{REPO.removeprefix('https://')}</a> · built {nice_date(BUILD_DATE)} from {BUILD_COMMIT}</footer>
-<script>{JS}</script></body></html>"""
+<script>{JS}</script>{MERMAID if 'class="mermaid"' in body else ""}</body></html>"""
 
 
 def write(rel, text):
@@ -263,11 +277,11 @@ def build():
     cpu_family = caps.get("cpu-family", {})
     by_slug = {d["slug"]: d for d in devices}
 
-    # map every repo page to its site URL and in-page section
+    # map every repo page to its site URL: one page per Markdown file
     page_map, extras, topics = {}, {}, []
     for d in devices:
         for fname, sec, _ in SECTIONS:
-            page_map[f"{d['slug']}/{fname}"] = (f"/{d['slug']}/", sec if fname != "README.md" else "")
+            page_map[f"{d['slug']}/{fname}"] = (section_url(d["slug"], fname, sec), "")
         extras[d["slug"]] = sorted(p for p in (ROOT / d["slug"]).glob("*.md") if p.name not in dict((s[0], 1) for s in SECTIONS))
         for p in extras[d["slug"]]:
             page_map[f"{d['slug']}/{p.name}"] = (f"/{d['slug']}/{p.stem}/", "")
@@ -276,9 +290,8 @@ def build():
             topics.append(p)
             page_map[p.name] = (f"/topics/{p.stem}/", "")
     for d in devices:
-        for fname, sec, name in SECTIONS[1:]:
-            TITLES[f"/{d['slug']}/#{sec}"] = name
-            TITLES[f"/{d['slug']}/"] = d["name"]
+        for fname, sec, name in SECTIONS:
+            TITLES[section_url(d["slug"], fname, sec)] = name if fname != "README.md" else d["name"]
         for p in extras[d["slug"]]:
             TITLES[f"/{d['slug']}/{p.stem}/"] = first_heading(p) or p.stem
     for p in topics:
@@ -287,55 +300,44 @@ def build():
     page_map["CONTRIBUTING.md"] = ("/contributing/", "")
 
     data_devices, sitemap, llms_devices = [], [], []
+    filt = ('<p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button>'
+            + "".join(f'<button data-tag="{t}">{pill(t)}</button>' for t in TAGS) + "</p>")
 
-    # device pages
+    # device pages: one per file, each ending in a table of the device's pages
     for d in devices:
         slug, folder = d["slug"], ROOT / d["slug"]
-        files = [folder / f for f, _, _ in SECTIONS]
-        mod, commit = last_change(*files, *extras[slug])
         title = f"{d['maker']} {d['name']}"
         intro = (folder / "README.md").read_text(encoding="utf-8")
         m = re.search(r"\| I2 \| [^|]+\| (.+?) \|", intro)
         desc = strip_md(m.group(1))[:250] if m else title
-        toc = " ".join(f'<a href="#{s}">{n}</a>' for _, s, n in SECTIONS[1:])
-        extra_links = "".join(f'<li><a href="/{slug}/{p.stem}/">{html.escape(first_heading(p) or p.stem)}</a></li>'
-                              for p in extras[slug])
-        parts = []
-        for fname, sec, name in SECTIONS:
-            f = folder / fname
+        pages = [(folder / fname, section_url(slug, fname, sec), name, SECTION_ABOUT[sec]) for fname, sec, name in SECTIONS]
+        pages += [(p, f"/{slug}/{p.stem}/", first_heading(p) or p.stem, "a page of its own") for p in extras[slug]]
+        dates = {url: last_change(f) for f, url, _, _ in pages}
+        mod, commit = max(dates.values())
+        for i, (f, url, name, about) in enumerate(pages):
+            fmod, fcommit = dates[url]
             text = f.read_text(encoding="utf-8")
-            fmod, _ = last_change(f)
-            if fname == "README.md":
-                body = render(text, "overview", 0, folder, page_map, "overview-")
-            else:
-                text = re.sub(r"^# .*\n", "", text, count=1)
-                body = (f'<h2 id="{sec}">{name}</h2><p class="meta">last changed {nice_date(fmod)} · '
-                        f'<a href="{REPO}/blob/main/{slug}/{fname}">{fname}</a></p>'
-                        + render(text, sec, 1, folder, page_map, sec + "-"))
-            parts.append(body)
-        filt = ('<p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button>'
-                + "".join(f'<button data-tag="{t}">{pill(t)}</button>' for t in TAGS) + "</p>")
-        issue = f"{REPO}/issues/new"
-        head = (f'<p class="meta"><a href="/makers/{maker_slug(d["maker"])}/">{html.escape(d["maker"])}</a> › {html.escape(d["name"])}'
-                f' · last changed {nice_date(mod)} ({commit}) · <a id="report" data-title="{html.escape(d["name"])}" href="{issue}">Report a problem</a>'
-                f' · <a href="{REPO}/tree/main/{slug}">GitHub</a> · <a href="/{slug}/index.md">Markdown</a>'
-                + (f' · <a href="/data/{slug}/menu-map.json">menu map JSON</a>' if (folder / "menu-map.md").exists() else "")
-                + f'</p><p class="meta">Contents: {toc}</p>'
-                + (f'<p><b>Pages of their own:</b> ' + " · ".join(
-                    f'<a href="/{slug}/{p.stem}/">{html.escape(first_heading(p) or p.stem)}</a>' for p in extras[slug]) + "</p>"
-                   if extras[slug] else "") + filt)
-        more = f"<h2>More pages</h2><ul>{extra_links}</ul>" if extra_links else ""
-        write(f"{slug}/index.html", page(f"/{slug}/", title, head + "".join(parts) + more, desc, mod))
-        write(f"{slug}/index.md", "\n\n".join(p.read_text(encoding="utf-8") for p in files))
-        for p in extras[slug]:
-            pm, pc = last_change(p)
-            t = first_heading(p) or p.stem
-            body = (f'<p class="meta"><a href="/{slug}/">{html.escape(d["name"])}</a> › {html.escape(t)} · last changed '
-                    f'{nice_date(pm)} ({pc}) · <a href="{REPO}/blob/main/{slug}/{p.name}">GitHub</a></p>'
-                    + render(p.read_text(encoding="utf-8"), "", 0, folder, page_map))
-            write(f"{slug}/{p.stem}/index.html", page(f"/{slug}/{p.stem}/", t, body, t, pm))
-            write(f"{slug}/{p.stem}/index.md", p.read_text(encoding="utf-8"))
-            sitemap.append((f"/{slug}/{p.stem}/", pm))
+            here = name if i else "Overview"
+            rows = "".join(
+                f'<tr><td><a class="rid" id="page-P{j + 1}" href="#page-P{j + 1}">P{j + 1}</a></td><td>'
+                + (f"<b>{html.escape(n if j else 'Overview')}</b>" if u == url else f'<a href="{u}">{html.escape(n if j else "Overview")}</a>')
+                + f"</td><td>{html.escape(a)}</td><td>{nice_date(dates[u][0])}</td></tr>"
+                for j, (_, u, n, a) in enumerate(pages))
+            nav = (f'<h2 id="pages">{html.escape(d["name"])} pages</h2><table><thead><tr><th>ID</th><th>Page</th><th>What it covers</th>'
+                   f"<th>Last changed</th></tr></thead><tbody>{rows}</tbody></table>")
+            crumb = (f'<a href="/makers/{maker_slug(d["maker"])}/">{html.escape(d["maker"])}</a> › '
+                     + (f'<a href="/{slug}/">{html.escape(d["name"])}</a> › {html.escape(here)}' if i else html.escape(d["name"])))
+            head = (f'<p class="meta">{crumb} · last changed {nice_date(fmod)} ({fcommit}) · '
+                    f'<a id="report" data-title="{html.escape(d["name"] + " " + here)}" href="{REPO}/issues/new">Report a problem</a>'
+                    f' · <a href="{REPO}/blob/main/{slug}/{f.name}">GitHub</a> · <a href="{url}index.md">Markdown</a>'
+                    + (f' · <a href="/data/{slug}/menu-map.json">menu map JSON</a>' if f.name == "menu-map.md" else "")
+                    + f' · <a href="#pages">all {html.escape(d["name"])} pages</a></p>')
+            body = render(text, "", 0, folder, page_map)
+            page_title = title if not i else f"{title}: {name}"
+            write(url.lstrip("/") + "index.html", page(url, page_title, head + (filt if 'class="t t-' in body else "") + body + nav,
+                                                       desc if not i else f"{title}: {about}", fmod))
+            write(url.lstrip("/") + "index.md", text)
+            sitemap.append((url, fmod))
         mm = folder / "menu-map.md"
         if mm.exists():
             mp = menumap.Map(mm)
@@ -345,8 +347,8 @@ def build():
         mine = [k for k, c in caps.get("capabilities", {}).items() if slug in c.get("devices", [])]
         data_devices.append({**d, "cpu_family": cpu_family.get(slug, ""), "capabilities": mine,
                              "last_changed": mod, "commit": commit, "url": f"{SITE}/{slug}/",
-                             "markdown": f"{SITE}/{slug}/index.md", "source": f"{REPO}/tree/main/{slug}"})
-        sitemap.append((f"/{slug}/", mod))
+                             "pages": [{"title": n, "url": SITE + u, "markdown": f"{SITE}{u}index.md"} for _, u, n, _ in pages],
+                             "source": f"{REPO}/tree/main/{slug}"})
         llms_devices.append(f"- [{title}]({SITE}/{slug}/index.md): {desc[:160]}")
         d["mod"] = mod
 
@@ -428,8 +430,8 @@ def build():
     # agents and crawlers
     write("data/devices.json", json.dumps(data_devices, ensure_ascii=False, indent=1))
     write("llms.txt", f"# {TITLE}\n\n> Undocumented MIDI, hardware and firmware details of music gear, with a provenance tag "
-          "(documented, code, measured, reported, inferred) on every fact. CC0. Each device page is also served as "
-          "Markdown at /<device>/index.md.\n\n## Devices\n\n" + "\n".join(llms_devices)
+          "(documented, code, measured, reported, inferred) on every fact. CC0. Every page is also served as "
+          "Markdown at <page>/index.md.\n\n## Devices\n\n" + "\n".join(llms_devices)
           + f"\n\n## Data\n\n- [Device index (JSON)]({SITE}/data/devices.json): maker, CPU, status, capabilities, dates\n"
           f"- Menu maps (JSON): {SITE}/data/<device>/menu-map.json\n\n## About\n\n- [How this is made, provenance tags]({SITE}/about/index.md)\n"
           f"- [Contributing]({SITE}/contributing/index.md)\n- [Source repository]({REPO})\n")
