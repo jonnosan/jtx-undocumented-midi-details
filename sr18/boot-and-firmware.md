@@ -25,7 +25,7 @@ ERASE and REC].
 |---|---|---|---|
 | B1 | SAVE/COPY (key 0x18) | mounts the filesystem in **RESTORE** mode and shows `RESTORE MIDI`: the only mode in which `04`/`05`/`06` are accepted | code; documented |
 | B2 | SAVE/COPY + ERASE (0x18 + 0x12) | LCD `SYSTEM` / `REINIT`, then the serial-flash filesystem is wiped (0x105F2) and mounts empty: the **factory reset** | code; documented |
-| B3 | **SYSTEM SETUP** (0x19) | a read-only two-page list, `HIDDEN` in the code (a name it isn't seen to draw): `VERSION`, the application version (`V1.02`), and **`SOUNDROM`**, the version string from the sample flash's table header. The `SOUNDROM` page is undocumented | code, untested; reported (the version page) |
+| B3 | **SYSTEM SETUP** (0x19) | a read-only two-page list, `HIDDEN` in the code (a name it isn't seen to draw): `VERSION`, the application version (`V1.02`), and **`SOUNDROM`**, the version string from the sample flash's table header (`V1.06d` on the unit seen). The `SOUNDROM` page is undocumented. Seen on a unit: holding SYSTEM SETUP at power-on opened it on `VERSION`, and a panel control stepped to `SOUNDROM V1.06d` | code; measured 21 Dec 2026 |
 | B4 | REC | the boot loader's download mode ("Download Ready"); a blank screen instead means a hardware fault. Not in this image | reported |
 | B5 | Footswitch | two inputs are sampled into the key state at boot and on every scan; that they are the footswitch jacks, and how the polarity the manual mentions is learned, is not traced | inferred |
 
@@ -160,7 +160,7 @@ so these are plain key combos, no case opening.
 | M1 | `[1]` + `[2]` + `[3]` | **Diagnostics** self-test menu (`Diags LCD`) | reported ([alesisdrummer.com](https://www.alesisdrummer.com/index.php?topic=9193.0)); matches our firmware read |
 | M2 | `[REC]` | firmware **download** (`DOWNLOAD READY` → `MIDI Baud`; `[INC]` steps the baud rate, a manufacturing option) | reported; code |
 | M3 | `[PLAY]` | **RAM test** (`RAM Test Wait..` → `Passed`/`Failed`) | reported; code (the `RAM Test`/`Wait..`/`Passed`/`Failed` strings) |
-| M4 | `[SYSTEM SETUP]` | application **version** page (`VERSION Vn.nn`, `SOUNDROM V1.04`) — the `HIDDEN` page (B3) | reported; code |
+| M4 | `[SYSTEM SETUP]` | application **version** page (`VERSION Vn.nn`, then `SOUNDROM`: `V1.04` reported, `V1.06d` on the unit seen) — the `HIDDEN` page (B3) | reported; code; measured 21 Dec 2026 |
 | M5 | `[SAVE/COPY]` + `[ERASE]` | factory reset (`SYSTEM REINIT`) — (B2) | reported; code |
 | M6 | `[SAVE/COPY]` | MIDI restore (`RESTORE MIDI`) — (B1) | reported; code |
 
@@ -231,4 +231,4 @@ and firmware builds.
 | Q4 | Whether a pattern, song or kit built off line restores and plays as built; the layouts are proven only on files the unit wrote |
 | Q5 | The range of bass notes the pattern player accepts: the firmware checks a bass note plus transpose against bounds not yet read |
 | Q6 | Which serial-flash size a unit has (1 MB inferred, [hardware.md](hardware.md)); the MEM FREE page after a restore of known size would tell |
-| Q7 | The `SOUNDROM` page (B3) and the effect of a song tempo above 255 BPM, both read from code only |
+| Q7 | The effect of a song tempo above 255 BPM, read from code only |

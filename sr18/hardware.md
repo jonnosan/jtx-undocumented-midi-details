@@ -85,7 +85,7 @@ frameless leaf routines such as `memcpy` and the divide helpers), and all 63 pro
 | R9 | 0x42EED4, 0x42EED6, 0x42EED7 | the CLOCK IN, MIDITHRU and PROG CHANGE flags the receive path tests |
 | R10 | 0x42EB2C | the flag that would open the hidden effect-edit pages (never written) |
 
-**SDRAM: 2 MB in each 4 MB bank, mirrored** [code; not yet seen on a unit]. The boot loader's memory test checks
+**SDRAM: 2 MB in each 4 MB bank, mirrored** [code; measured 21 Dec 2026: `0x62EB30` read the same screen text as `0x42EB30`, `0x200200` the app's code at `0x000200`, and `0x300000` the same as `0x100000`]. The boot loader's memory test checks
 only `0x000000`-`0x1FFFFF`, `0x400000`-`0x5FFFFF`, `0x800000`-`0x9FFFFF` and `0xC00000`-`0xDFFFFF`, and every
 buffer and heap in the app stops at its bank's base + 2 MB, so the upper half of each bank repeats the lower:
 `0x200000` reads and writes `0x000000`, `0x300000` is `0x100000`, `0x62EB30` is `0x42EB30` [inferred mechanism:

@@ -39,8 +39,8 @@
    Change), run the transport and SPP (with CLOCK IN on), bend the bass, and set properties; Song Select is
    ignored and only CC 0/32 are read [code]. (On stock: the unofficial build adds both — finding 11.)
 4. **The chart is wrong in both directions**: Start/Stop/Continue are received (with CLOCK IN on) [code; Start
-   measured 26 Nov 2026], and so is **Song Position Pointer**, while stopped [code]. And a **firmware bug** takes
-   MTC quarter frames as program changes on channel 2 [code, untested].
+   measured 26 Nov 2026], and so is **Song Position Pointer**, while stopped [code; measured 21 Dec 2026]. And a
+   **firmware bug** takes each MTC quarter frame as a program change on channel 2 [code; measured 21 Dec 2026].
 5. **Factory defaults measured**, which the manual never gives — including that **Perc ships on channel 10, the
    same as Drums** [measured 15 Dec 2026]; the firmware's own defaults routine agrees with every saved value [code].
 6. **It is a debug build**: asserts are compiled in with file, line and expression, which give away the source tree

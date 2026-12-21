@@ -186,5 +186,5 @@ panel. Captures were taken before and after each change and diffed.
 |---|---|
 | Q1 | Which pad index is the kick (a test deliberately set all twelve at once, so the index was never isolated) |
 | Q2 | The value range of each effect property; the pad properties' ranges follow from the kit file and `MIXDEST` is measured |
-| Q3 | The MTC quarter-frame bug and SPP reception ([midi-documented.md](midi-documented.md), D2, D9) are read from code only; one check on a unit would confirm each |
+| Q3 | SPP past the end of a pattern (the wrap modulo its length), and SPP in Song mode, are read from code only ([midi-documented.md](midi-documented.md), D2) |
 | Q4 | The remote-panel negative rests on the message bus being the only route from the parser to the UI. The parser's own actions call nothing but the bus, the SysEx parser and the transmit routine, so the gap (a direct call from L1 code the disassembly did not follow) is small |

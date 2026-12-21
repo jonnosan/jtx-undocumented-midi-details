@@ -229,14 +229,14 @@ With the monitor and the flash writer above (ops 3-8), a unit can be loaded and 
 fact here is from the firmware and was checked on one unit on 19-20 Dec 2026 unless its tag says otherwise.
 
 **RAM to use, and to avoid.** The SDRAM is 2 MB in each 4 MB bank, and the upper half of each bank repeats the
-lower ([hardware.md](hardware.md)) [code; not yet seen on a unit]. So `0x200000` is the app's own code: 11 pokes in
+lower ([hardware.md](hardware.md)) [code; measured 21 Dec 2026]. So `0x200000` is the app's own code: 11 pokes in
 a row from `0x200000` were stored and confirmed, and the 12th, at `0x200210`, never replied and left the monitor
 dead until a power-cycle [measured] — it had overwritten the battery-message handler at `0x212`, which the main
 loop runs every 10 ticks, while the first eleven had only overwritten backup code that doesn't run while idle
 [code]. Likewise `0x300000` is `0x100000`, inside the sequencer's event pool (`0x1E9B8`-`0x1F35B8`) [code]. The only
 SDRAM nothing uses is `0x1F35B8`-`0x1FFFFF`, about 48 KB [code]: stage there, 32 KB at a time
-(`0x1F4000`-`0x1FBFFF`). A quick read-only check of the mirror: `0x62EB30` and `0x42EB30` should both hold the
-screen text.
+(`0x1F4000`-`0x1FBFFF`). A quick read-only check of the mirror: `0x62EB30` and `0x42EB30` both hold the screen
+text.
 
 **The sound ROM, one 128 KB sector at a time** ([sound-rom.md](sound-rom.md)): check the sector's hash (op 5) is the
 one expected for what is there (else nothing is erased), erase it (op 0), then for each 32 KB piece stage the new
