@@ -1,0 +1,90 @@
+# The wiki's "By capability" and "By CPU" lists (site/build.py). Kept by hand; check.py makes sure every slug is a
+# device folder and every device has a CPU family. Each list is a summary of the device pages: the facts, with their
+# provenance tags, are on those pages.
+
+[capabilities.remote-panel]
+title = "Remote front panel"
+about = "Buttons can be pressed and/or the display read over MIDI or USB: on stock firmware, by the maker's document, or by the code (see each page for which, and whether it was tried on a unit)."
+devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "iconnectivity", "sr18", "qy70"]
+
+[capabilities.any-page-by-message]
+title = "Every page or parameter reachable by message"
+about = "No key presses, but messages set every page, parameter or preset."
+devices = ["quadraverb", "bass-station-2", "bigsky", "opsix", "sr18", "tr-8", "minibrute-2s"]
+
+[capabilities.service-mode]
+title = "Hidden test, service or factory mode"
+about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "octatrack", "ave-100", "bass-station-2", "volca", "orbit-9090"]
+
+[capabilities.reset-loader]
+title = "Hidden factory loader at reset"
+about = "Code that loads memory or runs a cartridge at reset, for the factory."
+devices = ["tr-808", "tr-606", "tb-303", "tr-909", "tr-707"]
+
+[capabilities.field-update]
+title = "Firmware updatable by the owner"
+about = "The maker issued updates an owner can install (by SysEx, USB, card, floppy, audio or a web page)."
+devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge"]
+
+[capabilities.recoverable]
+title = "Protected boot loader (a bad update is recoverable)"
+about = "A loader or factory image the update does not overwrite, so a failed update can be redone."
+devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix"]
+
+[capabilities.rom-only]
+title = "ROM or EPROM only (no field update)"
+about = "Changing the firmware means changing a chip."
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "fcb1010", "zillion", "su200"]
+
+[capabilities.alternative-firmware]
+title = "Alternative or patched firmware exists"
+about = "Someone has written or patched firmware for it (ours or others')."
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca"]
+
+[capabilities.not-yet-studied]
+title = "Undocumented MIDI not yet studied"
+about = "Folders with the documents restated but no firmware read for undocumented behaviour yet."
+devices = ["rev2496", "fcb1010", "motu-828mk3", "kordbot", "zillion", "midigal", "vf-1", "sq-1"]
+
+[cpu-family]
+a-station = "Hitachi H8"
+ave-100 = "Arm Cortex-M"
+bass-station-2 = "Arm Cortex-M"
+bigsky = "Analog Devices SHARC"
+deq2496 = "Analog Devices Blackfin"
+drum-station = "Other"
+dsp1000p = "Intel 8051 family"
+dsp2024p = "Intel 8051 family"
+e6400 = "Motorola 68k"
+electribe-2 = "Arm (application class)"
+fcb1010 = "Intel 8051 family"
+iconnectivity = "Not identified"
+kordbot = "Arm Cortex-M"
+kp3plus = "Hitachi H8"
+midigal = "Atmel AVR"
+minibrute-2s = "Arm Cortex-M"
+motu-828mk3 = "Arm (application class)"
+octatrack = "Motorola 68k"
+opsix = "Arm (application class)"
+orbit-9090 = "Motorola 68k"
+pcm80 = "x86"
+pyramid = "Arm Cortex-M"
+quadraverb = "Intel 8051 family"
+qy70 = "Hitachi H8"
+rev2496 = "Arm (application class)"
+sq-1 = "Arm Cortex-M"
+sr18 = "Analog Devices Blackfin"
+studio-bridge = "Analog Devices Blackfin"
+su200 = "Hitachi H8"
+tb-303 = "NEC 4-bit (µCOM-43)"
+td-3 = "Arm Cortex-M"
+tr-606 = "NEC 4-bit (µCOM-43)"
+tr-707 = "Hitachi 6800 family"
+tr-8 = "Arm Cortex-M"
+tr-808 = "NEC 4-bit (µCOM-43)"
+tr-909 = "NEC 8-bit (µPD78xx)"
+tt606 = "Not identified"
+vf-1 = "Not identified"
+volca = "Arm Cortex-M"
+zillion = "Not identified"

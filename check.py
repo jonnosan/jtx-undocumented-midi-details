@@ -11,7 +11,8 @@ Run from the repo root: python3 check.py. Reads files only. Checks, per device f
   owner/repo, links outside the repo directly, and no "reported" tag cites prior art by its sources.md ID;
 - every folder has a menu-map.md, which has the template's headings, passes menumap.py's checks (every move leads to a
   state, every written path works, every row has a tag) and is linked from the top-level README;
-- no firmware-like files (binaries, SysEx dumps, disk images) anywhere in the repo.
+- no firmware-like files (binaries, SysEx dumps, disk images) anywhere in the repo;
+- every device named in site/capabilities.toml (the wiki's lists) has a folder, and every folder has a CPU family there.
 Prints one line per problem and ends with "check: ok" or "check: N problems".
 """
 
@@ -26,6 +27,7 @@ TEMPLATE = ROOT / "TEMPLATE"
 FILES = ["README.md", "midi-documented.md", "midi-undocumented.md", "hardware.md",
          "boot-and-firmware.md", "file-formats.md", "sources.md"]
 MENU_MAP = "menu-map.md"
+NOT_DEVICES = {"TEMPLATE", "site"}  # site/ holds the wiki generator; _site/ (its output) is skipped by the "_" rule
 NOT_ALLOWED = {".bin", ".rom", ".img", ".syx", ".mid", ".exe", ".zip", ".iso", ".hex", ".e4b", ".wav", ".aif", ".aiff"}
 
 
@@ -96,7 +98,7 @@ def main() -> int:
     problems = []
     top = (ROOT / "README.md").read_text(encoding="utf-8")
     devices = sorted(p for p in ROOT.iterdir()
-                     if p.is_dir() and not p.name.startswith((".", "__")) and p.name != "TEMPLATE")
+                     if p.is_dir() and not p.name.startswith((".", "__", "_")) and p.name not in NOT_DEVICES)
     for dev in devices:
         mm = dev / MENU_MAP
         if not mm.exists():
@@ -124,8 +126,22 @@ def main() -> int:
         if not re.search(rf"\]\({re.escape(dev.name)}/?\)", top):
             problems.append(f"README.md: the device table doesn't link {dev.name}/")
     for f in ROOT.rglob("*"):
-        if ".git" not in f.parts and f.is_file() and f.suffix.lower() in NOT_ALLOWED:
+        if ".git" not in f.parts and "_site" not in f.parts and f.is_file() and f.suffix.lower() in NOT_ALLOWED:
             problems.append(f"{f.relative_to(ROOT)}: firmware-like file (never commit images or dumps)")
+    caps = ROOT / "site" / "capabilities.toml"
+    if caps.exists():
+        import tomllib
+        names = {d.name for d in devices}
+        data = tomllib.loads(caps.read_text(encoding="utf-8"))
+        for key, cap in data.get("capabilities", {}).items():
+            for slug in cap.get("devices", []):
+                if slug not in names:
+                    problems.append(f"site/capabilities.toml: {key}: no device folder {slug!r}")
+        for slug in data.get("cpu-family", {}):
+            if slug not in names:
+                problems.append(f"site/capabilities.toml: cpu-family: no device folder {slug!r}")
+        for slug in names - set(data.get("cpu-family", {})):
+            problems.append(f"site/capabilities.toml: cpu-family: {slug} missing")
     for p in problems:
         print(p)
     print("check: ok" if not problems else f"check: {len(problems)} problems")

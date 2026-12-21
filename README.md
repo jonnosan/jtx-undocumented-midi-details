@@ -9,6 +9,10 @@ and tool writers don't have to repeat the work.
 
 Every device gets one folder, laid out the same way (see [Device folders](#device-folders)).
 
+The same pages are published as a website, **[wiki.jamtronix.com](https://wiki.jamtronix.com)**, with search, lists by
+maker and capability, and JSON and Markdown copies for tools and AI agents. `uv run site/build.py` builds it from this
+repo (`--serve` to look at it locally).
+
 ## Devices
 
 | ID | Device | Maker | Firmware studied | CPU | Documented MIDI | Undocumented found | Memory map | Boot / update | Updated |
