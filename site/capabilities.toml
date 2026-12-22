@@ -38,7 +38,7 @@ iconnectivity = { note = "Configuration protocol reads and writes every setting 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2"]
 
 [capabilities.service-mode.notes]
 studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
@@ -56,6 +56,7 @@ bass-station-2 = { note = "Save + both patch arrows at power-on: bootloader cali
 volca = { note = "PLAY + REC + VCO2 at power-on: bass factory test; beats too", file = "boot-and-firmware.md", anchor = "B11" }
 orbit-9090 = { note = "Two buttons held at power-on open diagnostics; unconfirmed on a unit", file = "boot-and-firmware.md", anchor = "B2" }
 mr-8 = { note = "KEY PCB TEST and more in the code, but orphaned in v1.21", file = "boot-and-firmware.md", anchor = "B2" }
+mr-8mk2 = { note = "Service suite + a DEBUGMODE card-file enable; entry not yet traced", file = "boot-and-firmware.md", anchor = "B3" }
 
 [capabilities.reset-loader]
 title = "Hidden factory loader at reset"
@@ -72,7 +73,7 @@ tr-707 = { note = "Test-mode keys with a cartridge in run code from cartridge RA
 [capabilities.field-update]
 title = "Firmware updatable by the owner"
 about = "The maker issued updates an owner can install (by SysEx, USB, card, floppy, audio or a web page)."
-devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge", "bcr32", "mr-8"]
+devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge", "bcr32", "mr-8", "mr-8mk2"]
 
 [capabilities.field-update.notes]
 e6400 = { note = "OS update from floppy, offered by the boot block at power-on", file = "boot-and-firmware.md", anchor = "U1" }
@@ -100,6 +101,7 @@ sr18 = { note = "Hold REC at power-on, then send the .syx; reported", file = "bo
 studio-bridge = { note = "SD-card update with STOP + REW at power-on", file = "boot-and-firmware.md", anchor = "U1" }
 bcr32 = { note = "Control Tribe app installs firmware over USB", file = "boot-and-firmware.md", anchor = "U1" }
 mr-8 = { note = "Card holds mr08_mv*; RECORD + YES at the Version-Up prompt", file = "boot-and-firmware.md", anchor = "U1" }
+mr-8mk2 = { note = "Card update (MR8M*.MOT); serves both the mkII and the HD", file = "boot-and-firmware.md", anchor = "U1" }
 
 [capabilities.recoverable]
 title = "Protected boot loader (a bad update is recoverable)"
@@ -239,6 +241,7 @@ midigal = "Atmel AVR"
 minibrute-2s = "Arm Cortex-M"
 motu-828mk3 = "Arm (application class)"
 mr-8 = "Hitachi SuperH"
+mr-8mk2 = "Arm (application class)"
 octatrack = "Motorola 68k"
 opsix = "Arm (application class)"
 orbit-9090 = "Motorola 68k"
