@@ -71,7 +71,7 @@ tr-707 = { note = "Test-mode keys with a cartridge in run code from cartridge RA
 [capabilities.field-update]
 title = "Firmware updatable by the owner"
 about = "The maker issued updates an owner can install (by SysEx, USB, card, floppy, audio or a web page)."
-devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge"]
+devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge", "bcr32"]
 
 [capabilities.field-update.notes]
 e6400 = { note = "OS update from floppy, offered by the boot block at power-on", file = "boot-and-firmware.md", anchor = "U1" }
@@ -97,11 +97,12 @@ octatrack = { note = "OS upgrade from the card, or over MIDI from the startup me
 ave-100 = { note = "Updates come inside the maker's desktop updater", file = "boot-and-firmware.md", anchor = "F1" }
 sr18 = { note = "Hold REC at power-on, then send the .syx; reported", file = "boot-and-firmware.md", anchor = "U1" }
 studio-bridge = { note = "SD-card update with STOP + REW at power-on", file = "boot-and-firmware.md", anchor = "U1" }
+bcr32 = { note = "Control Tribe app installs firmware over USB", file = "boot-and-firmware.md", anchor = "U1" }
 
 [capabilities.recoverable]
 title = "Protected boot loader (a bad update is recoverable)"
 about = "A loader or factory image the update does not overwrite, so a failed update can be redone."
-devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix"]
+devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix", "bcr32"]
 
 [capabilities.recoverable.notes]
 e6400 = { note = "Boot block never rewritten; any good OS floppy recovers a broken OS", file = "boot-and-firmware.md", anchor = "U4" }
@@ -114,6 +115,7 @@ bigsky = { note = "Updater's recovery path reaches the boot loader with a dead a
 deq2496 = { note = "Updates never touch the boot loader; failed update redone; reported", file = "boot-and-firmware.md", anchor = "U3" }
 midigal = { note = "AVR boot-section loader not rewritten; probably recoverable", file = "boot-and-firmware.md", anchor = "U5" }
 opsix = { note = "USB Boot Mode through Korg's USB Boot Utility", file = "boot-and-firmware.md", anchor = "U3" }
+bcr32 = { note = "Boot loader never overwritten; encoder hold at power-on recovers", file = "boot-and-firmware.md", anchor = "B3" }
 
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
@@ -140,7 +142,7 @@ su200 = { note = "Firmware in the CPU's on-chip flash; no owner update route fou
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
-devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca"]
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32"]
 
 [capabilities.alternative-firmware.notes]
 e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
@@ -151,11 +153,12 @@ fcb1010 = { note = "UnO, UnO2 and other replacement firmwares, sold as PROMs", f
 midigal = { note = "Runs the open-source MIDIpal firmware; custom builds possible", file = "boot-and-firmware.md", anchor = "B4" }
 pyramid = { note = "Our patched PyraOS 4.03-M1 adds a SysEx monitor and remote panel", file = "pyraos-4.03-m1.md", anchor = "PyraOS 4.03-M1: a patched PyraOS with a SysEx monitor and remote panel" }
 volca = { note = "Community firmware patches exist: REWORKD, BEATROOTS, a velocity patch", file = "boot-and-firmware.md", anchor = "Custom firmware (feasibility only)" }
+bcr32 = { note = "Maker's open-source demo firmware is a base for custom firmware", file = "boot-and-firmware.md", anchor = "Firmware images" }
 
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but no firmware read for undocumented behaviour yet."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "kordbot", "zillion", "midigal", "vf-1", "sq-1"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "kordbot", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "No code read; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -166,8 +169,12 @@ zillion = { note = "No firmware read yet", file = "README.md", anchor = "S2" }
 midigal = { note = "Not studied; MidiSizer firmware is closed", file = "README.md", anchor = "S2" }
 vf-1 = { note = "No firmware read; only update files and owner reports", file = "README.md", anchor = "S2" }
 sq-1 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
+bcr32 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
+fbq2496 = { note = "No firmware or unit; only the manual's controller map", file = "README.md", anchor = "S2" }
 
 [aliases]
+fbq2496 = ["Feedback Destroyer Pro", "FBQ 2496", "FBQ-2496"]
+bcr32 = ["BCR-32", "BCR 32", "Zaquencer", "BE 0715-AAW"]
 a-station = ["A Station", "AStation", "K-Station"]
 ave-100 = ["AVE100", "AVE 100"]
 bass-station-2 = ["Bass Station 2", "BS2", "AFX Station", "Bass Station II Swifty Edition"]
@@ -210,6 +217,8 @@ volca = ["volca bass", "volca beats", "volca keys", "volca fm"]
 zillion = ["Future Retro Zillion"]
 
 [cpu-family]
+fbq2496 = "Analog Devices SHARC"
+bcr32 = "Arm Cortex-M"
 a-station = "Hitachi H8"
 ave-100 = "Arm Cortex-M"
 bass-station-2 = "Arm Cortex-M"
