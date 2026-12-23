@@ -34,6 +34,8 @@ rows = [
   { device = "deq2496", keys = "METER", result = "Turns the front LED meter off until the next power-on", kind = "option", erases = "no", file = "boot-and-firmware.md", anchor = "K7" },
   { device = "drum-station", keys = "AUDITION", result = "Shows the OS version", kind = "version or info", erases = "no", file = "boot-and-firmware.md", anchor = "S2" },
   { device = "dsp1000p", keys = "EFFECT + STORE, about 2 s", result = "Factory reset: rewrites all 100 presets", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },
+  { device = "dsp2024p", keys = "PRESET + STORE", result = "Factory reset: rewrites all 100 user presets and the settings", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "B1" },
+  { device = "dsp2024p", keys = "STORE + COMPARE", result = "Shows the firmware version until the keys are released", kind = "version or info", erases = "no", file = "boot-and-firmware.md", anchor = "B2" },
   { device = "dsp1000p", keys = "EFFECT", result = "Shows the firmware version until the key is released", kind = "version or info", erases = "no", file = "boot-and-firmware.md", anchor = "K2" },
   { device = "e6400", keys = "Disk", result = "Skips mounting the SCSI drives and loading the Auto Load bank", kind = "option", erases = "no", file = "boot-and-firmware.md", anchor = "E3" },
   { device = "e6400", keys = "Previous Page + Next Page, or any one cursor key", result = "Boot-block debug monitor; the unit should hang until switched off", kind = "test or service", erases = "not stated", file = "menu-map.md", anchor = "H31" },

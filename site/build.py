@@ -205,8 +205,16 @@ def pills(text):
 def prepare(md_text, anchor_prefix):
     """Mark up tables before Markdown conversion: an anchor on each ID cell, pills in tag columns and in
     bracketed tags such as '(documented)'."""
-    out, head, in_code = [], None, False
+    out, prose, head, in_code = [], [], None, False
+
+    def flush():   # prose goes through in one piece, as a bracketed tag can run over a line end
+        if prose:
+            out.append(bracket_pills("\n".join(prose)))
+            prose.clear()
+
     for line in md_text.splitlines():
+        if line.startswith(("|", "```")):
+            flush()
         if line.startswith("```"):
             in_code = not in_code
         if in_code or line.startswith("```"):
@@ -230,15 +238,16 @@ def prepare(md_text, anchor_prefix):
             out.append("| " + " | ".join(c) + " |")
             continue
         head = None
-        out.append(bracket_pills(line))
+        prose.append(line)
+    flush()
     return "\n".join(out)
 
 
 def bracket_pills(text):
     """Pills in bracketed tags in prose: '(documented)', '[code; measured 15 Dec 2026]'. A Markdown link is left alone."""
     words = "|".join(TAGS)
-    text = re.sub(rf"\((?:{words})(?:[;,:/ ](?:[^()]|\([^()]*\))*)?\)", lambda m: "(" + pills(m.group(0)[1:-1]) + ")", text)
-    return re.sub(rf"\[(?:{words})(?:[;,:/ ][^\[\]]*)?\](?!\()", lambda m: "[" + pills(m.group(0)[1:-1]) + "]", text)
+    text = re.sub(rf"\((?:{words})(?:[;,:/ ](?:(?!\n\n)[^()]|\([^()]*\))*)?\)", lambda m: "(" + pills(m.group(0)[1:-1]) + ")", text)
+    return re.sub(rf"\[(?:{words})(?:[;,:/ ](?:(?!\n\n)[^\[\]])*)?\](?!\()", lambda m: "[" + pills(m.group(0)[1:-1]) + "]", text)
 
 
 def rewrite_links(html_text, here_dir, page_map, own_prefix=""):
