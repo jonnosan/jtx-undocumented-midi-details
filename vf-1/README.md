@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **none read.** The 1.13 update (Standard MIDI Files `vf1-01` … `vf1-16`, of which 15 exist) was parsed for its container format only; no code was disassembled [code]. Addresses in this folder are SysEx addresses, not CPU addresses |
 | I4 | Units examined | none. Nothing here has been sent to a unit; every fact comes from BOSS and Roland documents, owners' reports, or our reading of the update files |
 | I5 | Findings as of | 18 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 1999 (documented) |
+| I8 | Latest official firmware | 1.13 (reported) |
 
 ## Status
 

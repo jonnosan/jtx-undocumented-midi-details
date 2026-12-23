@@ -6,7 +6,7 @@ has not been tried.
 
 ## Summary
 
-- An undocumented **SysEx command set** — `F0 00 20 32 dd 07 cc F7`, five bytes from `F0` to `F7`, no arguments
+- An undocumented **SysEx command set** — `F0 00 20 32 dd 07 cc F7`, eight bytes from `F0` to `F7`, no arguments
   — with four commands: `40` identify, `44` read the two level meters, `45` read the state, `4F` dump the whole
   unit [code].
 - `4F` is a **whole-unit backup on request**, needing no panel action [code].

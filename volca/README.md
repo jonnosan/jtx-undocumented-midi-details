@@ -10,6 +10,9 @@ per-model differences in tables. Models read so far: **volca bass** and **volca 
 | I3 | Firmware studied | volca bass System Updater **1.02**; volca beats System Updater **1.04**, with 1.02 and 1.03 compared. Addresses are for bass 1.02 and beats 1.04 |
 | I4 | Units examined | none: an off-line firmware read. Nothing here has been sent to a unit, so nothing is tagged "measured" except properties of the maker's update files |
 | I5 | Findings as of | 16 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | bass 2013, beats 2013 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Korg_Volca)) |
+| I8 | Latest official firmware | bass 1.02 (10 Sept 2019), beats 1.04 (3 Oct 2019) (documented: [Korg](https://www.korg.com/us/support/download/product/0/141/)) |
 
 ## Status
 

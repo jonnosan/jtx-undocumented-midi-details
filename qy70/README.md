@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **main-CPU mask ROM, Ver 1.10 (29 May 1997)**, 2 MB, read in Ghidra with the H8/300H module. Addresses in this folder are for that build. The firmware's own strings also name **SUB CPU Ver 1.00**, but the sub-CPU ROM was not available to read |
 | I4 | Units examined | **none**. Everything here is an off-line read of a ROM image and of maker documents. **Nothing below has been tried on a unit**, and the version on any particular unit may differ from the 1.10 studied |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1997 (reported) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 

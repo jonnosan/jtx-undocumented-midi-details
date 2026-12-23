@@ -34,7 +34,7 @@ manual.
 | ID | Keys held (matrix positions) | Mode | Result | Tag |
 |---|---|---|---|---|
 | K1 | `33` + `40` + `31` (REC + DUP. + SEQUENCER/FAVORITES) | 6 | **USB Boot Mode**: panel 0 first drives a GPIO line high (port F pin 5, by the clock-enable bit it sets), very likely the CM3's USB-boot select | code; the pin's purpose inferred |
-| K2 | `33` + `40` + `41` (REC + DUP. + STEP 1) | 1 | **Factory Test** | code |
+| K2 | `33` + `40` + `41` (REC + DUP. + STEP 1) | 1 | **Factory Test**; its calibration page stores new wheel and aftertouch calibration ([menu map](menu-map.md), H7) | code; inferred (that it is stored) |
 | K3 | `33` + `40` + `42` (REC + DUP. + STEP 2) | 2 | **KIS Test**, a separate four-page test; the only mode that accepts the `03 11` / `07` test SysEx | code |
 | K4 | `33` + `40` + `43` (REC + DUP. + STEP 3) | 3 | **Service Validation** | code |
 | K5 | `00` + `03` (PAGE < + OP SELECT +) | 5 | **OLED Test**: panel 0 writes the text on the display; the synth program adds no test pages | code |

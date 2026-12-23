@@ -15,6 +15,9 @@ with its own firmware and its own write-up at [../tt606/](../tt606/).
 | I3 | Firmware studied | the **µPD650C-128** mask program (2,048-byte image; the part is rated 2,000 bytes). Addresses in this folder are byte addresses in that image (`$000`–`$7FF`); `sub_xxx` is the routine at `$xxx`, `$nn` a cell of the CPU's internal 4-bit RAM. Roland's TR-808 program (µPD650C-085) was read alongside for comparison ([../tr-808/](../tr-808/)) |
 | I4 | Units examined | **none**: no unit is owned and nothing was sent to or measured on any device. The program was run in a model of the board (see below) |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1981 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Roland_TR-606)) |
+| I8 | Latest official firmware | not found |
 
 No unit is owned and nothing was sent to or measured on any device. The **TR-606 Service Notes** (Roland,
 January 1982) document the µPD650C port map, the switch codes, the STATUS / SYNC inputs and the INSTRUMENT-DATA

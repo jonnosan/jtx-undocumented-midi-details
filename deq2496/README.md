@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **2.5** (the last V2 release) read in full; **1.4** (V1) unpacked and identified. All firmware addresses in this folder are for **2.5** |
 | I4 | Units examined | one V2 unit running 2.5, over DIN MIDI on 15 Dec 2026: identify, screen dumps, 21 of its 33 menu pages, the edit buffer and all 64 preset slots read; all five self-sent streams switched on and off; value and selector parameters written, read back and restored; direct-mode CCs; a preset stored, read back and recalled; **test tones played through the unit** to name every stream field and measure its compressor and limiter; a power cycle under a steady tone; the power-on logo editor; `62` in NRPN mode |
 | I5 | Findings as of | 15 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2002 (documented: [behringer.com](https://behringer.com/en/about)) |
+| I8 | Latest official firmware | 2.5 (V2 hardware), 1.4 (V1 hardware) (reported) |
 
 ## Status
 

@@ -94,20 +94,20 @@ display shows the note in place of the milliseconds [code]:
 
 | ID | Edit A | Display | Length |
 |---|---|---|---|
-| N0 | 0 | `16` | a 16th |
-| N1 | 1 | `8t` | an eighth triplet |
-| N2 | 2 | `16.` | a dotted 16th |
-| N3 | 3 | `8` | an eighth |
-| N4 | 4 | `4t` | a quarter triplet |
-| N5 | 5 | `8.` | a dotted eighth |
-| N6 | 6 | `4` | a quarter |
-| N7 | 7 | `2t` | a half triplet |
-| N8 | 8 | `4.` | a dotted quarter |
-| N9 | 9 | `2` | a half |
-| N10 | 10 | `2.` | a dotted half |
-| N11 | 11 | `1` | a bar |
-| N12 | 12 | `1.` | a dotted bar |
-| N13 | 13 and up | `2b` | two bars |
+| EA0 | 0 | `16` | a 16th |
+| EA1 | 1 | `8t` | an eighth triplet |
+| EA2 | 2 | `16.` | a dotted 16th |
+| EA3 | 3 | `8` | an eighth |
+| EA4 | 4 | `4t` | a quarter triplet |
+| EA5 | 5 | `8.` | a dotted eighth |
+| EA6 | 6 | `4` | a quarter |
+| EA7 | 7 | `2t` | a half triplet |
+| EA8 | 8 | `4.` | a dotted quarter |
+| EA9 | 9 | `2` | a half |
+| EA10 | 10 | `2.` | a dotted half |
+| EA11 | 11 | `1` | a bar |
+| EA12 | 12 | `1.` | a dotted bar |
+| EA13 | 13 and up | `2b` | two bars |
 
 | ID | Effects | Which Edit A sets the delay | Tag |
 |---|---|---|---|
@@ -142,11 +142,11 @@ for the rest; the displays code]:
 
 | ID | Variation | Display | Cycle | At 120 BPM |
 |---|---|---|---|---|
-| L1 | 1, 2, 3 | `8b` `4b` `2b` | 8, 4, 2 bars | 0.0625, 0.125, 0.25 Hz |
-| L2 | 4, 5 | `1.` `1` | 1½ bars, 1 bar | 0.333, 0.5 Hz |
-| L3 | 6–10 | `2.` `2` `4.` `2t` `4` | dotted half … quarter | 0.667–2 Hz |
-| L4 | 11–16 | `8.` `4t` `8` `16.` `8t` `16` | dotted eighth … 16th | 2.67–8 Hz |
-| L5 | 17–32 | `16` | a 16th | 8 Hz |
+| LV1 | 1, 2, 3 | `8b` `4b` `2b` | 8, 4, 2 bars | 0.0625, 0.125, 0.25 Hz |
+| LV2 | 4, 5 | `1.` `1` | 1½ bars, 1 bar | 0.333, 0.5 Hz |
+| LV3 | 6–10 | `2.` `2` `4.` `2t` `4` | dotted half … quarter | 0.667–2 Hz |
+| LV4 | 11–16 | `8.` `4t` `8` `16.` `8t` `16` | dotted eighth … 16th | 2.67–8 Hz |
+| LV5 | 17–32 | `16` | a 16th | 8 Hz |
 
 The phase can't be set from the CPU, so a cycle starts wherever it is, not on the downbeat. The flangers' depth
 still follows the Variation number, as in stock; on the choruses only the voice stock's Variation moves follows

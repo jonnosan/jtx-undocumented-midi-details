@@ -20,7 +20,7 @@ Details and links in [sources.md](sources.md).
 | C1 | Ports | MIDI IN and one shared THRU/OUT jack. With MIDI THRU on it echoes everything received except SysEx; the same jack is the output for program changes and dumps (exactly which messages: [midi-undocumented.md](midi-undocumented.md) N9) | documented |
 | C2 | Channels | receive on 1–16, or Omni. In Omni it responds on every channel and transmits on channel 1. MIDI settings are global, not stored per program | documented |
 | C3 | SysEx program | a program is **128 bytes**; packed for MIDI it is 147 bytes (see Packing below), and a complete single-program message is 155 | documented (D3); code |
-| C4 | Packing | the 128-byte program is treated as one continuous bitstream and sent MSB first. Because a MIDI data byte carries 7 usable bits (bit 7 is always 0), every 7 bits of program data become one MIDI data byte: 7 payload bytes (56 bits) map onto 8 MIDI bytes (8 × 7 = 56 bits) In an all-programs dump (100 × 147 bytes) the packing starts again at each program | documented (D3); code |
+| C4 | Packing | the 128-byte program is treated as one continuous bitstream and sent MSB first. Because a MIDI data byte carries 7 usable bits (bit 7 is always 0), every 7 bits of program data become one MIDI data byte: 7 payload bytes (56 bits) map onto 8 MIDI bytes (8 × 7 = 56 bits). In an all-programs dump (100 × 147 bytes) the packing starts again at each program | documented (D3); code |
 
 ## Messages
 
@@ -45,8 +45,8 @@ Details and links in [sources.md](sources.md).
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| Y1 | SysEx | an enable page; Send MIDI Program dumps one program, all programs, or the edit buffer to a MIDI recorder or another QuadraVerb, in the D3 packed format Nothing is sent or received with SYSEX ENABLE OFF | documented; code |
-| Y2 | MIDI clock / tap tempo | **none**: no tempo, BPM, tap or clock feature anywhere in the manual, and no MIDI implementation chart (only the general CC list). Start/Stop and Song Position are not mentioned. Delay time is set in milliseconds The code only passes clock, start, stop and Song Position on to THRU | documented; code |
+| Y1 | SysEx | an enable page; Send MIDI Program dumps one program, all programs, or the edit buffer to a MIDI recorder or another QuadraVerb, in the D3 packed format. Nothing is sent or received with SYSEX ENABLE OFF | documented; code |
+| Y2 | MIDI clock / tap tempo | **none**: no tempo, BPM, tap or clock feature anywhere in the manual, and no MIDI implementation chart (only the general CC list). Start/Stop and Song Position are not mentioned. Delay time is set in milliseconds. The code only passes clock, start, stop and Song Position on to THRU | documented; code |
 
 ### Plus configurations (documented in the addendum)
 

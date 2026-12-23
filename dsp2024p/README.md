@@ -1,7 +1,7 @@
 # Behringer DSP2024P "Virtualizer Pro"
 
-A 1U dual-engine multi-effects processor (1998), the predecessor of the Virtualizer 3D FX2000 and a close sibling
-of the single-engine [DSP1000P](../dsp1000p/). This folder is a **firmware read of the DSP2024P's own program
+A 1U dual-engine multi-effects processor, the predecessor of the Virtualizer 3D FX2000 and a close sibling
+of the [DSP1000P](../dsp1000p/), which is dual-engine too. This folder is a **firmware read of the DSP2024P's own program
 EPROM** (version 1.01), done off line. Where a fact is read from that image it is tagged `code`; the chip
 identities come from the board photos in the dump (`reported`); the **documented** MIDI and the **panel
 navigation** are taken from the FX2000 sibling's user manual and tagged `documented` or `inferred`, because the
@@ -11,12 +11,17 @@ DSP2024P's own manual was not in hand. Nothing here was tried on a unit.
 
 | ID | Item | Value | Tag |
 |---|---|---|---|
-| I1 | Maker / model | Behringer DSP2024P Virtualizer Pro | documented |
-| I2 | Type | 1U dual-engine multi-effects (reverb, delay, modulation, pitch, dynamics, filters, lo-fi, combinations) | reported |
-| I3 | Presets | 100 factory + 100 user, ~71 algorithms (the same count as the FX2000) | reported |
-| I4 | Processor | an 8051-family MCU (8032-class) + a TI TMS57002 audio DSP | code (the MCU); reported (the DSP, from the dump's photo) |
-| I5 | Program memory | a 128 KB EPROM (Holtek HT27C010), socketed, two 64 KB 8051 banks | code; reported |
-| I6 | Findings as of | 18 December 2026 | |
+| I1 | Maker | Behringer | documented |
+| I2 | Model(s) covered | the DSP2024P Virtualizer Pro, a 1U dual-engine multi-effects processor (reverb, delay, modulation, pitch, dynamics, filters, lo-fi, combinations) | reported |
+| I3 | Firmware studied | the program EPROM **version 1.01** (128 KB, two 8051 banks), read off line. Addresses in this folder are for that build | code |
+| I4 | Units examined | none: nothing was sent to a unit | |
+| I5 | Findings as of | 18 December 2026 | |
+| I6 | Study level | firmware read | |
+| I7 | Released | not found | |
+| I8 | Latest official firmware | none issued (inferred) | |
+| I9 | Presets | 100 factory + 100 user, ~71 algorithms (the same count as the FX2000) | reported |
+| I10 | Processor | an 8051-family MCU (8032-class) + a TI TMS57002 audio DSP | code (the MCU); reported (the DSP, from the dump's photo) |
+| I11 | Program memory | a 128 KB EPROM (Holtek HT27C010), socketed, two 64 KB 8051 banks | code; reported |
 
 ## Status
 

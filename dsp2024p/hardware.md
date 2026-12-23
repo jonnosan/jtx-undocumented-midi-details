@@ -2,7 +2,7 @@
 
 From the firmware (the version 1.01 program EPROM) and the board photos in the dump. There is no schematic; chip
 roles come from how the firmware drives them and from the photos. The DSP2024P shares its design with the
-single-engine [DSP1000P](../dsp1000p/hardware.md); differences are noted.
+[DSP1000P](../dsp1000p/hardware.md); differences are noted.
 
 ## Specifications
 

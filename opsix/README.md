@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **OS 3.1.2**, Korg's own update file. Its synth program (`Operator6`, AArch64) was read in Ghidra, and the three panel microcontroller images it carries were decompiled. Addresses in this folder are for that build: `Operator6` addresses as Ghidra shows them, MCU addresses at runtime (flash at `0x08000000`) |
 | I4 | Units examined | **one, for its identity only** (17 Dec 2026, USB-MIDI): it answers the Identity Request, its version bytes read as **OS 1.0.2** (inferred; not the OS studied here), and MIDI-CI Discovery got no reply. Everything else is from Korg's files and documents, read off line, and **has not been tried on a unit**, the network API included |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2020 (reported: [de.ra.co](https://de.ra.co/news/73933)) |
+| I8 | Latest official firmware | OS 3.1.2 (documented: [systemupdater.korg.app](https://systemupdater.korg.app/ProductVersionInfo.xml)) |
 
 ## Status
 

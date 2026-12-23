@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **none read.** The facts here come from Behringer's manual and SysEx-structure document, from a from-scratch firmware project, [jspyve/FCB1010-lib](https://github.com/jspyve/FCB1010-lib), and from the documents of the replacement firmwares. This folder has no firmware addresses; the addresses given are the 8051's external data space and the dump's memory image |
 | I4 | Units examined | none |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2001 (reported: [Thomann](https://www.thomann.co.uk/behringer_fcb_1010.htm)) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 

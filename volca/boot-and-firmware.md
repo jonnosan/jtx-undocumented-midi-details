@@ -51,12 +51,12 @@ each mode shows and how to leave it: [menu-map.md](menu-map.md).
 
 | ID | Combination | Mode | Tag |
 |---|---|---|---|
-| B9 | FUNC + PLAY | firmware update (display `UPdt`), to a newer version only | documented (update guide); code |
+| B9 | FUNC + PLAY | firmware update (display `UPdt`), to a newer version only. The update erases the eight memories and the settings while it runs and writes them back at the end: don't cut the power ([menu map](menu-map.md), H8) | documented (update guide); code |
 | B10 | REC | show the versions: system, touch panel and, on the beats, the second flash bank | documented (update guide); code |
 | B11 | PLAY + REC + VCO2 | bass: factory test. VCO1, VCO3, FUNC or MEMORY as the third button enter it too, with other inspection lists | documented (service manual: VCO2); code |
 | B26 | PLAY + REC + PART <, PART >, MUTE, FUNC or MEMORY | beats: factory test. Its program is in the second flash bank, which no update file carries | code |
 | B27 | FUNC; MEMORY; FUNC + MEMORY | global settings; MIDI channel; restore the factory sequences | documented; code |
-| B28 | MEMORY + PLAY | firmware update **without the version check** (`UPdt.`) | code |
+| B28 | MEMORY + PLAY | firmware update **without the version check** (`UPdt.`). It erases the memories in the same way as B9 | code |
 | B29 | FUNC + REC; MEMORY + REC | reprogram the touch controller: if the stored image is newer; always | code |
 
 ### SYNC-IN modes

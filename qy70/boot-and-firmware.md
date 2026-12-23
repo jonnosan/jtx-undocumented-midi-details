@@ -20,7 +20,7 @@ the key combination.
 |---|---|---|
 | B1 | The main CPU starts from the mask ROM at `0x000000` and brings up the HI8-3H kernel | code |
 | B2 | It checks the battery-backed work RAM for the marker `0x51593758`. If the marker is wrong, if Factory Set was armed in test mode, or if OCT DOWN, OCT UP and the leftmost black key (F#) are held, user memory is erased without a question | code |
-| B3 | At power-on it reads the key matrix at `0x480000` for three combinations: SONG + PATTERN + ▶▶ (test mode, checked first), OCT DOWN + OCT UP + leftmost F# (erase), OCT DOWN + OCT UP + leftmost white key, E (turns on the screen dump) | code; reported (the matrix read, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
+| B3 | At power-on it reads the key matrix at `0x480000` for three combinations: SONG + PATTERN + ▶▶ (test mode, checked first), OCT DOWN + OCT UP + leftmost F# (erase), OCT DOWN + OCT UP + leftmost white key, E (turns on the screen dump, **which can overwrite stored songs and styles**: [menu map](menu-map.md), H16) | code; reported (the matrix read, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)) |
 | B4 | If the test-entry condition is met — either the key combination, or the test-entry flag at `0x600ee1` set by the SysEx message — the firmware starts in **TEST** mode; otherwise it starts normally | code |
 
 ### Factory test mode

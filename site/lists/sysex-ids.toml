@@ -1,0 +1,46 @@
+# The wiki's "SysEx IDs" table (site/build.py), kept by hand: a summary of rows on the device pages. The facts and their
+# provenance tags are there; file and anchor name the row (or heading). check.py makes sure each exists.
+
+title = "SysEx IDs"
+about = "Maker and model bytes, where the device number sits, and each device's Identity Reply"
+intro = "How to recognise a device's SysEx, and what it answers to a Universal Identity Request (F0 7E 7F 06 01 F7). An empty cell means the page doesn't state it. The source is the row for the header; the identity column links its own."
+order = 3
+columns = [
+  { key = "maker_id", title = "Maker ID", code = true },
+  { key = "model_bytes", title = "Model bytes", code = true },
+  { key = "device_id", title = "Device number" },
+  { key = "identity", title = "Identity Reply", code = true, link = "identity_url" },
+]
+
+rows = [
+  { device = "a-station", maker_id = "00 20 29", model_bytes = "01 40", device_id = "after the product byte: 7F, or the receive channel", identity = "doesn't answer", identity_file = "midi-undocumented.md", identity_anchor = "X5", file = "midi-documented.md", anchor = "V3" },
+  { device = "bass-station-2", maker_id = "00 20 29", model_bytes = "00 33", device_id = "", identity = "F0 7E 00 06 02 00 20 29 33 00 00 00 vv vv vv vv F7", identity_file = "midi-undocumented.md", identity_anchor = "U1", file = "midi-documented.md", anchor = "V2" },
+  { device = "bcr32", maker_id = "00 20 32", model_bytes = "64", device_id = "before the model byte; the demo firmware also accepts 7F", identity = "", identity_file = "", identity_anchor = "", file = "midi-documented.md", anchor = "N4" },
+  { device = "bigsky", maker_id = "00 01 55", model_bytes = "12 03", device_id = "", identity = "F0 7E cc 06 02 00 01 55 12 00 03 00 v1 v2 v3 v4 F7", identity_file = "midi-undocumented.md", identity_anchor = "U1", file = "midi-undocumented.md", anchor = "U3" },
+  { device = "deq2496", maker_id = "00 20 32", model_bytes = "12", device_id = "before the model byte: 0–126, 7F for any", identity = "", identity_file = "", identity_anchor = "", file = "midi-documented.md", anchor = "C1" },
+  { device = "drum-station", maker_id = "00 20 29", model_bytes = "02 01", device_id = "", identity = "", identity_file = "", identity_anchor = "", file = "file-formats.md", anchor = "F3" },
+  { device = "dsp1000p", maker_id = "00 20 32", model_bytes = "07", device_id = "before the model byte: MIDI channel − 1, or 7F for any", identity = "", identity_file = "", identity_anchor = "", file = "midi-undocumented.md", anchor = "X1" },
+  { device = "dsp2024p", maker_id = "00 20 32", model_bytes = "10", device_id = "before the model byte: the unit's number, or 7F for any", identity = "", identity_file = "", identity_anchor = "", file = "midi-undocumented.md", anchor = "The frame" },
+  { device = "e6400", maker_id = "18", model_bytes = "21", device_id = "after the product byte: 0–126, default 0; 7F for any", identity = "F0 7E dd 06 02 18 01 04 06 05 \"4.62\" F7", identity_file = "midi-documented.md", identity_anchor = "U1", file = "midi-documented.md", anchor = "V1" },
+  { device = "electribe-2", maker_id = "42", model_bytes = "00 01 23", device_id = "low nibble of the byte after the maker ID: global channel", identity = "family 23 01, member 00 00, then version bytes", identity_file = "midi-documented.md", identity_anchor = "X1", file = "midi-documented.md", anchor = "C3" },
+  { device = "fcb1010", maker_id = "00 20 32", model_bytes = "0C", device_id = "before the model byte: the global channel", identity = "", identity_file = "", identity_anchor = "", file = "midi-documented.md", anchor = "C1" },
+  { device = "iconnectivity", maker_id = "00 01 73", model_bytes = "7E 00 0A (mio4), 7E 00 06 (iConnectMIDI4+)", device_id = "5-byte serial number after the product ID; zeros as wildcard", identity = "", identity_file = "", identity_anchor = "", file = "midi-undocumented.md", anchor = "U1" },
+  { device = "kp3plus", maker_id = "42", model_bytes = "00 01 1A", device_id = "low nibble of the byte after the maker ID: global channel", identity = "F0 7E 0F 06 02 42 1A 01 00 00 00 02 00 01 F7", identity_file = "midi-documented.md", identity_anchor = "Messages", file = "midi-documented.md", anchor = "C1" },
+  { device = "midigal", maker_id = "00 21 02", model_bytes = "00 03", device_id = "", identity = "", identity_file = "", identity_anchor = "", file = "midi-documented.md", anchor = "C1" },
+  { device = "minibrute-2s", maker_id = "00 20 6B", model_bytes = "", device_id = "after the maker ID: default 10, or 7F", identity = "F0 7E 7F 06 02 00 20 6B 04 00 04 01 49 12 00 01 F7", identity_file = "midi-undocumented.md", identity_anchor = "U18", file = "midi-undocumented.md", anchor = "Frame" },
+  { device = "opsix", maker_id = "42", model_bytes = "61 01", device_id = "", identity = "F0 7E 00 06 02 42 61 01 01 00 02 00 01 00 F7", identity_file = "midi-documented.md", identity_anchor = "W4", file = "midi-documented.md", anchor = "C3" },
+  { device = "orbit-9090", maker_id = "18", model_bytes = "0A", device_id = "after the product byte: 0–15", identity = "", identity_file = "", identity_anchor = "", file = "midi-documented.md", anchor = "V1" },
+  { device = "pcm80", maker_id = "06", model_bytes = "07", device_id = "after the product byte: 0–126, default 0", identity = "F0 7E 00 06 02 06 00 00 07 00 01 00 00 00 F7", identity_file = "midi-documented.md", identity_anchor = "W2", file = "midi-documented.md", anchor = "C3" },
+  { device = "quadraverb", maker_id = "00 00 0E", model_bytes = "02", device_id = "", identity = "", identity_file = "", identity_anchor = "", file = "midi-undocumented.md", anchor = "Messages" },
+  { device = "qy70", maker_id = "43", model_bytes = "4C (XG), 5F (sequencer)", device_id = "low nibble of the byte after the maker ID", identity = "F0 7E 7F 06 02 43 00 41 02 55 00 00 00 01 F7", identity_file = "midi-documented.md", identity_anchor = "U1", file = "midi-documented.md", anchor = "C4" },
+  { device = "rev2496", maker_id = "00 20 32", model_bytes = "16", device_id = "before the model byte: the combination channel, 7F for every unit", identity = "", identity_file = "", identity_anchor = "", file = "midi-documented.md", anchor = "C8" },
+  { device = "sq-1", maker_id = "42", model_bytes = "31 01", device_id = "global channel (0–F), carried in the replies", identity = "F0 7E 0g 06 02 42 31 01 00 00 mm mm MM MM F7", identity_file = "midi-documented.md", identity_anchor = "T5", file = "midi-documented.md", anchor = "N4" },
+  { device = "sr18", maker_id = "00 00 0E", model_bytes = "2D", device_id = "", identity = "doesn't answer", identity_file = "midi-documented.md", identity_anchor = "D13", file = "midi-undocumented.md", anchor = "H1" },
+  { device = "td-3", maker_id = "00 20 32", model_bytes = "00 01 0A", device_id = "none", identity = "no Identity Reply: answers with its own “refused” acknowledge", identity_file = "midi-undocumented.md", identity_anchor = "F4", file = "midi-undocumented.md", anchor = "F1" },
+  { device = "tr-707", maker_id = "41", model_bytes = "", device_id = "none", identity = "doesn't answer", identity_file = "midi-undocumented.md", identity_anchor = "U9", file = "midi-documented.md", anchor = "C5" },
+  { device = "tr-8", maker_id = "41", model_bytes = "00 00 7D", device_id = "after the maker ID: 10", identity = "F0 7E 10 06 02 41 7D 02 00 00 00 03 01 00 F7", identity_file = "midi-undocumented.md", identity_anchor = "E2", file = "midi-undocumented.md", anchor = "U3" },
+  { device = "tr-909", maker_id = "41", model_bytes = "", device_id = "none", identity = "doesn't answer", identity_file = "midi-undocumented.md", identity_anchor = "X14", file = "midi-documented.md", anchor = "Conventions" },
+  { device = "tt606", maker_id = "00 01 7A", model_bytes = "08", device_id = "", identity = "", identity_file = "", identity_anchor = "", file = "midi-undocumented.md", anchor = "F1" },
+  { device = "vf-1", maker_id = "41", model_bytes = "00 23", device_id = "after the maker ID: 00–1F, default 00", identity = "", identity_file = "", identity_anchor = "", file = "midi-documented.md", anchor = "C4" },
+  { device = "volca", maker_id = "42", model_bytes = "00 01 1F (bass), 00 01 1E (beats)", device_id = "low nibble of the byte after the maker ID: MIDI channel", identity = "F0 7E 0g 06 02 42 mm 01 00 00 01 00 vv 00 F7", identity_file = "midi-undocumented.md", identity_anchor = "U14", file = "midi-undocumented.md", anchor = "SysEx" },
+]

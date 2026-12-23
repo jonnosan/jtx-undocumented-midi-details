@@ -38,8 +38,8 @@ the unit starts normally.
 | K2 | FUNC | global settings | documented; code |
 | K3 | MEMORY | MIDI channel | documented; code |
 | K4 | FUNC+MEMORY | offers to restore the factory sequences | documented; code |
-| K5 | FUNC+PLAY | firmware update, only to a **newer** version | documented (the keys); code (an equal version is refused) |
-| K6 | MEMORY+PLAY | firmware update **without the version check** | code |
+| K5 | FUNC+PLAY | firmware update, only to a **newer** version; erases the memories while it runs (H8) | documented (the keys); code (an equal version is refused) |
+| K6 | MEMORY+PLAY | firmware update **without the version check**; erases the memories while it runs (H8) | code |
 | K7 | FUNC+REC | reprograms the touch-panel controller if the stored image is newer than what it runs | code |
 | K8 | MEMORY+REC | reprograms the touch-panel controller **always**. The unit also does this by itself if the panel doesn't answer at power-on | code |
 | K9 | PLAY+REC and one of five other keys | factory test: VCO1, VCO2, VCO3, FUNC or MEMORY on the bass; PART <, PART >, MUTE, FUNC or MEMORY on the beats | documented (PLAY+REC+VCO2 on the bass); code (all ten) |

@@ -1,7 +1,7 @@
 # Novation Drum Station: menu map
 
 The front panel's modes and utility pages. The rows come from the owner's manual (version 1.1); **nothing was
-watched on a unit and no firmware was read.** The map is complete at the level of modes and pages. The panel has a
+watched on a unit, and the map was not checked against the firmware.** The map is complete at the level of modes and pages. The panel has a
 2-digit LED display, five mode LEDs and EDIT, WRITE and SAVE LEDs; a utility page shows its two-letter code and its
 value in turn. The knobs and Select switches edit sounds, not pages, so they are listed under Panel only.
 
@@ -119,4 +119,4 @@ returns to `program`, but only by hand.
 |---|---|
 | Q1 | Which utility page shows first on entering Utility mode, and which save type on entering Save |
 | Q2 | How the version display ends (on release of AUDITION, or after a time) |
-| Q3 | Whether any hidden page or test mode exists: no firmware was read |
+| Q3 | Whether any hidden page or test mode exists: none was found in the part of the v1.3 program read ([boot and firmware](boot-and-firmware.md)) |

@@ -7,6 +7,9 @@
 | I3 | Firmware studied | none: no firmware image or update file was found, so nothing has been read. No addresses in this folder |
 | I4 | Units examined | **no unit was examined.** Everything here comes from Behringer's user manual, [a repair video](https://www.youtube.com/watch?v=ZhZ46HVf6Nw) by Gel TV that shows the top of the board, chip makers' documents, and the work others have published on the [DEQ2496](../deq2496/) sibling |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2005 (reported: [Thomann](https://www.thomann.co.uk/behringer_fbq_2496_feedbackdes.htm)) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 

@@ -17,6 +17,5 @@ the EPROM ([boot-and-firmware.md](boot-and-firmware.md)), and the user data is i
 | C2 | a **preset** | one of 100 slots: the algorithm, its variation, the edit parameters, the EQ and the engine/mix configuration (`SER1`/`SER2`/`PARA` routing of the two engines). The per-slot byte layout was not decoded | inferred |
 | C3 | the **settings** | the MIDI channel, Omni, PRGM and CONT modes, store-enable, input mode (`STER`/`MONO`) and output mix (`EXTN`/`INTN`) — the fields the SETUP menu exposes ([menu-map.md](menu-map.md)) | code (the labels); inferred (the byte layout) |
 
-The dual-engine configuration (`SER1` = engines in series, `SER2` = series the other way, `PARA` = parallel) is
-part of a preset and is the main thing that distinguishes the DSP2024P's storage from the single-engine
-DSP1000P's.
+How the two engines are connected (`SER1` = in series, `SER2` = in series the other way, `PARA` = parallel) is
+part of a preset.

@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **v1.3**, read and disassembled: both EPROMs of one unit read (hashes only, in [sources.md](sources.md)), and the 32 KB program disassembled with a recursive-descent pass over [MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). The 1.2 → 1.3 difference is six bytes; the sample ROM did not change |
 | I4 | Units examined | one rack unit with OS 1.3, opened to read its chips; nothing was sent to it over MIDI |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1995 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems)) |
+| I8 | Latest official firmware | 1.3 (documented) |
 
 ## Status
 

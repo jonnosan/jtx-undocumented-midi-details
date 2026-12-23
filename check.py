@@ -4,7 +4,8 @@
 Run from the repo root: python3 check.py. Reads files only. Checks, per device folder:
 - the seven template files are there;
 - each file has the template's ## headings, in the template's order (extra headings are fine);
-- README.md has a "Findings as of" row;
+- README.md has a "Findings as of" row and a "Study level" row (tried on a unit, firmware read or documents only);
+- every table row has as many cells as its header, and no row ID is used twice in a file;
 - the top-level README's device table links the folder;
 - every row of sources.md's "Prior art" table links its project (a "none found" row is exempt);
 - in the other files, a paragraph or table row that says "prior art", or names a project from that table as
@@ -14,8 +15,9 @@ Run from the repo root: python3 check.py. Reads files only. Checks, per device f
 - every "measured" tag (in a Tag column, or bracketed in prose) carries its date right after it, as in
   "measured 15 Dec 2026", "measured 11–17 Dec 2026" or "measured 11 and 17 Dec 2026";
 - no firmware-like files (binaries, SysEx dumps, disk images) anywhere in the repo;
-- every device named in site/capabilities.toml (the wiki's lists) has a folder, every folder has a CPU family there, and
-  every capability note names a row or heading that exists on its page.
+- every device named in site/capabilities.toml (the wiki's lists) has a folder, and every capability note names a
+  row or heading that exists on its page;
+- site/processors.toml (the wiki's Processors page) has every device once, with rows that exist in its hardware.md.
 Prints one line per problem and ends with "check: ok" or "check: N problems".
 """
 
@@ -74,6 +76,49 @@ def blocks(path: Path) -> list[tuple[int, str]]:
     return found
 
 
+def has_anchor(path: Path, anchor: str) -> bool:
+    """Whether a page has a row with this ID, or a heading with exactly this text."""
+    text = path.read_text(encoding="utf-8")
+    return bool(re.search(rf"^\| {re.escape(anchor)} \|", text, re.M) or re.search(rf"^#+ {re.escape(anchor)}\s*$", text, re.M))
+
+
+def list_problems(name: str, data: dict, names: set[str]) -> list[str]:
+    """What is wrong in one of site/lists/*.toml (the wiki's cross-device tables)."""
+    found, keys = [], [c["key"] for c in data["columns"]]
+    for i, r in enumerate(data["rows"], 1):
+        where = f"site/lists/{name}: row {i} ({r.get('device')})"
+        if r.get("device") not in names:
+            found.append(f"{where}: no such device folder")
+        elif not (ROOT / r["device"] / r["file"]).exists() or not has_anchor(ROOT / r["device"] / r["file"], r["anchor"]):
+            found.append(f"{where}: no row or heading {r['anchor']!r} in {r['device']}/{r['file']}")
+        found += [f"{where}: no {k!r}" for k in keys if k not in r]
+    return found
+
+
+def processor_problems(data: dict, names: set[str]) -> list[str]:
+    """What is wrong in site/processors.toml, the data of the wiki's Processors page."""
+    where, found, used = "site/processors.toml", [], set()
+    listed, emulators = data.get("devices", {}), data.get("emulators", {})
+    found += [f"{where}: no device folder {s!r}" for s in sorted(set(listed) - names)]
+    found += [f"{where}: {s} missing" for s in sorted(names - set(listed))]
+    for slug in sorted(set(listed) & names):
+        text = (ROOT / slug / "hardware.md").read_text(encoding="utf-8")
+        for col in ("cpu", "dsp"):
+            c = listed[slug].get(col)
+            if not c or not c.get("family"):
+                found.append(f"{where}: {slug}: no {col} family")
+                continue
+            used |= set(c["chips"])
+            found += [f"{where}: {slug}.{col}: no row {r!r} in {slug}/hardware.md" for r in c["rows"]
+                      if not re.search(rf"^\| {re.escape(r)} \|", text, re.M)]
+            found += [f"{where}: {slug}.{col}: no [emulators] entry {k!r}" for k in c["chips"] if k not in emulators]
+    found += [f"{where}: emulators: {k} is on no device" for k in emulators if k not in used]
+    for k, em in emulators.items():
+        found += [f"{where}: emulators: {k}: name, match, status, scope or https url missing" for e in em["found"]
+                  if not (all(e.get(x) for x in ("name", "match", "status", "scope")) and e.get("url", "").startswith("https://"))]
+    return found
+
+
 MONTH = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
 DATED = re.compile(rf"measured \d{{1,2}}(?: (?:{MONTH}))?(?:(?:–| and |, )\d{{1,2}}(?: (?:{MONTH}))?)* (?:{MONTH}) 20\d\d")
 TAG_COLUMNS = {"tag", "tags", "conf.", "provenance", "confidence"}
@@ -89,7 +134,7 @@ def tag_spots(path: Path) -> list[tuple[int, str | None, str]]:
         if in_code or line.startswith("```"):
             continue
         if line.startswith("|"):
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            cells = split_row(line)
             if head is None:
                 head = [h.lower().strip("* ") for h in cells]
                 continue
@@ -102,6 +147,44 @@ def tag_spots(path: Path) -> list[tuple[int, str | None, str]]:
             found += [(n, None, t) for t in
                       re.findall(r"[\[(]((?:[a-z]+[;,] )*(?:documented|code|measured|reported|inferred)\b[^\])]*)", line)]
     return found
+
+
+def split_row(line: str) -> list[str]:
+    """A table row's cells. A pipe written \\| is text, not a cell border (as on GitHub)."""
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().removeprefix("|").removesuffix("|"))]
+
+
+def table_problems(path: Path) -> list[str]:
+    """Rows with more or fewer cells than their header, and row IDs used twice in one file."""
+    found, head, ids, in_code = [], None, {}, False
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if line.startswith("```"):
+            in_code = not in_code
+        if in_code or not line.startswith("|"):
+            head = None
+            continue
+        row = split_row(line)
+        if head is None:
+            head = row
+            continue
+        if re.match(r"^\|[\s:|-]+\|?$", line):
+            continue
+        if len(row) != len(head):
+            found.append(f"line {n}: {len(row)} cells under a header of {len(head)}")
+        if head[0] == "ID" and re.fullmatch(r"[A-Za-z]{1,3}\d+[a-z]?", row[0]):
+            if row[0] in ids:
+                found.append(f"line {n}: row ID {row[0]} already used on line {ids[row[0]]}")
+            ids[row[0]] = n
+    return found
+
+
+STUDY = ("tried on a unit", "firmware read", "documents only")
+
+
+def study_level(readme: Path) -> str | None:
+    """README.md's 'Study level' row: how far the device was studied."""
+    m = re.search(r"^\| I6 \| Study level \| ([^|]+?) \|", readme.read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else None
 
 
 def undated_measured(path: Path) -> list[str]:
@@ -165,10 +248,13 @@ def main() -> int:
         readme = dev / "README.md"
         if readme.exists() and "Findings as of" not in readme.read_text(encoding="utf-8"):
             problems.append(f"{dev.name}/README.md: no 'Findings as of' row")
+        if readme.exists() and study_level(readme) not in STUDY:
+            problems.append(f"{dev.name}/README.md: row I6 'Study level' must be one of {', '.join(STUDY)}")
         if (dev / "sources.md").exists():
             problems += link_problems(dev)
         for f in sorted(dev.glob("*.md")):
             problems += undated_measured(f)
+            problems += [f"{f.relative_to(ROOT)}: {p}" for p in table_problems(f)]
         if not re.search(rf"\]\({re.escape(dev.name)}/?\)", top):
             problems.append(f"README.md: the device table doesn't link {dev.name}/")
     for f in ROOT.rglob("*"):
@@ -194,9 +280,8 @@ def main() -> int:
                 if not f.exists():
                     problems.append(f"site/capabilities.toml: {key}.notes.{slug}: no file {slug}/{n['file']}")
                     continue
-                text = f.read_text(encoding="utf-8")
                 a = n["anchor"]
-                if not (re.search(rf"^\| {re.escape(a)} \|", text, re.M) or re.search(rf"^#+ {re.escape(a)}\s*$", text, re.M)):
+                if not has_anchor(f, a):
                     problems.append(f"site/capabilities.toml: {key}.notes.{slug}: no row or heading {a!r} in {slug}/{n['file']}")
                 if len(n["note"].split()) > 12:
                     problems.append(f"site/capabilities.toml: {key}.notes.{slug}: note over 12 words")
@@ -208,11 +293,13 @@ def main() -> int:
         for slug in data.get("aliases", {}):
             if slug not in names:
                 problems.append(f"site/capabilities.toml: aliases: no device folder {slug!r}")
-        for slug in data.get("cpu-family", {}):
-            if slug not in names:
-                problems.append(f"site/capabilities.toml: cpu-family: no device folder {slug!r}")
-        for slug in names - set(data.get("cpu-family", {})):
-            problems.append(f"site/capabilities.toml: cpu-family: {slug} missing")
+    procs = ROOT / "site" / "processors.toml"
+    if procs.exists():
+        import tomllib
+        problems += processor_problems(tomllib.loads(procs.read_text(encoding="utf-8")), {d.name for d in devices})
+    for f in sorted((ROOT / "site" / "lists").glob("*.toml")):
+        import tomllib
+        problems += list_problems(f.name, tomllib.loads(f.read_text(encoding="utf-8")), {d.name for d in devices})
     for p in problems:
         print(p)
     print("check: ok" if not problems else f"check: {len(problems)} problems")

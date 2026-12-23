@@ -73,7 +73,7 @@ already set in the patch [inferred].
 | B5 | `20 00 00` | INDIVIDUAL TEMPORARY AREA, **write only**; its layout is not given (presumably the offsets of B4) | individual | documented; inferred (layout) |
 | B6 | `60 00 00` | SOUND CHANGE REQUEST (SCR): one byte, data `00` | individual | documented |
 | B7 | `70 00 00` | PATCH WRITE REQUEST (PWR): one byte, data `00` | bulk | documented |
-| B8 | Patch stride | `00 04 00` (512 nibble addresses) per user patch: patch n of a bank (n from 0) at the bank base + n × `00 04 00` in 7-bit arithmetic | inferred (from B1, B2) |
+| B8 | Patch stride | `00 04 00` (512 nibble addresses) per user patch: patch n of a bank (n from 0) at the bank base + n × `00 04 00` in 7-bit arithmetic | — | inferred (from B1, B2) |
 
 ### Usage rules
 

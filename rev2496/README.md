@@ -7,6 +7,9 @@
 | I3 | Firmware studied | the **1.2** update (a SysEx file) and the 512 KB flash image of a 1.2 unit. Only their container was read: how the update is packed and where it lands in flash. **No code has been disassembled.** Addresses in this folder are flash offsets |
 | I4 | Units examined | none. Everything here comes from Behringer's documents and schematics, owners' reports, and the two files above |
 | I5 | Findings as of | 18 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2003 (reported) |
+| I8 | Latest official firmware | 1.2 (reported) |
 
 ## Status
 

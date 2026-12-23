@@ -117,8 +117,8 @@ def maker_slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-def cells(line):
-    return [c.strip() for c in line.strip().strip("|").split("|")]
+cells = check.split_row
+PIPE = "\ue000"   # stands for a literal | in a table cell while Markdown is converted
 
 
 def strip_md(text):
@@ -129,6 +129,7 @@ def strip_md(text):
 # ---------- what the tags say ----------
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+STUDY_KEYS = dict(zip(check.STUDY, ("unit", "firmware", "documents")))
 STATUS = {"unit": ("●", "tried on a unit"), "firmware": ("◐", "firmware read"), "documents": ("○", "documents only")}
 
 
@@ -150,16 +151,11 @@ def measured_days(spot):
 
 
 def study(folder):
-    """How far a device was studied, read from its tags: tried on a unit (any dated 'measured'), firmware read (any
-    'code'), or documents only. Returns (key, first day, last day)."""
-    days, code = [], False
-    for f in folder.glob("*.md"):
-        for _, _, spot in check.tag_spots(f):
-            days += measured_days(spot)
-            code = code or bool(re.search(r"\bcode\b", spot))
-    if days:
-        return "unit", min(days), max(days)
-    return ("firmware" if code else "documents"), None, None
+    """How far a device was studied: the 'Study level' row of its README, and for one tried on a unit the first and
+    last day of its dated 'measured' tags. Returns (key, first day, last day)."""
+    key = STUDY_KEYS[check.study_level(folder / "README.md")]
+    days = [d for f in folder.glob("*.md") for _, _, spot in check.tag_spots(f) for d in measured_days(spot)]
+    return (key, min(days), max(days)) if key == "unit" and days else (key, None, None)
 
 
 def span(first, last):
@@ -186,7 +182,7 @@ def devices_from_readme():
         elif head and re.match(r"\| D\d+ ", line):
             c = dict(zip(head, cells(line)))
             m = re.search(r"\[([^\]]+)\]\(([^)/]+)/\)", c["Device"])
-            rows.append({"slug": m.group(2), "name": m.group(1), "maker": strip_md(c["Maker"]),
+            rows.append({"id": c["ID"], "slug": m.group(2), "name": m.group(1), "maker": strip_md(c["Maker"]),
                          "cpu": strip_md(c["CPU"]), "firmware": strip_md(c["Firmware studied"]),
                          "documented": strip_md(c["Documented MIDI"]),
                          "undocumented": strip_md(c["Undocumented found"]),
@@ -209,11 +205,17 @@ def pills(text):
 def prepare(md_text, anchor_prefix):
     """Mark up tables before Markdown conversion: an anchor on each ID cell, pills in tag columns and in
     bracketed tags such as '(documented)'."""
-    out, head = [], None
+    out, head, in_code = [], None, False
     for line in md_text.splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+        if in_code or line.startswith("```"):
+            head = None
+            out.append(line)
+            continue
         if line.startswith("|") and head is None:
             head = [h.lower() for h in cells(line)]
-            out.append(line)
+            out.append(line.replace("\\|", PIPE))
             continue
         if line.startswith("|") and head is not None:
             if re.match(r"^\|[\s:|-]+\|?$", line):
@@ -223,13 +225,20 @@ def prepare(md_text, anchor_prefix):
             if head and head[0] == "id" and c and re.fullmatch(r"[A-Za-z]{1,3}\d+[a-z]?", c[0]):
                 aid = f"{anchor_prefix}-{c[0]}" if anchor_prefix else c[0]
                 c[0] = f'<a class="rid" id="{aid}" href="#{aid}">{c[0]}</a>'
-            c = [pills(x) if i < len(head) and head[i] in TAG_COLUMNS else x for i, x in enumerate(c)]
+            c = [(pills(x) if i < len(head) and head[i] in TAG_COLUMNS else bracket_pills(x)).replace("|", PIPE)
+                 for i, x in enumerate(c)]
             out.append("| " + " | ".join(c) + " |")
             continue
         head = None
-        out.append(re.sub(r"\((" + "|".join(TAGS) + r")([;,)][^)]*)?\)",
-                          lambda m: "(" + pills(m.group(0)[1:-1]) + ")", line))
+        out.append(bracket_pills(line))
     return "\n".join(out)
+
+
+def bracket_pills(text):
+    """Pills in bracketed tags in prose: '(documented)', '[code; measured 15 Dec 2026]'. A Markdown link is left alone."""
+    words = "|".join(TAGS)
+    text = re.sub(rf"\((?:{words})(?:[;,:/ ](?:[^()]|\([^()]*\))*)?\)", lambda m: "(" + pills(m.group(0)[1:-1]) + ")", text)
+    return re.sub(rf"\[(?:{words})(?:[;,:/ ][^\[\]]*)?\](?!\()", lambda m: "[" + pills(m.group(0)[1:-1]) + "]", text)
 
 
 def rewrite_links(html_text, here_dir, page_map, own_prefix=""):
@@ -257,6 +266,23 @@ def rewrite_links(html_text, here_dir, page_map, own_prefix=""):
     return re.sub(r'(href)="([^"]+)"', fix, html_text)
 
 
+def site_markdown(text, here_dir, page_map):
+    """A page's Markdown as served at <page>/index.md: links between pages lead to the served copies, others to GitHub."""
+    def fix(m):
+        url = m.group(1)
+        if url.startswith("/"):
+            return f"]({SITE}{url})"
+        if re.match(r"^[a-z]+:|^#", url):
+            return m.group(0)
+        href = rewrite_links(f'href="{url}"', here_dir, page_map)[6:-1]
+        if href.startswith("/"):
+            path, _, frag = href.partition("#")
+            href = f"{SITE}{path}index.md" + (f"#{frag}" if frag else "")
+        return f"]({href})"
+    parts = re.split(r"(^```.*?^```)", text, flags=re.M | re.S)
+    return "".join(p if p.startswith("```") else re.sub(r"\]\(([^)\s]+)\)", fix, p) for p in parts)
+
+
 def name_links(html_text, titles):
     """'<a href="/sr18/firmware-v2.07/">firmware-v2.07.md</a>' reads as the page's title instead of its file name."""
     def fix(m):
@@ -282,7 +308,7 @@ def mermaid(body):
 def render(md_text, anchor_prefix, demote, here_dir, page_map, heading_prefix=""):
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
                            extension_configs={"toc": {"slugify": lambda v, s: (heading_prefix + slugify(v))}})
-    body = md.convert(prepare(md_text, anchor_prefix))
+    body = md.convert(prepare(md_text, anchor_prefix)).replace(PIPE, "|")
     if demote:
         body = re.sub(r"<(/?)h([1-5])", lambda m: f"<{m.group(1)}h{int(m.group(2)) + demote}", body)
     return mermaid(name_links(rewrite_links(body, here_dir, page_map, heading_prefix), TITLES))
@@ -301,12 +327,12 @@ CSS = """
 @media(prefers-color-scheme:dark){:root{--fg:#ddd;--bg:#111;--mut:#999;--line:#444;--hi:#1c1c1c}}
 body{font:15px/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);max-width:72rem;margin:0 auto;padding:0 1rem}
 a{color:inherit}header,footer{color:var(--mut);font-size:.9em}header{padding:.6rem 0;border-bottom:1px solid var(--line)}
-header b a{text-decoration:none}nav a{margin-right:.8em}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
+footer{overflow-wrap:anywhere}header b a{text-decoration:none}nav a{margin-right:.8em;display:inline-block}footer{border-top:1px solid var(--line);margin-top:3rem;padding:.6rem 0}
 table{border-collapse:collapse;margin:.6rem 0;font-size:.93em}td,th{border:1px solid var(--line);padding:.2rem .45rem;vertical-align:top;text-align:left}
-th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
+th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:4.5rem}code{font-size:.92em}pre{background:var(--hi);padding:.5rem;overflow:auto}
 .t{display:inline-block;padding:0 .4em;border-radius:.7em;font-size:.82em;color:#fff;white-space:nowrap}
 .t-documented{background:#6b6b6b}.t-code{background:#2563eb}.t-measured{background:#15803d}.t-reported{background:#7c3aed}.t-inferred{background:#b45309}
-.rid{text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
+.rid{white-space:nowrap;text-decoration:none;font-family:ui-monospace,monospace}.meta{color:var(--mut);font-size:.9em}
 #toc a{margin-right:.7em}#filter button{font:inherit;margin-right:.3em;padding:.1rem .4rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--fg);cursor:pointer}#filter button.on{outline:2px solid var(--fg)}#filter{position:sticky;top:0;background:var(--bg);padding:.3rem 0;z-index:1}
 .hide{display:none}.tw{overflow-x:auto}
 .tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0;border-bottom:1px solid var(--line)}
@@ -316,7 +342,10 @@ th{background:var(--hi)}tr:target{background:#ff03}code{font-size:.92em}pre{back
 .hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
 .grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
 #toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
-#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em}
+#toc summary{cursor:pointer;color:var(--mut)}select{font:inherit;max-width:13em}.filters{margin:.4rem 0}.filters label{margin-right:.8em;display:inline-block}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
+.grid>main:only-child{grid-column:1/-1}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 """
 
@@ -368,7 +397,7 @@ def contents(body):
 
 def page(path, title, body, description="", modified=None, extra_head="", search=True, image="/og/site.png"):
     canon = SITE + path
-    body = body.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")
+    body = re.sub(r"<table(?=[ >])", '<div class="tw"><table', body).replace("</table>", "</table></div>")
     toc = contents(body)
     og = (f'<meta property="og:type" content="article"><meta property="og:site_name" content="{TITLE}">'
           f'<meta property="og:title" content="{html.escape(title)}"><meta property="og:url" content="{canon}">'
@@ -390,7 +419,7 @@ def page(path, title, body, description="", modified=None, extra_head="", search
 <link rel="canonical" href="{canon}"><link rel="icon" href="{FAVICON}"><style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{og}{extra_head}</head><body{' class="wide"' if toc else ''}>
 <header><b><a href="/">{TITLE}</a></b> — {TAGLINE}
-<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
+<nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 {search_box}</header>
 <div class="grid">{toc}<main data-pagefind-body>{body}</main></div>
 <footer>CC0 · source: <a href="{REPO}">{REPO.removeprefix('https://')}</a> · built {nice_date(BUILD_DATE)} from {BUILD_COMMIT}</footer>
@@ -414,7 +443,8 @@ def build():
         shutil.rmtree(OUT)
     devices = devices_from_readme()
     caps = tomllib.loads((ROOT / "site" / "capabilities.toml").read_text(encoding="utf-8"))
-    cpu_family = caps.get("cpu-family", {})
+    procs = tomllib.loads((ROOT / "site" / "processors.toml").read_text(encoding="utf-8"))
+    cpu_family = {s: p["cpu"]["family"] for s, p in procs["devices"].items()}
     by_slug = {d["slug"]: d for d in devices}
 
     # map every repo page to its site URL: one page per Markdown file
@@ -482,16 +512,19 @@ def build():
                 mark, label = STATUS[key]
                 when = f" ({span(first, last)})" if first else ""
                 fw = re.search(r"\| I3 \| [^|]+\| (.+?) \|", text)
+                rel = ", ".join(f'<a href="/{o}/">{html.escape(by_slug[o]["name"])}</a> ({html.escape(why)})'
+                                for o, why in related(slug, caps.get("related", {}).get("groups", [])))
                 box = (f'<div class="box"><b>{mark} {label.capitalize()}</b>{when}'
                        + (f' · firmware studied: {html.escape(clip(strip_md(fw.group(1)), 120))}' if fw and key != "documents" else "")
                        + f'<br>Start here: {html.escape(clip(d["undocumented"], 220))} → <a href="/{slug}/midi-undocumented/">Undocumented MIDI</a>'
+                       + (f'<br>Related: {rel}' if rel else "")
                        + (f'<br><span class="meta">Also known as: {html.escape(", ".join(d["aliases"]))}</span>' if d["aliases"] else "")
                        + "</div>")
                 body = re.sub(r"(</h1>)", r"\1" + box.replace("\\", "\\\\"), body, count=1)
             page_title = page_title_of(title, name, i)
             write(url.lstrip("/") + "index.html", page(url, page_title, head + (filt if 'class="t t-' in body else "") + body + nav,
                                                        desc if not i else f"{title}: {about}", fmod, image=f"/og/{slug}.png"))
-            write(url.lstrip("/") + "index.md", text)
+            write(url.lstrip("/") + "index.md", site_markdown(text, folder, page_map))
             sitemap.append((url, fmod))
         mm = folder / "menu-map.md"
         if mm.exists():
@@ -500,13 +533,13 @@ def build():
                 {"device": slug, "home": mp.homes, "panel": mp.panel, "states": mp.states, "moves": mp.moves,
                  "take_care": mp.care, "traps": mp.trap_rows}, ensure_ascii=False, indent=1))
         mine = [k for k, c in caps.get("capabilities", {}).items() if slug in c.get("devices", [])]
-        data_devices.append({**d, "cpu_family": cpu_family.get(slug, ""), "capabilities": mine,
+        data_devices.append({**d, "cpu_family": cpu_family.get(slug, ""), "processors": procs["devices"].get(slug, {}), "capabilities": mine,
                              "last_changed": mod, "commit": commit, "url": f"{SITE}/{slug}/",
                              "pages": [{"title": n, "url": SITE + u, "markdown": f"{SITE}{u}index.md"} for _, u, n, _ in pages],
                              "source": f"{REPO}/tree/main/{slug}"})
         key = d["study"][0]
         card(f"og/{slug}.png", title, clip(d["undocumented"], 100), f"{STATUS[key][1].capitalize()} · {clip(d['cpu'], 60)}")
-        llms_devices.append(f"- [{title}]({SITE}/{slug}/index.md): {desc[:160]}")
+        llms_devices.append(f"- [{title}]({SITE}/{slug}/index.md) ({STATUS[key][1]}): {clip(d['undocumented'], 200)}")
         d["mod"] = mod
 
     # home: search, then the device table with filters, then what's new
@@ -531,7 +564,7 @@ def build():
             f"together. Every fact carries a provenance tag: {' '.join(pill(t) for t in TAGS)} "
             f'(<a href="/about/#provenance">what they mean</a>).</p>'
             f'<h2 id="devices">Devices (<span id="devcount">{len(devices)}</span> of {len(devices)})</h2>{filters}'
-            f'<table id="devtable"><thead><tr><th>Device</th><th>Maker</th><th>Status</th><th>What\'s interesting</th></tr></thead>'
+            f'<table id="devtable" class="stack"><thead><tr><th>Device</th><th>Maker</th><th>Status</th><th>What\'s interesting</th></tr></thead>'
             f"<tbody>{rows}</tbody></table>"
             f'<h2 id="new">What\'s new</h2><table><tbody>{"".join(r for r, _ in news[:5])}</tbody></table>'
             f'<p class="meta"><a href="/feed.xml">Feed (Atom)</a> of the latest {len(news)} changes</p>')
@@ -583,15 +616,34 @@ def build():
                   f'<tr><td><a href="/{d["slug"]}/">{html.escape(d["name"])}</a></td>'
                   + "".join(f'<td style="text-align:center">{"✓" if d["slug"] in caps["capabilities"][k]["devices"] else ""}</td>' for k in keys)
                   + "</tr>" for d in sorted(devices, key=lambda x: x["name"].lower())) + "</tbody></table>")
-    fams = {}
-    for s, f in cpu_family.items():
-        fams.setdefault(f, []).append(s)
-    cpu = "".join(f"<h3>{html.escape(f)}</h3><ul>" + "".join(
-        f'<li><a href="/{s}/">{html.escape(full_name(by_slug[s]))}</a> — {html.escape(by_slug[s]["cpu"])}</li>'
-        for s in sorted(ss)) + "</ul>" for f, ss in sorted(fams.items()))
+    sitemap += [(u, BUILD_DATE) for u in ("/makers/", "/capabilities/", "/topics/")]
     write("capabilities/index.html", page("/capabilities/", "Capabilities",
-                                          f"<h1>Capabilities</h1><ul>{''.join(idx)}</ul><h2 id=\"table\">Every device</h2>{matrix}<h2 id=\"cpu\">By CPU family</h2>{cpu}",
-                                          "Devices by capability and by CPU family"))
+                                          f"<h1>Capabilities</h1><ul>{''.join(idx)}</ul><h2 id=\"table\">Every device</h2>{matrix}<p id=\"cpu\">By CPU or DSP: see <a href=\"/processors/\">Processors</a>.</p>",
+                                          "Devices by capability"))
+
+    # processors: one row per device, sorted by CPU or by DSP
+    write("processors/index.html", page("/processors/", "Processors", processors_page(devices, procs),
+                                        "Devices by CPU and by DSP or sound chip, with software emulations of each chip"))
+    sitemap.append(("/processors/", BUILD_DATE))
+    write("data/processors.json", json.dumps(procs, ensure_ascii=False, indent=1))
+
+    # tables: one page per site/lists/*.toml, and the versions table from the READMEs
+    tables = [("processors", "Processors", "Every device by its CPU and by its DSP or sound chip, with software emulations of each chip")]
+    lists = {f.stem: tomllib.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "site" / "lists").glob("*.toml")}
+    for key, t in sorted(lists.items(), key=lambda x: x[1]["order"]):
+        write(f"tables/{key}/index.html", page(f"/tables/{key}/", t["title"], list_page(t, by_slug, page_map), t["about"]))
+        write(f"data/{key}.json", json.dumps(list_json(t, by_slug, page_map), ensure_ascii=False, indent=1))
+        sitemap.append((f"/tables/{key}/", BUILD_DATE))
+        tables.append((f"tables/{key}", t["title"], t["about"]))
+    vers = versions_page(devices)
+    write("tables/versions/index.html", page("/tables/versions/", "Release years and latest firmware", vers,
+                                             "When each device came out and its maker's last official firmware"))
+    sitemap += [("/tables/versions/", BUILD_DATE), ("/tables/", BUILD_DATE)]
+    tables.append(("tables/versions", "Release years and latest firmware", "When each device came out and its maker's last official firmware"))
+    write("tables/index.html", page("/tables/", "Tables", "<h1>Tables</h1><p>One subject across every device, each row linked to the page it comes from.</p><ul>"
+          + "".join(f'<li><a href="/{u}/">{html.escape(t)}</a> — {html.escape(a)}</li>' for u, t, a in tables)
+          + '<li><a href="/capabilities/">Capabilities</a> — which devices have a remote panel, a test mode, an update route and more</li></ul>',
+          "One subject across every device"))
 
     # patched firmware
     items = []
@@ -615,7 +667,7 @@ def build():
         pm, _ = last_change(p)
         t = first_heading(p) or p.stem
         write(f"topics/{p.stem}/index.html", page(f"/topics/{p.stem}/", t, render(p.read_text(encoding="utf-8"), "", 0, ROOT, page_map), t, pm))
-        write(f"topics/{p.stem}/index.md", p.read_text(encoding="utf-8"))
+        write(f"topics/{p.stem}/index.md", site_markdown(p.read_text(encoding="utf-8"), ROOT, page_map))
         idx.append(f'<li><a href="/topics/{p.stem}/">{html.escape(t)}</a></li>')
         sitemap.append((f"/topics/{p.stem}/", pm))
     for d in devices:   # per-device comparison pages are topics too
@@ -627,15 +679,26 @@ def build():
                                ((ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8"), ("CONTRIBUTING.md",), "/contributing/", "Contributing")):
         pm, _ = last_change(*[ROOT / s for s in srcs])
         write(url.strip("/") + "/index.html", page(url, t, render(text, "", 0, ROOT, page_map), t, pm))
-        write(url.strip("/") + "/index.md", text)
+        write(url.strip("/") + "/index.md", site_markdown(text, ROOT, page_map))
         sitemap.append((url, pm))
 
     # agents and crawlers
+    write("data/capabilities.json", json.dumps(
+        [{"key": k, "title": c["title"], "about": c.get("about", ""), "url": f"{SITE}/capabilities/{k}/", "devices": [
+            {"device": sl, "note": n["note"], "source": SITE + u, "tag": tag}
+            for sl in c["devices"] for n in [c["notes"][sl]] for u, tag in [source_of({"device": sl, **n}, by_slug, page_map)]]}
+         for k, c in caps["capabilities"].items()], ensure_ascii=False, indent=1))
     write("data/devices.json", json.dumps(data_devices, ensure_ascii=False, indent=1))
     write("llms.txt", f"# {TITLE}\n\n> Undocumented MIDI, hardware and firmware details of music gear, with a provenance tag "
           "(documented, code, measured, reported, inferred) on every fact. CC0. Every page is also served as "
           "Markdown at <page>/index.md.\n\n## Devices\n\n" + "\n".join(llms_devices)
-          + f"\n\n## Data\n\n- [Device index (JSON)]({SITE}/data/devices.json): maker, CPU, status, capabilities, dates\n"
+          + "\n\n## Before sending anything to a device\n\n"
+          f"Read [Messages not to send]({SITE}/data/dont-send.json): messages that erase, reboot, recalibrate or write flash. "
+          "It lists what the pages know of; other messages may do harm too.\n"
+          + f"\n## Data\n\n- [Device index (JSON)]({SITE}/data/devices.json): maker, CPU, DSP, status, capabilities, dates\n"
+          f"- [Capabilities (JSON)]({SITE}/data/capabilities.json): every list with its notes, source rows and tags\n"
+          + "".join(f"- [{t['title']} (JSON)]({SITE}/data/{k}.json): {t['about']}\n" for k, t in sorted(lists.items(), key=lambda x: x[1]["order"]))
+          + f"- [Processors (JSON)]({SITE}/data/processors.json): every device by CPU and DSP, with software emulations of each chip\n"
           f"- Menu maps (JSON): {SITE}/data/<device>/menu-map.json\n\n## About\n\n- [How this is made, provenance tags]({SITE}/about/index.md)\n"
           f"- [Contributing]({SITE}/contributing/index.md)\n- [Source repository]({REPO})\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -650,6 +713,154 @@ def build():
     subprocess.run([sys.executable, "-m", "pagefind", "--site", str(OUT), "--silent"], check=True)
     print(f"built {OUT.relative_to(ROOT)}/: {len(devices)} devices, {len(makers)} makers, "
           f"{len(caps.get('capabilities', {}))} capabilities, {len(topics)} topics, {len(sitemap)} sitemap entries")
+
+
+def related(slug, groups):
+    """(other device, why) for every group of [related] in site/capabilities.toml that this device is in."""
+    out = {}
+    for g in groups:
+        if slug in g["devices"]:
+            for o in g["devices"]:
+                if o != slug:
+                    out.setdefault(o, g["why"])
+    return list(out.items())
+
+
+def source_of(r, by_slug, page_map):
+    """(URL, provenance tag) of the row or heading a list row points at."""
+    f = ROOT / r["device"] / r["file"]
+    a = r["anchor"]
+    frag = a if re.fullmatch(r"[A-Za-z]{1,3}\d+[a-z]?", a) else slugify(a)
+    return page_map[f"{r['device']}/{f.name}"][0] + "#" + frag, row_tag(f, a)
+
+
+def list_rows(t, by_slug, page_map):
+    """The rows of a site/lists file by device name, each with a lasting ID: the device's number and the source row's."""
+    seen, out = {}, []
+    for r in sorted(t["rows"], key=lambda r: full_name(by_slug[r["device"]]).lower()):
+        a = r["anchor"] if re.fullmatch(r"[A-Za-z]{1,3}\d+[a-z]?", r["anchor"]) else "H"
+        rid = f"{by_slug[r['device']]['id']}-{a}"
+        seen[rid] = seen.get(rid, 0) + 1
+        out.append((rid + (f"-{seen[rid]}" if seen[rid] > 1 else ""), r, *source_of(r, by_slug, page_map)))
+    return out
+
+
+def list_json(t, by_slug, page_map):
+    keys = [c["key"] for c in t["columns"]]
+    return {"title": t["title"], "about": t["about"], "rows": [
+        {"id": rid, "device": r["device"], **{k: r[k] for k in keys}, **({"url": r["url"]} if "url" in r else {}), "tag": tag, "source": SITE + url}
+        for rid, r, url, tag in list_rows(t, by_slug, page_map)]}
+
+
+def list_page(t, by_slug, page_map):
+    """One site/lists file as a table, with a filter by device and by its 'filter' column."""
+    def show(c, v):
+        if c.get("code") and "`" not in v and re.match(r"[0-9A-F]{2}( |$)", v):
+            v = f"`{v}`"
+        return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(v))
+
+    rows, flt = [], t.get("filter")
+    for rid, r, url, tag in list_rows(t, by_slug, page_map):
+        tds = ""
+        for c in t["columns"]:
+            v = show(c, r[c["key"]])
+            if c.get("link") == "identity_url":   # the identity fact has a row of its own
+                if r["identity_anchor"]:
+                    iu, itag = source_of({"device": r["device"], "file": r["identity_file"], "anchor": r["identity_anchor"]}, by_slug, page_map)
+                    v = f'{v} <a href="{iu}">{html.escape(r["identity_anchor"])}</a> {pills(html.escape(itag))}'
+            elif c.get("link"):
+                v = f'<a href="{html.escape(r[c["link"]])}">{v}</a>'
+            tds += f'<td data-h="{html.escape(c["title"])}">{v}</td>' if r[c["key"]] else "<td></td>"
+        rows.append(f'<tr data-device="{r["device"]}" data-kind="{slugify(r[flt]) if flt else ""}">'
+                    f'<td><a class="rid" id="{rid}" href="#{rid}">{rid}</a></td>'
+                    f'<td><a href="/{r["device"]}/">{html.escape(full_name(by_slug[r["device"]]))}</a></td>{tds}'
+                    f'<td><a href="{url}">{html.escape(url.split("#")[1] if len(r["anchor"]) > 5 else r["anchor"])}</a> {pills(html.escape(tag))}</td></tr>')
+    devs = sorted({r["device"] for r in t["rows"]}, key=lambda s: full_name(by_slug[s]).lower())
+    sel = ('<label>Device <select name="device"><option value="">all</option>'
+           + "".join(f'<option value="{s}">{html.escape(full_name(by_slug[s]))}</option>' for s in devs) + "</select></label>")
+    if flt:
+        title = next(c["title"] for c in t["columns"] if c["key"] == flt)
+        sel += (f'<label>{title} <select name="kind"><option value="">all</option>'
+                + "".join(f'<option value="{slugify(k)}">{html.escape(k)}</option>' for k in sorted({r[flt] for r in t["rows"]})) + "</select></label>")
+    return (f"<h1>{html.escape(t['title'])}</h1><p>{html.escape(t['intro'])}</p>"
+            f'<p class="filters" data-pagefind-ignore>{sel} <span id="devcount">{len(rows)}</span> of {len(rows)} rows, {len(devs)} devices</p>'
+            '<table id="devtable" class="stack"><thead><tr><th>ID</th><th>Device</th>'
+            + "".join(f"<th>{html.escape(c['title'])}</th>" for c in t["columns"]) + "<th>Source</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
+
+
+def readme_row(slug, rid):
+    """The value cell of an I row of a device's README, as Markdown ('' if it has none)."""
+    m = re.search(rf"^\| {rid} \| [^|]+ \| (.*?) \|", (ROOT / slug / "README.md").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else ""
+
+
+def versions_page(devices):
+    rows = ""
+    for d in sorted(devices, key=lambda d: full_name(d).lower()):
+        cols = "".join(f'<td data-h="{h}">' + re.sub(r"</?p>", "", render(readme_row(d["slug"], rid), "", 0, ROOT / d["slug"], {}))
+                       + "</td>" for h, rid in (("Released", "I7"), ("Latest official firmware", "I8")))
+        rows += f'<tr><td>{d["id"]}</td><td><a href="/{d["slug"]}/">{html.escape(full_name(d))}</a></td>{cols}</tr>'
+    return ("<h1>Release years and latest firmware</h1><p>From rows I7 and I8 of each device's overview. \"Not found\" means no source "
+            'was found, not that there is none. Some years are announcements or a shop\'s first listing, and for older units the version is the newest one known.</p><table class="stack"><thead><tr><th>ID</th><th>Device</th><th>Released</th>'
+            f"<th>Latest official firmware</th></tr></thead><tbody>{rows}</tbody></table>")
+
+
+def processors_page(devices, procs):
+    """The sortable table of site/processors.toml. The order works without scripts (by CPU, then DSP)."""
+    def key(col):
+        """Named families first, then custom chips, then 'none', then 'not identified'."""
+        f = col["family"]
+        rank = next((i for i, w in enumerate(("Maker's custom", "Software on", "None", "Not identified"), 1) if f.startswith(w)), 0)
+        return f"{rank} {f} {col['part']}".lower()
+
+    def cell(d, col):
+        hw = section_url(d["slug"], "hardware.md", "hardware")
+        out = f"<b>{html.escape(col['family'])}</b>" + (f"<br>{html.escape(col['part'])}" if col["part"] else "")
+        for r in col["rows"]:
+            tag = row_tag(ROOT / d["slug"] / "hardware.md", r)
+            out += f'<br><span class="meta"><a href="{hw}#{r}">{r}</a> {pills(html.escape(tag))}</span>'
+        ems = [f'<a href="{html.escape(e["url"])}">{html.escape(e["name"])}</a> <span class="meta" style="white-space:nowrap">{html.escape(e["match"])}</span>'
+               for k in col["chips"] for e in procs["emulators"][k]["found"]]
+        none = [k for k in col["chips"] if not procs["emulators"][k]["found"]]
+        ems += [f'none found<span class="meta"> for the {html.escape(procs["emulators"][k]["chip"])}</span>' for k in none]
+        return out, "<br>".join(dict.fromkeys(ems))
+
+    rows = []
+    for d in devices:
+        p = procs["devices"][d["slug"]]
+        cpu, dsp = key(p["cpu"]), key(p["dsp"])
+        cols = "".join(f"<td>{c}</td>" for col in (p["cpu"], p["dsp"]) for c in cell(d, col))
+        rows.append((cpu, dsp, full_name(d).lower(),
+                     f'<tr data-cpu="{html.escape(cpu)}" data-dsp="{html.escape(dsp)}" data-device="{html.escape(full_name(d).lower())}">'
+                     f'<td><a class="rid" id="{d["id"]}" href="#{d["id"]}">{d["id"]}</a></td>'
+                     f'<td><a href="/{d["slug"]}/">{html.escape(full_name(d))}</a></td>{cols}</tr>'))
+    def head(k, label, on=False):
+        return f'<th aria-sort="{"ascending" if on else "none"}"><button data-sort="{k}">{label}</button></th>'
+    return ('<h1>Processors</h1><p>Every device by its CPU and by its DSP or sound chip. Press a heading to sort by it, and again '
+            "to reverse. Row IDs lead to the fact on the device's hardware page. The emulation columns link to other people's software "
+            "that runs code for the chip, or models it, and say how close the match is; <a href=\"#emulations\">what each one covers</a> "
+            "and how far along it is, by its own account, is below. A core alone won't run a device's firmware without its peripherals. "
+            "\"None found\" means a search turned up nothing. A chip named without a row ID isn't stated on the hardware page: "
+            "it follows from what the device is.</p>"
+            '<table id="proctable"><thead><tr><th>ID</th>' + head("device", "Device") + head("cpu", "CPU", True)
+            + "<th>CPU emulations</th>" + head("dsp", "DSP or sound chip") + "<th>DSP emulations</th></tr></thead><tbody>"
+            + "".join(r[3] for r in sorted(rows)) + "</tbody></table>"
+            + '<h2 id="emulations">The emulations</h2><table class="stack"><thead><tr><th>ID</th><th>Chip</th><th>Emulation</th><th>Match</th><th>State</th>'
+            "<th>What it covers</th></tr></thead><tbody>" + "".join(
+                f'<tr><td><a class="rid" id="{k}-{i}" href="#{k}-{i}">{k}-{i}</a></td><td>{html.escape(em["chip"])}</td>'
+                f'<td><a href="{html.escape(e["url"])}">{html.escape(e["name"])}</a></td><td>{html.escape(e["match"])}</td>'
+                f'<td>{html.escape(e["status"])}</td><td>{html.escape(e["scope"])}</td></tr>'
+                for k, em in sorted(procs["emulators"].items(), key=lambda x: x[1]["chip"].lower()) for i, e in enumerate(em["found"], 1))
+            + "</tbody></table>" + SORT_JS)
+
+
+SORT_JS = """<script>(()=>{const t=document.getElementById('proctable'),b=t.tBodies[0],hs=[...t.querySelectorAll('[data-sort]')];
+const sort=(k,down)=>{const then={cpu:'dsp',dsp:'cpu',device:'cpu'}[k],cmp=(x,y,f)=>x.dataset[f].localeCompare(y.dataset[f]);
+b.append(...[...b.rows].sort((x,y)=>(down?-1:1)*cmp(x,y,k)||cmp(x,y,then)||cmp(x,y,'device')));
+hs.forEach(h=>h.parentNode.setAttribute('aria-sort',h.dataset.sort!==k?'none':down?'descending':'ascending'));};
+hs.forEach(h=>h.addEventListener('click',()=>{const k=h.dataset.sort,down=h.parentNode.getAttribute('aria-sort')==='ascending';
+sort(k,down);history.replaceState(null,'','?sort='+k+(down?'&down=1':''));}));
+const q=new URLSearchParams(location.search),k=q.get('sort');if(hs.some(h=>h.dataset.sort===k))sort(k,q.has('down'));})();</script>"""
 
 
 def readme_section(name):

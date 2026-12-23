@@ -7,6 +7,9 @@
 | I3 | Firmware studied | build names and versions; addresses in this folder are for BUILD |
 | I4 | Units examined | what was tried on real hardware, and when |
 | I5 | Findings as of | date |
+| I6 | Study level | tried on a unit / firmware read / documents only |
+| I7 | Released | year, with a tag and a link, or "not found" |
+| I8 | Latest official firmware | version and date, with a tag and a link, or "not found" |
 
 ## Status
 

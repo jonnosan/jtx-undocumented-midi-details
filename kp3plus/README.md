@@ -7,6 +7,9 @@
 | I3 | Firmware studied | System Updater **1.04** (8 July 2016, the last release) — the `KORG SYSTEM FILE` VSB image read in full. Addresses are for build 1.04 |
 | I4 | Units examined | the documented dumps were captured and validated on a unit (15 December 2026); the undocumented service protocol was **not** sent to any unit |
 | I5 | Findings as of | 17 December 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2013 (reported: [engadget.com](https://www.engadget.com/2013-03-26-korg-kaoss.html)) |
+| I8 | Latest official firmware | System Updater 1.04 (8 July 2016) (documented: [Korg](https://www.korg.com/us/support/download/product/0/124/)) |
 
 ## Status
 

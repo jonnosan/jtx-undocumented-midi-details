@@ -7,6 +7,9 @@
 | I3 | Firmware studied | the **Plus** OS EPROM, two builds (64 KB each, a 27C512): **2.03**, and one labelled v2.00 that calls itself **2.01** on screen. The archived dumps have the EPROM's low eight address lines in reverse order (A0↔A7 … A3↔A4); put back in order, the text is readable and the ROM's own checksum passes [code]. Addresses in this folder are for 2.03 in the right order |
 | I4 | Units examined | the firmware was read off line. Nothing in the undocumented findings here has been tried on a unit, except where a page says measured |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | not found |
+| I8 | Latest official firmware | not found |
 
 ## Status
 

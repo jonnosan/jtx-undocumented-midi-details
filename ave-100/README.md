@@ -11,6 +11,9 @@ guitar pedals.
 | I3 | Firmware studied | V1.2.0, from Audota's updater V1.2.0 for macOS (`AVE_100.mr`); addresses in this folder are for V1.2.0 |
 | I4 | Units examined | none: everything here is read from the firmware and the updater, some of it run in an emulator |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 2026 (reported: [Thomann](https://www.thomann.nl/audota_ave_100_vocal_multi_effects.htm)) |
+| I8 | Latest official firmware | V1.2.0 (29 Oct 2026) (documented: [en.audota.com](https://en.audota.com/products/ave-100)) |
 
 ## Status
 

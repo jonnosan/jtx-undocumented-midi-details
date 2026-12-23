@@ -157,7 +157,10 @@ python3 menumap.py json orbit-9090                      # the whole map as data
 | MM43 | [Fostex MR-8](mr-8/menu-map.md) | pages only: the setup-menu pages from the code and the panel from a photo; navigation between pages not yet known | no: it has no MIDI IN, so nothing presses a key or reads the screen |
 | MM44 | [Fostex MR-8mkII / MR-8HD](mr-8mk2/menu-map.md) | pages only, from the code; navigation and the service-mode entry not yet known | no: sync-out MIDI like the original MR-8 |
 
-[`TEMPLATE/`](TEMPLATE/) has the skeletons; `python3 check.py` checks that every device folder follows them.
+[`TEMPLATE/`](TEMPLATE/) has the skeletons; `python3 check.py` checks that every device folder follows them. The wiki's
+cross-device tables are in [`site/`](site/): `processors.toml` (chips and emulations of them) and `lists/` (power-on keys,
+messages not to send, SysEx IDs, clock, software, things to try); each row names the device row it summarises, so a
+changed fact there means a look here.
 
 ## How this is made
 

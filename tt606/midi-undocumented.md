@@ -27,7 +27,7 @@ on a unit [measured 22 Nov 2026] unless tagged otherwise.
 | ID | Item | Detail | Tag |
 |---|---|---|---|
 | F1 | Header | `F0 00 01 7A` (Cyclone Analogic), product (`08` = TT-606; `00` is a wildcard in discovery), command | measured 22 Nov 2026 |
-| F2 | Packing | every 2 payload bytes travel as 3: the low 6 bits of each, then one byte holding both high-bit pairs (`(b1 >> 6) << 2 \| (b0 >> 6)`) | measured; reported |
+| F2 | Packing | every 2 payload bytes travel as 3: the low 6 bits of each, then one byte holding both high-bit pairs (`(b1 >> 6) << 2 \| (b0 >> 6)`) | measured 22 Nov 2026; reported |
 | F3 | Backup packet | command `14`; decoded payload = **serial (4 bytes)**, section, index, data; the last byte is a checksum = the sum of everything after the serial, mod 256 | measured 22 Nov 2026 |
 
 ### Commands

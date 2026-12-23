@@ -10,6 +10,9 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
 | I3 | Firmware studied | the unit runs **V1.00** (build 17, 19 Aug 2024); the official **V1.01** image (2 Apr 2026) was de-substituted and disassembled, not installed. The USB control channel was also read from TASCAM's own Mac apps (ModelMixer Settings Panel, Update Manager) |
 | I4 | Units examined | one Studio Bridge on V1.00, probed over USB and at the panel 14–15 Dec 2026 |
 | I5 | Findings as of | 15 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2024 (reported: [recordingmag.com](https://www.recordingmag.com/tascam-introduces-studio-bridge-interface/)) |
+| I8 | Latest official firmware | V1.01 (2 April 2026) (documented: [tascam.jp](https://tascam.jp/int/product/studio_bridge/download)) |
 
 ## Status
 

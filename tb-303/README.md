@@ -1,6 +1,6 @@
 # Roland TB-303 Bass Line
 
-The original 1982 Roland TB-303 Bass Line, a monophonic analogue bass synth and step sequencer. This is the
+The original Roland TB-303 Bass Line, a monophonic analogue bass synth and step sequencer. This is the
 original, not the Behringer **TD-3** clone, which is its modern reinterpretation and has its own folder at
 [`../td-3/`](../td-3/). The TB-303 **has no MIDI** — its external control surface is **CV/GATE** plus a rear
 **SYNC jack** for transport and clock. It is here as the youngest of the three NEC µPD650C machines (the
@@ -14,11 +14,14 @@ Notes. **No unit is owned and nothing was sent to any device.**
 
 | ID | Item | Value |
 |---|---|---|
-| I1 | Maker | Roland (1982) |
+| I1 | Maker | Roland (1981) |
 | I2 | Model(s) covered | the stock TB-303 (CPU NEC µPD650C-133). Socket-replacement CPUs are listed for comparison only |
 | I3 | Firmware studied | the **µPD650C-133** mask program, 2 KB, read in full. Addresses in this folder are byte addresses in that image; `sub_xxx` / `loc_xxx` is the routine at `$xxx`, and `RAM $nn` a cell of the CPU's internal 4-bit RAM |
 | I4 | Units examined | **none**: the program was read off line and run in **MAME 0.289** (a public emulator whose TB-303 driver models part of the board) and in a model of the board built from the Service Notes. Nothing here was sent to or measured on a real TB-303 |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1981 (documented: [Roland](https://www.roland.com/global/promos/303day/)) |
+| I8 | Latest official firmware | not found |
 
 Provenance tags are the repo's usual ones ([documented / code / inferred / reported](../README.md#provenance)),
 plus one form used throughout this folder: **emulated (MAME 0.289)** means the stock program was seen running in

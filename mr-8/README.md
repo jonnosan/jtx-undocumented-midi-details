@@ -7,6 +7,9 @@
 | I3 | Firmware studied | v1.21 (`mr08_mv1.21`, build `05/07/20 V1.21`, 20 Jul 2005). Addresses in this folder are for v1.21 as it runs, relocated to SDRAM at `0x8C400000` |
 | I4 | Units examined | none powered up. One unit's printed top-panel legends were read from a photo (measured 22 Dec 2026); nothing was sent to or seen running on a unit |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 2003 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Fostex)) |
+| I8 | Latest official firmware | 1.21 (documented: [Fostex, archived](http://web.archive.org/web/20240728010758/https://fostexinternational.com/docs/tech_support/multitracker_software_updates.shtml)) |
 
 ## Status
 

@@ -7,6 +7,9 @@
 | I3 | Firmware studied | the update files for **1.11, 1.15, 1.19, 1.23, 1.44 and 1.49** (all issued by Strymon), read **for their SysEx framing only**: the image inside has not been unpacked or disassembled, so this folder has no addresses. The command set comes from Strymon's own open-source librarian, [strymon/spl](https://github.com/strymon/spl) |
 | I4 | Units examined | one unit, panel only (Globals menu items seen, 30 Nov 2026); program change from a sequencer confirmed. No SysEx sent to it yet |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2013 (reported) |
+| I8 | Latest official firmware | 1.49 (March 2019) (documented: [strymon.net](https://www.strymon.net/faq/bigsky-firmware-download-revision-release-notes/)) |
 
 ## Status
 

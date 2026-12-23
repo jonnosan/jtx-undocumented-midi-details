@@ -12,6 +12,9 @@ through the sync lines.
 | I3 | Firmware studied | the **uPD650C-085** mask program (2,048-byte image; the part is rated 2,000 bytes). It is the only mask code in any document read. Addresses in this folder are byte addresses in that image (`0x000`–`0x7FF`); `sub_xxx` is the routine at `0xxx`, `$nn` a cell of the CPU's internal 4-bit RAM. Roland's TR-606 program (uPD650C-128) was read alongside for comparison |
 | I4 | Units examined | **none**: no unit examined; the program was also run on a software model of the board. Nothing here was sent to or measured on a real TR-808 |
 | I5 | Findings as of | 16 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1980 (documented: [Roland](https://www.roland.com/us/company/history/)) |
+| I8 | Latest official firmware | not found |
 
 Provenance tags are the repo's usual ones, plus one form used throughout this folder: **inferred (emulator run)**
 means the stock program was executed on a software model of the 808's main board (CPU, panel matrix, encoders,

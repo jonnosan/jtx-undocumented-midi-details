@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **1.3.7** (the latest, March 2021) read in full, and **1.2.6** (March 2020) compared: its SysEx dispatch accepts exactly the same command bytes. All firmware addresses in this folder are for **1.3.7** |
 | I4 | Units examined | one TD-3 running **1.2.6**, over USB and DIN MIDI on 15 Dec 2026: read-only queries, all 64 pattern dumps, a pattern write and read-back, test mode, calibration mode (entered and left, nothing saved), notes, Start and clock |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2019 (reported: [Thomann](https://www.thomann.co.uk/behringer_td_3_sr.htm)) |
+| I8 | Latest official firmware | 1.3.7 (March 2021) (reported) |
 
 ## Status
 

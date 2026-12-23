@@ -7,6 +7,9 @@
 | I3 | Firmware studied | three OS builds, all 16 KB images for the Hitachi HD6303X: **MAME's dump** (the TR-707 OS in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr707.cpp)'s `tr707` ROM set; version not labelled, **Ver.2 or later, inferred**; SHA-256 `7ffa2940…`), a **Ver.0** build (labelled Ver.0 by the owner who dumped it; not in MAME; `176115e0…`) and the **TR-727 OS v1.0** (`7bca69d3…`). Also the four TR-707 voice ROMs, for their format only. **Addresses in this folder are for MAME's dump** unless a row says otherwise. Hashes in [sources.md](sources.md) |
 | I4 | Units examined | **none yet.** Everything here is an off-line read of the images and of Roland's documents. Nothing has been sent to a unit, so nothing is tagged "measured" |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | TR-707 1985, TR-727 1985 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Roland_TR-707)) |
+| I8 | Latest official firmware | TR-707 Ver.2; TR-727 not found (documented) |
 
 ## Status
 

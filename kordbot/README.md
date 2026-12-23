@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **none read.** KordBot+ (manual build of 30 Sep 2026) as documented, and the maker's web firmware updater, whose JavaScript was read. The firmware file was not downloaded |
 | I4 | Units examined | none for this write-up: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2017 (reported) |
+| I8 | Latest official firmware | KordBot+ build of 5 Oct 2026 (documented: [islaelectronics.com](https://islaelectronics.com/support/kordbot-firmware-updater)) |
 
 ## Status
 

@@ -7,6 +7,9 @@
 | I3 | Firmware studied | AFX-era build **4.14.19 (675)** read in full (the AFX feature set), with **4.14 (673)** and **4.15 (696)** compared, and a **pre-AFX build (reports v1.605)** as the baseline that shows what AFX added. Addresses are for build 675 unless noted |
 | I4 | Units examined | **one**, running build **696 (v4.15)**, over USB on 17 Dec 2026: the identity and version replies, all 128 patches, the 8 overlay banks, the overlay commands, the undocumented `44`, `46`, `50`, `54` and `58`, and every CC and NRPN checked against the patch dump. Rows tried there are tagged *measured*; everything else is read from the firmware images |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2013 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems)) |
+| I8 | Latest official firmware | 4.15 (build 696); date not found (reported) |
 
 ## Status
 

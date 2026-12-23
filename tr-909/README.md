@@ -7,6 +7,9 @@
 | I3 | Firmware studied | the 8 KB program ROM in two builds: **v1.0** and **v4.0** (the bulletin-100236 update, Feb 1985). Addresses in this folder are hexadecimal and are for **v4.0** unless marked v1 |
 | I4 | Units examined | **no unit examined.** The TR-909 was read for comparison with the TR-707; everything here is an off-line read of the two images, Roland's documents and other people's work. Nothing was sent to a unit, and **nothing here is "measured"** |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 1983 (documented: [Roland](https://www.roland.com/us/roland-50th-anniversary/1980s/)) |
+| I8 | Latest official firmware | v4.0 (February 1985) (documented) |
 
 Its voices are also modelled in software by the [TR-8](../tr-8/).
 

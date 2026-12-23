@@ -58,6 +58,9 @@ HOLD as above. [documented]
 **Device Inquiry**: the unit answers the universal `F0 7E <dev> 06 01 F7` with a reply carrying manufacturer `42`,
 family bytes `1A 01` (matching the `00 01 1A` model ID) and a revision field; `dev` is the global channel less one. [documented; the responder is at `0x3EEA` in the code]
 
+A unit on channel 16 answered `F0 7E 0F 06 02 42 1A 01 00 00 00 02 00 01 F7` [measured 15 Dec 2026]. What version the
+revision field `00 02 00 01` stands for is not known.
+
 ## Where the unit differs from the documents
 
 | ID | Finding | Tag |

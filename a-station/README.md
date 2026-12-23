@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **OS 2.1.02** (2005, the last), decoded from Novation's own update file. All firmware addresses are for that build |
 | I4 | Units examined | one A-Station, updated from OS 1.0.06 to 2.1.02 on 5 Dec 2026; its documented SysEx, CCs and NRPNs used over MIDI since. **The undocumented findings below are from the code and untried** |
 | I5 | Findings as of | 15 Dec 2026 (boot and update path: evening; transmit side: late) |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2001 (reported) |
+| I8 | Latest official firmware | OS 2.1.02 (2005) (documented: [downloads.focusrite.com](https://downloads.focusrite.com/novation/synthesisers-legacy/station)) |
 
 ## Status
 

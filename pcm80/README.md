@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **Host ROM OS V1.10** (build string "Aug 10 1995"), with **V1.00** kept for comparison. The 256 KB image was read in Ghidra as **16-bit real-mode x86** (the host CPU is an 8086-family NEC V40). Addresses in this folder are ROM-window addresses (the ROM maps at `$C0000`) or Ghidra's own `FUN_` labels for that build |
 | I4 | Units examined | the OS was read **off line**; nothing was sent to a unit for this write-up. Earlier, a unit answered a Universal Identity Request (measured 13 Dec 2026) and its program-change load behaviour was observed (measured 30 Nov 2026); both are carried in below. The architecture and memory map are from the **service manual**, not from a unit |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 1994 (reported: [Sound On Sound](https://www.soundonsound.com/reviews/lexicon-pcm80-1)) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 

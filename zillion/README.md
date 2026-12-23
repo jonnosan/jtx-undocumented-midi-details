@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **none read.** The original OS and V1.02 as documented |
 | I4 | Units examined | none for this write-up: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2014 (documented: [future-retro.com](https://www.future-retro.com/)) |
+| I8 | Latest official firmware | V1.02 (documented) |
 
 ## Status
 

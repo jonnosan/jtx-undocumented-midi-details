@@ -7,6 +7,9 @@
 | I3 | Firmware studied | update `1.0.18.73` read in full; `1.0.12.37` compared. Addresses in this folder are for the `1.0.18.73` build |
 | I4 | Units examined | none — this is an off-line firmware read; nothing was sent to a unit. Items needing hardware are marked as such |
 | I5 | Findings as of | 17 Dec 2026 |
+| I6 | Study level | firmware read |
+| I7 | Released | 2018 (reported: [recordingmag.com](https://www.recordingmag.com/arturia-minibrute-2-ecosystem-now-available/)) |
+| I8 | Latest official firmware | 1.0.18.73 (21 Feb 2018) (documented: [arturia.com](https://www.arturia.com/products/hardware-synths/minibrute-2s/resources)) |
 
 ## Status
 

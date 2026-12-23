@@ -1,11 +1,12 @@
-# The wiki's lists (site/build.py), kept by hand. check.py makes sure every slug is a device folder, every device has a
-# CPU family, and every note's row or heading exists on its page. Each line is a summary: the facts, with their
+# The wiki's lists (site/build.py), kept by hand. check.py makes sure every slug is a device folder and
+# every note's row or heading exists on its page. Each line is a summary: the facts, with their
 # provenance tags, are on the device pages, and the wiki shows the tag of the row a note links to.
 #
 # [capabilities.KEY]        title, about, devices (in the order shown)
+# [related]                 groups of devices whose overviews link each other
 # [capabilities.KEY.notes]  per device: note (12 words at most), file (a file in its folder), anchor (a row ID or a heading)
 # [aliases]                 other names people search for: spellings and sibling models the device's pages name
-# [cpu-family]              one family per device
+# The CPU and DSP of each device are in processors.toml.
 
 [capabilities.remote-panel]
 title = "Remote front panel"
@@ -38,7 +39,7 @@ iconnectivity = { note = "Configuration protocol reads and writes every setting 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus"]
 
 [capabilities.service-mode.notes]
 studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
@@ -57,6 +58,11 @@ volca = { note = "PLAY + REC + VCO2 at power-on: bass factory test; beats too", 
 orbit-9090 = { note = "Two buttons held at power-on open diagnostics; unconfirmed on a unit", file = "boot-and-firmware.md", anchor = "B2" }
 mr-8 = { note = "KEY PCB TEST and more in the code, but orphaned in v1.21", file = "boot-and-firmware.md", anchor = "B2" }
 mr-8mk2 = { note = "Service suite + a DEBUGMODE card-file enable; entry not yet traced", file = "boot-and-firmware.md", anchor = "B3" }
+td-3 = { note = "One SysEx turns a test mode on and off", file = "midi-undocumented.md", anchor = "T11" }
+minibrute-2s = { note = "Self tests by SysEx; one erases a pattern", file = "midi-undocumented.md", anchor = "U23" }
+quadraverb = { note = "BYPASS + CONFIG at power-on: self-test; untried", file = "boot-and-firmware.md", anchor = "K3" }
+pcm80 = { note = "Buttons at power-on skip or select diagnostics; in the service manual", file = "boot-and-firmware.md", anchor = "K1" }
+kp3plus = { note = "TAP/RANGE + PROGRAM MEMORY at power-on: factory test program", file = "boot-and-firmware.md", anchor = "P3" }
 
 [capabilities.reset-loader]
 title = "Hidden factory loader at reset"
@@ -220,52 +226,25 @@ vf-1 = ["VF1", "VF 1"]
 volca = ["volca bass", "volca beats", "volca keys", "volca fm"]
 zillion = ["Future Retro Zillion"]
 
-[cpu-family]
-fbq2496 = "Analog Devices SHARC"
-bcr32 = "Arm Cortex-M"
-a-station = "Hitachi H8"
-ave-100 = "Arm Cortex-M"
-bass-station-2 = "Arm Cortex-M"
-bigsky = "Analog Devices SHARC"
-deq2496 = "Analog Devices Blackfin"
-drum-station = "Other"
-dsp1000p = "Intel 8051 family"
-dsp2024p = "Intel 8051 family"
-e6400 = "Motorola 68k"
-electribe-2 = "Arm (application class)"
-fcb1010 = "Intel 8051 family"
-iconnectivity = "Not identified"
-kordbot = "Arm Cortex-M"
-kp3plus = "Hitachi H8"
-midigal = "Atmel AVR"
-minibrute-2s = "Arm Cortex-M"
-motu-828mk3 = "Arm (application class)"
-mr-8 = "Hitachi SuperH"
-mr-8mk2 = "Arm (application class)"
-octatrack = "Motorola 68k"
-opsix = "Arm (application class)"
-orbit-9090 = "Motorola 68k"
-pcm80 = "x86"
-pyramid = "Arm Cortex-M"
-quadraverb = "Intel 8051 family"
-qy70 = "Hitachi H8"
-rev2496 = "Arm (application class)"
-sq-1 = "Arm Cortex-M"
-sr18 = "Analog Devices Blackfin"
-studio-bridge = "Analog Devices Blackfin"
-su200 = "Hitachi H8"
-tb-303 = "NEC 4-bit (µCOM-43)"
-td-3 = "Arm Cortex-M"
-tr-606 = "NEC 4-bit (µCOM-43)"
-tr-707 = "Hitachi 6800 family"
-tr-8 = "Arm Cortex-M"
-tr-808 = "NEC 4-bit (µCOM-43)"
-tr-909 = "NEC 8-bit (µPD78xx)"
-tt606 = "Not identified"
-vf-1 = "Not identified"
-volca = "Arm Cortex-M"
-zillion = "Not identified"
-
 # Firmware this project patched or wrote: the wiki's "Patched firmware" page, in this order.
 [patched-firmware]
 pages = ["e6400/eos-4.63.md", "sr18/firmware-v2.07.md", "pyramid/pyraos-4.03-m1.md", "dsp1000p/firmware-2.0.md"]
+
+# Devices worth reading together: each overview links the others in its groups, with the reason (the first group wins).
+[related]
+groups = [
+  { why = "same design", devices = ["dsp1000p", "dsp2024p"] },
+  { why = "same product line", devices = ["mr-8", "mr-8mk2"] },
+  { why = "same CPU family and design", devices = ["tr-808", "tr-606", "tb-303"] },
+  { why = "same maker's sound chips", devices = ["e6400", "orbit-9090"] },
+  { why = "Behringer 2496 series", devices = ["deq2496", "rev2496", "fbq2496"] },
+  { why = "modelled on it, or its model", devices = ["td-3", "tb-303"] },
+  { why = "modelled on it, or its model", devices = ["tt606", "tr-606"] },
+  { why = "modelled on it, or its model", devices = ["tr-8", "tr-808"] },
+  { why = "modelled on it, or its model", devices = ["tr-8", "tr-909"] },
+  { why = "Roland TR series", devices = ["tr-707", "tr-808", "tr-909", "tr-606", "tr-8"] },
+  { why = "same maker", devices = ["a-station", "bass-station-2", "drum-station"] },
+  { why = "same maker", devices = ["quadraverb", "sr18"] },
+  { why = "Korg", devices = ["electribe-2", "kp3plus", "opsix", "sq-1", "volca"] },
+  { why = "same maker", devices = ["qy70", "su200"] },
+]

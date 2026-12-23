@@ -24,7 +24,7 @@ repository**, and no download of the image is linked; the hashes above are so yo
 | ID | Tool | Used for |
 |---|---|---|
 | T1 | a small µCOM-43 disassembler ported from [MAME's µCOM-4 disassembler](https://github.com/mamedev/mame/tree/master/src/devices/cpu/ucom4) (BSD-3-Clause) | the listing, cross-references and port uses — the same tool as the TR-808 read |
-| T2 | [MAME's TR-606 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp) | confirming CPU/instruction execution and the loader control flow only: it is a port-less skeleton (`MACHINE_NOT_WORKING | NO_SOUND`, no INPUT_PORTS, no I/O map), so it verifies no port assignment |
+| T2 | [MAME's TR-606 driver](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_tr606.cpp) | confirming CPU/instruction execution and the loader control flow only: it is a port-less skeleton (`MACHINE_NOT_WORKING`, `NO_SOUND`, no INPUT_PORTS, no I/O map), so it verifies no port assignment |
 | T3 | Ghidra | **not usable**: no µCOM-43 processor module exists |
 
 The program was also run in a µCOM-43 model of the board, wired from the service notes' schematic: panel switches, LEDs, both

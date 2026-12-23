@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **none read.** The firmware is inside the CPU's own flash, and no image or update is published anywhere we could find; this folder has no addresses |
 | I4 | Units examined | one unit opened on 20 Dec 2026: both main boards photographed and the markings of the main chips read, including under the two Yamaha labels. Nothing sent to it over MIDI |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 1999-2000 (reported) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 

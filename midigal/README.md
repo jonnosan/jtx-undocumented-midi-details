@@ -11,6 +11,9 @@ MIDIpal firmware, or one of MidiSizer's own (MidiArp, MidiSeq, MidiDisp and othe
 | I3 | Firmware studied | **none read.** Everything here comes from the designer's pages and the MIDIpal manual and source |
 | I4 | Units examined | none for this write-up: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | not found |
+| I8 | Latest official firmware | one version per application: MidiArp 1.14 (April 2026), MidiSeq 1.16 (December 2025) (documented: [midisizer.com](https://midisizer.com/)) |
 
 ## Status
 

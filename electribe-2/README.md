@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **none read by us.** The deep work on this unit is other people's: [bangcorrupt/hacktribe](https://github.com/bangcorrupt/hacktribe), [bangcorrupt/freetribe](https://github.com/bangcorrupt/freetribe), [KuhlerBuhler/kuhlers-gelumpe](https://github.com/KuhlerBuhler/kuhlers-gelumpe) and [vanasoft23/electribe2-re](https://github.com/vanasoft23/electribe2-re). This folder restates Korg's documents and points at that work |
 | I4 | Units examined | none: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2014 (reported) |
+| I8 | Latest official firmware | 2.02 for both the electribe and the electribe sampler (21 July 2016) (documented: [Korg](https://www.korg.com/us/support/download/software/0/367/2578/)) |
 
 ## Status
 

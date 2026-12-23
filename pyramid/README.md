@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **PyraOS 4.03** (10 October 2023, the last listed), read off line. Addresses in this folder are for 4.03 |
 | I4 | Units examined | one MK1: project files saved and loaded and MIDI output logged, 29 November to 7 December 2026; then, running our [PyraOS 4.03-M1](pyraos-4.03-m1.md) patch, the panel key map, the inject reach, the screen-read and the top-level menu confirmed on the hardware, 17 December 2026. Everything tagged code is **untried** on the unit; where it also says **emulated**, the 4.03 program did it in an emulator made for the [menu map](menu-map.md) |
 | I5 | Findings as of | 17 December 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2015 (reported: [Synthtopia](https://www.synthtopia.com/content/2015/05/22/pyramid-sequencer-now-available-for-pre-order/)) |
+| I8 | Latest official firmware | PyraOS 4.03 (10 October 2023) (documented: [squarp.net](https://squarp.net/legacy/pyramid/firmware/)) |
 
 ## Status
 

@@ -22,7 +22,7 @@ image unless tagged otherwise.
 | C1 | STM32F1-class MCU | host CPU, MIDI, panel, voice control | flash `0x08000000`; SRAM `0x20000000` (48 KB; initial SP `0x2000C000`) | code; inferred (part) |
 | C2 | Backup domain | holds the bootloader-entry flag | BKP_DR1 `0x40006C04`, PWR_CR `0x40007000` | code |
 | C3 | Cortex-M system control | the reset used by the reboot-to-loader command | SCB AIRCR `0xE000ED0C` (key+SYSRESETREQ `0x05FA0004`) | code |
-| C4 | Analogue voice | the oscillators, filter and VCAs are analogue, controlled by the MCU ("digital modulators" for the LFOs); no separate sound DSP in the image | documented; code (no DSP code) |
+| C4 | Analogue voice | the oscillators, filter and VCAs are analogue, controlled by the MCU ("digital modulators" for the LFOs); no separate sound DSP in the image | — | documented; code (no DSP code) |
 
 ## Memory map
 

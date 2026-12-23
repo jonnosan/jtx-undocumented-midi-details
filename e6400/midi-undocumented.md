@@ -78,7 +78,7 @@ commands those clients don't use.
 |---|---|---|
 | Q1 | `F0 18 7F ss dd 40 kL kH p F7` | every key press and release **on the unit's own panel** (the panel mirror) |
 | Q2 | `F0 18 7F ss dd 43 class vL vH F7` | every wheel or other UI event on the unit |
-| Q3 | `F0 18 7F ss dd 7F 11 nL nH F7` | flow control: the unit sums `(message length + 2)` over received messages and sends this once the total passes 512, with `n` = the accumulated count, then resets (measured `n` = 518). The mechanism is detailed in [Ray Bellis's doc (W14)](sources.md) | code; measured 19 Dec 2026 |
+| Q3 | `F0 18 7F ss dd 7F 11 nL nH F7` | flow control: the unit sums `(message length + 2)` over received messages and sends this once the total passes 512, with `n` = the accumulated count, then resets (measured `n` = 518). The mechanism is detailed in [Ray Bellis's doc (W14)](sources.md) (code; measured 19 Dec 2026) |
 
 **Front-panel key codes** (rack model; from the key table at 0xDDB2A and the Panel Test names) [code; the mode keys,
 soft keys, ENTER, EXIT, cursors and Inc/Dec measured 11–14 Dec 2026]:

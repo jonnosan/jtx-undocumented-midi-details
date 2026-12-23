@@ -7,6 +7,9 @@
 | I3 | Firmware studied | v1.05 (`MR8MV105.MOT`, build `07/11/01 V1.05`, 1 Nov 2007). Addresses are for the image as loaded/run at `0x60000000` |
 | I4 | Units examined | none — a firmware-only read of the public update image |
 | I5 | Findings as of | 22 Dec 2026 (firmware read; the MIDI surface is traced, the service-mode entry is not — see below) |
+| I6 | Study level | firmware read |
+| I7 | Released | not found |
+| I8 | Latest official firmware | MR-8mkII 1.05, MR-8HD 1.31 (documented: [Fostex, archived](http://web.archive.org/web/20240728010758/https://fostexinternational.com/docs/tech_support/multitracker_software_updates.shtml)) |
 
 ## Status
 

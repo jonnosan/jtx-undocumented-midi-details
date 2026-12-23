@@ -7,6 +7,9 @@
 | I3 | Firmware studied | the program EPROM labelled **REV 1.0a** (the only build seen), read in full. All addresses in this folder are for that build |
 | I4 | Units examined | one unit, over MIDI and audio (19–23 Dec 2026), running our [firmware 2.0](firmware-2.0.md), which handles the stock messages unchanged, and then test firmware of our own for the panel and the DSP. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
 | I5 | Findings as of | 23 December 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 1998 (reported) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 

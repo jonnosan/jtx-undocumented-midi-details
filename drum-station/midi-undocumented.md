@@ -1,8 +1,8 @@
 # Novation Drum Station: undocumented MIDI
 
 Read from the v1.3 program with a recursive-descent disassembly over
-[MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). About a
-about 40% of the 32 KB program is reached that way (seeding the main loop's task table as well as the vectors);
+[MAME's MN1880 decoder](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp). About
+40% of the 32 KB program is reached that way (seeding the main loop's task table as well as the vectors);
 the rest is data tables, the ADSP-2181 download image, and code reached only through further indirect jumps. All
 code lives in `0x0000`–`0x7FFF` and the program space is big-endian (see [hardware.md](hardware.md)); data
 addresses are the CPU's internal/RAM space.

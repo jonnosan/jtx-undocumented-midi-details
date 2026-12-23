@@ -1,6 +1,6 @@
 # Korg electribe 2: menu map
 
-The panel's screens at page level, for the stock firmware (synth 1.19 / sampler 2.02). The rows come from Korg's
+The panel's screens at page level, for the stock firmware (2.02). The rows come from Korg's
 owner's manual and Parameter Guide; **nothing was watched on a unit and no firmware was read.** The pattern and part
 parameters are many pages stepped with < and >; they are grouped here as one state each, and the Parameter Guide
 lists them. The order of the edit-menu sections follows the Parameter Guide's chapters (inferred for the unit).

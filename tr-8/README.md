@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **system program v1.61** (`TR8_UPD.BIN`, application built 26 Sep 2018). The update file is a raw 4 MiB flash image carrying four modules; the main application runs at `0x60000000`, and addresses in this folder are for that build |
 | I4 | Units examined | **one**, for a few facts: which kit a Program Change selects (12 Dec 2026), and over 5-pin DIN on 17 Dec 2026 the Identity Reply (as the image has it), the `00 20 7F` handler (no result) and the model-`3C` read (no reply). Everything else is an off-line read of the v1.61 image and of maker documents. Findings tagged *reported* were established on real units by the prior-art projects below (chiefly [yo1frenchtoast/tr8-re](https://github.com/yo1frenchtoast/tr8-re)) |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2014 (documented: [Roland](https://www.roland.com/us/company/press_releases/2014/1781/)) |
+| I8 | Latest official firmware | 1.61 (January 2019) (documented: [Roland](https://www.roland.com/us/support/by_product/tr-8/updates_drivers/9d8e26ad-8810-479e-84d7-13d3f1362497/)) |
 
 ## This device is already well documented elsewhere
 

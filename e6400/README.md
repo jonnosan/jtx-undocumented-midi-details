@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **EOS 4.62 for Classic units** (the last Classic OS) and **boot block v2.0a**. All firmware addresses in this folder are for these two builds. EOS 4.10a (Classic) and 4.61 (Ultra) were compared for the SysEx surface |
 | I4 | Units examined | one E6400 Classic: EOS 4.62 (read over MIDI), boot v2.0a (seen at power-on), 64 voices, 1 MB CPU RAM, 2 MB CPU flash, no effects card, no digital I/O or option cards. Messages were sent to it over MIDI on 11–20 Dec 2026; everything tagged "measured" was tried on it. The menu walk of 17 Dec and the tests of 19–20 Dec ran on the same unit with our patched [EOS 4.63](eos-4.63.md) |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 1997 (reported: [Sound On Sound](https://www.soundonsound.com/reviews/emu-e4x)) |
+| I8 | Latest official firmware | EOS 4.62 (Classic models) (reported) |
 
 ## Status
 
@@ -19,7 +22,7 @@
 | S5 | File and filesystem formats | the `.E4B` bank (every chunk 4.62 uses), the EMU3 disk filesystem, EOS and DOS floppies, read from the code and checked against real banks; a few preset and zone bytes that 4.62 never reads, and Resident Flash, open | [file-formats.md](file-formats.md) |
 | S6 | Our patched OS, **EOS 4.63** | built and running on one unit: a SysEx monitor (peek, poke, call), four RAM hooks and a reserved RAM block, with the source and a script that turns your own 4.62 OS floppy image into an installer | [eos-4.63.md](eos-4.63.md) |
 | S7 | Menu map | every screen, soft-key row and dialog known; the first two levels walked on the unit, the rest from the manual and the code. A script can press every key and read the screen | [menu-map.md](menu-map.md) |
-| S8 | A tool | [jonnosan/e6400-remote](https://github.com/jonnosan/e6400-remote): a remote front panel and toolkit in Python with no dependencies (screen, keys, parameters, samples to and from WAV; on 4.63 the monitor and a fast sample read) | [e6400-remote](https://github.com/jonnosan/e6400-remote) |
+| S8 | A tool | [jonnosan/e6400-remote](https://github.com/jonnosan/e6400-remote): a remote front panel and toolkit in Python with no dependencies (screen, keys, parameters, samples to and from WAV; on 4.63 the monitor and a fast sample read); archived, replaced by [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) | [e6400-remote](https://github.com/jonnosan/e6400-remote) |
 | S9 | SCSI: disks, CD-ROM and SMDI with a SCSI2Pi board | the sampler mounts a board's disk and CD-ROM; SMDI identify, header, send and receive of a sample work from the board as initiator, sending at 333 KB/s and receiving at 157 KB/s | [scsi-smdi.md](scsi-smdi.md) |
 
 ## Main findings

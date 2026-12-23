@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **none read by us.** The deep work is other people's: [mxldyn/octamax](https://github.com/mxldyn/octamax) (where the modding started; MKII-focused), [nordseele/octalab](https://github.com/nordseele/octalab) (notes made on an MKI), [sambanks/octabam](https://github.com/sambanks/octabam) and [repeat98/modwerk](https://github.com/repeat98/modwerk). This folder restates Elektron's manual and points at that work |
 | I4 | Units examined | none: nothing was sent to a unit |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | MKI 2010, MKII 2017 (reported: [Synthtopia](https://www.synthtopia.com/content/2017/10/06/elektron-octatrack-mkii-now-shipping/)) |
+| I8 | Latest official firmware | OS 1.40C (27 March 2025) (documented: [elektron.se](https://elektron.se/support-downloads/octatrack-mkii)) |
 
 ## Status
 

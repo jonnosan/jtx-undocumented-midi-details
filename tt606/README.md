@@ -7,6 +7,9 @@
 | I3 | Firmware studied | RezOSDrum v1.0 as running on the unit. **The firmware itself was not read**: everything here comes from the unit's MIDI traffic, Cyclone's editor app (Cyclone Studio 2.0) and its captured sessions |
 | I4 | Units examined | one TT-606, 22–23 Nov 2026 and after: backups taken and restored over MIDI, notes checked by ear |
 | I5 | Findings as of | 15 Dec 2026 |
+| I6 | Study level | tried on a unit |
+| I7 | Released | 2016 (reported: [factmag.com](https://factmag.com/2016/12/01/cyclone-analogic-tt-606-tt-78-drum-machines)) |
+| I8 | Latest official firmware | not found |
 
 ## Status
 

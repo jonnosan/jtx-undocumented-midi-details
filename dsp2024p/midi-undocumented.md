@@ -1,6 +1,6 @@
 # Behringer DSP2024P: undocumented MIDI
 
-The DSP2024P answers the **same undocumented SysEx command set as the single-engine
+The DSP2024P answers the **same undocumented SysEx command set as the
 [DSP1000P](../dsp1000p/midi-undocumented.md)**, confirmed present in this unit's own firmware (version 1.01). The
 maker's MIDI implementation chart describes only a bulk dump; these commands are not in it. Everything here is
 read from the code, untested on a unit.
@@ -28,7 +28,7 @@ byte `7F` addresses any unit [code].
 | ID | Cmd | Name | Does | Reply | Tag |
 |---|---|---|---|---|---|
 | X1 | `40` | identify | asks what the unit is | `.. 10 00 00 00` (the model byte then a version/zero field) | code |
-| X2 | `44` | read meters/state | returns a live reading, as the DSP1000P's `44` returns the two output meters | a data reply | code |
+| X2 | `44` | read meters/state | returns a live reading, as the DSP1000P's `44` returns the two input meters | a data reply | code |
 | X3 | `45` | read settings | returns the global/MIDI settings flags | a data reply | code |
 | X4 | `4F` | whole-unit dump | sends the entire store (all presets and settings) on request, without touching the panel | the packed dump | code |
 
@@ -48,4 +48,4 @@ more depth.
 - Whether a dump **receive over SysEx** (as opposed to the panel's DREN) is implemented — on the DSP1000P the
   incoming-dump path appears absent, and the same looks likely here, but it was not confirmed in this image.
 - The exact bytes of the `44`/`45` replies for this model.
-- Whether the dual-engine unit exposes anything the single-engine DSP1000P does not (a second engine's state).
+- Whether it exposes anything the DSP1000P does not.

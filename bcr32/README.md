@@ -7,6 +7,9 @@
 | I3 | Firmware studied | **none read.** Facts are for the official firmware as the user manual (Rev1, 6 Apr 2026) and the 1.0.5 release notes (27 Nov 2026) describe it; the hardware and the boot loader's memory layout come from the maker's open-source hardware documents and demo firmware. This folder has no addresses of the official firmware |
 | I4 | Units examined | none: no unit was examined, and nothing has been sent to one |
 | I5 | Findings as of | 22 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | 2026 (reported) |
+| I8 | Latest official firmware | 1.0.5 (27 Nov 2026) (documented: [behringer.com](https://www.behringer.com/en/products/0715-AAW)) |
 
 ## Status
 

@@ -10,6 +10,9 @@ gives the per-model differences in tables.
 | I3 | Firmware studied | **none read.** The two v2.2.1 update files (20 Jan 2021) were examined for their framing only; the payload is not decoded. The protocol comes from the maker's document (Rev. 27) and from the maker's own open-source config app, [iConnectivity/iConfig](https://github.com/iConnectivity/iConfig) |
 | I4 | Units examined | none for this write-up |
 | I5 | Findings as of | 20 Dec 2026 |
+| I6 | Study level | documents only |
+| I7 | Released | iConnectMIDI4+ 2013, mio4 2016 (reported: [Synthtopia](https://www.synthtopia.com/content/2016/06/14/iconnectivity-intros-mio-advanced-midi-interfaces/)) |
+| I8 | Latest official firmware | 2.2.1 for both (20 Jan 2021) (documented: [iconnectivity.com](https://www.iconnectivity.com/firmware)) |
 
 ## Status
 
