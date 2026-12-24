@@ -162,7 +162,7 @@ electribe-2 = { note = "Hacktribe, Freetribe and other community firmware are li
 octatrack = { note = "octabam and other community OS mods are listed", file = "boot-and-firmware.md", anchor = "AF1" }
 fcb1010 = { note = "UnO, UnO2 and other replacement firmwares, sold as PROMs", file = "boot-and-firmware.md", anchor = "B4" }
 midigal = { note = "Runs the open-source MIDIpal firmware; custom builds possible", file = "boot-and-firmware.md", anchor = "B4" }
-pyramid = { note = "Our patched PyraOS 4.03-M2 adds a SysEx monitor and remote panel", file = "pyraos-4.03-m2.md", anchor = "PyraOS 4.03-M2: a patched PyraOS with a SysEx monitor and remote panel" }
+pyramid = { note = "Our patched PyraOS 4.03-M3 adds a SysEx monitor and remote panel", file = "pyraos-4.03-m3.md", anchor = "PyraOS 4.03-M3: a patched PyraOS with a SysEx monitor and remote panel" }
 volca = { note = "Community firmware patches exist: REWORKD, BEATROOTS, a velocity patch", file = "boot-and-firmware.md", anchor = "Custom firmware (feasibility only)" }
 bcr32 = { note = "Maker's open-source demo firmware is a base for custom firmware", file = "boot-and-firmware.md", anchor = "Firmware images" }
 
@@ -230,7 +230,7 @@ zillion = ["Future Retro Zillion"]
 
 # Firmware this project patched or wrote: the wiki's "Patched firmware" page, in this order.
 [patched-firmware]
-pages = ["e6400/eos-4.63.md", "sr18/firmware-v2.07.md", "pyramid/pyraos-4.03-m2.md", "dsp1000p/firmware-2.0.md"]
+pages = ["e6400/eos-4.63.md", "sr18/firmware-v2.07.md", "pyramid/pyraos-4.03-m3.md", "dsp1000p/firmware-2.0.md"]
 
 # Devices worth reading together: each overview links the others in its groups, with the reason (the first group wins).
 [related]

@@ -1,6 +1,6 @@
-# PyraOS 4.03-M2: a patched PyraOS with a SysEx monitor and remote panel
+# PyraOS 4.03-M3: a patched PyraOS with a SysEx monitor and remote panel
 
-**PyraOS 4.03-M2** is our patch of Squarp's PyraOS 4.03 for the Pyramid (MK1). It is not a Squarp release — the
+**PyraOS 4.03-M3** is our patch of Squarp's PyraOS 4.03 for the Pyramid (MK1). It is not a Squarp release — the
 base stays 4.03 and the suffix marks ours. It adds a handful of SysEx commands and two passive tees, and changes
 nothing else:
 
@@ -8,13 +8,14 @@ nothing else:
   port** or MIDI IN; the answer goes back the way the request came (USB, or MIDI OUT A);
 - a **KEY_DUP tee**: mirror every front-panel event (buttons, pads, encoders) as SysEx;
 - a **SD_DUP tee**: mirror the start of every SD-card write as SysEx;
+- **the version on screen**: the start-up screen and SETTINGS > INFO say `4.03-M3`;
 - **800 bytes of RAM** set aside at a fixed address for the patch's own state and its USB queue.
 
 With it a Pyramid can be driven and read from a computer over one USB cable: **CALL** the panel-key dispatcher to inject any button,
 pad, transport key or chord, and **PEEK** the display framebuffer to read the screen. The point is to explore and
 operate a running unit over MIDI without a new build for every experiment. This page describes the additions, the
 wire format, how the patch is spliced into the image and flashed, what the tees are good for, the source
-of the added code, and a Python script that turns your own copy of the stock 4.03 `PyraOs.bin` into a 4.03-M2
+of the added code, and a Python script that turns your own copy of the stock 4.03 `PyraOs.bin` into a 4.03-M3
 image. **No Squarp code is published here**: the script holds only our bytes, the addresses they go to, and
 SHA-256 hashes.
 
@@ -28,13 +29,14 @@ is the self-contained reference.
 ## Status
 
 Built off line, run in an emulator, then flashed and exercised on one MK1. Stock 4.03 reflashes at any time (see
-[Installing](#installing)). Everything below was done over the Pyramid's own USB port, on macOS, unless it says otherwise.
+[Installing](#installing)). Everything below was done over the Pyramid's own USB port, on macOS, unless it says otherwise. T8, T9's full key capture, T10's
+project load, T12 and T13 were measured on 4.03-M2, the same code without the version on screen; the rest on both.
 
 | ID | Item | Result | Tag |
 |---|---|---|---|
-| T1 | Flashed by Squarp's own SD update path | the 4.03-M2 image on the card, power on holding the menu encoder; the unit booted | measured 24 Dec 2026 |
+| T1 | Flashed by Squarp's own SD update path | the 4.03-M3 image on the card, power on holding the menu encoder; the unit booted | measured 24 Dec 2026 |
 | T2 | The boot loader does not validate the app | an image with spliced and appended code boots, so there is no CRC or signature rejection (a `VERSION` check exists, our images pass it) | measured 17 and 24 Dec 2026 |
-| T3 | USB | enumerates with no driver as `Pyramid MIDI USB` | measured 24 Dec 2026 |
+| T3 | USB | enumerates with no driver as `Pyramid MIDI USB`. **Straight after flashing, with the cable in all along, it was not seen until the unit had been switched off and on again** (once; not tried twice) | measured 24 Dec 2026 |
 | T4 | PEEK | the whole added block and 64 KB of boot loader read back right: 1,000 requests, none lost, 2.6 ms each | measured 24 Dec 2026 |
 | T5 | While the sequencer runs | 10,000 requests while playing with SYNC USB on, and 10,000 stopped: none lost; the outgoing clock stayed even (20.8 ms median, 21.2 ms longest at 120 BPM) | measured 24 Dec 2026 |
 | T6 | CALL | the hardware-version routine returned its result (`0x84`); 500 CALLs each followed at once by a PEEK, all answered | measured 24 Dec 2026 |
@@ -45,7 +47,7 @@ Built off line, run in an emulator, then flashed and exercised on one MK1. Stock
 | T11 | Screen read | the 1 KB framebuffer read by PEEK renders the live display, in 0.17 s | measured 24 Dec 2026 |
 | T12 | SAVE | a project recorded and saved at the panel has a whole `core.pyr` and track file on the card; in the emulator the card after a load and SAVE is byte for byte what stock 4.03 leaves | measured 24 Dec 2026; code (emulated) |
 | T13 | MIDI IN and MIDI OUT A | 300 requests, none lost, 17 ms each; the screen in 1.2 s; 100 more while a song played, none lost; 100 with USB requests at the same moment, both answered right. Answers came out on MIDI A only, never on MIDI B or USB | measured 24 Dec 2026 |
-| T14 | Off line | at each of the five hooks every register the stock code still needs matches stock's; ordinary USB MIDI reaches the stock event queue unchanged; a byte diff against stock is exactly the five splices plus the appended block | code (emulated) |
+| T14 | Off line | at each of the five hooks every register the stock code still needs matches stock's; ordinary USB MIDI reaches the stock event queue unchanged; a byte diff against stock is exactly the five splices, the three changes for the version text and the appended block | code (emulated) |
 
 **Flash at your own risk**, and keep your stock `PyraOs.bin`: it is your way back (T1, [Installing](#installing)).
 POKE writes any address and CALL runs any existing code, so both can crash or corrupt a running unit; they are
@@ -53,21 +55,21 @@ dormant until used. The monitor does not write flash.
 
 ## Checking which version is running
 
-4.03-M2 does not change any version text, so INFO > PYRAOS VERSION and the start-up splash still read **4.03**
-(deliberately — it isn't a Squarp build). Confirm the patch over MIDI instead: PEEK 7 bytes at
-**`0x0809B006`** and they read `4.03-M2`. Stock 4.03 has only erased flash (`0xFF`) there and answers nothing.
-[measured 24 Dec 2026]
+The start-up screen (bottom left) and SETTINGS > INFO > PYRAOS VERSION say **4.03-M3**; stock says 4.03. Over MIDI, PEEK 7 bytes
+at **`0x0809B006`** and they read `4.03-M3`. Stock 4.03 answers nothing. Project files keep stock's own `VERSION:43`.
+[measured 24 Dec 2026; the project file: code]
 
 ## Installing
 
 1. Get your own stock Squarp **PyraOS 4.03** `PyraOs.bin` (567,504 bytes, SHA-256 in [sources.md](sources.md) B1;
    Squarp's [firmware page](https://squarp.net/legacy/pyramid/firmware/)).
-2. Save the [script below](#the-patcher) as `pyraos-4.03-m2-patch.py` and run
-   `python3 pyraos-4.03-m2-patch.py PyraOs.bin PyraOs-4.03-M2.bin`. It refuses any image that isn't byte-for-byte
+2. Save the [script below](#the-patcher) as `pyraos-4.03-m3-patch.py` and run
+   `python3 pyraos-4.03-m3-patch.py PyraOs.bin PyraOs-4.03-M3.bin`. It refuses any image that isn't byte-for-byte
    stock 4.03 and checks its own output.
 3. Copy the result onto a FAT32 SD card as **`PyraOs.bin`** (the updater only looks for that name).
 4. Power on holding the menu encoder and wait a few seconds, as for any PyraOS update.
-5. For USB, set SETTINGS > MISC > USB to ON, save the settings and restart: the port is started only at power-on.
+5. For USB, set SETTINGS > MISC > USB to ON and save the settings. Either way switch off and on once more: the port is
+   started only at power-on (T3).
 6. Check it took: PEEK `0x0809B006` answers (above).
 
 **Recovery.** The SD updater runs in the boot loader, before the app (T2; [boot-and-firmware.md](boot-and-firmware.md)),
@@ -147,7 +149,7 @@ def decode_bytes(msg):                  # a 0x51 / 0x55 / 0x21 / 0x41 payload ->
 ## How it is spliced in
 
 The image is a plain app with **no checksum or signature field** ([boot-and-firmware.md](boot-and-firmware.md) F2),
-and stock leaves flash from `0x0809A8D0` to the end of the sector erased, so there is room to append code. 4.03-M2
+and stock leaves flash from `0x0809A8D0` to the end of the sector erased, so there is room to append code. 4.03-M3
 adds a **position-independent block at `0x0809B000`** (the stock image padded to there with `0xFF`, then the block)
 and redirects five sites into it with one `b.w` each:
 
@@ -189,7 +191,9 @@ stall a MIDI interface until it is reset, so leave SD_DUP off there. [code (emul
 |---|---|---|---|
 | C1 | `0x0807037C`, `0x0801AAD0`, `0x0802C7E8`, `0x0806B5C0`, `0x0806EFB0` | four bytes at each, a `b.w` into the added block | code |
 | C2 | `0x0809A8D0`–`0x0809AFFF` | `0xFF` padding to the block base | code |
-| C3 | `0x0809B000`+ | the 1,286-byte added block (veneers + monitor) | code |
+| C3 | `0x0809B000`+ | the 1,328-byte added block (veneers, monitor, two texts) | code |
+| C5 | `0x08051AA4`, `0x0802B894` | the pointers to the two version formats, now to ours | code |
+| C6 | `0x0802B870` | two bytes: the box behind the start-up version is 12 pixels wider | code |
 | C4 | `0x1000F000`–`0x1000F31F` (CCM RAM) | used at run time for the patch's state, not reserved by the linker | code |
 
 Nothing else differs; the patcher checks the whole result against a SHA-256.
@@ -197,11 +201,11 @@ Nothing else differs; the patcher checks the whole result against a SHA-256.
 ## Source of the added code
 
 ARM Thumb-2 for the Cortex-M4. Assembled with `clang -target armv7em-none-eabi -mthumb` and its `.text` extracted
-(`objcopy -O binary`), it is exactly the 1,286-byte block the patcher appends; the patcher embeds those bytes so you
+(`objcopy -O binary`), it is exactly the 1,328-byte block the patcher appends; the patcher embeds those bytes so you
 don't need the toolchain, and this is the source they came from.
 
 ```asm
-@ PyraOS 4.03-M2 (ARM Thumb-2, Cortex-M4): a SysEx monitor (PEEK, POKE, CALL) and two tees (KEY_DUP, SD_DUP), over USB and MIDI IN.
+@ PyraOS 4.03-M3 (ARM Thumb-2, Cortex-M4): a SysEx monitor (PEEK, POKE, CALL) and two tees (KEY_DUP, SD_DUP), over USB and MIDI IN.
 @ Position-independent (movw/movt, no literal pools). The blob loads at 0x0809B000, `veneer` at offset 0.
 @
 @ Five hooks, each displacing one 4-byte site and returning after it:
@@ -258,7 +262,7 @@ veneer:
     uxtb    r0, r0                 @ displaced #1
     push    {r0, lr}               @ these four bytes are what a host's `ping` looks for
     b       v_go
-    .ascii  "4.03-M2\0"            @ 0x0809B006: version text
+    .ascii  "4.03-M3\0"            @ 0x0809B006: version text
 v_go:
     bl      ensure
     add     r1, r1, #0x10
@@ -773,22 +777,33 @@ em_dropped:
     msr     primask, r3
 em_ret:
     pop     {r0, r1, r2, r3, r12, pc}
+
+@ ---- what the unit shows as its version. '@' is the stock font's full stop ----
+    .global info_text
+    .global splash_text
+    .balign 4
+info_text:                         @ 0x08051AA4 points here: SETTINGS > INFO
+    .asciz  "pyraos version: %d@%02d-m3"
+    .balign 4
+splash_text:                       @ 0x0802B894 points here: the start-up screen, whose box (0x0802B870) is made wider. Its buffer has 8 bytes: "4@03-m3" fills it
+    .asciz  "%d@%02d-m3"
+    .balign 4
 ```
 
 ## The patcher
 
-Python 3, standard library only. It checks your 4.03 image by its whole-file SHA-256, writes the five splices,
+Python 3, standard library only. It checks your 4.03 image by its whole-file SHA-256, writes the five splices and three data changes,
 pads to the block base and appends the block, then checks the result's SHA-256 before writing. File offset =
 address − `0x08010000`.
 
 ```python
 #!/usr/bin/env python3
-"""Make a PyraOS 4.03-M2 firmware image from your own stock Squarp PyraOS 4.03 `PyraOs.bin`.
+"""Make a PyraOS 4.03-M3 firmware image from your own stock Squarp PyraOS 4.03 `PyraOs.bin`.
 
-    python3 pyraos-4.03-m2-patch.py PyraOs.bin PyraOs-4.03-M2.bin
+    python3 pyraos-4.03-m3-patch.py PyraOs.bin PyraOs-4.03-M3.bin
 
-PyraOS 4.03-M2 is stock PyraOS 4.03 plus a small SysEx monitor (PEEK/POKE/CALL/SET_FLAGS), over
-USB and MIDI IN, and two passive tees (KEY_DUP, SD_DUP); see pyraos-4.03-m2.md for what it does and the source of the added
+PyraOS 4.03-M3 is stock PyraOS 4.03 plus a small SysEx monitor (PEEK/POKE/CALL/SET_FLAGS), over
+USB and MIDI IN, and two passive tees (KEY_DUP, SD_DUP); see pyraos-4.03-m3.md for what it does and the source of the added
 code. This script holds only the added code (our own, assembled Thumb-2), the five splice branches,
 the addresses they go to, and SHA-256 hashes; it needs your own copy of Squarp's 4.03 `PyraOs.bin`.
 It refuses anything that is not byte-for-byte that build, and checks its own result. Write the output
@@ -802,12 +817,12 @@ BASE = 0x08010000                # the image is linked here; file offset = addre
 BLOB_VMA = 0x0809B000            # the added code is appended at this address, in erased flash
 PAD_TO = BLOB_VMA - BASE         # pad the stock image to here with 0xFF, then append the blob
 STOCK_SHA256 = "d81eb2e7be582c41dd7ede38075c4cb47e3dcc6e9ad085bba9c0273255266472"   # Squarp PyraOS 4.03
-RESULT_SHA256 = "baa3bbc47af21985a8c8b45a22ef6143da32f69f523a509ee84d34e74cb21838"  # PyraOS 4.03-M2
+RESULT_SHA256 = "1561fb094ce0d97efa35532d9303e5a321c4966601343b7bd47c2e222f90e9c9"  # PyraOS 4.03-M3
 
-# The assembled added code (1286 bytes), position-independent Thumb-2 from pyraos-4.03-m2.s. Its entry
+# The assembled added code (1328 bytes), position-independent Thumb-2 from pyraos-4.03-m3.s. Its entry
 # (the RX veneer) is at offset 0; the other four veneers follow. No Squarp code is in here.
 BLOB = bytes.fromhex("""
-    c0b201b503e0342e30332d4d320000f042f801f1100100f056f8bde80140f028
+    c0b201b503e0342e30332d4d330000f042f801f1100100f056f8bde80140f028
     40f28133c0f60703184700f00f0aaaf1040abaf1030f04d8baf1010f08d1f82f
     06d39ef800004ef6b57ac0f6060a50472de90f5000f01ff8384600f034f8baf1
     010f11d04ff20001c1f20001304600f02af8baf1020f07d04ff20001c1f20001
@@ -847,10 +862,11 @@ BLOB = bytes.fromhex("""
     40f2fd43c0f607039847bde80f9091f8302001eb020383f83400521cf72806d0
     032a03d081f83020bde80f900022121d91f83130002b0bd14b6b42ea03224b6a
     01eb830cccf800215b1c03f07f034b62002381f830304b63f72802d1cb6a83f3
-    1088bde80f90
+    1088bde80f9000bf707972616f732076657273696f6e3a20256440253032642d
+    6d330000256440253032642d6d330000
 """.replace("\n", "").replace(" ", ""))
 
-# Five 4-byte splices: at each site the stock instruction(s) are replaced by `b.w` into a veneer, which
+# Five 4-byte splices, then three changes of data. At each splice the stock instruction(s) are replaced by `b.w` into a veneer, which
 # runs the displaced instruction(s) and returns. (addr, expected stock bytes, the b.w bytes we write.)
 SPLICES = [
     (0x0806EFB0, "9ef80000", "2cf03bb8"),   # USB receive callback, per event (displaces ldrb.w r0,[lr])
@@ -858,6 +874,9 @@ SPLICES = [
     (0x0801AAD0, "2de9f04f", "80f098bb"),   # panel scan task: runs CALLs, sends USB replies (displaces the prologue)
     (0x0802C7E8, "2de9f04f", "6ef0babd"),   # panel-key dispatch (KEY_DUP tee; also the key-inject entry)
     (0x0806B5C0, "2de9f04f", "2ff001bf"),   # f_write (SD_DUP tee)
+    (0x08051AA4, "10900808", "08b50908"),   # the INFO screen's version line: our format text
+    (0x0802B894, "20900808", "24b50908"),   # the start-up screen's version: our format text
+    (0x0802B870, "1822", "2422"),   # the box behind it, 12 pixels wider
 ]
 
 
@@ -870,20 +889,21 @@ def main(argv):
     if hashlib.sha256(img).hexdigest() != STOCK_SHA256:
         print(f"refused: {src} is not stock Squarp PyraOS 4.03 (its SHA-256 differs); nothing written")
         return 1
-    assert len(BLOB) == 1286 and len(img) == PAD_TO - 0x730      # stock ends at 0x0809A8D0
+    assert len(BLOB) == 1328 and len(img) == PAD_TO - 0x730      # stock ends at 0x0809A8D0
     for addr, exp, new in SPLICES:
         off = addr - BASE
-        if img[off:off + 4].hex() != exp:
+        n = len(new) // 2
+        if img[off:off + n].hex() != exp:
             print(f"refused: unexpected bytes at {addr:#010x}; nothing written")
             return 1
-        img[off:off + 4] = bytes.fromhex(new)
+        img[off:off + n] = bytes.fromhex(new)
     img += b"\xff" * (PAD_TO - len(img))
     img += BLOB
     if hashlib.sha256(img).hexdigest() != RESULT_SHA256:
-        print("internal error: the result is not the expected PyraOS 4.03-M2 image; nothing written")
+        print("internal error: the result is not the expected PyraOS 4.03-M3 image; nothing written")
         return 3
     open(out, "wb").write(img)
-    print(f"{out}: PyraOS 4.03-M2, {len(img)} bytes")
+    print(f"{out}: PyraOS 4.03-M3, {len(img)} bytes")
     return 0
 
 
