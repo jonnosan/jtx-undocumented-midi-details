@@ -95,7 +95,7 @@ rows = [
   { device = "pcm80", message = "`18`", effect = "Overwrites the running settings or a stored setup, despite memory protect", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "R8" },
   { device = "pcm80", message = "`19`", effect = "Stores the running effect; no protect check was seen", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "R12" },
   { device = "pcm80", message = "`0C <n>`, button press, with n above `0B`", effect = "Not buttons: one of these bits rewrites DSP registers", kind = "writes flash or memory", file = "menu-map.md", anchor = "N2" },
-  { device = "pyramid", message = "`F0 7D 52 …` and `F0 7D 54 …` (unofficial 4.03-M1 only)", effect = "Write any address or run any code; can crash a running unit", kind = "writes flash or memory", file = "pyraos-4.03-m1.md", anchor = "The SysEx protocol" },
+  { device = "pyramid", message = "`F0 7D 52 …` and `F0 7D 54 …` (unofficial 4.03-M2 only)", effect = "Write any address or run any code; can crash a running unit", kind = "writes flash or memory", file = "pyraos-4.03-m2.md", anchor = "The SysEx protocol" },
   { device = "quadraverb", message = "Program dumps, command `02`, with SYSEX ENABLE on", effect = "Overwrite one or all 100 programs as they arrive, without asking", kind = "erases or overwrites", file = "menu-map.md", anchor = "H7" },
   { device = "quadraverb", message = "Command `04`", effect = "Writes raw bytes to the effects chip; the result is unpredictable", kind = "writes flash or memory", file = "midi-undocumented.md", anchor = "N14" },
   { device = "qy70", message = "`F0 43 10 18 5A 00 F7`", effect = "Reboots into the factory test mode", kind = "reboots or enters loader", file = "midi-undocumented.md", anchor = "U5" },
