@@ -59,6 +59,10 @@ dsp = { family = "Analog Devices SHARC", part = "same chip as the CPU", rows = [
 cpu = { family = "Intel 8051 family", part = "Winbond W78C032", rows = ["H1", "H2"], chips = ["mcs51"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 
+[devices.hd1000]
+cpu = { family = "NEC 4-bit (µPD7500)", part = "µPD7502", rows = ["H1"], chips = ["upd7502"] }
+dsp = { family = "Maker's custom chip", part = "NEC µPD65010 gate array (by inference)", rows = ["H2"], chips = [] }
+
 [devices.iconnectivity]
 cpu = { family = "Not identified", part = "", rows = ["H9"], chips = [] }
 dsp = { family = "Not identified", part = "", rows = ["H9"], chips = [] }
@@ -494,6 +498,10 @@ found = [
   { name = "Tuth/ms2000r-emu H8S/2350", url = "https://github.com/Tuth/ms2000r-emu/blob/main/source/core/h8s2350_emulator.cpp", match = "same family", status = "working", scope = "H8S/2350, a sibling part, with peripherals as the Korg MS2000R uses them" },
   { name = "GDB sim/h8300", url = "https://github.com/gnutools/binutils-gdb/tree/master/sim/h8300", match = "core only", status = "working", scope = "H8S instruction set only; no H8S/2357 peripherals" },
 ]
+
+[emulators.upd7502]
+chip = "NEC µPD7502 (µPD7500 family)"
+found = []
 
 [emulators.upd650]
 chip = "µPD650C (µCOM-43)"

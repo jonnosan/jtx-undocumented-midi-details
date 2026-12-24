@@ -130,11 +130,11 @@ bcr32 = { note = "Boot loader never overwritten; encoder hold at power-on recove
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "fcb1010", "zillion", "su200"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "fcb1010", "zillion", "su200", "hd1000"]
 
 [capabilities.rom-only.notes]
 orbit-9090 = { note = "Two EPROMs; no flash or software update, chips only", file = "boot-and-firmware.md", anchor = "U1" }
-qy70 = { note = "Mask ROM with no loader; cannot be reflashed", file = "boot-and-firmware.md", anchor = "U1" }
+qy70 = { note = "Mask ROM in a socket; no loader, so chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
 pcm80 = { note = "Host program boots from a socketed EPROM; no in-field update", file = "boot-and-firmware.md", anchor = "U1" }
 quadraverb = { note = "Socketed 27C512 EPROM; no update message or loader", file = "boot-and-firmware.md", anchor = "U1" }
 tr-707 = { note = "No loader; an update is an EPROM or mask ROM swap", file = "boot-and-firmware.md", anchor = "Firmware update" }
@@ -148,6 +148,7 @@ drum-station = { note = "No firmware files; upgrades were new chips from the dea
 fcb1010 = { note = "One-time PROM in a socket; update means a chip swap; reported", file = "boot-and-firmware.md", anchor = "U1" }
 zillion = { note = "New OS means swapping the processor chip at U2", file = "boot-and-firmware.md", anchor = "U1" }
 su200 = { note = "Firmware in the CPU's on-chip flash; no owner update route found", file = "boot-and-firmware.md", anchor = "W1" }
+hd1000 = { note = "Mask ROM in the soldered CPU; no update path", file = "boot-and-firmware.md", anchor = "Firmware update" }
 
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
@@ -196,6 +197,7 @@ dsp2024p = ["DSP 2024P", "DSP-2024P", "Virtualizer Pro"]
 e6400 = ["E-6400", "E6400 Classic", "Emulator IV", "EIV", "E4XT", "E-Synth"]
 electribe-2 = ["electribe 2", "electribe2", "electribe sampler", "e2"]
 fcb1010 = ["FCB 1010", "FCB-1010"]
+hd1000 = ["HD-1000", "HD 1000", "Maxon HD1000", "Harmonics/Delay"]
 iconnectivity = ["mio4", "iConnectMIDI4+", "iConnectMIDI4 plus", "mio 4"]
 kordbot = ["KordBot+", "Kord Bot"]
 kp3plus = ["KP3+", "KP3 Plus", "Kaoss Pad KP3+", "KAOSS PAD 3+"]
