@@ -1,5 +1,11 @@
 # DEVICE: hardware
 
+## I/O
+
+Every physical connection: ID, port (panel label), dir, connector, signal, notes. Analogue audio says mono
+unbalanced, mono balanced or stereo (two channels on one jack); other ports say what they carry. "not stated"
+where the sources don't say.
+
 ## Specifications
 
 ID, item, value, tag: CPU and clock, program memory, RAM, sound engine, I/O.
