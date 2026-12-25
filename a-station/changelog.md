@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 26 Dec 2026 | [hardware.md](hardware.md#io) | DC power input polarity |
 | C7 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |
 | C6 | 25 Dec 2026 | [os-3.0.03.md](os-3.0.03.md) | New page: OS 3.0.03, SysEx monitor, remote panel, demo player |
 | C5 | 25 Dec 2026 | [hardware.md](hardware.md) | Whole-flash map; display and keys |

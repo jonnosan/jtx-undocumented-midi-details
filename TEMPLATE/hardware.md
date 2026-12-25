@@ -4,7 +4,8 @@
 
 Every physical connection: ID, port (panel label), dir, connector, signal, notes. Analogue audio says mono
 unbalanced, mono balanced or stereo (two channels on one jack); other ports say what they carry. "not stated"
-where the sources don't say.
+where the sources don't say. Every DC power input gives its polarity: centre positive, centre negative or
+"polarity not stated".
 
 ## Specifications
 
