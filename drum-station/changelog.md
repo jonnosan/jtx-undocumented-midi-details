@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 26 Dec 2026 | [hardware.md](hardware.md) | Edit buffer address, each drum's level byte, velocity flag |
 | C6 | 26 Dec 2026 | [hardware.md](hardware.md), [file-formats.md](file-formats.md), [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents) | Select switch addresses, bulk dump layout, incomplete dumps |
 | C5 | 25 Dec 2026 | [firmware-1.4.md](firmware-1.4.md) | New page: firmware 1.4, SysEx monitor, sound chip loading |
 | C4 | 25 Dec 2026 | [sound-chip.md](sound-chip.md) | New page: DSP boot, CPU interface, free memory |
