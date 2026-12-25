@@ -41,7 +41,7 @@ rows = [
   { device = "deq2496", try = "Send menu number 10 to module 127, twice.", learn = "Whether it swaps edited and stored settings, like COMPARE", file = "midi-undocumented.md", anchor = "X4" },
   { device = "deq2496", try = "Connect a measurement mic and watch the third value of the meter stream.", learn = "Whether the third value is the SPL reading", file = "midi-undocumented.md", anchor = "Open questions" },
   { device = "drum-station", try = "Send clock, Start and Stop while playing notes, and listen for any change.", learn = "What the unit does with clock and transport, having no sequencer", file = "midi-undocumented.md", anchor = "R2" },
-  { device = "drum-station", try = "Enter Utility mode, then Save, and note the first page each shows.", learn = "Which utility page and which save type come first", file = "menu-map.md", anchor = "Q1" },
+  { device = "drum-station", try = "Route one drum to each of the six individual outputs in turn and listen at the jacks.", learn = "Whether output buses 1 to 6 are the jacks in order", file = "sound-chip.md", anchor = "Q1" },
   { device = "drum-station", try = "Switch on holding AUDITION, keep holding, then let go.", learn = "Whether the version display ends on release or after a time", file = "menu-map.md", anchor = "M3" },
   { device = "dsp1000p", try = "Request the state with command 45 before and after pressing IN/OUT.", learn = "Whether bit 0 of the first byte shows bypass", file = "midi-undocumented.md", anchor = "F1" },
   { device = "dsp1000p", try = "Change the program-change mode in the MIDI menu and request the state each time.", learn = "Whether two bits of the reply give the program-change mode", file = "midi-undocumented.md", anchor = "F5" },
