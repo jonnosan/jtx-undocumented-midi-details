@@ -75,6 +75,7 @@ rows = [
   { device = "kp3plus", message = "Service SysEx `70`", effect = "Resets the DSP and waits for its handshake", kind = "reboots or enters loader", file = "midi-undocumented.md", anchor = "U2" },
   { device = "kp3plus", message = "Program memory dump (function `4C`)", effect = "Writes one of the eight memories", kind = "erases or overwrites", file = "menu-map.md", anchor = "N4" },
   { device = "kp3plus", message = "Global data dump (function `51`)", effect = "Writes the settings of menus 4, 5 and 6", kind = "erases or overwrites", file = "menu-map.md", anchor = "N3" },
+  { device = "kordbot", message = "`F0 7D 42 4F F7` on USB", effect = "Resets into the chip's firmware-update mode: dark screen until the power is cycled", kind = "reboots or enters loader", file = "midi-undocumented.md", anchor = "M1" },
   { device = "midigal", message = "MIDIpal SysEx command `01`", effect = "Writes a block straight into the settings EEPROM", kind = "writes flash or memory", file = "midi-documented.md", anchor = "M1" },
   { device = "midigal", message = "MIDIpal SysEx command `02`", effect = "Switches app; the unit reboots into it", kind = "reboots or enters loader", file = "midi-documented.md", anchor = "M2" },
   { device = "midigal", message = "Update file, in the boot loader", effect = "Replaces the firmware", kind = "writes flash or memory", file = "menu-map.md", anchor = "K3" },

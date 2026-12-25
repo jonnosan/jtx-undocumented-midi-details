@@ -69,7 +69,6 @@ rows = [
   { device = "fcb1010", try = "Press UP on the last global page.", learn = "Whether the pages wrap to the first", file = "menu-map.md", anchor = "Q2" },
   { device = "iconnectivity", try = "Ask for the command list and compare it with the published reference.", learn = "Whether the unit supports commands the reference leaves out", file = "midi-undocumented.md", anchor = "Q4" },
   { device = "iconnectivity", try = "Put the unit to sleep with the power button, then send GetDevice.", learn = "Whether a sleeping unit still answers SysEx", file = "menu-map.md", anchor = "Q3" },
-  { device = "kordbot", try = "Send F0 7E 7F 06 01 F7 on USB and DIN and record the outputs.", learn = "Whether the firmware answers any SysEx", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "kordbot", try = "With external clock running, send Continue and Song Position Pointer and watch the sequencer.", learn = "Whether it acts on either message", file = "midi-undocumented.md", anchor = "Q2" },
   { device = "kordbot", try = "Open Hardware Test and Pad Test under Setup, Hardware.", learn = "What the two tests show and how to leave them", file = "menu-map.md", anchor = "Q1" },
   { device = "kordbot", try = "Open the sequencer after power-on, then press X on its settings pages.", learn = "Which view opens first, and where X goes", file = "menu-map.md", anchor = "Q2" },

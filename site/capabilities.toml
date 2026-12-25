@@ -120,7 +120,7 @@ e6400 = { note = "Boot block never rewritten; any good OS floppy recovers a brok
 a-station = { note = "Flash writer never overwrites the factory OS image", file = "boot-and-firmware.md", anchor = "F7" }
 pyramid = { note = "Boot loader does updates, so a broken PyraOS probably still takes one", file = "boot-and-firmware.md", anchor = "P3" }
 td-3 = { note = "Owners report recovering units left in the loader; reported", file = "boot-and-firmware.md", anchor = "U6" }
-kordbot = { note = "DFU loader in the chip's ROM; failed writes probably repeatable", file = "boot-and-firmware.md", anchor = "U3" }
+kordbot = { note = "DFU loader in the chip's ROM, reached with a pinhole button", file = "boot-and-firmware.md", anchor = "U3" }
 bass-station-2 = { note = "Bootloader probably keeps a failed update from trapping the unit", file = "boot-and-firmware.md", anchor = "U4" }
 bigsky = { note = "Updater's recovery path reaches the boot loader with a dead application", file = "boot-and-firmware.md", anchor = "F4" }
 deq2496 = { note = "Updates never touch the boot loader; failed update redone; reported", file = "boot-and-firmware.md", anchor = "U3" }
@@ -154,7 +154,7 @@ hd1000 = { note = "Mask ROM in the soldered CPU; no update path", file = "boot-a
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
-devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station"]
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot"]
 
 [capabilities.alternative-firmware.notes]
 e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
@@ -166,18 +166,18 @@ midigal = { note = "Runs the open-source MIDIpal firmware; custom builds possibl
 pyramid = { note = "Our patched PyraOS 4.03-M3 adds a SysEx monitor and remote panel", file = "pyraos-4.03-m3.md", anchor = "PyraOS 4.03-M3: a patched PyraOS with a SysEx monitor and remote panel" }
 volca = { note = "Community firmware patches exist: REWORKD, BEATROOTS, a velocity patch", file = "boot-and-firmware.md", anchor = "Custom firmware (feasibility only)" }
 bcr32 = { note = "Maker's open-source demo firmware is a base for custom firmware", file = "boot-and-firmware.md", anchor = "Firmware images" }
+kordbot = { note = "Our disk0rd adds a browser panel and SysEx files", file = "boot-and-firmware.md", anchor = "U6" }
 a-station = { note = "Our OS 3.0.03 adds a SysEx monitor and demo-player features", file = "os-3.0.03.md", anchor = "A-Station OS 3.0.03: an unofficial OS with a SysEx monitor" }
 
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but no firmware read for undocumented behaviour yet."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "kordbot", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "No code read; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
 fcb1010 = { note = "No firmware read; what to look for is listed", file = "README.md", anchor = "S2" }
 motu-828mk3 = { note = "None of our own; Linux drivers are the protocol reference", file = "README.md", anchor = "S2" }
-kordbot = { note = "No firmware read yet", file = "README.md", anchor = "S2" }
 zillion = { note = "No firmware read yet", file = "README.md", anchor = "S2" }
 midigal = { note = "Not studied; MidiSizer firmware is closed", file = "README.md", anchor = "S2" }
 vf-1 = { note = "No firmware read; only update files and owner reports", file = "README.md", anchor = "S2" }

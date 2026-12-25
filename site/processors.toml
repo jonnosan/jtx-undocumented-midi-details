@@ -68,7 +68,7 @@ cpu = { family = "Not identified", part = "", rows = ["H9"], chips = [] }
 dsp = { family = "Not identified", part = "", rows = ["H9"], chips = [] }
 
 [devices.kordbot]
-cpu = { family = "Arm Cortex-M", part = "STM32F4 (Cortex-M4)", rows = ["H4"], chips = ["cm4-stm32f4"] }
+cpu = { family = "Arm Cortex-M", part = "STM32F405ZGT6 (Cortex-M4F)", rows = ["H4"], chips = ["cm4-stm32f4"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 
 [devices.kp3plus]
