@@ -8,7 +8,7 @@
     uv run site/build.py --serve      # build, then serve _site/ on http://localhost:8000
     uv run site/build.py --publish    # build, then push _site/ to the Pages repo (needs push access)
 
-Every page is generated from the Markdown in this repo: one page per device (its eight files as sections), the
+Every page is generated from the Markdown in this repo: one page per device (its nine files as sections), the
 extra pages a device folder holds, the top-level essays, a page per maker and per capability (site/capabilities.toml),
 plus llms.txt, sitemap.xml, JSON data and a Pagefind search index. Nothing here is edited by hand on the site.
 """
@@ -38,7 +38,7 @@ SECTIONS = [("README.md", "overview", "Overview"), ("midi-documented.md", "midi-
             ("midi-undocumented.md", "midi-undocumented", "Undocumented MIDI"), ("hardware.md", "hardware", "Hardware"),
             ("boot-and-firmware.md", "boot-and-firmware", "Boot and firmware"),
             ("file-formats.md", "file-formats", "File formats"), ("menu-map.md", "menu-map", "Menu map"),
-            ("sources.md", "sources", "Sources")]
+            ("sources.md", "sources", "Sources"), ("changelog.md", "changes", "Changes")]
 SECTION_ABOUT = {"overview": "what the device is, the firmware studied, the state of each part",
                  "midi-documented": "the maker's MIDI documents restated, and where the unit differs",
                  "midi-undocumented": "what the firmware accepts or sends beyond the documents",
@@ -46,7 +46,8 @@ SECTION_ABOUT = {"overview": "what the device is, the firmware studied, the stat
                  "boot-and-firmware": "flash layout, boot, power-on keys, update and recovery",
                  "file-formats": "files and data the device stores or exchanges",
                  "menu-map": "every panel state and the moves between them",
-                 "sources": "documents, firmware builds read, prior art"}
+                 "sources": "documents, firmware builds read, prior art",
+                 "changes": "what changed in these pages, by date"}
 TITLES = {}   # site URL (with a section anchor for device files) -> readable name, filled by build()
 TAGS = ["documented", "code", "measured", "reported", "inferred"]
 TAG_COLUMNS = {"tag", "tags", "conf.", "provenance"}
@@ -491,6 +492,7 @@ def build():
         desc = strip_md(m.group(1))[:250] if m else title
         pages = [(folder / fname, section_url(slug, fname, sec), name, SECTION_ABOUT[sec]) for fname, sec, name in SECTIONS]
         pages += [(p, f"/{slug}/{p.stem}/", first_heading(p) or p.stem, "a page of its own") for p in extras[slug]]
+        pages.sort(key=lambda pg: pg[0].name == "changelog.md")  # the device's own pages first, its changes last
         dates = {url: last_change(f) for f, url, _, _ in pages}
         mod, commit = max(dates.values())
         d["study"] = study(folder)

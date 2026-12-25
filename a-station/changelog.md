@@ -1,0 +1,12 @@
+# Novation A-Station: changes
+
+What changed in this folder, newest first. GitHub's history has the detail.
+
+| ID | Date | File / section | Change |
+|---|---|---|---|
+| C6 | 25 Dec 2026 | [os-3.0.03.md](os-3.0.03.md) | New page: OS 3.0.03, SysEx monitor, remote panel, demo player |
+| C5 | 25 Dec 2026 | [hardware.md](hardware.md) | Whole-flash map; display and keys |
+| C4 | 25 Dec 2026 | [file-formats.md](file-formats.md) | Demo song format; byte 43 in the factory banks |
+| C3 | 25 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md) | Factory-OS send marked done |
+| C2 | 25 Dec 2026 | [midi-undocumented.md](midi-undocumented.md), [sources.md](sources.md) | Rows for OS 3.0.03 |
+| C1 | 15 Dec 2026 | All files | First published |

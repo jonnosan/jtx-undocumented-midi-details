@@ -96,6 +96,7 @@ about *what* a handler does and less reliable about *what it is for*.
 | F6 | `file-formats.md` | the storage medium and filesystem, and the byte layout of each stored item of user data |
 | F7 | `menu-map.md` | the front panel: every screen or mode a user can see, and what to press to get there |
 | F8 | `sources.md` | documents, firmware builds read, tools, prior art (the full list; other pages link each project directly where they mention it) |
+| F9 | `changelog.md` | what changed in the folder, newest first: date, file or section, a few words |
 
 ### Menu maps
 

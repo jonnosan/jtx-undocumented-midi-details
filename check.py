@@ -17,7 +17,10 @@ Run from the repo root: python3 check.py. Reads files only. Checks, per device f
 - no firmware-like files (binaries, SysEx dumps, disk images) anywhere in the repo;
 - every device named in site/capabilities.toml (the wiki's lists) has a folder, and every capability note names a
   row or heading that exists on its page;
-- site/processors.toml (the wiki's Processors page) has every device once, with rows that exist in its hardware.md.
+- site/processors.toml (the wiki's Processors page) has every device once, with rows that exist in its hardware.md;
+- every folder has a changelog.md: one table (ID, Date, File / section, Change), dates as "25 Dec 2026", newest
+  first, each change at most 12 words, every file it names there; and each commit from CHANGELOG_FROM on that changed
+  the folder's other files has a row dated that day or later.
 Prints one line per problem and ends with "check: ok" or "check: N problems".
 """
 
@@ -32,6 +35,10 @@ TEMPLATE = ROOT / "TEMPLATE"
 FILES = ["README.md", "midi-documented.md", "midi-undocumented.md", "hardware.md",
          "boot-and-firmware.md", "file-formats.md", "sources.md"]
 MENU_MAP = "menu-map.md"
+CHANGELOG = "changelog.md"
+CHANGELOG_HEAD = ["ID", "Date", "File / section", "Change"]
+CHANGELOG_FROM = "2026-12-25"  # changes from this day on need a row; the folders' earlier history is in git
+CHANGELOG_WORDS = 12
 NOT_DEVICES = {"TEMPLATE", "site"}  # site/ holds the wiki generator; _site/ (its output) is skipped by the "_" rule
 NOT_ALLOWED = {".bin", ".rom", ".img", ".syx", ".mid", ".exe", ".zip", ".iso", ".hex", ".e4b", ".wav", ".aif", ".aiff"}
 
@@ -178,6 +185,57 @@ def table_problems(path: Path) -> list[str]:
     return found
 
 
+def changelog_problems(dev: Path) -> list[str]:
+    """changelog.md: the table's shape, its dates newest first, short entries, real files, and a row for each change."""
+    import subprocess
+    from datetime import date, datetime
+    f = dev / CHANGELOG
+    rel = f.relative_to(ROOT)
+    if not f.exists():
+        return [f"{rel}: missing (one table: {', '.join(CHANGELOG_HEAD)})"]
+    lines = [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.startswith("|")]
+    if not lines or split_row(lines[0]) != CHANGELOG_HEAD:
+        return [f"{rel}: the table's header must be {' | '.join(CHANGELOG_HEAD)}"]
+    found, days = [], []
+    for line in lines[2:]:
+        row = split_row(line)
+        if len(row) != 4:
+            continue  # table_problems reports it
+        rid, day, where, what = row
+        try:
+            d = datetime.strptime(day, "%d %b %Y").date()
+        except ValueError:
+            found.append(f"{rel}: {rid}: date {day!r} is not like 25 Dec 2026")
+            continue
+        if days and d > days[-1]:
+            found.append(f"{rel}: {rid}: newest first, please ({day} is under an older row)")
+        days.append(d)
+        if len(what.split()) > CHANGELOG_WORDS:
+            found.append(f"{rel}: {rid}: change over {CHANGELOG_WORDS} words")
+        for name in re.findall(r"\(([\w.-]+\.md)(?:#[^)]*)?\)", where):
+            if not (dev / name).exists():
+                found.append(f"{rel}: {rid}: no file {name}")
+    if not days:
+        return found + [f"{rel}: no rows"]
+    try:
+        log = subprocess.run(["git", "log", f"--since={CHANGELOG_FROM}T00:00", "--format=%ad", "--date=short", "--",
+                              str(dev), f":(exclude){f}"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return found
+    changed = [date.fromisoformat(x) for x in log.split()]
+    try:  # files changed but not yet committed count as changed today
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", str(dev), f":(exclude){f}"], cwd=ROOT,
+                               capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        dirty = ""
+    if dirty:
+        changed.append(date.today())
+    changed = [x for x in changed if x >= date.fromisoformat(CHANGELOG_FROM)]
+    if changed and max(changed) > days[0]:
+        found.append(f"{rel}: the folder changed on {max(changed):%d %b %Y}, after its newest row ({days[0]:%d %b %Y})")
+    return found
+
+
 STUDY = ("tried on a unit", "firmware read", "documents only")
 
 
@@ -255,6 +313,7 @@ def main() -> int:
         for f in sorted(dev.glob("*.md")):
             problems += undated_measured(f)
             problems += [f"{f.relative_to(ROOT)}: {p}" for p in table_problems(f)]
+        problems += changelog_problems(dev)
         if not re.search(rf"\]\({re.escape(dev.name)}/?\)", top):
             problems.append(f"README.md: the device table doesn't link {dev.name}/")
     for f in ROOT.rglob("*"):
