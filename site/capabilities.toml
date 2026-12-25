@@ -11,7 +11,7 @@
 [capabilities.remote-panel]
 title = "Remote front panel"
 about = "Buttons can be pressed and/or the display read over MIDI or USB: on stock firmware, by the maker's document, or by the code (see each page for which, and whether it was tried on a unit)."
-devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station"]
+devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station"]
 
 [capabilities.remote-panel.notes]
 e6400 = { note = "Stock EOS: every key, the wheel, the screen and LEDs over SysEx", file = "midi-undocumented.md", anchor = "X1" }
@@ -23,6 +23,7 @@ studio-bridge = { note = "Virtual front-panel key press over USB; screen cannot 
 sr18 = { note = "Unofficial V2.07 only: screen read and keys pressed; stock has neither", file = "firmware-v2.07.md", anchor = "T11" }
 qy70 = { note = "Screen dump over SysEx after a three-key start; no key press", file = "midi-undocumented.md", anchor = "U6" }
 a-station = { note = "Unofficial OS 3.0.03 only: display read and keys injected; stock has neither", file = "os-3.0.03.md", anchor = "O6" }
+drum-station = { note = "Unofficial 1.4 only: display read and keys pressed; stock has neither", file = "firmware-1.4.md", anchor = "O6" }
 
 [capabilities.any-page-by-message]
 title = "Every page or parameter reachable by message"
@@ -154,7 +155,7 @@ hd1000 = { note = "Mask ROM in the soldered CPU; no update path", file = "boot-a
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
-devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot"]
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station"]
 
 [capabilities.alternative-firmware.notes]
 e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
@@ -168,6 +169,7 @@ volca = { note = "Community firmware patches exist: REWORKD, BEATROOTS, a veloci
 bcr32 = { note = "Maker's open-source demo firmware is a base for custom firmware", file = "boot-and-firmware.md", anchor = "Firmware images" }
 kordbot = { note = "Our disk0rd adds a browser panel and SysEx files", file = "boot-and-firmware.md", anchor = "U6" }
 a-station = { note = "Our OS 3.0.03 adds a SysEx monitor and demo-player features", file = "os-3.0.03.md", anchor = "A-Station OS 3.0.03: an unofficial OS with a SysEx monitor" }
+drum-station = { note = "Our 1.4 adds a SysEx monitor and loads sound chip programs", file = "firmware-1.4.md", anchor = "Drum Station 1.4: an unofficial firmware with a SysEx monitor" }
 
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
@@ -232,7 +234,7 @@ zillion = ["Future Retro Zillion"]
 
 # Firmware this project patched or wrote: the wiki's "Patched firmware" page, in this order.
 [patched-firmware]
-pages = ["e6400/eos-4.63.md", "sr18/firmware-v2.07.md", "pyramid/pyraos-4.03-m3.md", "dsp1000p/firmware-2.0.md", "a-station/os-3.0.03.md"]
+pages = ["e6400/eos-4.63.md", "sr18/firmware-v2.07.md", "pyramid/pyraos-4.03-m3.md", "dsp1000p/firmware-2.0.md", "a-station/os-3.0.03.md", "drum-station/firmware-1.4.md"]
 
 # Devices worth reading together: each overview links the others in its groups, with the reason (the first group wins).
 [related]

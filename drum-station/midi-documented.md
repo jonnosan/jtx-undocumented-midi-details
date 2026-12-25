@@ -1,7 +1,7 @@
 # Novation Drum Station: documented MIDI implementation
 
 What Novation documents, restated in our own words. Everything here is **documented** unless a row says otherwise;
-nothing was tried on a unit for this write-up.
+what was tried on a unit is in the last section.
 
 ## Sources
 
@@ -123,5 +123,11 @@ stated.
 
 ## Where the unit differs from the documents
 
-Nothing measured on a unit or read from the code yet. Within the documents: the percussion map's note 34 entry
-(N11) is most likely a misprint, and the Output Set table lists individual output 4 twice (inferred).
+| ID | Item | What happens | Tag |
+|---|---|---|---|
+| X1 | Controllers in a burst | several sent back to back are **dropped**: of 27 pan messages in one burst, some drums kept their old pan. Sent 20 ms apart, all arrived | measured 12 Dec 2026 |
+| X2 | Pan | 64 is centre; 0 and 127 are hard left and right, about 48 dB down on the far side | measured 12 Dec 2026 |
+| X3 | Write lamp | blinks all the time the WRITE switch is on Enable | measured 25 Dec 2026 |
+
+Within the documents: the percussion map's note 34 entry (N11) is most likely a misprint, and the Output Set table
+lists individual output 4 twice (inferred).

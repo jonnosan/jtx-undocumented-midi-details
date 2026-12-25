@@ -4,4 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C5 | 25 Dec 2026 | [firmware-1.4.md](firmware-1.4.md) | New page: firmware 1.4, SysEx monitor, sound chip loading |
+| C4 | 25 Dec 2026 | [sound-chip.md](sound-chip.md) | New page: DSP boot, CPU interface, free memory |
+| C3 | 25 Dec 2026 | [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents), [hardware.md](hardware.md), [file-formats.md](file-formats.md) | Dropped controllers, display and lamp addresses, demo song format |
+| C2 | 25 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md), [midi-undocumented.md](midi-undocumented.md), [menu-map.md](menu-map.md), [sources.md](sources.md) | DSP boots from sample ROM; firmware 1.4 linked |
 | C1 | 20 Dec 2026 | All files | First published |
