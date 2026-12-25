@@ -15,6 +15,10 @@ dsp = { family = "Motorola DSP56k", part = "DSP56362", rows = ["H2"], chips = ["
 cpu = { family = "Arm Cortex-M", part = "NXP i.MX RT1050/1060/1064 class (Cortex-M7)", rows = ["H1"], chips = ["cm7-imxrt"] }
 dsp = { family = "Software on the CPU", part = "", rows = ["H7"], chips = [] }
 
+[devices.bass-station]
+cpu = { family = "Panasonic MN1880", part = "MN1880 family", rows = ["P1"], chips = ["mn1880"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["P2"], chips = [] }
+
 [devices.bass-station-2]
 cpu = { family = "Arm Cortex-M", part = "STM32F1 class (Cortex-M3)", rows = ["H2"], chips = ["cm3-stm32f1"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["C4"], chips = [] }

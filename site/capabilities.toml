@@ -132,7 +132,7 @@ bcr32 = { note = "Boot loader never overwritten; encoder hold at power-on recove
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "fcb1010", "zillion", "su200", "hd1000"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000"]
 
 [capabilities.rom-only.notes]
 orbit-9090 = { note = "Two EPROMs; no flash or software update, chips only", file = "boot-and-firmware.md", anchor = "U1" }
@@ -146,6 +146,7 @@ tr-606 = { note = "Mask ROM in the CPU; no loader or update path", file = "boot-
 tb-303 = { note = "Mask ROM in the CPU; no loader or update path", file = "boot-and-firmware.md", anchor = "Firmware update" }
 dsp2024p = { note = "Socketed EPROM; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "F2" }
 dsp1000p = { note = "Socketed EPROM; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "F2" }
+bass-station = { note = "Program on an EPROM; updates are chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 drum-station = { note = "No firmware files; upgrades were new chips from the dealer", file = "boot-and-firmware.md", anchor = "B4" }
 fcb1010 = { note = "One-time PROM in a socket; update means a chip swap; reported", file = "boot-and-firmware.md", anchor = "U1" }
 zillion = { note = "New OS means swapping the processor chip at U2", file = "boot-and-firmware.md", anchor = "U1" }
@@ -192,6 +193,7 @@ fbq2496 = ["Feedback Destroyer Pro", "FBQ 2496", "FBQ-2496"]
 bcr32 = ["BCR-32", "BCR 32", "Zaquencer", "BE 0715-AAW"]
 a-station = ["A Station", "AStation", "K-Station"]
 ave-100 = ["AVE100", "AVE 100"]
+bass-station = ["BassStation", "BassStation Rack", "Bass Station Rack", "Super Bass Station"]
 bass-station-2 = ["Bass Station 2", "BS2", "AFX Station", "Bass Station II Swifty Edition"]
 bigsky = ["Big Sky", "Strymon BigSky"]
 deq2496 = ["DEQ 2496", "DEQ-2496", "Ultracurve Pro", "Ultracurve"]
@@ -249,7 +251,7 @@ groups = [
   { why = "modelled on it, or its model", devices = ["tr-8", "tr-808"] },
   { why = "modelled on it, or its model", devices = ["tr-8", "tr-909"] },
   { why = "Roland TR series", devices = ["tr-707", "tr-808", "tr-909", "tr-606", "tr-8"] },
-  { why = "same maker", devices = ["a-station", "bass-station-2", "drum-station"] },
+  { why = "same maker", devices = ["a-station", "bass-station", "bass-station-2", "drum-station"] },
   { why = "same maker", devices = ["quadraverb", "sr18"] },
   { why = "Korg", devices = ["electribe-2", "kp3plus", "opsix", "sq-1", "volca"] },
   { why = "same maker", devices = ["qy70", "su200"] },

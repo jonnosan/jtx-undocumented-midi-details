@@ -15,6 +15,7 @@ columns = [
 rows = [
   { device = "a-station", message = "Program, bank and globals dumps (SysEx types `01`–`03`)", effect = "Overwrite the memory without asking, with memory protect off", kind = "erases or overwrites", file = "menu-map.md", anchor = "H13" },
   { device = "a-station", message = "OS update SysEx (types `7F`, `7E`, `7D`)", effect = "OS update, received by the power-on loader", kind = "writes flash or memory", file = "midi-documented.md", anchor = "S6" },
+  { device = "bass-station", message = "`F0 00 20 29 01 02` or `03`, then any byte but `22`", effect = "Overwrites the user programs (Rack), with WRITE on Enable", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "R3" },
   { device = "bass-station-2", message = "`F0 00 20 29 00 71 00 33 F7`", effect = "Reboots a playing unit into the update boot loader without a question", kind = "reboots or enters loader", file = "menu-map.md", anchor = "H7" },
   { device = "bass-station-2", message = "SysEx class `74`, 9- or 264-byte form", effect = "Changes the analogue calibration or the key velocity table at once", kind = "recalibrates", file = "midi-undocumented.md", anchor = "C4" },
   { device = "bass-station-2", message = "SysEx class `75`", effect = "Writes the analogue calibration to flash over the factory's, with no check", kind = "writes flash or memory", file = "midi-undocumented.md", anchor = "C5" },

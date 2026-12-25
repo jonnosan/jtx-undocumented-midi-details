@@ -20,6 +20,7 @@ rows = [
   { device = "ave-100", keys = "C + B", result = "Test mode; rewrites the calibration of both pads", kind = "test or service", erases = "yes", file = "boot-and-firmware.md", anchor = "B4" },
   { device = "ave-100", keys = "Anti-Feedback + Recorder", result = "Update mode; the red LED flashes", kind = "update", erases = "not stated", file = "boot-and-firmware.md", anchor = "U1" },
   { device = "ave-100", keys = "PITCH or EFFECTS pad", result = "Switches both pads between latching and momentary", kind = "option", erases = "no", file = "menu-map.md", anchor = "M4" },
+  { device = "bass-station", keys = "SAVE + WRITE (Super only)", result = "Puts the factory sounds back into all 150 RAM programs", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "bass-station-2", keys = "SAVE + PATCH < + PATCH >", result = "Boot loader menu, which leads to a pitch and mod wheel calibration", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "B3" },
   { device = "bass-station-2", keys = "Both LFO waveform buttons", result = "Automatic analogue calibration; replaces the stored one even if it fails", kind = "test or service", erases = "yes", file = "boot-and-firmware.md", anchor = "B5" },
   { device = "bcr32", keys = "Encoders 17 + 18 + 25 + 26", result = "Stays in the boot loader, so the official firmware can be reinstalled", kind = "update", erases = "not stated", file = "boot-and-firmware.md", anchor = "B3" },

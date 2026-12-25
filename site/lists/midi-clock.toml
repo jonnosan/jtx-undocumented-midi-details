@@ -15,6 +15,7 @@ columns = [
 
 rows = [
   { device = "a-station", sends = "option", follows = "option", start_stop = "yes", song_position = "no", note = "Start is the only transport message used; Stop and Continue are ignored", file = "midi-documented.md", anchor = "Y1" },
+  { device = "bass-station", sends = "no", follows = "option", start_stop = "yes", song_position = "not stated", note = "Rack and Super: the LFO can follow it; on the Super the arpeggiator too", file = "midi-documented.md", anchor = "Y1" },
   { device = "bass-station-2", sends = "yes", follows = "yes", start_stop = "yes", song_position = "no", note = "Sends clock and Start/Stop after FUNCTION + ARP ON; ignores received transport", file = "midi-documented.md", anchor = "W3" },
   { device = "bcr32", sends = "option", follows = "option", start_stop = "not stated", song_position = "not stated", note = "Clock out is off by default and needs the internal clock", file = "midi-documented.md", anchor = "Z4" },
   { device = "bigsky", sends = "not stated", follows = "option", start_stop = "not stated", song_position = "not stated", note = "Sets pre-delay, or decay on Magneto and Nonlinear; switched per preset", file = "midi-documented.md", anchor = "M3" },
