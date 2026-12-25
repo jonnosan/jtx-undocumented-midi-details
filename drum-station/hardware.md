@@ -47,7 +47,8 @@ The CPU's data space, as MAME's driver maps it (found by the driver's authors; n
 | A8 | `0xB800` | written, purpose unknown (MAME's guess: a watchdog) | reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/drumsta.cpp)) |
 | A9 | `0x0237`, `0x0238` | the display's left and right digit, as segment bits: g 0, f 1, a 2, b 3, c 4, e 5, d 7 | code; measured 25 Dec 2026 |
 | A10 | `0x008F` | the lamps, lit when the bit is 0: bit 0 909, 7 808, 1 Write, 6 to 2 PROGRAM, RX, TX, UTILITY, SAVE | code |
-| A11 | `0x006F` | the drum selected for editing: 0-10 909, 11-21 808 | code |
+| A11 | `0x006F` | the drum selected for editing, which is the one AUDITION plays: 0-10 909, 11-21 808 | code; measured 26 Dec 2026 (four drums) |
+| A12 | `0x009C`, `0x00FD`, `0x008C` | the Select switches, decoded. `0x009C`: bits 0-1 tom (1 low, 2 mid, 3 high), bits 2-3 rim / clap / cowbell (1, 2, 3), bits 4-7 congas low, mid, high (1 to 3), maracas (4), claves (5). `0x00FD`: bit 4 hi-hat open, bit 2 ride. `0x008C` bit 6: the WRITE switch | code; measured 26 Dec 2026 (the page that reads them followed the switches) |
 
 CPU ports: keys on port 9 (four rows: digits 0–9, the −/COMPARE/SAVE TYPE and +/WRITE/SAVE buttons, MODE, and the
 two kit buttons), switches on port 8 (each section's Select switch and the WRITE switch), AUDITION on port 2 (reported
