@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Whether USB can power the unit |
 | C9 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |
 | C8 | 25 Dec 2026 | [file-formats.md](file-formats.md#banks-kmb) | Bank files: all five kinds of pad |
 | C7 | 25 Dec 2026 | [midi-undocumented.md](midi-undocumented.md) | Hidden update-mode SysEx; the SD card's script runner |
