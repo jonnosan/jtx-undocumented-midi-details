@@ -7,6 +7,30 @@ unbalanced, mono balanced or stereo (two channels on one jack); other ports say 
 where the sources don't say. Every DC power input gives its polarity: centre positive, centre negative or
 "polarity not stated". Every USB device port says whether it can power the whole unit.
 
+## Block diagrams
+
+For anything that makes or treats sound; [drum-station](../drum-station/hardware.md#block-diagrams) (digital) and
+[bass-station](../bass-station/hardware.md#block-diagrams) (analogue) are the examples. Mermaid `flowchart LR`, with their four
+colours (`classDef` lines copied as they are) and the key above the first diagram: blue digital, amber analogue, green
+converter, grey socket. Solid arrows carry sound, dotted ones control. At most about 12 boxes in a diagram, a few words in each.
+
+### Physical: chips and sockets
+
+One line on what is analogue and what is digital, then every chip or circuit between the sockets.
+
+### Logical: inside the CHIP, stock firmware
+
+One for each digital chip that makes, shapes or controls sound: oscillator, envelopes, filter, LFO, amplifier, drive, effects, as
+the stock program has them. A chip whose program is unknown gets one box that says so.
+
+### Logical: modified firmware
+
+The same with each published custom firmware or uploaded voice. "None known." if there is none.
+
+### Block by block
+
+ID, block, how it works, made in (analogue, digital and which chip, converter), tag. Say "none" for a usual block it lacks.
+
 ## Specifications
 
 ID, item, value, tag: CPU and clock, program memory, RAM, sound engine, I/O.
