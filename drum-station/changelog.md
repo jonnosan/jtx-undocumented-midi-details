@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Block diagrams: what is analogue, what is digital |
 | C10 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |
 | C9 | 26 Dec 2026 | [file-formats.md](file-formats.md) | Program layout, where factory and user programs lie, settings |
 | C8 | 26 Dec 2026 | [hardware.md](hardware.md), [sound-chip.md](sound-chip.md), [menu-map.md](menu-map.md), [README.md](README.md), [midi-undocumented.md](midi-undocumented.md) | Chips confirmed by marking, CPU marking, menu moves checked |

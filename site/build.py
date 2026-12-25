@@ -305,7 +305,7 @@ def name_links(html_text, titles):
 
 
 MERMAID = ('<script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";'
-           'm.initialize({startOnLoad:true,securityLevel:"strict",'
+           'm.initialize({startOnLoad:true,securityLevel:"strict",deterministicIds:true,'
            'theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script>')
 
 
