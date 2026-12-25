@@ -15,7 +15,19 @@ Each folder holds the evidence, mostly in its hardware and firmware pages. No Ba
 
 ## The sound path, side by side
 
-**Blue = digital, amber = analogue, green = converter, grey = socket.** Only what the sound passes through is drawn. More detail, and what
+```mermaid
+flowchart TB
+  k1["digital"]:::dig
+  k2["analogue"]:::ana
+  k3["converter"]:::conv
+  k4([socket]):::ext
+  classDef dig fill:#cfe2ff,stroke:#1d4ed8,color:#0b1f4d
+  classDef ana fill:#ffdf9e,stroke:#b45309,color:#3b1d00
+  classDef conv fill:#d9f2d0,stroke:#2f7d32,color:#0f3311
+  classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+```
+
+Only what the sound passes through is drawn. More detail, and what
 runs inside the chips: [Bass Station](bass-station/hardware.md#block-diagrams),
 [Drum Station](drum-station/hardware.md#block-diagrams).
 

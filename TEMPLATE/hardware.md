@@ -11,8 +11,8 @@ where the sources don't say. Every DC power input gives its polarity: centre pos
 
 For anything that makes or treats sound; [drum-station](../drum-station/hardware.md#block-diagrams) (digital) and
 [bass-station](../bass-station/hardware.md#block-diagrams) (analogue) are the examples. Mermaid `flowchart LR`, with their four
-colours (`classDef` lines copied as they are) and the key above the first diagram: blue digital, amber analogue, green
-converter, grey socket. Solid arrows carry sound, dotted ones control. At most about 12 boxes in a diagram, a few words in each.
+colours (`classDef` lines copied as they are) and their key above the first diagram, itself a small diagram of coloured boxes:
+blue digital, amber analogue, green converter, grey socket. Solid arrows carry sound, dotted ones control. At most about 12 boxes in a diagram, a few words in each.
 
 ### Physical: chips and sockets
 
