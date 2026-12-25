@@ -79,6 +79,8 @@ rows = [
   { device = "kp3plus", try = "Switch on holding TAP/RANGE and PROGRAM MEMORY 8, and touch where asked.", learn = "Whether it checks the pad calibration, which it should not store", file = "boot-and-firmware.md", anchor = "P6" },
   { device = "kp3plus", try = "Switch on holding PROGRAM MEMORY 1; switch off to leave.", learn = "Whether the DSP memory test runs, and what it shows", file = "boot-and-firmware.md", anchor = "P9" },
   { device = "kp3plus", try = "Switch on holding PROGRAM MEMORY 2; switch off to leave.", learn = "What the program that shows \"thru\" does", file = "boot-and-firmware.md", anchor = "P10" },
+  { device = "linn-9000", try = "Send MIDI start and clock with external sync chosen.", learn = "Which program versions follow MIDI clock", file = "midi-undocumented.md", anchor = "U1" },
+  { device = "linndrum", try = "At PATTERN, type a pattern number and keep the second digit held for a few seconds.", learn = "Whether the second bank of 49 opens, how long it takes and what the display shows", file = "midi-undocumented.md", anchor = "U1" },
   { device = "midigal", try = "On a MidiSizer firmware, send the MIDIpal block request (command 11) and record the reply.", learn = "Whether MidiSizer firmwares kept the MIDIpal SysEx", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "midigal", try = "Turn past the last app in the list. Never click on !reset!, which erases every setting.", learn = "Where the version entry sits in the list", file = "menu-map.md", anchor = "Q1" },
   { device = "midigal", try = "On a MidiSizer firmware, step through the menu without clicking any reset entry; press the switch during play.", learn = "The menu structure, and what the switch does", file = "menu-map.md", anchor = "Q3" },

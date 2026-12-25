@@ -41,7 +41,7 @@ iconnectivity = { note = "Configuration protocol reads and writes every setting 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1"]
 
 [capabilities.service-mode.notes]
 studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
@@ -65,6 +65,7 @@ minibrute-2s = { note = "Self tests by SysEx; one erases a pattern", file = "mid
 quadraverb = { note = "BYPASS + CONFIG at power-on: self-test; untried", file = "boot-and-firmware.md", anchor = "K3" }
 pcm80 = { note = "Buttons at power-on skip or select diagnostics; in the service manual", file = "boot-and-firmware.md", anchor = "K1" }
 kp3plus = { note = "TAP/RANGE + PROGRAM MEMORY at power-on: factory test program", file = "boot-and-firmware.md", anchor = "P3" }
+lm-1 = { note = "CHAIN ON-OFF, then RECORD + LAST ENTRY: memory test; service manual", file = "boot-and-firmware.md", anchor = "K1" }
 
 [capabilities.reset-loader]
 title = "Hidden factory loader at reset"
@@ -132,7 +133,7 @@ bcr32 = { note = "Boot loader never overwritten; encoder hold at power-on recove
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000"]
 
 [capabilities.rom-only.notes]
 orbit-9090 = { note = "Two EPROMs; no flash or software update, chips only", file = "boot-and-firmware.md", anchor = "U1" }
@@ -152,6 +153,9 @@ fcb1010 = { note = "One-time PROM in a socket; update means a chip swap; reporte
 zillion = { note = "New OS means swapping the processor chip at U2", file = "boot-and-firmware.md", anchor = "U1" }
 su200 = { note = "Firmware in the CPU's on-chip flash; no owner update route found", file = "boot-and-firmware.md", anchor = "W1" }
 hd1000 = { note = "Mask ROM in the soldered CPU; no update path", file = "boot-and-firmware.md", anchor = "Firmware update" }
+lm-1 = { note = "Three program EPROMs; no loader, chip swaps only", file = "boot-and-firmware.md", anchor = "Firmware update" }
+linndrum = { note = "Two program EPROMs; no loader, chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
+linn-9000 = { note = "Program EPROMs; no loader found, chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
 
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
@@ -207,6 +211,9 @@ hd1000 = ["HD-1000", "HD 1000", "Maxon HD1000", "Harmonics/Delay"]
 iconnectivity = ["mio4", "iConnectMIDI4+", "iConnectMIDI4 plus", "mio 4"]
 kordbot = ["KordBot+", "Kord Bot"]
 kp3plus = ["KP3+", "KP3 Plus", "Kaoss Pad KP3+", "KAOSS PAD 3+"]
+linn-9000 = ["Linn9000", "Forat F9000", "F9000", "LinnSequencer"]
+linndrum = ["LM-2", "LM2", "Linn Drum", "Linn LM-2"]
+lm-1 = ["LM1", "LM 1", "Linn LM-1", "Linn Drum Computer"]
 midigal = ["MidiGAL", "MIDIpal", "Midi GAL"]
 minibrute-2s = ["MiniBrute 2S", "MiniBrute 2", "Minibrute2S"]
 motu-828mk3 = ["828 mk3", "828mkIII", "828mk3 Hybrid"]
@@ -255,4 +262,5 @@ groups = [
   { why = "same maker", devices = ["quadraverb", "sr18"] },
   { why = "Korg", devices = ["electribe-2", "kp3plus", "opsix", "sq-1", "volca"] },
   { why = "same maker", devices = ["qy70", "su200"] },
+  { why = "same maker, one design's three generations", devices = ["lm-1", "linndrum", "linn-9000"] },
 ]

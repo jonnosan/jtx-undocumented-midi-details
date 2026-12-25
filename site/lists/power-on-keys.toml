@@ -60,6 +60,7 @@ rows = [
   { device = "kp3plus", keys = "PROGRAM MEMORY 1", result = "Tests the DSP's memory; only power-off ends it", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "P9" },
   { device = "kp3plus", keys = "PROGRAM MEMORY 2", result = "Runs a DSP program that shows \"thru\"; only power-off ends it", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "P10" },
   { device = "kp3plus", keys = "HOLD + SAMPLE BANK A + B", result = "Shows LED patterns", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "P11" },
+  { device = "linn-9000", keys = "RECORD + ERASE", result = "Clears all memory; also the cure for a frozen unit", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "midigal", keys = "Encoder", result = "Boot loader; MIDI IN waits for an update", kind = "update", erases = "not stated", file = "boot-and-firmware.md", anchor = "K2" },
   { device = "midigal", keys = "Switch (MidiSizer firmware)", result = "Puts the settings back to their defaults", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K3" },
   { device = "minibrute-2s", keys = "SAVE + COPY + PASTE + ERASE", result = "Erases all 64 patterns, the chain and the settings", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "P1" },
