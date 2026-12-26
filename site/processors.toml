@@ -132,8 +132,8 @@ cpu = { family = "Arm Cortex-M", part = "STM32F4 (Cortex-M4)", rows = ["H1"], ch
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 
 [devices.quadraverb]
-cpu = { family = "Intel 8051 family", part = "8051/8031 class", rows = ["H1"], chips = ["mcs51"] }
-dsp = { family = "Maker's custom chip", part = "Alesis effects chip", rows = ["C3"], chips = ["alesis-fx"] }
+cpu = { family = "Intel 8051 family", part = "80C31", rows = ["H1"], chips = ["mcs51"] }
+dsp = { family = "Maker's custom chip", part = "Alesis DASP 24", rows = ["C3"], chips = ["alesis-fx"] }
 
 [devices.qy70]
 cpu = { family = "Hitachi H8", part = "2 × H8/3002", rows = ["H1", "H2"], chips = ["h83002"] }
@@ -464,7 +464,7 @@ chip = "Lexicon LexiChip-2 and Tacochip"
 found = []
 
 [emulators.alesis-fx]
-chip = "Alesis QuadraVerb effects chip"
+chip = "Alesis DASP 24 (QuadraVerb effects chip)"
 found = [
   { name = "Lemus DASP 24 (QuadraVerb)", url = "https://github.com/lemus-dev/lemus/blob/main/machines/qv/core/dasp24.cpp", match = "exact part", status = "working", scope = "The QuadraVerb's DASP 24 effects chip, loaded by the real firmware on an emulated 80C31" },
 ]
