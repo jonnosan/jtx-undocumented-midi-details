@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Audio outputs: unbalanced, inferred from the board |
 | C11 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Block diagrams: what is analogue, what is digital |
 | C10 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |
 | C9 | 26 Dec 2026 | [file-formats.md](file-formats.md) | Program layout, where factory and user programs lie, settings |
