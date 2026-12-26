@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C5 | 26 Dec 2026 | [hardware.md](hardware.md#io) | DC supply voltage and polarity, USB connector, from a unit |
 | C4 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Whether USB can power the unit |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#io) | DC power input polarity |

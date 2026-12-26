@@ -35,7 +35,6 @@ TEMPLATE = ROOT / "TEMPLATE"
 FILES = ["README.md", "midi-documented.md", "midi-undocumented.md", "hardware.md",
          "boot-and-firmware.md", "file-formats.md", "sources.md"]
 MENU_MAP = "menu-map.md"
-NOT_YET = {"Block diagrams"}  # in the template, not yet in every folder
 CHANGELOG = "changelog.md"
 CHANGELOG_HEAD = ["ID", "Date", "File / section", "Change"]
 CHANGELOG_FROM = "2026-12-25"  # changes from this day on need a row; the folders' earlier history is in git
@@ -301,7 +300,9 @@ def main() -> int:
             if not f.exists():
                 problems.append(f"{dev.name}/{name}: missing")
                 continue
-            want = [h for h in headings(TEMPLATE / name) if h not in NOT_YET]
+            want = headings(TEMPLATE / name)
+            if name == "hardware.md" and "```mermaid" not in f.read_text(encoding="utf-8").partition("\n## Block diagrams\n")[2].partition("\n## ")[0]:
+                problems.append(f"{f.relative_to(ROOT)}: no Mermaid diagram under Block diagrams")
             if not in_order(want, headings(f)):
                 problems.append(f"{dev.name}/{name}: needs headings {want} in that order")
         readme = dev / "README.md"
