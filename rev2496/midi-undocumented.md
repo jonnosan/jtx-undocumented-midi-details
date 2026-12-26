@@ -4,7 +4,8 @@ Everything the firmware accepts or sends that no Behringer document describes.
 
 ## Summary
 
-**Not yet studied.** No code has been read, so nothing undocumented has been found. The documented set is already
+**Not yet written up.** The 1.2 firmware has been disassembled, but its MIDI handling is not described here yet. The
+documented set is already
 unusually wide: a remote panel (every key and encoder) and a screen dump are in Behringer's own MIDI implementation
 ([midi-documented.md](midi-documented.md)).
 
@@ -12,12 +13,12 @@ unusually wide: a remote panel (every key and encoder) and a screen dump are in 
 
 | ID | Message | Function | Tag |
 |---|---|---|---|
-| U1 | (none found yet) | | inferred (no code read) |
+| U1 | (none listed yet) | | — |
 
 ## How it was found
 
-Nothing yet. The application is ARM7 code with the DSP's program inside it ([boot-and-firmware.md](boot-and-firmware.md)),
-so a read would follow the controller's UART handler to its command table, as on the DEQ2496 [inferred].
+Nothing is listed yet. The application is ARM7 code with the DSP's program inside it
+([boot-and-firmware.md](boot-and-firmware.md)) [code].
 
 ## Open questions
 

@@ -189,16 +189,16 @@ tr-8 = { note = "tr8-samples patches it to play your own WAV files", file = "sou
 
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
-about = "Folders with the documents restated but no firmware read for undocumented behaviour yet."
+about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
 devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496"]
 
 [capabilities.not-yet-studied.notes]
-rev2496 = { note = "No code read; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
+rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
 fcb1010 = { note = "No firmware read; what to look for is listed", file = "README.md", anchor = "S2" }
-motu-828mk3 = { note = "None of our own; Linux drivers are the protocol reference", file = "README.md", anchor = "S2" }
+motu-828mk3 = { note = "Not yet written up; Linux drivers are the protocol reference", file = "README.md", anchor = "S2" }
 zillion = { note = "No firmware read yet", file = "README.md", anchor = "S2" }
 midigal = { note = "Not studied; MidiSizer firmware is closed", file = "README.md", anchor = "S2" }
-vf-1 = { note = "No firmware read; only update files and owner reports", file = "README.md", anchor = "S2" }
+vf-1 = { note = "Firmware read; its MIDI handling not yet written up", file = "README.md", anchor = "S2" }
 sq-1 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
 bcr32 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
 fbq2496 = { note = "No firmware or unit; only the manual's controller map", file = "README.md", anchor = "S2" }

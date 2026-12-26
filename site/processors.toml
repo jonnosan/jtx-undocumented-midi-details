@@ -192,8 +192,8 @@ cpu = { family = "Not identified", part = "", rows = [], chips = [] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H1"], chips = [] }
 
 [devices.vf-1]
-cpu = { family = "Not identified", part = "", rows = [], chips = [] }
-dsp = { family = "Maker's custom chip", part = "BOSS, part not identified", rows = ["H2"], chips = [] }
+cpu = { family = "Hitachi H8", part = "H8/300H family, part not identified", rows = ["C2"], chips = [] }
+dsp = { family = "Maker's custom chip", part = "Roland ESP (inferred)", rows = ["C1", "H2"], chips = [] }
 
 [devices.volca]
 cpu = { family = "Arm Cortex-M", part = "Cortex-M3; bass: Toshiba TMPM330", rows = ["H1", "H2"], chips = ["cm3-tmpm330"] }

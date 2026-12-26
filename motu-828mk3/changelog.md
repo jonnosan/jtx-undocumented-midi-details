@@ -4,6 +4,13 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 27 Dec 2026 | [hardware.md](hardware.md#io) | Analogue sockets added; AES/EBU removed |
+| C10 | 27 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Diagrams, chips and internal memory areas from firmware |
+| C9 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md) | Update file format and where images live |
+| C8 | 27 Dec 2026 | [README.md](README.md) | Study level: firmware read |
+| C7 | 27 Dec 2026 | [midi-documented.md](midi-documented.md) | When MIDI flows |
+| C6 | 27 Dec 2026 | [midi-undocumented.md](midi-undocumented.md) | Status: firmware read, not yet written up |
+| C5 | 27 Dec 2026 | [sources.md](sources.md) | Firmware build, documents and tools |
 | C4 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Whether USB can power the unit |
 | C2 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |
