@@ -4,6 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#firmware-images) | FireWire model's last release confirmed as 1.06 |
+| C12 | 27 Dec 2026 | [README.md](README.md) | FireWire firmware 1.06; link to mk3-family comparison |
 | C11 | 27 Dec 2026 | [hardware.md](hardware.md#io) | Analogue sockets added; AES/EBU removed |
 | C10 | 27 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Diagrams, chips and internal memory areas from firmware |
 | C9 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md) | Update file format and where images live |
