@@ -4,6 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 27 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#messages) | Poly Chain mode and status: earlier publications credited |
+| C6 | 27 Dec 2026 | [compare-td-3-tb-303.md](compare-td-3-tb-303.md) | TB-303 release year 1981 |
 | C5 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C4 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Whether USB can power the unit |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#io) | DC power input polarity |

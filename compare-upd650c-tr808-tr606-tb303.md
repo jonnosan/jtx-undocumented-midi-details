@@ -7,7 +7,7 @@ NEC µCOM-43 family, 2 KB of internal program ROM, no external address bus.
 |---|---|---|---|---|
 | M1 | [TR-808](tr-808/README.md) | 1980 | µPD650C-085 | 11-voice analogue drum machine |
 | M2 | [TR-606](tr-606/README.md) | 1981 | µPD650C-128 | 7-voice analogue drum machine |
-| M3 | [TB-303](tb-303/README.md) | 1982 | µPD650C-133 | monophonic bass synth / sequencer |
+| M3 | [TB-303](tb-303/README.md) | 1981 | µPD650C-133 | monophonic bass synth / sequencer |
 
 All three programs were read from the mask-ROM images in the MAME 0.289 ROM set and cross-compared byte-for-byte
 and instruction-for-instruction (the mnemonic stream, ignoring operand bytes). The surprising headline: **Roland

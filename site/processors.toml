@@ -12,7 +12,7 @@ cpu = { family = "Hitachi H8", part = "H8/3003", rows = ["H1"], chips = ["h83003
 dsp = { family = "Motorola DSP56k", part = "DSP56362", rows = ["H2"], chips = ["dsp56362"] }
 
 [devices.ave-100]
-cpu = { family = "Arm Cortex-M", part = "NXP i.MX RT1050/1060/1064 class (Cortex-M7)", rows = ["H1"], chips = ["cm7-imxrt"] }
+cpu = { family = "Arm Cortex-M", part = "NXP i.MX RT1052 (Cortex-M7)", rows = ["H1"], chips = ["cm7-imxrt"] }
 dsp = { family = "Software on the CPU", part = "", rows = ["H7"], chips = [] }
 
 [devices.bass-station]
@@ -200,7 +200,7 @@ cpu = { family = "Arm Cortex-M", part = "Cortex-M3; bass: Toshiba TMPM330", rows
 dsp = { family = "Not identified", part = "", rows = [], chips = [] }
 
 [devices.zillion]
-cpu = { family = "Not identified", part = "", rows = ["H4"], chips = [] }
+cpu = { family = "Not identified", part = "socketed 28-pin ATmega", rows = ["H4"], chips = [] }
 dsp = { family = "None (no audio)", part = "", rows = ["H2"], chips = [] }
 
 [emulators.h83003]

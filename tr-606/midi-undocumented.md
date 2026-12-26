@@ -119,5 +119,5 @@ The byte-level view is in [file-formats.md](file-formats.md).
 
 | ID | Question | What would settle it |
 |---|---|---|
-| O4 | Is the `$7CF`–`$7FF` tail NEC's chip-test block (K4)? | compare the TB-303's `d650c-133` and the related µPD553 images; see [../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md) |
+| O4 | Is the `$7CF`–`$7FF` tail NEC's chip-test block (K4)? The TB-303 has it too (K2) | compare the related µPD553 images; see [../compare-upd650c-tr808-tr606-tb303.md](../compare-upd650c-tr808-tr606-tb303.md) |
 | O5 | Was the factory loader really the way Roland loaded the patterns, and what were the two paths in L8 for? | a Roland document or the fixture |

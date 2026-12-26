@@ -130,7 +130,6 @@ rows = [
   { device = "rev2496", try = "On a 1.2 unit send an effect parameter NRPN on its engine channel and watch the display.", learn = "Whether effect NRPNs work, which one owner disputes", file = "midi-documented.md", anchor = "D1" },
   { device = "rev2496", try = "Send a remote encoder-turn NRPN on the combination channel and watch the display.", learn = "Whether the remote panel works on this version", file = "midi-documented.md", anchor = "R14" },
   { device = "rev2496", try = "Press PAGE past the last tab, and reopen EDIT and SETUP.", learn = "Whether tabs wrap, and whether the last page is remembered", file = "menu-map.md", anchor = "Open questions" },
-  { device = "sq-1", try = "Send F0 7E 7F 06 01 F7 over USB and record the reply.", learn = "Which firmware version the unit reports", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "sq-1", try = "Note the page after power-on, then press MODE past the last page.", learn = "The starting page, and whether MODE wraps", file = "menu-map.md", anchor = "Q1" },
   { device = "sq-1", try = "Change some step buttons, switch off and on, and look again.", learn = "Whether step settings survive power-off", file = "menu-map.md", anchor = "Q3" },
   { device = "sq-1", try = "In the global settings, note the resolution and sync ratio of each selector position.", learn = "Whether there are three or six positions", file = "menu-map.md", anchor = "Q4" },

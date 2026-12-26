@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 27 Dec 2026 | [sources.md](sources.md) | Service manual source wording |
 | C4 | 26 Dec 2026 | [sound-chip.md](sound-chip.md) | New page: DSP56002 programs, memory, block loading |
 | C5 | 26 Dec 2026 | [hardware.md](hardware.md), [README.md](README.md), [sources.md](sources.md) | Sound chips connected; V40 speed, converters and DRAM parts updated |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |

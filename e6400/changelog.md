@@ -4,6 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C4 | 27 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#remote-disk-product-21-commands-0507-f0-18-21-dd-cc-sub-) | Disk list commands tried; bank load did nothing |
+| C5 | 27 Dec 2026 | [hardware.md](hardware.md#diagnostics) | RAM test turns Output Boost off |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C2 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |
 | C1 | 15 Dec 2026 | All files | First published |

@@ -4,6 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 27 Dec 2026 | [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents) | Added program change behaviour measured on unit |
+| C6 | 27 Dec 2026 | [hardware.md](hardware.md#cpu-port-pins) | Added CPU port pins |
 | C4 | 26 Dec 2026 | [sound-chip.md](sound-chip.md) | New page: effects chip instructions, program loading, the sampler |
 | C5 | 26 Dec 2026 | [hardware.md](hardware.md), [sources.md](sources.md), [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md) | Service manual facts: converter, memory, VCA, chips; credits |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |

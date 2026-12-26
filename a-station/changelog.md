@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 27 Dec 2026 | [hardware.md](hardware.md) | DSP program and host link, sample rate, reset, RAM |
+| C11 | 27 Dec 2026 | [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md) | LFO speed range, program request 41 |
+| C10 | 27 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md), [sources.md](sources.md) | Current status, what is untried, tools |
 | C9 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C8 | 26 Dec 2026 | [hardware.md](hardware.md#io) | DC power input polarity |
 | C7 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |

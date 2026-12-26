@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C4 | 27 Dec 2026 | [hardware.md](hardware.md#specifications) | Added DSP RAM size |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C2 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |
 | C1 | 22 Dec 2026 | All files | First published |

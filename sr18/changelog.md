@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 27 Dec 2026 | [firmware-v2.07.md](firmware-v2.07.md) | Writer address, PLAY and STOP codes, held keys, warnings |
+| C7 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md) | Power-on selector, Diagnostics keys, update hazards |
+| C6 | 27 Dec 2026 | All other pages | Key table, flash layout, bass notes, lights, samples |
 | C5 | 26 Dec 2026 | [hardware.md](hardware.md#chips) | Memory chips and others, from teardown photos |
 | C4 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Power polarity source |

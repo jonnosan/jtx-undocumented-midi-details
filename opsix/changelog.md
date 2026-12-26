@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 27 Dec 2026 | [midi-documented.md](midi-documented.md) | Added Windows behaviour and CC switch exceptions; manual date |
+| C7 | 27 Dec 2026 | [hardware.md](hardware.md) | USB network mode per OS; VOLUME in diagrams |
+| C6 | 27 Dec 2026 | [sources.md](sources.md#documents) | Owner's manual publication date |
 | C5 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C4 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Whether USB can power the unit |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#io) | DC power input polarity |

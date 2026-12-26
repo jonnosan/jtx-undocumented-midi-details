@@ -11,7 +11,7 @@
 [capabilities.remote-panel]
 title = "Remote front panel"
 about = "Buttons can be pressed and/or the display read over MIDI or USB: on stock firmware, by the maker's document, or by the code (see each page for which, and whether it was tried on a unit)."
-devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station"]
+devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station", "pyramid", "kordbot", "electribe-2"]
 
 [capabilities.remote-panel.notes]
 e6400 = { note = "Stock EOS: every key, the wheel, the screen and LEDs over SysEx", file = "midi-undocumented.md", anchor = "X1" }
@@ -24,6 +24,9 @@ sr18 = { note = "Unofficial V2.07 only: screen read and keys pressed; stock has 
 qy70 = { note = "Screen dump over SysEx after a three-key start; no key press", file = "midi-undocumented.md", anchor = "U6" }
 a-station = { note = "Unofficial OS 3.0.03 only: display read and keys injected; stock has neither", file = "os-3.0.03.md", anchor = "O6" }
 drum-station = { note = "Unofficial 1.4 only: display read and keys pressed; stock has neither", file = "firmware-1.4.md", anchor = "O6" }
+pyramid = { note = "Unofficial 4.03-M3 only: remote panel; stock has none", file = "pyraos-4.03-m3.md", anchor = "The SysEx protocol" }
+kordbot = { note = "With our disk0rd addition only: screen, keys, knobs", file = "README.md", anchor = "F7" }
+electribe-2 = { note = "BLECH-patched units only: buttons, knobs, display read; reported", file = "midi-undocumented.md", anchor = "U1" }
 
 [capabilities.any-page-by-message]
 title = "Every page or parameter reachable by message"
@@ -45,7 +48,7 @@ devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8"
 
 [capabilities.service-mode.notes]
 studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
-sr18 = { note = "Boot loader Diagnostics menu on keys 1+2+3 at power-on; reported", file = "boot-and-firmware.md", anchor = "M1" }
+sr18 = { note = "Diagnostics menu on 2+3 at power-on; from code, untried", file = "boot-and-firmware.md", anchor = "M1" }
 deq2496 = { note = "GEQ + PEQ + DEQ at power-on: factory test of panel, hardware", file = "boot-and-firmware.md", anchor = "K4" }
 opsix = { note = "REC + DUP. + STEP 1 at power-on: Factory Test, and more", file = "boot-and-firmware.md", anchor = "K2" }
 qy70 = { note = "Reported: SONG + PATTERN + forward at power-on opens test mode", file = "boot-and-firmware.md", anchor = "E1" }
@@ -82,7 +85,7 @@ tr-707 = { note = "Test-mode keys with a cartridge in run code from cartridge RA
 [capabilities.field-update]
 title = "Firmware updatable by the owner"
 about = "The maker issued updates an owner can install (by SysEx, USB, card, floppy, audio or a web page)."
-devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge", "bcr32", "mr-8", "mr-8mk2"]
+devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge", "bcr32", "mr-8", "mr-8mk2", "tt606"]
 
 [capabilities.field-update.notes]
 e6400 = { note = "OS update from floppy, offered by the boot block at power-on", file = "boot-and-firmware.md", anchor = "U1" }
@@ -111,6 +114,7 @@ studio-bridge = { note = "SD-card update with STOP + REW at power-on", file = "b
 bcr32 = { note = "Control Tribe app installs firmware over USB", file = "boot-and-firmware.md", anchor = "U1" }
 mr-8 = { note = "Card holds mr08_mv*; RECORD + YES at the Version-Up prompt", file = "boot-and-firmware.md", anchor = "U1" }
 mr-8mk2 = { note = "Card update (MR8M*.MOT); serves both the mkII and the HD", file = "boot-and-firmware.md", anchor = "U1" }
+tt606 = { note = "Cyclone's app installs firmware over MIDI, with TAP held", file = "boot-and-firmware.md", anchor = "U2" }
 
 [capabilities.recoverable]
 title = "Protected boot loader (a bad update is recoverable)"
@@ -160,7 +164,7 @@ linn-9000 = { note = "Program EPROMs; no loader found, chip swaps only", file = 
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
-devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station"]
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8"]
 
 [capabilities.alternative-firmware.notes]
 e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
@@ -175,6 +179,13 @@ bcr32 = { note = "Maker's open-source demo firmware is a base for custom firmwar
 kordbot = { note = "Our disk0rd adds a browser panel and SysEx files", file = "boot-and-firmware.md", anchor = "U6" }
 a-station = { note = "Our OS 3.0.03 adds a SysEx monitor and demo-player features", file = "os-3.0.03.md", anchor = "A-Station OS 3.0.03: an unofficial OS with a SysEx monitor" }
 drum-station = { note = "Our 1.4 adds a SysEx monitor and loads sound chip programs", file = "firmware-1.4.md", anchor = "Drum Station 1.4: an unofficial firmware with a SysEx monitor" }
+dsp1000p = { note = "Our firmware 2.0 patch, and virtualizer-303 written from scratch", file = "firmware-2.0.md", anchor = "The patcher" }
+ave-100 = { note = "Our AVE-100 MIDI++ adds a USB-MIDI mode and panel control", file = "README.md", anchor = "H8" }
+tb-303 = { note = "OS-303 on a board in the CPU socket", file = "sources.md", anchor = "R4" }
+tr-808 = { note = "SuperOS-808 on a board in the CPU socket", file = "sources.md", anchor = "R3" }
+tr-606 = { note = "SuperOS-808, an 808 replacement; the 606 shares the platform", file = "sources.md", anchor = "R5" }
+tr-909 = { note = "Revolution 909, an aftermarket replacement board", file = "sources.md", anchor = "R9" }
+tr-8 = { note = "tr8-samples patches it to play your own WAV files", file = "sources.md", anchor = "R3" }
 
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"

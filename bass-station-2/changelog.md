@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 27 Dec 2026 | [file-formats.md](file-formats.md#formats), [midi-undocumented.md](midi-undocumented.md) | Overlay frame header and patch message lengths |
+| C6 | 27 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Distortion sits before the amplifier |
+| C5 | 27 Dec 2026 | [midi-documented.md](midi-documented.md#conventions) | Added clock behaviour |
 | C4 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Whether USB can power the unit |
 | C2 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |

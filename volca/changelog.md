@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 27 Dec 2026 | [hardware.md](hardware.md#io) | volca bass headphone output is dual mono |
+| C7 | 27 Dec 2026 | [README.md](README.md) | What was checked on units |
+| C6 | 27 Dec 2026 | [sources.md](sources.md) | volca fm owner's manual links |
 | C5 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C4 | 26 Dec 2026 | [hardware.md](hardware.md#io) | volca beats: DC polarity and MIDI IN connector, from a unit |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#io) | DC power input polarity |
