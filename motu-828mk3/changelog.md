@@ -4,6 +4,10 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C21 | 28 Dec 2026 | [hardware.md](hardware.md#dsp-program-firewire-v106) | DSP program map from the v1.06 image |
+| C20 | 28 Dec 2026 | [hardware.md](hardware.md#fpga-register-file-firewire-v106) | Application internals, FPGA register file, serial flash pages |
+| C19 | 28 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#how-the-application-loads-the-fpga-and-dsp-firewire-v106) | How the application loads FPGA and DSP |
+| C18 | 28 Dec 2026 | [midi-undocumented.md](midi-undocumented.md) | No MIDI receive path; USB debug port; hidden debug menu |
 | C17 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#usb-boot-loader-and-its-flash-protocol) | Full USB reflash confirmed; external verify unimplemented, wedges |
 | C16 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#usb-boot-loader-and-its-flash-protocol) | USB-HID boot loader, flash protocol, recovery |
 | C15 | 27 Dec 2026 | [sources.md](sources.md) | FireWire v1.06 firmware build added |
