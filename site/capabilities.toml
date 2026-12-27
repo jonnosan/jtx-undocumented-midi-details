@@ -22,7 +22,7 @@ rev2496 = { note = "Documented NRPN keys and encoders, plus screen read; untried
 studio-bridge = { note = "Virtual front-panel key press over USB; screen cannot be read", file = "midi-undocumented.md", anchor = "X3" }
 sr18 = { note = "Unofficial V2.07 only: screen read and keys pressed; stock has neither", file = "firmware-v2.07.md", anchor = "T11" }
 qy70 = { note = "Screen dump over SysEx after a three-key start; no key press", file = "midi-undocumented.md", anchor = "U6" }
-a-station = { note = "Unofficial OS 3.0.03 only: display read and keys injected; stock has neither", file = "os-3.0.03.md", anchor = "O6" }
+a-station = { note = "Unofficial OS 3.0.x only: display read and keys injected; stock has neither", file = "os-3.0.03.md", anchor = "O6" }
 drum-station = { note = "Unofficial 1.4 only: display read and keys pressed; stock has neither", file = "firmware-1.4.md", anchor = "O6" }
 pyramid = { note = "Unofficial 4.03-M3 only: remote panel; stock has none", file = "pyraos-4.03-m3.md", anchor = "The SysEx protocol" }
 kordbot = { note = "With our disk0rd addition only: screen, keys, knobs", file = "README.md", anchor = "F7" }
@@ -177,7 +177,7 @@ pyramid = { note = "Our patched PyraOS 4.03-M3 adds a SysEx monitor and remote p
 volca = { note = "Community firmware patches exist: REWORKD, BEATROOTS, a velocity patch", file = "boot-and-firmware.md", anchor = "Custom firmware (feasibility only)" }
 bcr32 = { note = "Maker's open-source demo firmware is a base for custom firmware", file = "boot-and-firmware.md", anchor = "Firmware images" }
 kordbot = { note = "Our disk0rd adds a browser panel and SysEx files", file = "boot-and-firmware.md", anchor = "U6" }
-a-station = { note = "Our OS 3.0.03 adds a SysEx monitor and demo-player features", file = "os-3.0.03.md", anchor = "A-Station OS 3.0.03: an unofficial OS with a SysEx monitor" }
+a-station = { note = "Our OS 3.0.x adds a SysEx monitor and loads DSP programs", file = "os-3.0.03.md", anchor = "A-Station OS 3.0.03: an unofficial OS with a SysEx monitor" }
 drum-station = { note = "Our 1.4 adds a SysEx monitor and loads sound chip programs", file = "firmware-1.4.md", anchor = "Drum Station 1.4: an unofficial firmware with a SysEx monitor" }
 dsp1000p = { note = "Our firmware 2.0 patch, and virtualizer-303 written from scratch", file = "firmware-2.0.md", anchor = "The patcher" }
 ave-100 = { note = "Our AVE-100 MIDI++ adds a USB-MIDI mode and panel control", file = "README.md", anchor = "H8" }

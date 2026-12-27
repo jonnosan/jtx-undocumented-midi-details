@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 27 Dec 2026 | [os-3.0.03.md](os-3.0.03.md#3004-and-3005-dsp-programs-of-your-own) | OS 3.0.04, 3.0.05: DSP programs; tests through the page |
+| C14 | 27 Dec 2026 | [hardware.md](hardware.md) | DSP part, sample rate, reset measured; modified-firmware diagram |
+| C13 | 27 Dec 2026 | [README.md](README.md), [sources.md](sources.md) | OS 3.0.05 on the unit; the astatdsp page |
 | C12 | 27 Dec 2026 | [hardware.md](hardware.md) | DSP program and host link, sample rate, reset, RAM |
 | C11 | 27 Dec 2026 | [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md) | LFO speed range, program request 41 |
 | C10 | 27 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md), [sources.md](sources.md) | Current status, what is untried, tools |
