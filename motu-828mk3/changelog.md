@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C17 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#usb-boot-loader-and-its-flash-protocol) | Full USB reflash confirmed; external verify unimplemented, wedges |
 | C16 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#usb-boot-loader-and-its-flash-protocol) | USB-HID boot loader, flash protocol, recovery |
 | C15 | 27 Dec 2026 | [sources.md](sources.md) | FireWire v1.06 firmware build added |
 | C14 | 27 Dec 2026 | [README.md](README.md) | Link to the 828 generations comparison |
