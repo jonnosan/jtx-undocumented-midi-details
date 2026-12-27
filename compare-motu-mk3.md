@@ -172,7 +172,9 @@ UltraLite-mk3 update was found in MOTU's downloads.
 The **828x** has since been read off line: it is the Thunderbolt generation on this same ARM7 (AT91SAM7S256) + TI
 C6722 platform, with the FPGA moved to a Spartan-6 and its DSP program byte-identical to the 828mk3 Hybrid's —
 see [motu-828x](motu-828x/README.md). The later **828es** is a different design again (an embedded-Linux TI
-OMAP-L138 SoC, not this bare-metal platform) — see [motu-828es](motu-828es/README.md). Both are set in the whole
+OMAP-L138 SoC, not this bare-metal platform) — see [motu-828es](motu-828es/README.md). The **2024 USB-C 828** is a
+third architecture again (a TI DRA7/AM57xx Sitara SoC running bare-metal C++, with a Lattice iCE40 FPGA and no AVB) —
+see [motu-828-2024](motu-828-2024/README.md). All are set in the whole
 828 line in [the 828 generations comparison](compare-828-generations.md).
 
 ## Sources
