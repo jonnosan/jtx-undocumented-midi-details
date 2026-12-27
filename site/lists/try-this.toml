@@ -74,7 +74,6 @@ rows = [
   { device = "kordbot", try = "With external clock running, send Continue and Song Position Pointer and watch the sequencer.", learn = "Whether it acts on either message", file = "midi-undocumented.md", anchor = "Q2" },
   { device = "kordbot", try = "Open Hardware Test and Pad Test under Setup, Hardware.", learn = "What the two tests show and how to leave them", file = "menu-map.md", anchor = "Q1" },
   { device = "kordbot", try = "Open the sequencer after power-on, then press X on its settings pages.", learn = "Which view opens first, and where X goes", file = "menu-map.md", anchor = "Q2" },
-  { device = "kp3plus", try = "With CONNECTION at SEND, switch on holding TAP/RANGE and SAMPLING.", learn = "Whether the system version is shown", file = "boot-and-firmware.md", anchor = "P4" },
   { device = "kp3plus", try = "Switch on holding HOLD, SAMPLE BANK A and SAMPLE BANK B.", learn = "Whether the unit shows its LED patterns", file = "boot-and-firmware.md", anchor = "P11" },
   { device = "kp3plus", try = "Switch on holding TAP/RANGE and PROGRAM MEMORY 8, and touch where asked.", learn = "Whether it checks the pad calibration, which it should not store", file = "boot-and-firmware.md", anchor = "P6" },
   { device = "kp3plus", try = "Switch on holding PROGRAM MEMORY 1; switch off to leave.", learn = "Whether the DSP memory test runs, and what it shows", file = "boot-and-firmware.md", anchor = "P9" },

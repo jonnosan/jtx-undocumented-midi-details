@@ -4,6 +4,12 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C19 | 28 Dec 2026 | [menu-map.md](menu-map.md), [README.md](README.md) | What was seen on a unit |
+| C18 | 28 Dec 2026 | [midi-documented.md](midi-documented.md) | Identity revision, pad rounding, program change against recall, dumps |
+| C17 | 28 Dec 2026 | [file-formats.md](file-formats.md#storage) | What a card needs; factory program memories |
+| C16 | 28 Dec 2026 | [dsp.md](dsp.md#delay-memory) | Sample areas, sample transfer routines, transfer list DMA |
+| C15 | 28 Dec 2026 | [hardware.md](hardware.md#the-panel-in-ram) | Program names; recalled memory and record in RAM |
+| C14 | 28 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#firmware-update) | Power lost during an update; updating from a Mac |
 | C13 | 27 Dec 2026 | [hardware.md](hardware.md#memory-map) | The settings memory and its bus |
 | C12 | 27 Dec 2026 | [dsp.md](dsp.md#fx-release) | How FX RELEASE works; memory above the samples |
 | C11 | 26 Dec 2026 | [dsp.md](dsp.md) | Looper: touch and slice words; slot input while untouched |
