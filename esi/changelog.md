@@ -4,4 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 28 Dec 2026 | [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [README.md](README.md) | E-mu SysEx cmd 0–5 and SDS, REMOTE LOAD, dormant 68000 monitor |
+| C2 | 28 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#the-diagnostics-module-from-os-302), [menu-map.md](menu-map.md), [sources.md](sources.md), [README.md](README.md), [midi-undocumented.md](midi-undocumented.md) | Diagnostics module read from OS 3.02 |
 | C1 | 28 Dec 2026 | All files | First published |

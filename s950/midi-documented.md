@@ -51,9 +51,10 @@ No SysEx document written for the S950 was found. Details in [sources.md](source
 
 ### SysEx
 
-The S900's messages ([S900 folder](../s900/midi-documented.md#messages)) are the only Akai description found. That
-the S950 answers all of them unchanged is inferred from the shared dump and disk format, not documented. Its larger
-limits (99 samples, more programs) don't fit the S900 document's one-byte numbers 0–31 without change (inferred).
+The S900's messages ([S900 folder](../s900/midi-documented.md#messages)) are the only Akai description found. A read
+of the ROM confirms the S950 carries the same librarian opcodes, and adds three the document does not mention
+([midi-undocumented.md](midi-undocumented.md#messages)) (code). Its larger limits (99 samples, more programs) don't
+fit the S900 document's one-byte numbers 0–31 without change (inferred).
 
 ## Where the unit differs from the documents
 

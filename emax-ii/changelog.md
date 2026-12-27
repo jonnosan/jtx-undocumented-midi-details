@@ -4,4 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 28 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#hidden-modes), [menu-map.md](menu-map.md), [hardware.md](hardware.md), [midi-undocumented.md](midi-undocumented.md), [midi-documented.md](midi-documented.md), [sources.md](sources.md), [README.md](README.md) | E-mu diagnostics document read: self-test, every hidden test |
+| C2 | 28 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#a-monitor-in-the-boot-rom), [sources.md](sources.md), [README.md](README.md) | Boot ROM read: its debug monitor |
 | C1 | 28 Dec 2026 | All files | First published |
