@@ -166,8 +166,14 @@ None known.
 
 ## Not covered
 
-The 4pre (reported to have no MIDI ports), Track16 and 828x firmware was not read. No mk3 FireWire-only 896mk3 or
+The 4pre (reported to have no MIDI ports) and Track16 firmware was not read. No mk3 FireWire-only 896mk3 or
 UltraLite-mk3 update was found in MOTU's downloads.
+
+The **828x** has since been read off line: it is the Thunderbolt generation on this same ARM7 (AT91SAM7S256) + TI
+C6722 platform, with the FPGA moved to a Spartan-6 and its DSP program byte-identical to the 828mk3 Hybrid's —
+see [motu-828x](motu-828x/README.md). The later **828es** is a different design again (an embedded-Linux TI
+OMAP-L138 SoC, not this bare-metal platform) — see [motu-828es](motu-828es/README.md). Both are set in the whole
+828 line in [the 828 generations comparison](compare-828-generations.md).
 
 ## Sources
 
