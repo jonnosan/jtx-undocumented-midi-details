@@ -4,6 +4,8 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C16 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#usb-boot-loader-and-its-flash-protocol) | USB-HID boot loader, flash protocol, recovery |
+| C15 | 27 Dec 2026 | [sources.md](sources.md) | FireWire v1.06 firmware build added |
 | C14 | 27 Dec 2026 | [README.md](README.md) | Link to the 828 generations comparison |
 | C13 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#firmware-images) | FireWire model's last release confirmed as 1.06 |
 | C12 | 27 Dec 2026 | [README.md](README.md) | FireWire firmware 1.06; link to mk3-family comparison |
