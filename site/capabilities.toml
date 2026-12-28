@@ -113,7 +113,7 @@ s3000xl = { note = "S2000: PAGE UP held at power-on runs a wave memory test", fi
 mpc2000 = { note = "Service manual test mode: SHIFT+MIXER, OPEN WINDOW, SHIFT+0", file = "boot-and-firmware.md", anchor = "B2" }
 s-700 = { note = "S-770 Hacker Menu; S-760 monitor Setup Menu, Self Check; OS Hacker Mode", file = "README.md", anchor = "F10" }
 sp-404 = { note = "SP-404: PITCH+VINYL SIM+HOLD at power-on, test mode, erases data", file = "boot-and-firmware.md", anchor = "B15" }
-a5000 = { note = "Undescribed Test Entry message; firmware test-mode tables reported", file = "midi-undocumented.md", anchor = "U1" }
+a5000 = { note = "Test Entry very probably restarts into the factory test program", file = "midi-undocumented.md", anchor = "U1" }
 asr-10 = { note = "COMMAND then ENV1: versions, analog inputs, MIDI loop, monitors, ESP tests", file = "boot-and-firmware.md", anchor = "K2" }
 fz-10m = { note = "DISPLAY held at power-on adds System Tools (FZ-1 service manual)", file = "boot-and-firmware.md", anchor = "K1" }
 dsm-1 = { note = "Factory TEST menu in the code; power-on keys not pinned", file = "boot-and-firmware.md", anchor = "Test menu" }
@@ -223,9 +223,10 @@ voiceprism-plus = { note = "SysEx files over MIDI after a panel code; flash eras
 [capabilities.recoverable]
 title = "Protected boot loader (a bad update is recoverable)"
 about = "A loader or factory image the update does not overwrite, so a failed update can be redone."
-devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix", "bcr32", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "s900", "s1000", "s3000xl", "s-550", "s-700", "sp-404", "tx16w", "asr-10", "k2000", "s5000", "z4", "voiceprism-plus"]
+devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix", "bcr32", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "s900", "s1000", "s3000xl", "s-550", "s-700", "sp-404", "tx16w", "asr-10", "k2000", "s5000", "z4", "voiceprism-plus", "a5000"]
 
 [capabilities.recoverable.notes]
+a5000 = { note = "OS files never cover the boot block, home of the MIDI loader", file = "boot-and-firmware.md", anchor = "U5" }
 e6400 = { note = "Boot block never rewritten; any good OS floppy recovers a broken OS", file = "boot-and-firmware.md", anchor = "U4" }
 a-station = { note = "Flash writer never overwrites the factory OS image", file = "boot-and-firmware.md", anchor = "F7" }
 pyramid = { note = "Boot loader does updates, so a broken PyraOS probably still takes one", file = "boot-and-firmware.md", anchor = "P3" }
@@ -387,7 +388,7 @@ mc-50 = { note = "QUALEA-500, a third-party system disk (download to come); repo
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "virus", "tx81z", "jv-1080", "h3000", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "virus", "tx81z", "jv-1080", "h3000", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -414,7 +415,6 @@ mpc3000 = { note = "No firmware read; none found in the documents", file = "READ
 mpc2000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 s-550 = { note = "No firmware read; documents and MAME only", file = "README.md", anchor = "S2" }
 tx16w = { note = "Documents only; Yamaha's panel and bulk SysEx never published", file = "README.md", anchor = "S2" }
-a5000 = { note = "Documents only; debug monitor reported by an emulator project", file = "README.md", anchor = "S2" }
 prophet-2002 = { note = "Documents only; CPU and program not studied by anyone found", file = "README.md", anchor = "S2" }
 asr-10 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 fz-10m = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
