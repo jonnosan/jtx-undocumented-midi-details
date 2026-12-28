@@ -56,8 +56,8 @@ code space.
 |---|---|---|---|
 | H1 | MIDI receive state machine | at `0x14C88`: bytes from `F8` up go to the real-time routine; a status byte from `80` to `EF` is decoded by its high nibble through a type table at code:`0xFFD6`; `F0` to `F7` index a table at code:`0xFFDD`; `F7` completes a SysEx frame. Its SysEx state is in RAM at `0x125A`, `0x125C` and `0x125E` (status, byte count, buffer) | code |
 | H2 | Channel-message dispatch | at `0x14E2C`: the status compared with `80`, `90`, `A0`, `B0`, `C0`, `D0` and `E0` in turn, each to its own handler | code |
-| H3 | SysEx byte classifier | at `0x203D0`: switches on the parser state (RAM `0x167`, states 0 to 5), recognises `F0` and `F7`, and puts every other byte in one of six classes by its range (RAM `0x46C`) | code |
-| H4 | Transition and handler tables | at `0x204B6` the class plus six times the state indexes a six-by-six table of next states at code:`0x4EB14`, and the dispatch goes through seven four-byte handler pointers at code:`0x4EB38` | code |
+| H3 | SysEx byte classifier | at `0x203D0`: switches on the parser state (RAM `0x167`, states 0 to 5), recognises `F0` and `F7`, and puts every other byte in one of six classes by its range (RAM `0x46C`). It is called once for each byte by the SysEx receive routine at `0x2003C` and `0x20116`, which [H1](#H1) feeds: frame first, then this parser. No fixed header is matched: no maker-ID or model check was found, only byte ranges | code |
+| H4 | Transition and handler tables | at `0x204B6` the class plus six times the state indexes a six-by-six table of next states at code:`0x4EB14`, and the dispatch goes through a table of seven four-byte pointers at code:`0x4EB38`, little-endian, indexed by the next state: entry 0, for the idle state, is null, and entries 1 to 6 are the six handlers of [H5](#H5) | code |
 | H5 | Handlers | `0x2014C`, `0x20154`, `0x201B6`, `0x201E0`, `0x20294`, `0x20384`: they store into parser RAM (`0x15C`, `0x15D`, `0x15E`, `0x160`, `0x164`–`0x166`, the byte accumulators `0x41D`–`0x41F`); for example `0x20154` matches an accumulated sequence and sets flags, `0x201E0` limits a value to `0x5E` or below. The compares with `1F` and `20` inside them are a parameter range test, not a maker-ID check | code |
 | H6 | No reply | no `F0` … `F7` message is built anywhere in the receive region (`0x20000`–`0x29000`): the receiver answers nothing, dumps nothing | code |
 
@@ -91,5 +91,5 @@ Nothing was sent to a unit.
 | Q3 | What the reserved parameter groups do |
 | Q4 | The dump and group-edit message layouts |
 | Q6 | The VoiceCraft upgrade's SysEx layout, and the host's check on it |
-| Q7 | Which header bytes the SysEx receiver accepts, which handler sets which documented parameter, and what `7C 20 10` in the dump header stand for |
+| Q7 | Which handler sets which documented parameter (traced for three of the six), and what `7C 20 10` in the dump header stand for |
 | Q8 | The host's side of the voice engine's mailbox: its command words |

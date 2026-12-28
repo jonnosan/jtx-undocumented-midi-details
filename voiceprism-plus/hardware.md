@@ -145,7 +145,7 @@ the code uses them; the card's are DSP56300 word addresses in its P, X and Y spa
 |---|---|---|---|
 | M1 | image = bank × `0x10000` | eight 64 KB banks, which map onto the XA's segmented 20-bit space; code runs at its file offset; the banks are reached through the segment registers `CS` (code-space table reads), `ES` and `SSEL` (data) | code |
 | M2 | bank 0 | preset and demo names; at its top, the MIDI receiver's type tables at `0xFFD6` and `0xFFDD` | code |
-| M3 | bank 1, `0x10000` | the boot and the banner-print code (`0x1144B`); the MIDI receive state machine `0x14C88` and channel-message dispatch `0x14E2C`; a byte-write of the flash's `A0` program command at `0x18C3E` | code |
+| M3 | bank 1, `0x10000` | the boot and the banner-print code (`0x1144B`); the MIDI receive state machine `0x14C88` and channel-message dispatch `0x14E2C`; the flash writer at `0x18C32`, with the `A0` program command at `0x18C3E` | code |
 | M4 | banks 2–5 | application code with the UI, SysEx, MIDI DUMP and upgrade strings: the SysEx receiver `0x20000`–`0x29000` (classifier `0x203D0`, dispatch `0x204B6`), the flash unlock writes `0x23167`–`0x2326F`, the dump template `0x3E556`; the densest code `0x39000`–`0x4D000`; the SysEx transition table `0x4EB14` and handler table `0x4EB38`; the top menu's strings at `0x500F9` | code |
 | M5 | bank 6 | data tables and the credits | code |
 | M6 | bank 7 | more code, then `0xFF` fill; a four-byte word `5D B9 0A 54` at `0x7FFFC`, vector- or signature-like, not resolved | code |
