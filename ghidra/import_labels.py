@@ -4,8 +4,8 @@
 #
 # Python 3 under PyGhidra (Ghidra 11.3 and later): start Ghidra with support/pyghidraRun, load the program as the
 # folder's "Ghidra quick start" (J rows) says (language, base address, memory blocks), then run this from the Script
-# Manager; it asks for the CSV. Headless: support/pyghidraRun -H PROJECT_DIR PROJECT -process PROGRAM
-# -postScript import_labels.py LABELS.csv  (the CSV path as the script's argument). It also runs under the Jython
+# Manager; it asks for the CSV. Headless: support/pyghidraRun -H PROJECT_DIR PROJECT -import IMAGE -processor LANG
+# -scriptPath DIR -postScript import_labels.py LABELS.csv  (the CSV path as the script's argument). It also runs under the Jython
 # extension if you have that installed: change the @runtime line to Jython.
 #
 # CSV columns: address,name,kind,note
@@ -28,7 +28,8 @@ def parse_address(text):
     text = text.strip()
     if "::" in text:
         space, off = text.split("::", 1)
-        return currentProgram.getAddressFactory().getAddress(space + "::" + off.lower().replace("0x", ""))
+        # the CSV writes space::addr; Ghidra's AddressFactory wants one colon
+        return currentProgram.getAddressFactory().getAddress(space + ":" + off.lower().replace("0x", ""))
     return toAddr(int(text, 16))
 
 

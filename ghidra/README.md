@@ -43,5 +43,7 @@ The script is Python 3 for **PyGhidra**, which comes with Ghidra 11.3 and later;
    labels file for that image.
 3. Start from the J5 routines.
 
-Without the GUI: `support/pyghidraRun -H PROJECT_DIR PROJECT -process PROGRAM -scriptPath DIR -postScript import_labels.py LABELS.csv`.
+Without the GUI: `support/pyghidraRun -H PROJECT_DIR PROJECT -import IMAGE -processor LANGUAGE -scriptPath DIR -postScript import_labels.py LABELS.csv`
+(the language from J2). The first run of `pyghidraRun` asks, twice, to install PyGhidra into a Python environment for
+Ghidra: answer it once by hand before any scripted run.
 With the Jython extension installed instead, change the script's `@runtime` line to `Jython`.
