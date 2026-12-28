@@ -132,7 +132,7 @@ cpu = { family = "Motorola 68k / ColdFire", part = "ColdFire 5206 (MCF5206e as r
 dsp = { family = "Maker's custom chip", part = "E-mu G2.0-chip ×2 (voices), H1.5-chip ×4 (filters); EMU8000 effects; R-chips on the RFX-32 option", rows = ["H3", "H4", "H6"], chips = ["emu-g", "emu8000"] }
 
 [devices.esi]
-cpu = { family = "Not identified", part = "", rows = ["H1"], chips = [] }
+cpu = { family = "Motorola 68k / ColdFire", part = "68000 family, by the vector table; exact part not identified", rows = ["P1", "H1"], chips = [] }
 dsp = { family = "Not identified", part = "voice and filter chips not identified", rows = ["H4"], chips = [] }
 
 [devices.fbq2496]

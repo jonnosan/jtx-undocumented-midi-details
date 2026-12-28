@@ -11,7 +11,7 @@
 [capabilities.remote-panel]
 title = "Remote front panel"
 about = "Buttons can be pressed and/or the display read over MIDI, USB or SCSI: on stock firmware, by the maker's document, or by the code (see each page for which, and whether it was tried on a unit)."
-devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station", "pyramid", "kordbot", "electribe-2", "eos-ultra", "s3000xl", "s5000", "z4", "a5000", "asr-10", "k2000", "hr-16", "microwave", "tx81z", "tsr-24s"]
+devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station", "pyramid", "kordbot", "electribe-2", "eos-ultra", "s3000xl", "s5000", "z4", "a5000", "asr-10", "k2000", "hr-16", "microwave", "tx81z", "tsr-24s", "emulator-iv"]
 
 [capabilities.remote-panel.notes]
 e6400 = { note = "Stock EOS: every key, the wheel, the screen and LEDs over SysEx", file = "midi-undocumented.md", anchor = "X1" }
@@ -28,6 +28,7 @@ pyramid = { note = "Unofficial 4.03-M3 only: remote panel; stock has none", file
 kordbot = { note = "With our disk0rd addition only: screen, keys, knobs", file = "README.md", anchor = "F7" }
 electribe-2 = { note = "BLECH-patched units only: buttons, knobs, display read; reported", file = "midi-undocumented.md", anchor = "U1" }
 eos-ultra = { note = "Reported on Ultras: keys, wheel and screen reads over SysEx", file = "midi-undocumented.md", anchor = "R2" }
+emulator-iv = { note = "EOS 3.00b code: keys, wheel, LEDs, LCD drawing; no screen read; untried", file = "midi-undocumented.md", anchor = "X1" }
 s3000xl = { note = "Stock S2000 OS: SCSI command 20 presses keys, wheel, mode; reported", file = "midi-undocumented.md", anchor = "R5" }
 s5000 = { note = "Akai's SysEx presses keys; screen and meters read over USB (reported)", file = "midi-undocumented.md", anchor = "X1" }
 z4 = { note = "SysEx key presses and screen clicks reported; USB MIDI inject in code", file = "midi-documented.md", anchor = "P1" }
@@ -98,8 +99,8 @@ emax = { note = "Master 8, then the unlisted 8: hidden diagnostics and filter tr
 emax-ii = { note = "Master, Special, the unlisted 9, code 3629: hidden diagnostics; reported", file = "boot-and-firmware.md", anchor = "K1" }
 sp-12 = { note = "E-mu's debug EPROM, fitted in IC114, runs 17 numbered tests", file = "boot-and-firmware.md", anchor = "B4" }
 sp-1200 = { note = "SETUP held at power-on: twelve diagnostic tests in the boot EPROM", file = "boot-and-firmware.md", anchor = "K1" }
-esi = { note = "Special, the unlisted 0, code 1358: diagnostics with test tones; reported", file = "boot-and-firmware.md", anchor = "K1" }
-emulator-iv = { note = "Master, Utils, Tests: diagnostics behind password 1358; some erase disks", file = "boot-and-firmware.md", anchor = "D5" }
+esi = { note = "Special, unlisted 0 (reported), 1358; code gate in all four versions", file = "boot-and-firmware.md", anchor = "K1" }
+emulator-iv = { note = "Documents: Master, Utils, Tests, password 1358; 3.00b lacks 4.62's strings", file = "boot-and-firmware.md", anchor = "D5" }
 eos-ultra = { note = "Password diagnostics; boot LEDs and a scope bus loop; service documents", file = "boot-and-firmware.md", anchor = "B2" }
 s900 = { note = "Reported: a machine fault opens a service engineer's memory monitor", file = "boot-and-firmware.md", anchor = "B7" }
 s1000 = { note = "S1100 manual: MARK/# + NAME, then +/<, opens hardware tests", file = "boot-and-firmware.md", anchor = "K1" }
@@ -186,7 +187,7 @@ emulator-iii = { note = "OS loaded from floppy onto the hard disk", file = "boot
 emax = { note = "OS on every sound disk; Copy Software spreads a new version", file = "boot-and-firmware.md", anchor = "U1" }
 emax-ii = { note = "OS on every disk; Copy Software writes a new version", file = "boot-and-firmware.md", anchor = "U2" }
 sp-1200 = { note = "OS on every floppy, Copy Software; the reissue updates from its card", file = "boot-and-firmware.md", anchor = "U1" }
-emulator-iv = { note = "OS copied into flash from a floppy at power-on", file = "boot-and-firmware.md", anchor = "U1" }
+emulator-iv = { note = "OS copied into flash from a floppy at power-on; 4.62's floppy format", file = "boot-and-firmware.md", anchor = "U1" }
 eos-ultra = { note = "OS from floppy, or over MIDI with Enter held at power-on", file = "boot-and-firmware.md", anchor = "U2" }
 s900 = { note = "Akai's disk OS 2.x and 4.0 boot from floppy over ROM 1.2", file = "boot-and-firmware.md", anchor = "U2" }
 s1000 = { note = "Akai issued OS 2.00 free on floppy; a disk OS overrides ROM", file = "boot-and-firmware.md", anchor = "U1" }
@@ -243,7 +244,7 @@ voiceprism-plus = { note = "Loader survives a flash erase; resend clear-flash an
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi"]
 
 [capabilities.rom-only.notes]
 orbit-9090 = { note = "Two EPROMs; no flash or software update, chips only", file = "boot-and-firmware.md", anchor = "U1" }
@@ -270,6 +271,7 @@ sp-12 = { note = "Program in EPROMs; updates were chip swaps", file = "boot-and-
 s612 = { note = "One 8 KB EPROM; no loader, so chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
 x7000 = { note = "One 16 KB EPROM; no loader, so chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
 s01 = { note = "Program in one of two 27C256 EPROMs; no loader found", file = "boot-and-firmware.md", anchor = "U1" }
+esi = { note = "Two OTP EPROMs, no flash or boot ROM: chip swap only", file = "boot-and-firmware.md", anchor = "U1" }
 s950 = { note = "Akai's updates are EPROM swaps; third-party OS boots from floppy", file = "boot-and-firmware.md", anchor = "U1" }
 mpc60 = { note = "Four program EPROMs; updates are chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 mpc3000 = { note = "OS in two EPROMs; no loader known, chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
@@ -361,7 +363,7 @@ d-110 = { note = "Rosetta OS patches your own 1.10 dump; Rosetta ROM adds sample
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -379,7 +381,6 @@ emulator-iii = { note = "Documents only; EIIIX librarian's MIDI control not desc
 emax = { note = "E-mu's SysEx document restated; no firmware read", file = "README.md", anchor = "S2" }
 emax-ii = { note = "Emax II SysEx document not found; Emax commands reported", file = "README.md", anchor = "S2" }
 sp-12 = { note = "MIDI dumps used by a librarian; protocol unpublished", file = "README.md", anchor = "S2" }
-esi = { note = "SysEx implemented but no document or decoding found", file = "README.md", anchor = "S2" }
 s612 = { note = "No firmware read; its SysEx is undescribed", file = "README.md", anchor = "S2" }
 x7000 = { note = "No firmware read; its SysEx is undescribed", file = "README.md", anchor = "S2" }
 s900 = { note = "No firmware read; peek, poke and call reported by others", file = "README.md", anchor = "S2" }

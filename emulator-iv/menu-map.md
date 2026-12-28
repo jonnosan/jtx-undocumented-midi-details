@@ -113,9 +113,15 @@ stateDiagram-v2
 
 ## Remote navigation
 
-Over MIDI: not documented for this version. An ASCII (PC-AT) keyboard reaches every front-panel function (documented); E-mu's
-remote-panel messages are known only on EOS 4 ([e6400](../e6400/menu-map.md#remote-navigation)), and whether this version
-answers them is not known.
+Over MIDI: not documented for this version. An ASCII (PC-AT) keyboard reaches every front-panel function (documented). On EOS 3.00b
+the code takes E-mu's remote-panel key presses, data-wheel turns and LED commands (`F0 18 7F … 40`, `41`, `42`), as EOS 4 does, but
+has no screen dump, LED read or level read, so a script can press keys but cannot see where it has landed
+([midi-undocumented.md](midi-undocumented.md#remote-front-panel-on-300b-product-7f-f0-18-7f-dd-ss-cc--f7), code; untried). The key
+codes were read on EOS 4 ([e6400](../e6400/menu-map.md#remote-navigation)); that 3.00b uses the same codes is not checked.
+
+The `tests` state is from the 1994 manual: the 3.00b image holds none of 4.62's Diagnostics strings, though it carries
+"Master Utils", "Test Tones", "TESTING/QUALITY" and an "Incorrect Password" prompt
+([boot-and-firmware.md](boot-and-firmware.md#boot-sequence), code).
 
 ## Open questions
 
@@ -123,3 +129,4 @@ answers them is not known.
 |---|---|
 | Q1 | The soft-key numbers of Bank, Tune, Output and Miscellaneous, and of MIDI Prefs, which the manual names only by label |
 | Q2 | The menus of versions 2 and 3 (the Sequencer, the Turbo and sound-ROM pages) |
+| Q3 | Whether 3.00b has a Tests page under Master, Utilities at all, and what it holds |
