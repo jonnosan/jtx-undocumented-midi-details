@@ -146,6 +146,8 @@ rows = [
   { device = "matrix-6r", try = "Send F0 7E 7F 06 01 F7 and record MIDI OUT.", learn = "Whether the 6R answers the Identity Request the Matrix-1000 documents", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "matrix-6r", try = "In MASTER EDIT select 54 and note the software version.", learn = "Which builds are in the field besides 2.11 and 2.13", file = "boot-and-firmware.md", anchor = "B2" },
   { device = "microwave", try = "Send F0 3E 0E 00 05 00 F7 to a Microwave II and record MIDI OUT.", learn = "Whether OS 2.33 still answers the documented display request, and the dump's real layout", file = "midi-documented.md", anchor = "R1" },
+  { device = "microwave", try = "Send F0 7E 7F 06 01 F7 to a Microwave II and record MIDI OUT.", learn = "The whole Identity Reply, and how the OS version is coded in it", file = "midi-documented.md", anchor = "D8" },
+  { device = "microwave", try = "On a Microwave II with nothing to lose, send F0 3E 0E 00 18 04 F7, then request the display (F0 3E 0E 00 05 00 F7).", learn = "Whether the Frontpanel Test opens by message, what it shows, and how it is left", file = "midi-undocumented.md", anchor = "X2" },
   { device = "microwave", try = "Send F0 3E 00 00 00 00 F7 to a Microwave I and record MIDI OUT.", learn = "The version and date its EPROMs report", file = "midi-documented.md", anchor = "W1" },
   { device = "lxp-15", try = "Send F0 06 06 3n 60 00 F7 (n = channel − 1) and record MIDI OUT.", learn = "The active-setup dump and how its check byte is formed", file = "midi-undocumented.md", anchor = "Q3" },
   { device = "lxp-15", try = "Send F0 7E 7F 06 01 F7 and record MIDI OUT.", learn = "Whether the unit answers a Universal Identity Request", file = "midi-undocumented.md", anchor = "Q1" },

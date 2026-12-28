@@ -36,7 +36,7 @@ a5000 = { note = "Documented switch-remote SysEx presses every key and knob; no 
 asr-10 = { note = "Documented virtual button press; reported unusable on OS 3.53", file = "midi-documented.md", anchor = "X10" }
 k2000 = { note = "Documented SysEx: any button, alpha wheel, text and graphics screen read", file = "midi-documented.md", anchor = "P1" }
 hr-16 = { note = "Service-manual SysEx presses RECORD, selects patterns, drives step edit", file = "midi-documented.md", anchor = "S2" }
-microwave = { note = "Microwave II: SysEx turns encoders, presses buttons, dumps the display", file = "midi-documented.md", anchor = "R2" }
+microwave = { note = "Microwave II: documented, handled in 2.33: buttons, encoders, LCD read", file = "midi-documented.md", anchor = "R2" }
 tx81z = { note = "Documented remote-switch SysEx presses every key; no screen read", file = "midi-documented.md", anchor = "P4" }
 tsr-24s = { note = "Documented S-DISC SysEx presses any key, reads the parameter on screen; untried", file = "midi-documented.md", anchor = "P19" }
 procussion = { note = "Remote Edit: MIDI notes 0–5 press MASTER, EDIT, CURSOR, DATA", file = "menu-map.md", anchor = "Remote navigation" }
@@ -126,7 +126,7 @@ rz-1 = { note = "Four keys at power-on start a RAM test (reported by MAME)", fil
 matrix-1000 = { note = "Extended Function 7: auto-calibrate, voice display, DAC zero", file = "boot-and-firmware.md", anchor = "Test mode" }
 matrix-6r = { note = "Key chords on master 52: DAC and HFO calibration, tune failures", file = "boot-and-firmware.md", anchor = "Service modes" }
 mks-80 = { note = "CPU board DIP switch SW-1 to JIG after power-on: adjustment mode", file = "boot-and-firmware.md", anchor = "Test mode" }
-microwave = { note = "Microwave I: Mode at power-on opens tests; memory test re-initialises", file = "boot-and-firmware.md", anchor = "K1" }
+microwave = { note = "II: Frontpanel Test by held key or SysEx (code); I: Mode", file = "boot-and-firmware.md", anchor = "K2" }
 tx81z = { note = "Service-manual test program at power-on; reloads factory data", file = "boot-and-firmware.md", anchor = "K2" }
 jv-1080 = { note = "Service-note test modes: JV-880 EDIT+COMPARE; JV-1080 through ROM Play", file = "boot-and-firmware.md", anchor = "K1" }
 h3000 = { note = "Eventide's SELFTEST EPROM in an effect socket runs diagnostics", file = "boot-and-firmware.md", anchor = "U3" }
@@ -211,7 +211,7 @@ a5000 = { note = "A4000/A5000: OS file to flash by DISK, LOAD OS", file = "boot-
 asr-10 = { note = "OS loads from floppy or SCSI each boot; new OS disks", file = "boot-and-firmware.md", anchor = "U1" }
 k2000 = { note = "K2500 and K2600: OS into flash from floppy or SCSI; K2000 EPROMs", file = "boot-and-firmware.md", anchor = "U2" }
 virus = { note = "OS as a SysEx MIDI file; checked, then burnt on STORE", file = "boot-and-firmware.md", anchor = "U1" }
-microwave = { note = "Microwave II: OS as a MIDI file, taken at any time", file = "boot-and-firmware.md", anchor = "U2" }
+microwave = { note = "Microwave II: OS as a MIDI file, any time; format decoded", file = "boot-and-firmware.md", anchor = "U2" }
 jp-8080 = { note = "JP-8000 only: OS 1.05 as an SMF; none issued for the JP-8080", file = "boot-and-firmware.md", anchor = "U1" }
 voiceprism-plus = { note = "SysEx files over MIDI after a panel code; flash erased first", file = "boot-and-firmware.md", anchor = "U1" }
 
@@ -381,7 +381,7 @@ mmt-8 = { note = "OpenMMT-8, JAM-8 and SLOP-8 replace the EPROM; reported", file
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -427,7 +427,6 @@ matrix-6r = { note = "Documents only; the REMOTE connector presses keys, reporte
 mks-80 = { note = "Documents only; Roland's MIDI booklet not found", file = "README.md", anchor = "S2" }
 mks-70 = { note = "Documents only; Roland's program not studied, Vecoven's documented", file = "README.md", anchor = "S2" }
 virus = { note = "Documents only; update packets decoded by Gearmulator", file = "README.md", anchor = "S2" }
-microwave = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 nord-rack-2 = { note = "Documents only; 2X SysEx extras reported by Gearmulator", file = "README.md", anchor = "S2" }
 jp-8080 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 tx81z = { note = "Documents only; others' 1.6 reading corrects PCED's group byte", file = "README.md", anchor = "S2" }

@@ -224,8 +224,8 @@ cpu = { family = "Motorola 6809", part = "MC6809, 8 MHz crystal, 2 MHz E clock",
 dsp = { family = "None (analogue or discrete circuits)", part = "six Curtis CEM3396 voice chips; pitch from four 8254 timers, other CVs from one DAC", rows = ["P4", "H9"], chips = ["cem3396"] }
 
 [devices.microwave]
-cpu = { family = "Motorola 68k / ColdFire", part = "MC68000 (Microwave I); MC68331, CPU32 core (Microwave II, XT, XTk)", rows = ["P1", "H1", "H6"], chips = ["m68000", "mc68331"] }
-dsp = { family = "Motorola DSP56k", part = "DSP56303, one or three (Microwave II); the Microwave I has a Waldorf ASIC and CEM analogue filters instead", rows = ["P2", "H7", "H4"], chips = ["dsp56303", "waldorf-mw1-asic"] }
+cpu = { family = "Motorola 68k / ColdFire", part = "MC68000 (Microwave I); MC68331, CPU32 core (Microwave II, XT, XTk; from the OS 2.33 code)", rows = ["P1", "H1", "H6"], chips = ["m68000", "mc68331"] }
+dsp = { family = "Motorola DSP56k", part = "DSP56303, one or three on HDI08 host ports: the main DSP at 0xFFFFE000, the two expansion DSPs at 0xFFFFD000, 0xFFFFC000 (Microwave II); the Microwave I has a Waldorf ASIC and CEM analogue filters instead", rows = ["P2", "H7", "A5", "H4"], chips = ["dsp56303", "waldorf-mw1-asic"] }
 
 [devices.lxp-15]
 cpu = { family = "Not identified", part = "control processor not named; the diagnostics test a base ROM and banks A and B", rows = ["P1", "H1"], chips = [] }
