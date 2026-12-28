@@ -478,6 +478,8 @@ def build():
     devices = devices_from_readme()
     caps = tomllib.loads((ROOT / "site" / "capabilities.toml").read_text(encoding="utf-8"))
     procs = tomllib.loads((ROOT / "site" / "processors.toml").read_text(encoding="utf-8"))
+    global DIRECTORIES
+    DIRECTORIES = tomllib.loads((ROOT / "site" / "directories.toml").read_text(encoding="utf-8"))
     cpu_family = {s: p["cpu"]["family"] for s, p in procs["devices"].items()}
     by_slug = {d["slug"]: d for d in devices}
 
@@ -790,6 +792,9 @@ def cpu_line(slug, procs):
     return text, hw + (f"#{c['rows'][0]}" if c["rows"] else "")
 
 
+DIRECTORIES = {}
+
+
 def starter(d, readme, procs, by_device):
     """The 'Firmware starter' box at the top of a device's overview: where to begin on its firmware. Each field is
     clipped and links to the row or table it comes from; a README without rows I9 to I13 yet just has fewer fields."""
@@ -824,6 +829,14 @@ def starter(d, readme, procs, by_device):
     hz = readme_value(readme, "I12")
     hz = f'<a href="#I12">{html.escape(clip(check.first_clause(hz), STARTER_CLIP))}</a>; ' if hz else ""
     fields.append(f"<dt>Hazards</dt><dd>{hz}{msgs}</dd>")
+    dirs = DIRECTORIES
+    alt = [f'<a href="https://altstrument.org/devices/{i}">{html.escape(n)}</a>' for n, i in dirs.get("altstrument", {}).get(slug, [])]
+    aw = [f'<a href="https://github.com/Lapin/awesome-music-gear-firmware#{a}">{html.escape(lab)}</a>' for lab, a in dirs.get("awesome", {}).get(slug, [])]
+    fields.append('<dt>Directories</dt><dd>'
+                  + ('altstrument: ' + ", ".join(alt) if alt else '<span class="meta">not on <a href="https://altstrument.org/">altstrument</a></span>')
+                  + ' · '
+                  + ('awesome list: ' + ", ".join(aw) if aw else '<span class="meta">not on the <a href="https://github.com/Lapin/awesome-music-gear-firmware">awesome list</a></span>')
+                  + '</dd>')
     fields.append(f'<dt>Start here</dt><dd><a href="/{slug}/boot-and-firmware/">Boot and firmware</a> · '
                   f'<a href="/{slug}/hardware/">Hardware</a> · <a href="/{slug}/midi-undocumented/">Undocumented MIDI</a></dd>')
     return f'<div data-pagefind-ignore><b>Firmware starter</b><dl class="fs">{"".join(fields)}</dl></div>'

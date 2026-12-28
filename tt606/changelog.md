@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 29 Dec 2026 | [sources.md](sources.md) | Axoloti TT-606 controller |
 | C5 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C4 | 27 Dec 2026 | [midi-documented.md](midi-documented.md), [file-formats.md](file-formats.md) | CC 53, update file, backup contents; thru diagram and wording fixed |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |

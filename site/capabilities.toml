@@ -338,7 +338,7 @@ sds-9 = { note = "27128 program EPROM at IC47; no loader documented", file = "bo
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
-devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w", "rz-1", "matrix-1000", "matrix-6r", "mks-70", "microwave", "k1000", "d-110", "mmt-8"]
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w", "rz-1", "matrix-1000", "matrix-6r", "mks-70", "microwave", "k1000", "d-110", "mmt-8", "mc-50"]
 
 [capabilities.alternative-firmware.notes]
 e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
@@ -381,6 +381,7 @@ microwave = { note = "Tallent Edition patches the Microwave II's 2.33 update; re
 k1000 = { note = "K1000 Studio builds new SETUP and wave chips for the GX; untried", file = "boot-and-firmware.md", anchor = "U2" }
 d-110 = { note = "Rosetta OS patches your own 1.10 dump; Rosetta ROM adds samples", file = "README.md", anchor = "F1" }
 mmt-8 = { note = "OpenMMT-8, JAM-8 and SLOP-8 replace the EPROM; reported", file = "boot-and-firmware.md", anchor = "U4" }
+mc-50 = { note = "QUALEA-500, a third-party system disk (download to come); reported", file = "sources.md", anchor = "A8" }
 
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
