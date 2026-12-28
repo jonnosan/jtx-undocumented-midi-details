@@ -244,7 +244,7 @@ cpu = { family = "Atmel AVR", part = "ATmega328P", rows = ["H1"], chips = ["avr3
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 
 [devices.midiverb-4]
-cpu = { family = "Intel 8051 family", part = "8051-type part (inferred), 12 MHz from the M4", rows = ["P1", "H1"], chips = ["mcs51"] }
+cpu = { family = "Intel 8051 family", part = "8031/8032 class (ROMless 8051), 1.04 code read; 12 MHz from the M4", rows = ["P1", "H1"], chips = ["mcs51"] }
 dsp = { family = "Maker's custom chip", part = "Alesis M4 (2-27-0031); later boards possibly M4C (2-27-0044)", rows = ["P4", "H3"], chips = ["alesis-m4"] }
 
 [devices.minibrute-2s]
@@ -532,8 +532,8 @@ cpu = { family = "Intel 8051 family", part = "ST uPSD3212CV, 8051 family (report
 dsp = { family = "Motorola DSP56k", part = "DSP56300 family, code read: two DSP56367 (TI), two DSP56321 (TI2) (reported)", rows = ["P2", "H2", "A1"], chips = ["dsp56300"] }
 
 [devices.voiceprism-plus]
-cpu = { family = "Not identified", part = "host processor not named in a public source", rows = ["P1", "H1"], chips = [] }
-dsp = { family = "Analog Devices ADSP-21xx", part = "ADSP-2181 (named by the self test); the VoiceCraft card's DSP not named", rows = ["P4", "H4"], chips = ["adsp2181"] }
+cpu = { family = "Philips XA", part = "Philips XA, XA-G3 class (opcode match and TC's service document)", rows = ["P1", "H1"], chips = ["philips-xa"] }
+dsp = { family = "Analog Devices ADSP-21xx", part = "ADSP-2181 at U28, IVL's voice DSP (runs vmx306); VoiceCraft card: Motorola DSP56362", rows = ["P4", "H4", "H8"], chips = ["adsp2181", "dsp56362"] }
 
 [devices.volca]
 cpu = { family = "Arm Cortex-M", part = "Cortex-M3; bass: Toshiba TMPM330", rows = ["H1", "H2"], chips = ["cm3-tmpm330"] }
@@ -1320,6 +1320,12 @@ found = [
   { name = "Tranilaudio/H3500_plugin tms32010", url = "https://github.com/Tranilaudio/H3500_plugin/blob/main/src/tms32010.h", match = "exact part", status = "working", scope = "three TMS32010 PELs on the H3000's global bus, bit-exact to its author's Python model" },
 ]
 
+[emulators.philips-xa]
+chip = "Philips XA (80C51XA, XA-G3)"
+found = [
+  { name = "MAME xa", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/xa", match = "same family", status = "not stated", scope = "MAME's XA directory: the XA disassembler (xadasm) that identified the VoicePrism Plus host, beside its XA CPU device" },
+]
+
 [emulators.alesis-m4]
 chip = "Alesis M4 / M4C effects ASIC (MidiVerb 4, MicroVerb 4, NanoVerb)"
 found = []
@@ -1823,4 +1829,18 @@ compilers = [
 ]
 emulators = [
   { name = "MAME m740 (M740 core; M5074x, M50734, M3745x, M37640 parts)", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/m6502" },
+]
+
+[toolchains."Philips XA"]
+id = "P27"
+ghidra = "none"
+ghidra_how = "not in Ghidra or Ghidra-Rare"
+ghidra_url = "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors"
+disassemblers = [
+  { name = "MAME xadasm", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/xa" },
+  { name = "IDA Pro (Philips 51XA-G3 module)", url = "https://docs.hex-rays.com/8.4/user-guide/disassembler/supported-processors" },
+]
+compilers = []
+emulators = [
+  { name = "MAME xa", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/xa" },
 ]

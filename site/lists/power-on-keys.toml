@@ -128,6 +128,7 @@ rows = [
   { device = "midigal", keys = "Encoder", result = "Boot loader; MIDI IN waits for an update", kind = "update", erases = "not stated", file = "boot-and-firmware.md", anchor = "K2" },
   { device = "midigal", keys = "Switch (MidiSizer firmware)", result = "Puts the settings back to their defaults", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K3" },
   { device = "midiverb-4", keys = "PROG + D", result = "Reinitialises the Utility settings and recalls Preset 01", kind = "reset", erases = "yes: the 128 user programs", file = "boot-and-firmware.md", anchor = "K1" },
+  { device = "midiverb-4", keys = "two buttons, not yet pinned (from code)", result = "Automatic test suite or a seven-test menu", kind = "test or service", erases = "none found", file = "boot-and-firmware.md", anchor = "K2" },
   { device = "minibrute-2s", keys = "SAVE + COPY + PASTE + ERASE", result = "Erases all 64 patterns, the chain and the settings", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "P1" },
   { device = "minibrute-2s", keys = "16 + 32 + 48 + 64 (page buttons)", result = "Erases the pad calibration; patterns and settings are kept", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "P2" },
   { device = "mks-70", keys = "B (Vecoven flash module)", result = "Bootloader: BOOTLOADER READY, takes a firmware SysEx; A runs the application, B and C show versions", kind = "update", erases = "the application, when a file is sent", file = "boot-and-firmware.md", anchor = "K1" },

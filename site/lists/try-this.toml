@@ -159,7 +159,7 @@ rows = [
   { device = "midigal", try = "On a MidiSizer firmware, send the MIDIpal block request (command 11) and record the reply.", learn = "Whether MidiSizer firmwares kept the MIDIpal SysEx", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "midigal", try = "Turn past the last app in the list. Never click on !reset!, which erases every setting.", learn = "Where the version entry sits in the list", file = "menu-map.md", anchor = "Q1" },
   { device = "midigal", try = "On a MidiSizer firmware, step through the menu without clicking any reset entry; press the switch during play.", learn = "The menu structure, and what the switch does", file = "menu-map.md", anchor = "Q3" },
-  { device = "midiverb-4", try = "Send F0 7E 7F 06 01 F7 and record MIDI OUT.", learn = "The identity reply's bytes and the software version in the field", file = "midi-undocumented.md", anchor = "X4" },
+  { device = "midiverb-4", try = "Send F0 7E 7F 06 01 F7 and record MIDI OUT.", learn = "Whether a unit's reply matches the code's, and which version it runs", file = "midi-undocumented.md", anchor = "X4" },
   { device = "midiverb-4", try = "Send F0 00 00 0E 11 00 40 F7 (system info request) with the unit on channel 1.", learn = "Whether requests work, and the reply's 22 bytes", file = "midi-documented.md", anchor = "A1" },
   { device = "minibrute-2s", try = "Send F0 00 20 6B 7F 42 02 00 10 70 01 F7 exactly: 0F for 10 erases a pattern.", learn = "Whether a computer can light single LEDs", file = "midi-undocumented.md", anchor = "U21" },
   { device = "minibrute-2s", try = "Send F0 00 20 6B 7F 42 02 7D 7D 0B 01 F7 exactly, then with 00 for 01.", learn = "Whether every LED and display segment lights and goes out", file = "midi-undocumented.md", anchor = "U17" },

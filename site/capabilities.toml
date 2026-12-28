@@ -72,7 +72,7 @@ proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080"]
 
 [capabilities.service-mode.notes]
 studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
@@ -132,6 +132,7 @@ tx81z = { note = "Service-manual test program at power-on; reloads factory data"
 jv-1080 = { note = "Service-note test modes: JV-880 EDIT+COMPARE; JV-1080 through ROM Play", file = "boot-and-firmware.md", anchor = "K1" }
 h3000 = { note = "Eventide's SELFTEST EPROM in an effect socket runs diagnostics", file = "boot-and-firmware.md", anchor = "U3" }
 voiceprism-plus = { note = "Left, Preview and Store at power-on: built-in self test", file = "boot-and-firmware.md", anchor = "K1" }
+midiverb-4 = { note = "Two buttons at power-on: a seven-test menu; from code, keys not pinned", file = "boot-and-firmware.md", anchor = "K2" }
 jamman = { note = "RESET/BYPASS + FUNCTION at power-on: 16 diagnostics and tools", file = "boot-and-firmware.md", anchor = "K1" }
 lxp-15 = { note = "VIEW held at power-on: 33 diagnostics; Clear All RAM erases", file = "boot-and-firmware.md", anchor = "K1" }
 proteus = { note = "Power-on keys open 13-item diagnostics (code); XR 2.00 dormant serial monitor", file = "boot-and-firmware.md", anchor = "K1" }
@@ -310,7 +311,7 @@ nord-rack-2 = { note = "Rack 2: OS chip swap; 2X: a MIDI loader into RAM (code)"
 tx81z = { note = "One 64 KB ROM at IC15; versions 1.0–1.6 were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 jv-1080 = { note = "CPU mask ROM plus socketed program ROM; a revision swaps both", file = "boot-and-firmware.md", anchor = "U2" }
 h3000 = { note = "OS and effects on socketed EPROMs; upgrades were EPROM sets", file = "boot-and-firmware.md", anchor = "U1" }
-midiverb-4 = { note = "Program in ROM beside an 8051-type CPU; no loader documented", file = "boot-and-firmware.md", anchor = "U1" }
+midiverb-4 = { note = "64 KB program EPROM; no loader or firmware command in the code", file = "boot-and-firmware.md", anchor = "U1" }
 planet-phatt = { note = "Two 27C2001 program EPROMs; no loader documented, chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 tsr-24s = { note = "Program on EPROMs; 2.00 came as chips with the PPC-200", file = "boot-and-firmware.md", anchor = "U1" }
 jamman = { note = "Program ROM on a Z80; Lexicon issued no update", file = "boot-and-firmware.md", anchor = "U1" }
@@ -386,7 +387,7 @@ mc-50 = { note = "QUALEA-500, a third-party system disk (download to come); repo
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "virus", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "virus", "tx81z", "jv-1080", "h3000", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -433,8 +434,6 @@ virus = { note = "Documents only; update packets decoded by Gearmulator", file =
 tx81z = { note = "Documents only; others' 1.6 reading corrects PCED's group byte", file = "README.md", anchor = "S2" }
 jv-1080 = { note = "Documents only; both firmwares run in open emulators", file = "README.md", anchor = "S2" }
 h3000 = { note = "Documents only; dump requests look like ASCII-hex OS calls (inferred)", file = "README.md", anchor = "S2" }
-voiceprism-plus = { note = "Documents only; the update file format is unpublished", file = "README.md", anchor = "S2" }
-midiverb-4 = { note = "Documents only; Alesis's SysEx format 1.03 restated in full", file = "README.md", anchor = "S1" }
 gt-pro = { note = "Documents only; no chip, image or update route known", file = "README.md", anchor = "S3" }
 planet-phatt = { note = "Documents only; the Orbit's remote panel very probably applies", file = "README.md", anchor = "S2" }
 tsr-24s = { note = "Documents only; DigiTech's S-DISC SysEx document restated in full", file = "README.md", anchor = "S2" }
