@@ -46,7 +46,7 @@ rows = [
   { device = "bigsky", message = "`42 02` / `42 03` and `42 04` / `42 05` (boot loader)", effect = "Activate one firmware bank and deactivate the other", kind = "writes flash or memory", file = "midi-undocumented.md", anchor = "U17" },
   { device = "bigsky", message = "`42 0C …` (boot loader)", effect = "Writes a firmware packet", kind = "writes flash or memory", file = "midi-undocumented.md", anchor = "U19" },
   { device = "ddd-1", message = "`F0 42 30 12 48 …` sequence data, during a MIDI LOAD", effect = "Replaces patterns, songs and instrument settings", kind = "erases or overwrites", file = "midi-documented.md", anchor = "S1" },
-  { device = "deq2496", message = "SysEx `34`", effect = "Writes flash; the running unit accepts it too, not just the loader", kind = "writes flash or memory", file = "menu-map.md", anchor = "H16" },
+  { device = "deq2496", message = "SysEx `34`", effect = "Writes flash from the running unit too, and can erase the boot loader", kind = "writes flash or memory", file = "boot-and-firmware.md", anchor = "U6" },
   { device = "deq2496", message = "SysEx `20`", effect = "Writes one stored preset, or the edit buffer with preset 0", kind = "erases or overwrites", file = "midi-documented.md", anchor = "M2" },
   { device = "deq2496", message = "SysEx `21`", effect = "Writes one module of a stored preset", kind = "erases or overwrites", file = "midi-documented.md", anchor = "M3" },
   { device = "deq2496", message = "SysEx `22`, channel mode (module 11, offset 1)", effect = "Copies one side's settings over the other's at once", kind = "erases or overwrites", file = "menu-map.md", anchor = "H13" },

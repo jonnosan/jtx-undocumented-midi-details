@@ -186,7 +186,7 @@ td-3 = { note = "Owners report recovering units left in the loader; reported", f
 kordbot = { note = "DFU loader in the chip's ROM, reached with a pinhole button", file = "boot-and-firmware.md", anchor = "U3" }
 bass-station-2 = { note = "Bootloader probably keeps a failed update from trapping the unit", file = "boot-and-firmware.md", anchor = "U4" }
 bigsky = { note = "Updater's recovery path reaches the boot loader with a dead application", file = "boot-and-firmware.md", anchor = "F4" }
-deq2496 = { note = "Updates never touch the boot loader; failed update redone; reported", file = "boot-and-firmware.md", anchor = "U3" }
+deq2496 = { note = "Official updates leave the boot loader alone; failed update redone; reported", file = "boot-and-firmware.md", anchor = "U3" }
 midigal = { note = "AVR boot-section loader not rewritten; probably recoverable", file = "boot-and-firmware.md", anchor = "U5" }
 opsix = { note = "USB Boot Mode through Korg's USB Boot Utility", file = "boot-and-firmware.md", anchor = "U3" }
 bcr32 = { note = "Boot loader never overwritten; encoder hold at power-on recovers", file = "boot-and-firmware.md", anchor = "B3" }
