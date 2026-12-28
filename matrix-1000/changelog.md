@@ -4,4 +4,5 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C2 | 29 Dec 2026 | [README.md](README.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [hardware.md](hardware.md), [boot-and-firmware.md](boot-and-firmware.md), [sources.md](sources.md) | Firmware read: 1.11 opcode table, vectors, 1.16 diff, Ghidra kit |
 | C1 | 28 Dec 2026 | All files | First published |
