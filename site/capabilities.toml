@@ -264,7 +264,7 @@ voiceprism-plus = { note = "Loader survives a flash erase; resend clear-flash an
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "fx2000"]
 
 [capabilities.rom-only.notes]
 orbit-9090 = { note = "Two EPROMs; no flash or software update, chips only", file = "boot-and-firmware.md", anchor = "U1" }
@@ -341,6 +341,7 @@ d4 = { note = "Socketed 27C512 at U5; no loader, so EPROM swaps only", file = "b
 procussion = { note = "Two program EPROMs, as on the Proteus; no loader in the code", file = "boot-and-firmware.md", anchor = "U1" }
 xd-5 = { note = "Kawai's 1.2 update is a ROM part, HP019B; no loader", file = "boot-and-firmware.md", anchor = "U1" }
 sds-9 = { note = "27128 program EPROM at IC47; no loader documented", file = "boot-and-firmware.md", anchor = "U1" }
+fx2000 = { note = "No update issued; program presumably in the controller's flash", file = "boot-and-firmware.md", anchor = "F2" }
 
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
@@ -393,7 +394,7 @@ mc-50 = { note = "QUALEA-500, a third-party system disk (download to come); repo
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "virus", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "virus", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "fx2000"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -460,8 +461,10 @@ d4 = { note = "Documents only; Alesis's service manual documents every SysEx opc
 xe8 = { note = "Documents only; Akai never published the SysEx format", file = "README.md", anchor = "S2" }
 xd-5 = { note = "Documents only; Kawai's dump layouts not published", file = "README.md", anchor = "S2" }
 sds-9 = { note = "Documents only; the MIDI chapter's byte detail not found", file = "README.md", anchor = "S2" }
+fx2000 = { note = "No firmware read; the DSP2024P's SysEx set not yet tried", file = "README.md", anchor = "S2" }
 
 [aliases]
+fx2000 = ["FX 2000", "FX-2000", "Virtualizer 3D", "Behringer Virtualizer 3D"]
 fbq2496 = ["Feedback Destroyer Pro", "FBQ 2496", "FBQ-2496"]
 bcr32 = ["BCR-32", "BCR 32", "Zaquencer", "BE 0715-AAW"]
 a-station = ["A Station", "AStation", "K-Station"]
@@ -604,6 +607,7 @@ pages = ["e6400/eos-4.63.md", "sr18/firmware-v2.07.md", "pyramid/pyraos-4.03-m3.
 [related]
 groups = [
   { why = "same design", devices = ["dsp1000p", "dsp2024p"] },
+  { why = "same product line, another design", devices = ["dsp2024p", "fx2000"] },
   { why = "same product line", devices = ["mr-8", "mr-8mk2"] },
   { why = "same CPU family and design", devices = ["tr-808", "tr-606", "tb-303"] },
   { why = "same hardware, another OS and sample set", devices = ["orbit-9090", "planet-phatt"] },

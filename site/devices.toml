@@ -42,6 +42,7 @@ eos-ultra = { kind = "sampler", form = "rack" }
 esi = { kind = "sampler", form = "rack" }
 fbq2496 = { kind = "fx", form = "rack" }
 fcb1010 = { kind = "controller", form = "pedal" }
+fx2000 = { kind = "fx", form = "rack" }
 fz-10m = { kind = "sampler", form = "rack" }
 h3000 = { kind = "fx", form = "rack" }
 gt-pro = { kind = "fx", form = "rack" }

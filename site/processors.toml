@@ -151,6 +151,10 @@ dsp = { family = "Analog Devices SHARC", part = "same chip as the CPU", rows = [
 cpu = { family = "Intel 8051 family", part = "Winbond W78C032", rows = ["H1", "H2"], chips = ["mcs51"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 
+[devices.fx2000]
+cpu = { family = "Arm Cortex-M", part = "STM32F10x (Cortex-M3), probably STM32F103RCT6", rows = ["H1"], chips = ["cm3-stm32f1"] }
+dsp = { family = "Motorola DSP56k", part = "Freescale DSPB56364 (DSP56300 family)", rows = ["H2"], chips = ["dsp56300"] }
+
 [devices.fz-10m]
 cpu = { family = "x86", part = "NEC V50 (µPD70216), 16 MHz", rows = ["P1", "H1"], chips = ["v50"] }
 dsp = { family = "Maker's custom chip", part = "Casio/NEC gate arrays GAA, GAB, GAX (sample playback); MB87186 filter and amplifier chips", rows = ["H2", "H3", "H5", "H8"], chips = ["casio-fz-pcm"] }
