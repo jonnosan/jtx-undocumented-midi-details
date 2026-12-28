@@ -51,7 +51,8 @@ The A4000/A5000 `.pgm` files of the 1.50 update, as read here (code). Big-endian
 |---|---|---|---|
 | O1 | `0x00` | 16 bytes of ASCII naming the product and CPU | code |
 | O2 | `0x10` | the version, `V1.50` | code |
-| O3 | `0x30` | the tag `AOSF`, then the file's CPU type at `0x34`: `01` master, `02` second CPU (the loader also takes `00`, a boot file) | code |
+| O3 | `0x30` | the tag `AOSF`, then the file's CPU type at `0x34`: `01` master, `02` second CPU (the loader also takes `00`, a boot or monitor file) | code |
+| O7 | `0x2C` | a word, `0x23000000` in both files; its role is not known | code |
 | O4 | `0x78`, `0x7C` | load address (`0x040000`) and end address; the decoded size is end minus load | code |
 | O5 | `0x80` | a dictionary of 256 two-byte words | code |
 | O6 | `0x280` on | compressed blocks: a 16-bit length, then control bytes whose bits each pick a dictionary word or two literal bytes, so every token makes two bytes | code |

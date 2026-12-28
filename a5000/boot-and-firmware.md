@@ -6,7 +6,7 @@
 |---|---|---|---|
 | V1 | A3000, first version (1997) | ROM chips on the main board | reported ([Wikipedia](https://en.wikipedia.org/wiki/Yamaha_A3000)) |
 | V2 | A3000 Version 2 (1998) | new chips: sold fitted in new units, and as an upgrade kit for owners (about £100 in the UK); software only, the hardware unchanged | reported ([Sound On Sound, September 1998](https://www.soundonsound.com/reviews/yamaha-a3000-v2), [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_A3000)) |
-| V3 | A4000/A5000 OS | flash; issued as files, `0475mst1.pgm` for the master CPU and, on the A5000, `0475slv1.pgm` for the second. The master file is the same, byte for byte, in the A4000 and A5000 downloads: one master OS for both models. The loader also knows a third type, a boot or monitor file; none is public | documented (the update path); code (the names, the shared file, the third type) |
+| V3 | A4000/A5000 OS | flash; issued as files, `0475mst1.pgm` for the master CPU and, on the A5000, `0475slv1.pgm` for the second. The master file is the same, byte for byte, in the A4000 and A5000 downloads: one master OS for both models. The loader also takes and programs a third type, a boot or monitor file (`0475BOT1.PGM`); that such a file rewrites the boot block is inferred, and none is public | documented (the update path); code (the names, the shared file, the third type); inferred (what a boot file writes) |
 | V4 | A4000/A5000 OS 1.50 | the last version found; its files are dated May 2001 and their header reads `V1.50`; the emulator's image reports `V1.50A` for both CPUs | reported ([Sweetwater](https://www.sweetwater.com/sweetcare/articles/what-current-os-for-a5000/), [A-Series emulator findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)); code (the header) |
 | V6 | A4000/A5000 OS 1.07 | the last version issued as MIDI files as well as for disk ([the MIDI update files](file-formats.md#midi-update-file)) | documented (Yamaha's readme); code (the files) |
 | V5 | A4000/A5000 boot block | flash below `0x040000`, with an 11-character version string that the OS prints at start-up | reported ([A-Series emulator findings](https://github.com/finny76/A5005-FB/blob/main/docs/FINDINGS.md)) |
@@ -63,7 +63,7 @@ K2 and K3 are not in the owner's manual; Yamaha's update readmes give them. No o
 | U2 | DISK, then COMMAND/EXIT, then LOAD OS; choose the OS file type and the disk, then run it. Everything in memory is erased | documented |
 | U3 | When the file has loaded, the unit asks whether to upgrade; NO leaves the OS as it was and asks for a restart | documented |
 | U4 | YES writes the flash; wait until the F1–F6 lamps are all lit red, then switch off and on | documented |
-| U7 | What the loader does (1.50): it reads the file's header and checks the `AOSF` tag and the CPU type (master, second CPU, or boot), decompresses the file block by block straight into flash from `0x040000`, and keeps an additive sum of the bytes and a count, which it hands on at the end. No CRC or signature was found. Routines in [the Ghidra quick start](#ghidra-quick-start) | code |
+| U7 | What the loader does (1.50): it reads the file's header and checks the `AOSF` tag and the CPU type (master, second CPU, or boot), decompresses the file block by block straight into flash from `0x040000`, and keeps an additive sum of the bytes and a count, which its last step writes into a record in flash (very probably for the boot block's own check at start-up; inferred). Nothing in the file is compared with them: the header holds no checksum, and no CRC or signature was found. The checks are the `AOSF` tag, the CPU type and sane load and end addresses. Routines in [the Ghidra quick start](#ghidra-quick-start) | code |
 | U5 | Recovery from an interrupted write: not documented by Yamaha. An owner's write-up recovers a unit with a corrupt OS through the update mode ([K2](#K2)): the 1.07 update, the newest found as MIDI files, over MIDI IN-A, then 1.50 from floppy (reported: [Modding Fridays](https://moddingfridays.bleu255.com/Unbrick_Yamaha_A4000_and_A5000_Samplers)). A master or second-CPU file is written from `0x040000` up and never covers the boot block (code), so an interrupted disk update leaves the boot block and its MIDI loader as they were (inferred) | reported; code; inferred |
 
 ### A3000
@@ -105,5 +105,6 @@ programs, one for each CPU, each with its labels file: [ghidra-labels-main.csv](
 | Q2 | Where Yamaha published the A4000/A5000 OS files, and whether a copy of that page survives |
 | Q3 | Whether the Test Entry message is what sets the test-entry flag (the routine is found; the path from the message to it is not traced) |
 | Q4 | The A3000's CPU and version numbering |
-| Q5 | What the loader compares its byte sum and count against, and what it does on a mismatch |
+| Q5 | What reads the stored byte sum and count, and what it does when they disagree |
+| Q7 | What the header word at `0x2C` holds |
 | Q6 | The boot block's code, with the MIDI update loader: no public file holds it |
