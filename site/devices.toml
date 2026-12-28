@@ -37,17 +37,25 @@ esi = { kind = "sampler", form = "rack" }
 fbq2496 = { kind = "fx", form = "rack" }
 fcb1010 = { kind = "controller", form = "pedal" }
 fz-10m = { kind = "sampler", form = "rack" }
+h3000 = { kind = "fx", form = "rack" }
 hd1000 = { kind = "fx", form = "rack" }
 hr-16 = { kind = "drum machine", form = "desktop" }
 iconnectivity = { kind = "interface", form = "desktop" }
+jp-8080 = { kind = "synth", form = "rack" }
+jv-1080 = { kind = "synth", form = "rack" }
 k2000 = { kind = "synth", form = "rack" }
 kordbot = { kind = "sequencer", form = "desktop" }
 kp3plus = { kind = "fx", form = "desktop" }
 linn-9000 = { kind = "drum machine", form = "desktop" }
 linndrum = { kind = "drum machine", form = "desktop" }
 lm-1 = { kind = "drum machine", form = "desktop" }
+matrix-1000 = { kind = "synth", form = "rack" }
+matrix-6r = { kind = "synth", form = "rack" }
+microwave = { kind = "synth", form = "rack" }
 midigal = { kind = "other", form = "desktop" }
 minibrute-2s = { kind = "synth", form = "desktop" }
+mks-70 = { kind = "synth", form = "rack" }
+mks-80 = { kind = "synth", form = "rack" }
 motu-828-2024 = { kind = "interface", form = "rack" }
 motu-828es = { kind = "interface", form = "rack" }
 motu-828mk3 = { kind = "interface", form = "rack" }
@@ -57,6 +65,7 @@ mpc3000 = { kind = "sampler", form = "desktop" }
 mpc60 = { kind = "sampler", form = "desktop" }
 mr-8 = { kind = "other", form = "desktop" }
 mr-8mk2 = { kind = "other", form = "desktop" }
+nord-rack-2 = { kind = "synth", form = "rack" }
 octatrack = { kind = "sampler", form = "desktop" }
 opsix = { kind = "synth", form = "keyboard" }
 orbit-9090 = { kind = "synth", form = "rack" }
@@ -97,7 +106,9 @@ tr-808 = { kind = "drum machine", form = "desktop" }
 tr-909 = { kind = "drum machine", form = "desktop" }
 tt606 = { kind = "drum machine", form = "desktop" }
 tx16w = { kind = "sampler", form = "rack" }
+tx81z = { kind = "synth", form = "rack" }
 vf-1 = { kind = "fx", form = "rack" }
+virus = { kind = "synth", form = "desktop" }
 volca = { kind = "synth", form = "desktop" }
 x7000 = { kind = "sampler", form = "keyboard-with-rack-family" }
 z4 = { kind = "sampler", form = "rack" }
