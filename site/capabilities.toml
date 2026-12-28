@@ -125,7 +125,7 @@ r-8 = { note = "R-8 MkII service test mode; entry keys not legible in copy found
 hr-16 = { note = "QUANT + MIDI/UTIL at power-on: self test; erases memory", file = "boot-and-firmware.md", anchor = "K1" }
 rz-1 = { note = "Four keys at power-on start a RAM test (reported by MAME)", file = "boot-and-firmware.md", anchor = "K1" }
 matrix-1000 = { note = "Extended Function 7: auto-calibrate, voice display, DAC zero", file = "boot-and-firmware.md", anchor = "Test mode" }
-matrix-6r = { note = "Key chords on master 52: DAC and HFO calibration, tune failures", file = "boot-and-firmware.md", anchor = "Service modes" }
+matrix-6r = { note = "Master 52 key chords: DAC, HFO calibration; a power-on diagnostic path (code)", file = "boot-and-firmware.md", anchor = "Service modes" }
 mks-80 = { note = "CPU board DIP switch SW-1 to JIG after power-on: adjustment mode", file = "boot-and-firmware.md", anchor = "Test mode" }
 microwave = { note = "II: Frontpanel Test by held key or SysEx (code); I: Mode", file = "boot-and-firmware.md", anchor = "K2" }
 tx81z = { note = "Service-manual test program at power-on; reloads factory data", file = "boot-and-firmware.md", anchor = "K2" }
@@ -382,7 +382,7 @@ mmt-8 = { note = "OpenMMT-8, JAM-8 and SLOP-8 replace the EPROM; reported", file
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "mks-80", "mks-70", "virus", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -424,7 +424,6 @@ sr-16 = { note = "Documents only; the SysEx dump format is unpublished", file = 
 rx5 = { note = "Documents only; the bulk dump format is unpublished", file = "README.md", anchor = "S2" }
 ddd-1 = { note = "Documents only; Korg documents its SysEx in the owner's manual", file = "README.md", anchor = "S2" }
 matrix-1000 = { note = "Documents only; others' 1.11 code readings summarised", file = "README.md", anchor = "S2" }
-matrix-6r = { note = "Documents only; the REMOTE connector presses keys, reported", file = "README.md", anchor = "S2" }
 mks-80 = { note = "Documents only; Roland's MIDI booklet not found", file = "README.md", anchor = "S2" }
 mks-70 = { note = "Documents only; Roland's program not studied, Vecoven's documented", file = "README.md", anchor = "S2" }
 virus = { note = "Documents only; update packets decoded by Gearmulator", file = "README.md", anchor = "S2" }
