@@ -39,6 +39,10 @@ dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 cpu = { family = "Analog Devices SHARC", part = "part not identified, 366 MHz", rows = ["H1"], chips = ["sharc214xx-unknown"] }
 dsp = { family = "Analog Devices SHARC", part = "same chip as the CPU", rows = ["H1"], chips = ["sharc214xx-unknown"] }
 
+[devices.d-110]
+cpu = { family = "Intel MCS-96", part = "Intel 8097BH, 12 MHz, 8-bit external bus", rows = ["P1", "H1"], chips = ["i8095"] }
+dsp = { family = "Maker's custom chip", part = "Roland LA32 (MB87136A) voices; HG61H20R36F reverb", rows = ["H5", "H6"], chips = ["roland-la32", "roland-mt32-reverb"] }
+
 [devices.ddd-1]
 cpu = { family = "NEC 8-bit (µPD78xx)", part = "µPD78C10, 12 MHz (some sources call it Zilog)", rows = ["P1", "H1"], chips = ["upd7811"] }
 dsp = { family = "Maker's custom chip", part = "Korg MB661107 gate array, µPD624C multiplying DAC", rows = ["P3", "H2", "H6"], chips = [] }
@@ -175,6 +179,10 @@ dsp = { family = "Maker's custom chip", part = "JV-1080: Roland XP (MBCS30109); 
 cpu = { family = "Zilog Z80", part = "Z80, clock not found", rows = ["P1", "H1"], chips = ["z80"] }
 dsp = { family = "Maker's custom chip", part = "Lexicon Lexichip with writable control store", rows = ["P2", "H2"], chips = ["lexichip-1"] }
 
+[devices.k1000]
+cpu = { family = "Motorola 68k / ColdFire", part = "MC68000P10 (10 MHz part)", rows = ["P1", "H1"], chips = ["m68000"] }
+dsp = { family = "Maker's custom chip", part = "Kurzweil Arnold × 2 (sample playback)", rows = ["P4", "H4"], chips = ["krz-arnold"] }
+
 [devices.k2000]
 cpu = { family = "Motorola 68k / ColdFire", part = "Toshiba TMP68301 (68000 core), K2000; K2500 and K2600 not identified", rows = ["P1", "H1"], chips = ["tmp68301"] }
 dsp = { family = "Maker's custom chip", part = "Kurzweil Hobbes × 2 (voices), Calvin or Janis (sample fetch); DigiTech DSP256 effects (K2000)", rows = ["H2", "H3", "H6"], chips = ["krz-hobbes", "dsp256"] }
@@ -215,6 +223,10 @@ dsp = { family = "Motorola DSP56k", part = "DSP56303, one or three (Microwave II
 cpu = { family = "Not identified", part = "control processor not named; the diagnostics test a base ROM and banks A and B", rows = ["P1", "H1"], chips = [] }
 dsp = { family = "Not identified", part = "master and slave audio processors with writable control stores (very probably Lexicon's own)", rows = ["P2", "H2"], chips = [] }
 
+[devices.m1r]
+cpu = { family = "x86", part = "NEC V50 (µPD70216), 16 MHz", rows = ["P1", "H1"], chips = ["v50"] }
+dsp = { family = "Maker's custom chip", part = "Korg MB87402 tone generators, MB87404 filters (VDF), MB87405 effects (MDE)", rows = ["H3", "H4", "H5"], chips = ["korg-m1-chips"] }
+
 [devices.midigal]
 cpu = { family = "Atmel AVR", part = "ATmega328P", rows = ["H1"], chips = ["avr328p"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
@@ -234,6 +246,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "24 DCOs clocked
 [devices.mks-80]
 cpu = { family = "Intel 8051 family", part = "three P8051-319 with external 2764 EPROMs: master on the CPU board, one slave per module board", rows = ["P1", "H1", "H4"], chips = ["mcs51"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "16 VCOs (CEM3340, Rev 5 IR3R03), IR3109 filters (Rev 5 IR3R05 VCF/VCA)", rows = ["K1", "K2"], chips = [] }
+
+[devices.morpheus]
+cpu = { family = "Motorola 68k / ColdFire", part = "68020 (MC68020), clock not stated", rows = ["P1", "H1"], chips = ["m68020"] }
+dsp = { family = "Maker's custom chip", part = "five E-mu ASICs made by AMI (roles not identified); ADSP-2115 for effects", rows = ["H2", "H3"], chips = ["adsp2115"] }
 
 [devices.motu-828mk3]
 cpu = { family = "Arm7TDMI", part = "AT91SAM7S256", rows = ["C3"], chips = ["arm7-sam7s"] }
@@ -299,9 +315,17 @@ dsp = { family = "Maker's custom chip", part = "E-mu voice chips, as the Orbit's
 cpu = { family = "Not identified", part = "", rows = ["P1"], chips = [] }
 dsp = { family = "None (analogue or discrete circuits)", part = "8 × CEM3379 filter and amplifier; the playback logic not identified", rows = ["K4", "H1"], chips = [] }
 
+[devices.proteus]
+cpu = { family = "Motorola 68k / ColdFire", part = "MC68000P10, 10 MHz, with an MC68901 MFP", rows = ["P1", "H1", "H3"], chips = ["m68000"] }
+dsp = { family = "Maker's custom chip", part = "E-mu Proteus/1 sound chip, 32 voices", rows = ["P4", "H4"], chips = ["emu-proteus1"] }
+
 [devices.pyramid]
 cpu = { family = "Arm Cortex-M", part = "STM32F4 (Cortex-M4)", rows = ["H1"], chips = ["cm4-stm32f4"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
+
+[devices.qsr]
+cpu = { family = "Hitachi H8/500", part = "Hitachi H8/510 (HD6415108), 20 MHz crystal (QS7 and QS6.1; QSR inferred)", rows = ["P1", "H1"], chips = ["h8510"] }
+dsp = { family = "Maker's custom chip", part = "Alesis SG sound generator and FX effects ASICs", rows = ["H4", "H5"], chips = ["alesis-qs-sg", "alesis-qs-fx"] }
 
 [devices.quadraverb]
 cpu = { family = "Intel 8051 family", part = "80C31", rows = ["H1"], chips = ["mcs51"] }
@@ -367,6 +391,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["P4"
 cpu = { family = "x86", part = "NEC V30, 8 MHz", rows = ["H1"], chips = ["v30"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["K1"], chips = [] }
 
+[devices.sg01]
+cpu = { family = "x86", part = "NEC µPD70236 (V53), clock not stated", rows = ["P1", "H1"], chips = ["v53"] }
+dsp = { family = "Maker's custom chip", part = "Akai L7A1045 voice DSP, with an L7A0986 ASIC", rows = ["P4", "H2", "H3"], chips = ["l7a1045"] }
+
 [devices.sp-12]
 cpu = { family = "Zilog Z80", part = "Z80A, 3.3 MHz, with Z80 CTC and SIO", rows = ["H1", "H4", "H5"], chips = ["z80"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "E-mu's discrete playback microcontroller (registers, adders, microcode PROM) driving one shared 12-bit DAC", rows = ["H10", "H9"], chips = [] }
@@ -382,6 +410,10 @@ dsp = { family = "Maker's custom chip", part = "Roland BMC (MKII); WSP (SX); TC2
 [devices.sq-1]
 cpu = { family = "Arm Cortex-M", part = "Cypress/Spansion FM3 (Cortex-M3)", rows = ["C1"], chips = ["cm3-fm3"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
+
+[devices.sq-r]
+cpu = { family = "Motorola 68k / ColdFire", part = "Motorola 68000, 10 MHz (MAME's SQ-1 and SQ-R machine)", rows = ["P1", "H1"], chips = ["m68000"] }
+dsp = { family = "Maker's custom chip", part = "Ensoniq ES5505 (OTIS) voices, ES5510 (ESP) effects", rows = ["H3", "H4"], chips = ["es5505", "es5510"] }
 
 [devices.sr-16]
 cpu = { family = "Intel 8051 family", part = "80C31, 12 MHz", rows = ["P1", "H1"], chips = ["mcs51"] }
@@ -406,6 +438,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H6"
 [devices.td-3]
 cpu = { family = "Arm Cortex-M", part = "GD32F350 (Cortex-M4)", rows = ["H2"], chips = ["cm4-gd32f3"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H1"], chips = [] }
+
+[devices.tg77]
+cpu = { family = "Hitachi H8/500", part = "Hitachi H8/532 (HD6475328F10), 20 MHz crystal", rows = ["P1", "H1"], chips = ["h8532"] }
+dsp = { family = "Maker's custom chip", part = "Yamaha YM7102, YM7103, YM7107, YM7119 (AFM and AWM2), YM3029 DACs", rows = ["H3", "H4"], chips = ["yamaha-sy77-chips"] }
 
 [devices.tr-606]
 cpu = { family = "NEC 4-bit (µCOM-43)", part = "µPD650C-128", rows = ["H1"], chips = ["upd650"] }
@@ -446,6 +482,10 @@ dsp = { family = "Maker's custom chip", part = "Yamaha YM2409 (GEW, voices) and 
 [devices.tx81z]
 cpu = { family = "Hitachi 6800 family", part = "HD63B03XP (HD6303X), 7.16 MHz crystal", rows = ["P1", "H1"], chips = ["hd6303x"] }
 dsp = { family = "Maker's custom chip", part = "Yamaha YM2414 (OPZ) FM, YM3012 DAC", rows = ["P4", "H4"], chips = ["ym2414"] }
+
+[devices.u-220]
+cpu = { family = "Intel MCS-96", part = "P8098, 12 MHz (U-220); N8097BH, 12 MHz (U-110)", rows = ["P1", "H1"], chips = ["i8095"] }
+dsp = { family = "Maker's custom chip", part = "Roland LP: MB87419 + MB87420, 32 voices; U-220 effects on a Toshiba TC23SC140AF", rows = ["P4", "H4", "H6"], chips = ["roland-lp", "tc23sc140"] }
 
 [devices.vf-1]
 cpu = { family = "Hitachi H8", part = "H8/300H family, part not identified", rows = ["C2"], chips = [] }
@@ -1113,6 +1153,7 @@ found = [
 chip = "Roland LP (MB87419 / MB87420)"
 found = [
   { name = "MAME roland_lp", url = "https://github.com/mamedev/mame/blob/master/src/devices/sound/roland_lp.cpp", match = "exact part", status = "partial", scope = "LP registers, rates, loops and sample playback; several registers unknown" },
+  { name = "Helge666/mame (u220 branch)", url = "https://github.com/Helge666/mame/tree/u220", match = "exact part", status = "working", scope = "LP pair and the U-220's IC25 mixer as Ostrich 220 uses them; effects modelled from measurements, not the chip" },
   { name = "gearmulator LP core", url = "https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/custom_chips/lp", match = "exact part", status = "not stated", scope = "32-voice LP with DPCM decode and envelopes; chorus and tremolo voices not modelled" },
 ]
 
@@ -1248,6 +1289,80 @@ found = [
 [emulators.cxd2707]
 chip = "Sony CXD2707"
 found = []
+
+[emulators.emu-proteus1]
+chip = "E-mu Proteus/1 sound chip"
+found = [
+  { name = "MAME proteus_snd", url = "https://github.com/mamedev/mame/blob/master/src/mame/emusys/proteus_snd.cpp", match = "exact part", status = "partial", scope = "32 voices, interpolation and looping rebuilt from the XR firmware and E-mu's patents; tone kernels 1-5 inferred" },
+  { name = "gmcnaught/synthcores (Proteus core)", url = "https://github.com/gmcnaught/synthcores/tree/main/cores/proteus", match = "exact part", status = "partial", scope = "the same chip in HDL for MiSTer, bit-exact to MAME's model" },
+  { name = "Lemus em-digital-p1", url = "https://github.com/lemus-dev/lemus/tree/main/machines/proteus", match = "exact part", status = "partial", scope = "modelled on MAME's reconstruction, with the output stage from the schematic" },
+]
+
+[emulators.adsp2115]
+chip = "ADSP-2115"
+found = [
+  { name = "MAME adsp2100 (ADSP-2115)", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/adsp2100/adsp2100.cpp", match = "exact part", status = "working", scope = "ADSP-2115 among MAME's ADSP-21xx cores; no Morpheus driver" },
+]
+
+[emulators.krz-arnold]
+chip = "Kurzweil Arnold"
+found = []
+
+[emulators.tc23sc140]
+chip = "Toshiba TC23SC140AF (Roland 15239126, U-220 effects)"
+found = []
+
+[emulators.roland-la32]
+chip = "Roland LA32 (MB87136A)"
+found = [
+  { name = "munt mt32emu", url = "https://github.com/munt/munt/tree/master/mt32emu", match = "exact part", status = "working", scope = "the LA32's partials as used by the MT-32, CM-32L and LAPC-I, driven by its own reimplementation of the control program; not the D-110" },
+  { name = "Nuked-MT32", url = "https://github.com/nukeykt/Nuked-MT32", match = "exact part", status = "partial", scope = "LA32 from a decap, run by the MT-32's own firmware on MAME's MCS-96 core; second-generation MT-32 only" },
+  { name = "synthcores MT-32 core", url = "https://github.com/gmcnaught/synthcores/tree/main/cores/mt32", match = "exact part", status = "working", scope = "FPGA (MiSTer) LA32 checked sample for sample against Nuked-MT32, run by the second-generation MT-32's firmware; not the D-110" },
+  { name = "Ostrich 32", url = "https://github.com/Helge666/ostrich-not-emu/tree/main/instruments/ostrich-32", match = "exact part", status = "working", scope = "plug-in on gearmulator's 88emu: the LA32 under the MT-32, CM-32L or CM-32LN firmware; not the D-110" },
+]
+
+[emulators.roland-mt32-reverb]
+chip = "Roland LA-family reverb chip (HG61H20R36F and relatives)"
+found = [
+  { name = "Nuked-MT32", url = "https://github.com/nukeykt/Nuked-MT32", match = "same family", status = "partial", scope = "the MT-32's reverb chip from a decap, running its program ROM" },
+]
+
+[emulators.korg-m1-chips]
+chip = "Korg M1 sound chips: MB87402 TG, MB87404 VDF, MB87405 MDE"
+found = [
+  { name = "tfraudet/za0", url = "https://github.com/tfraudet/za0", match = "exact part", status = "working", scope = "the M1's tone generator, filter and effects chips modelled from the writes of OS Rev 19; the keyboard only" },
+  { name = "Lemus Korg M1", url = "https://github.com/lemus-dev/lemus/tree/main/machines/korgm1", match = "exact part", status = "partial", scope = "TG I and II, both VDFs and the MDE rebuilt around the M1's OS on MAME's V50; filter speed and drive estimated" },
+]
+
+[emulators.yamaha-sy77-chips]
+chip = "Yamaha SY77/TG77 voice and effect chips (YM7102, YM7103, YM7107, YM7119)"
+found = []
+
+[emulators.h8510]
+chip = "Hitachi H8/510"
+found = [
+  { name = "MAME h8500 (H8/510)", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/h8500/h8510.cpp", match = "exact part", status = "working", scope = "H8/510 core with its on-chip peripherals" },
+  { name = "OpenAM-QS61 H8510", url = "https://github.com/alanmarcero/OpenAM-QS61", match = "exact part", status = "working", scope = "clean-room H8/510 interpreter with INTC, timers, both serial units and A/D, booting the QS6.1 firmware" },
+  { name = "gearmulator h8500", url = "https://github.com/dsp56300/gearmulator/tree/main/source/cpu/h8500", match = "exact part", status = "working", scope = "H8/532 and H8/510 cores used by 88emuPlayer" },
+]
+
+[emulators.alesis-qs-sg]
+chip = "Alesis QS sound generator ASIC (SG)"
+found = [
+  { name = "OpenAM-QS61 SgAsic", url = "https://github.com/alanmarcero/OpenAM-QS61", match = "exact part", status = "partial", scope = "64 voices at 48 kHz, pitch, one-pole filter, pan and effect sends from the firmware's register writes" },
+]
+
+[emulators.alesis-qs-fx]
+chip = "Alesis QS effects ASIC (FX)"
+found = [
+  { name = "OpenAM-QS61 FxAsic", url = "https://github.com/alanmarcero/OpenAM-QS61", match = "exact part", status = "partial", scope = "runs the firmware's 128-step effects microcode with delay memory and LFOs; send law inferred" },
+]
+
+[emulators.es5505]
+chip = "Ensoniq ES5505 (OTIS)"
+found = [
+  { name = "MAME es5506 (ES5505)", url = "https://github.com/mamedev/mame/blob/master/src/devices/sound/es5506.cpp", match = "exact part", status = "working", scope = "ES5505 sample playback with filters, as used by MAME's VFX and SD-1 drivers" },
+]
 
 # ---------- Toolchains: what to read, build and run code with, per CPU family ----------
 # [toolchains."FAMILY"], one per cpu.family above ("Not identified" excepted), in the order the Processors page shows them:
@@ -1625,4 +1740,22 @@ compilers = []
 emulators = [
   { name = "MAME f2mc16 (MB90570, MB90610A, MB90640A families)", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/f2mc16" },
   { name = "andrewandneil/f2mc-16-emulator", url = "https://github.com/andrewandneil/f2mc-16-emulator" },
+]
+
+[toolchains."Hitachi H8/500"]
+id = "P25"
+ghidra = "none"
+ghidra_how = "not in Ghidra or Ghidra-Rare; a community H8/500 module exists (c4ashley/ghidra-h8-500)"
+ghidra_url = "https://github.com/c4ashley/ghidra-h8-500"
+disassemblers = [
+  { name = "MAME unidasm (h8500)", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/h8500/h8500dasm.cpp" },
+]
+compilers = [
+  { name = "AS (H8/500)", url = "http://john.ccac.rwth-aachen.de:8000/as/cpulist.html" },
+]
+emulators = [
+  { name = "MAME h8500 (H8/510, H8/520, H8/532, H8/534)", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/h8500" },
+  { name = "Nuked-SC55 (H8/532)", url = "https://github.com/nukeykt/Nuked-SC55" },
+  { name = "gearmulator h8500 (H8/532, H8/510)", url = "https://github.com/dsp56300/gearmulator/tree/main/source/cpu/h8500" },
+  { name = "OpenAM-QS61 (H8/510, clean-room)", url = "https://github.com/alanmarcero/OpenAM-QS61" },
 ]

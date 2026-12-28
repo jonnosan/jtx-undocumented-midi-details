@@ -42,7 +42,7 @@ tsr-24s = { note = "Documented S-DISC SysEx presses any key, reads the parameter
 [capabilities.any-page-by-message]
 title = "Every page or parameter reachable by message"
 about = "No key presses, but messages set every page, parameter or preset."
-devices = ["quadraverb", "bass-station-2", "bigsky", "sr18", "minibrute-2s", "iconnectivity", "s3000xl", "a5000", "r-8", "matrix-1000", "virus", "jp-8080", "jv-1080", "h3000", "gt-pro", "dm-pro", "lxp-15"]
+devices = ["quadraverb", "bass-station-2", "bigsky", "sr18", "minibrute-2s", "iconnectivity", "s3000xl", "a5000", "r-8", "matrix-1000", "virus", "jp-8080", "jv-1080", "h3000", "gt-pro", "dm-pro", "lxp-15", "u-220"]
 
 [capabilities.any-page-by-message.notes]
 quadraverb = { note = "Any page opens by SysEx; display cannot be read back", file = "menu-map.md", anchor = "N2" }
@@ -62,11 +62,12 @@ h3000 = { note = "Parameters, levels and bypass by NRPN; programs by bank and nu
 gt-pro = { note = "Every parameter read and set by Roland RQ1 and DT1", file = "midi-documented.md", anchor = "Address map" }
 dm-pro = { note = "SysEx 10 edits any parameter and the display follows", file = "menu-map.md", anchor = "Remote navigation" }
 lxp-15 = { note = "Any parameter by SysEx; store and recall by event request", file = "menu-map.md", anchor = "Remote navigation" }
+u-220 = { note = "Address-mapped RQ1/DT1 reads and writes every parameter", file = "midi-documented.md", anchor = "D3" }
 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "jamman", "lxp-15"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110"]
 
 [capabilities.service-mode.notes]
 studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
@@ -127,6 +128,11 @@ h3000 = { note = "Eventide's SELFTEST EPROM in an effect socket runs diagnostics
 voiceprism-plus = { note = "Left, Preview and Store at power-on: built-in self test", file = "boot-and-firmware.md", anchor = "K1" }
 jamman = { note = "RESET/BYPASS + FUNCTION at power-on: 16 diagnostics and tools", file = "boot-and-firmware.md", anchor = "K1" }
 lxp-15 = { note = "VIEW held at power-on: 33 diagnostics; Clear All RAM erases", file = "boot-and-firmware.md", anchor = "K1" }
+proteus = { note = "Two buttons held at power-on open diagnostics, Initialize included (reported)", file = "boot-and-firmware.md", anchor = "K1" }
+morpheus = { note = "Reported: both cursor keys at power-on open diagnostics (UltraProteus)", file = "boot-and-firmware.md", anchor = "K1" }
+k1000 = { note = "Both PROGRAM buttons at power-on start the Test Supervisor (code, untried)", file = "boot-and-firmware.md", anchor = "K1" }
+u-220 = { note = "Reported: test modes on both units, with battery check and Memory Initialize", file = "boot-and-firmware.md", anchor = "K2" }
+d-110 = { note = "Enter + Number − at power-on: service tests; RAM tests erase", file = "boot-and-firmware.md", anchor = "K1" }
 
 [capabilities.reset-loader]
 title = "Hidden factory loader at reset"
@@ -235,7 +241,7 @@ voiceprism-plus = { note = "Loader survives a flash erase; resend clear-flash an
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r"]
 
 [capabilities.rom-only.notes]
 orbit-9090 = { note = "Two EPROMs; no flash or software update, chips only", file = "boot-and-firmware.md", anchor = "U1" }
@@ -294,11 +300,19 @@ dps-v55 = { note = "One 27C1000 EPROM at IC704; Sony issued no update", file = "
 dsp1424p = { note = "No update documented; relatives use socketed EPROMs", file = "boot-and-firmware.md", anchor = "U1" }
 dm-pro = { note = "No update file or loader published; route not known", file = "boot-and-firmware.md", anchor = "U1" }
 lxp-15 = { note = "Banked program ROM; the II upgrade went through dealers", file = "boot-and-firmware.md", anchor = "U1" }
+proteus = { note = "Two program EPROMs; updates were new chip pairs", file = "boot-and-firmware.md", anchor = "U1" }
+k1000 = { note = "OS, SETUP and wave ROMs are socketed EPROMs; upgrades are chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
+u-220 = { note = "One program EPROM or mask ROM; no loader known", file = "boot-and-firmware.md", anchor = "U1" }
+d-110 = { note = "Socketed 27C256 EPROM; updates were service-centre chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
+m1r = { note = "Program in two 27C512 EPROMs; no loader documented", file = "boot-and-firmware.md", anchor = "U1" }
+tg77 = { note = "Program in 27C010 EPROMs or a mask ROM; no loader documented", file = "boot-and-firmware.md", anchor = "U1" }
+qsr = { note = "Program in one EPROM (as on the QS7); no loader documented", file = "boot-and-firmware.md", anchor = "U1" }
+sq-r = { note = "Program in two 64 KB EPROMs; no loader documented", file = "boot-and-firmware.md", anchor = "U1" }
 
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
-devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w", "rz-1", "matrix-1000", "matrix-6r", "mks-70", "microwave"]
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w", "rz-1", "matrix-1000", "matrix-6r", "mks-70", "microwave", "k1000", "d-110"]
 
 [capabilities.alternative-firmware.notes]
 e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
@@ -338,11 +352,13 @@ matrix-1000 = { note = "GliGli 1.16 and Tauntek 1.20 EPROM images; reported", fi
 matrix-6r = { note = "Tauntek 2.14 and 2.15 EPROM images for the 6 and 6R; reported", file = "boot-and-firmware.md", anchor = "V5" }
 mks-70 = { note = "Vecoven 3.x and 4.x; flash module loads updates over SysEx", file = "boot-and-firmware.md", anchor = "Vecoven firmware" }
 microwave = { note = "Tallent Edition patches the Microwave II's 2.33 update; reported", file = "boot-and-firmware.md", anchor = "U7" }
+k1000 = { note = "K1000 Studio builds new SETUP and wave chips for the GX; untried", file = "boot-and-firmware.md", anchor = "U2" }
+d-110 = { note = "Rosetta OS patches your own 1.10 dump; Rosetta ROM adds samples", file = "README.md", anchor = "F1" }
 
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s01", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "dpx-1", "asr-10", "k2000", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s01", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "dpx-1", "asr-10", "k2000", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -410,6 +426,14 @@ dps-v55 = { note = "Documents and MAME only; Sony's MIDI guide not found", file 
 dsp1424p = { note = "Documents only; try the DSP1000P's undocumented SysEx set", file = "README.md", anchor = "S2" }
 dm-pro = { note = "Documents only; Alesis's SysEx specification covers the card protocol", file = "README.md", anchor = "S2" }
 lxp-15 = { note = "Documents only; Lexicon documents all eight SysEx types", file = "README.md", anchor = "S2" }
+proteus = { note = "Documents only; front-panel SysEx a lead from the SoundEngine", file = "README.md", anchor = "S2" }
+morpheus = { note = "Documents only; program chips and versions not found", file = "README.md", anchor = "S2" }
+k1000 = { note = "Documents only; no SysEx document found", file = "README.md", anchor = "S2" }
+sg01 = { note = "Documents only; the manual's SysEx chapter not read", file = "README.md", anchor = "S2" }
+m1r = { note = "Documents only; Korg's M1/M1R SysEx function list restated", file = "README.md", anchor = "S1" }
+tg77 = { note = "Documents only; Yamaha's TG77 MIDI data format summarised", file = "README.md", anchor = "S1" }
+qsr = { note = "Documents only; QS SysEx opcodes as implemented by others", file = "README.md", anchor = "S1" }
+sq-r = { note = "Documents only; Ensoniq's external MIDI specification not found", file = "README.md", anchor = "S1" }
 
 [aliases]
 fbq2496 = ["Feedback Destroyer Pro", "FBQ 2496", "FBQ-2496"]
@@ -524,6 +548,16 @@ dps-v55 = ["DPS-V55M", "DPSV55", "DPS V55", "DPS-V55 M", "DPS-V77", "DPSV77", "D
 dsp1424p = ["DSP-1424P", "DSP 1424P", "DSP1424", "Ultramizer Pro", "Behringer Ultramizer Pro", "Ultramizer"]
 dm-pro = ["DMPro", "DM-Pro", "DM Pro", "Alesis DM Pro", "Alesis DMPro"]
 lxp-15 = ["LXP15", "LXP 15", "LXP-15 II", "LXP-15II", "LXP15II", "LXP 15 II", "Lexicon LXP-15"]
+proteus = ["Proteus/1", "Proteus 1", "Proteus/1 XR", "Proteus 1 XR", "Proteus/2", "Proteus 2", "Proteus/2 XR", "Proteus/3", "Proteus 3", "Proteus/3 XR", "Proteus World", "Proteus 1 Plus Orchestral", "Proteus/1+Orch", "E-mu Proteus", "Emu Proteus"]
+morpheus = ["Morpheus", "E-mu Morpheus", "Emu Morpheus", "UltraProteus", "Ultra Proteus", "Ultra-Proteus", "E-mu UltraProteus"]
+k1000 = ["K1000", "Kurzweil 1000", "1000PX", "1000 PX", "1000PX Plus", "1000SX", "1000 SX", "1000HX", "1000 HX", "1000GX", "1000 GX", "1000AX", "1000 AX", "K1200", "K1200 Pro I", "K1000SE", "Pro76", "K1200 Pro II", "K1200 Pro III", "1000AX Plus"]
+sg01 = ["SG01k", "SG01v", "SG01p", "SG-01k", "SG-01v", "SG-01p", "SG01", "Akai SG01v", "Akai SG01k", "Akai SG01p"]
+u-220 = ["U-220", "U220", "Roland U-220", "RS-PCM Sound Module", "U-110", "U110", "Roland U-110", "U-20", "U20", "SN-U110"]
+d-110 = ["D110", "D 110", "Roland D-110", "D-10", "D10", "D-20", "D20"]
+m1r = ["M1R", "M1-R", "M1 R", "M1R EX", "M1R-EX", "M1REX", "Korg M1R", "M1", "Korg M1", "M1 EX", "M1EX"]
+tg77 = ["TG-77", "TG 77", "Yamaha TG77", "SY77", "SY-77", "SY99", "SY-99"]
+qsr = ["QS-R", "QS R", "Alesis QSR", "QSR64", "QS6", "QS7", "QS8", "QS6.1", "QS7.1", "QS8.1", "QuadraSynth", "Quadrasynth"]
+sq-r = ["SQR", "SQ R", "SQ-R Plus", "SQR Plus", "SQ-R+", "SQ-R Plus/32", "SQ-R/32", "Ensoniq SQ-R", "Ensoniq SQ-1", "SQ-2", "KS-32", "Ensoniq SQ-1 Plus"]
 
 # Firmware this project patched or wrote: the wiki's "Patched firmware" page, in this order.
 [patched-firmware]
@@ -544,9 +578,9 @@ groups = [
   { why = "modelled on it, or its model", devices = ["tr-8", "tr-909"] },
   { why = "Roland TR series", devices = ["tr-707", "tr-808", "tr-909", "tr-606", "tr-8", "tr-626"] },
   { why = "same maker", devices = ["a-station", "bass-station", "bass-station-2", "drum-station"] },
-  { why = "same maker", devices = ["quadraverb", "sr18", "hr-16", "sr-16", "midiverb-4", "dm-pro"] },
-  { why = "Korg", devices = ["electribe-2", "kp3plus", "opsix", "sq-1", "volca", "ddd-1"] },
-  { why = "same maker", devices = ["qy70", "su200", "rx5", "tx81z"] },
+  { why = "same maker", devices = ["quadraverb", "sr18", "hr-16", "sr-16", "midiverb-4", "dm-pro", "qsr"] },
+  { why = "Korg", devices = ["electribe-2", "kp3plus", "opsix", "sq-1", "volca", "ddd-1", "m1r"] },
+  { why = "same maker", devices = ["qy70", "su200", "rx5", "tx81z", "tg77"] },
   { why = "same maker, one design's three generations", devices = ["lm-1", "linndrum", "linn-9000"] },
   { why = "E-mu's Emulator line, one generation after another", devices = ["emulator", "emulator-ii", "emulator-iii", "emulator-iv", "e6400", "eos-ultra"] },
   { why = "E-mu's Emax line and its successor", devices = ["emax", "emax-ii", "esi"] },
@@ -585,4 +619,13 @@ groups = [
   { why = "same maker", devices = ["pcm80", "lxp-15", "jamman"] },
   { why = "Lexicon, 31.25 kHz", devices = ["jamman", "lxp-15"] },
   { why = "same MIDI menu and sample rate", devices = ["dsp1000p", "dsp1424p"] },
+  { why = "E-mu's Proteus line, one generation after another", devices = ["proteus", "morpheus"] },
+  { why = "same maker and SysEx protocol family", devices = ["proteus", "morpheus", "orbit-9090"] },
+  { why = "same maker, one generation after another", devices = ["k1000", "k2000"] },
+  { why = "same CPU and voice chip", devices = ["sg01", "s3000xl", "mpc2000"] },
+  { why = "same PCM chip and card data format", devices = ["u-220", "r-8"] },
+  { why = "Roland, same CPU family (MCS-96)", devices = ["d-110", "u-220", "s-550"] },
+  { why = "same CPU (NEC V50)", devices = ["m1r", "fz-10m", "s1000"] },
+  { why = "same CPU family (H8/500)", devices = ["tg77", "qsr"] },
+  { why = "same maker", devices = ["asr-10", "sq-r"] },
 ]

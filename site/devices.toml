@@ -14,6 +14,7 @@ bass-station = { kind = "synth", form = "keyboard-with-rack-family" }
 bass-station-2 = { kind = "synth", form = "keyboard" }
 bcr32 = { kind = "controller", form = "desktop" }
 bigsky = { kind = "fx", form = "pedal" }
+d-110 = { kind = "synth", form = "rack" }
 ddd-1 = { kind = "drum machine", form = "desktop" }
 deq2496 = { kind = "fx", form = "rack" }
 dm-pro = { kind = "drum machine", form = "rack" }
@@ -48,6 +49,7 @@ iconnectivity = { kind = "interface", form = "desktop" }
 jp-8080 = { kind = "synth", form = "rack" }
 jv-1080 = { kind = "synth", form = "rack" }
 jamman = { kind = "fx", form = "rack" }
+k1000 = { kind = "synth", form = "rack" }
 k2000 = { kind = "synth", form = "rack" }
 kordbot = { kind = "sequencer", form = "desktop" }
 kp3plus = { kind = "fx", form = "desktop" }
@@ -58,11 +60,13 @@ matrix-1000 = { kind = "synth", form = "rack" }
 matrix-6r = { kind = "synth", form = "rack" }
 microwave = { kind = "synth", form = "rack" }
 lxp-15 = { kind = "fx", form = "rack" }
+m1r = { kind = "synth", form = "rack" }
 midigal = { kind = "other", form = "desktop" }
 midiverb-4 = { kind = "fx", form = "rack" }
 minibrute-2s = { kind = "synth", form = "desktop" }
 mks-70 = { kind = "synth", form = "rack" }
 mks-80 = { kind = "synth", form = "rack" }
+morpheus = { kind = "synth", form = "rack" }
 motu-828-2024 = { kind = "interface", form = "rack" }
 motu-828es = { kind = "interface", form = "rack" }
 motu-828mk3 = { kind = "interface", form = "rack" }
@@ -79,7 +83,9 @@ orbit-9090 = { kind = "synth", form = "rack" }
 pcm80 = { kind = "fx", form = "rack" }
 planet-phatt = { kind = "synth", form = "rack" }
 prophet-2002 = { kind = "sampler", form = "rack" }
+proteus = { kind = "synth", form = "rack" }
 pyramid = { kind = "sequencer", form = "desktop" }
+qsr = { kind = "synth", form = "rack" }
 quadraverb = { kind = "fx", form = "rack" }
 qy70 = { kind = "sequencer", form = "other" }
 r-8 = { kind = "drum machine", form = "desktop" }
@@ -96,16 +102,19 @@ s5000 = { kind = "sampler", form = "rack" }
 s612 = { kind = "sampler", form = "rack" }
 s900 = { kind = "sampler", form = "rack" }
 s950 = { kind = "sampler", form = "rack" }
+sg01 = { kind = "synth", form = "rack" }
 sp-12 = { kind = "drum machine", form = "desktop" }
 sp-1200 = { kind = "drum machine", form = "desktop" }
 sp-404 = { kind = "sampler", form = "desktop" }
 sq-1 = { kind = "sequencer", form = "desktop" }
+sq-r = { kind = "synth", form = "rack" }
 sr-16 = { kind = "drum machine", form = "desktop" }
 sr18 = { kind = "drum machine", form = "desktop" }
 studio-bridge = { kind = "interface", form = "desktop" }
 su200 = { kind = "sampler", form = "desktop" }
 tb-303 = { kind = "synth", form = "desktop" }
 td-3 = { kind = "synth", form = "desktop" }
+tg77 = { kind = "synth", form = "rack" }
 tr-606 = { kind = "drum machine", form = "desktop" }
 tr-626 = { kind = "drum machine", form = "desktop" }
 tr-707 = { kind = "drum machine", form = "desktop" }
@@ -116,6 +125,7 @@ tsr-24s = { kind = "fx", form = "rack" }
 tt606 = { kind = "drum machine", form = "desktop" }
 tx16w = { kind = "sampler", form = "rack" }
 tx81z = { kind = "synth", form = "rack" }
+u-220 = { kind = "synth", form = "rack" }
 vf-1 = { kind = "fx", form = "rack" }
 virus = { kind = "synth", form = "desktop" }
 voiceprism-plus = { kind = "fx", form = "rack" }
