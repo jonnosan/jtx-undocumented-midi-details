@@ -73,9 +73,10 @@ proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550"]
 
 [capabilities.service-mode.notes]
+s-550 = { note = "Boot ROM serial monitor at power-on: read, write, run code", file = "boot-and-firmware.md", anchor = "B10" }
 planet-phatt = { note = "Key pattern at power-on runs a diagnostics menu", file = "boot-and-firmware.md", anchor = "B1" }
 procussion = { note = "Key pattern at power-on runs a diagnostics menu", file = "boot-and-firmware.md", anchor = "B3" }
 studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
@@ -153,9 +154,10 @@ jp-8080 = { note = "Factory test by two power-on key combinations; buttons not r
 [capabilities.reset-loader]
 title = "Hidden factory loader at reset"
 about = "Code that loads memory or runs a cartridge at reset, for the factory."
-devices = ["tr-808", "tr-606", "tb-303", "tr-909", "tr-707", "mc-50", "nord-rack-2"]
+devices = ["tr-808", "tr-606", "tb-303", "tr-909", "tr-707", "mc-50", "nord-rack-2", "s-550"]
 
 [capabilities.reset-loader.notes]
+s-550 = { note = "Boot ROM monitor writes RAM and runs code, very probably over MIDI", file = "boot-and-firmware.md", anchor = "B10" }
 tr-808 = { note = "PB0 high at reset runs a factory RAM loader, not the sequencer", file = "boot-and-firmware.md", anchor = "R4" }
 tr-606 = { note = "Port B bit 0 high at reset enters a factory RAM loader", file = "boot-and-firmware.md", anchor = "R4" }
 tb-303 = { note = "Port B bit 0 held high at reset enters a service loader", file = "boot-and-firmware.md", anchor = "R4" }
@@ -391,7 +393,7 @@ mc-50 = { note = "QUALEA-500, a third-party system disk (download to come); repo
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "virus", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "virus", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -416,7 +418,6 @@ s950 = { note = "No firmware read; the S900's service messages untried here", fi
 s3000 = { note = "Only findings carried over from S1000 and XL models", file = "README.md", anchor = "S2" }
 mpc3000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 mpc2000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
-s-550 = { note = "No firmware read; documents and MAME only", file = "README.md", anchor = "S2" }
 tx16w = { note = "Documents only; Yamaha's panel and bulk SysEx never published", file = "README.md", anchor = "S2" }
 prophet-2002 = { note = "Documents only; CPU and program not studied by anyone found", file = "README.md", anchor = "S2" }
 asr-10 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
