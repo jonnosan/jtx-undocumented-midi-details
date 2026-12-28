@@ -582,8 +582,8 @@ def build():
         mm = folder / "menu-map.md"
         if mm.exists():
             mp = menumap.Map(mm)
-            if (ROOT / slug / "ghidra-labels.csv").exists():
-                write(f"data/{slug}/ghidra-labels.csv", (ROOT / slug / "ghidra-labels.csv").read_text(encoding="utf-8"))
+            for f in sorted((ROOT / slug).glob("ghidra-labels*.csv")):
+                write(f"data/{slug}/{f.name}", f.read_text(encoding="utf-8"))
             write(f"data/{slug}/menu-map.json", json.dumps(
                 {"device": slug, "home": mp.homes, "panel": mp.panel, "states": mp.states, "moves": mp.moves,
                  "take_care": mp.care, "traps": mp.trap_rows}, ensure_ascii=False, indent=1))
@@ -845,10 +845,13 @@ def starter(d, readme, procs, by_device):
     if ref[0] or ref[1]:
         fields.append('<dt>Reference</dt><dd>' + " · ".join(x for x in (("Vintage Synth Explorer: " + ", ".join(ref[0])) if ref[0] else "",
                                                                      ("Wikipedia: " + ", ".join(ref[1])) if ref[1] else "") if x) + '</dd>')
-    if (ROOT / slug / "ghidra-labels.csv").exists():
-        n = sum(1 for r in (ROOT / slug / "ghidra-labels.csv").read_text(encoding="utf-8").splitlines()[1:] if r.strip() and not r.startswith("#"))
+    kit = sorted((ROOT / slug).glob("ghidra-labels*.csv"))
+    if kit:
+        def count(f):
+            return sum(1 for r in f.read_text(encoding="utf-8").splitlines()[1:] if r.strip() and not r.startswith("#"))
+        files = " · ".join(f'<a href="/data/{slug}/{f.name}">{count(f)} labels{(" (" + f.stem[len("ghidra-labels-"):] + ")") if f.stem != "ghidra-labels" else ""}</a>' for f in kit)
         fields.append(f'<dt>Ghidra kit</dt><dd><a href="/{slug}/boot-and-firmware/#ghidra-quick-start">quick start</a> · '
-                      f'<a href="/data/{slug}/ghidra-labels.csv">{n} labels (CSV)</a> · <a href="/data/ghidra/import_labels.py">import script</a></dd>')
+                      f'{files} · <a href="/data/ghidra/import_labels.py">import script</a></dd>')
     fields.append(f'<dt>Start here</dt><dd><a href="/{slug}/boot-and-firmware/">Boot and firmware</a> · '
                   f'<a href="/{slug}/hardware/">Hardware</a> · <a href="/{slug}/midi-undocumented/">Undocumented MIDI</a></dd>')
     return f'<div data-pagefind-ignore><b>Firmware starter</b><dl class="fs">{"".join(fields)}</dl></div>'

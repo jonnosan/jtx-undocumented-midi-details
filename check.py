@@ -369,26 +369,30 @@ J_ROWS = ("J1", "J2", "J3", "J4", "J5", "J6")
 
 def ghidra_kit_problems(dev: Path) -> list[str]:
     """The optional Ghidra kit (ghidra/README.md): rows J1-J6 under "## Ghidra quick start" in boot-and-firmware.md,
-    and ghidra-labels.csv. Either needs the other; the CSV holds addresses and our names only."""
+    and one labels file per program: ghidra-labels.csv, or ghidra-labels-PART.csv when the firmware is more than one
+    image (each loads into its own Ghidra program). Each needs the other; the CSVs hold addresses and our names only."""
     import csv
     out = []
     bf = dev / "boot-and-firmware.md"
     text = bf.read_text(encoding="utf-8") if bf.exists() else ""
     sec = text.partition("\n## Ghidra quick start\n")[2].partition("\n## ")[0]
-    labels = dev / "ghidra-labels.csv"
-    if not sec and not labels.exists():
+    files = sorted(dev.glob("ghidra-labels*.csv"))
+    if not sec and not files:
         return out
     if sec:
         for rid in J_ROWS:
             if not re.search(rf"^\| {rid} \|", sec, re.M):
                 out.append(f"{bf.relative_to(ROOT)}: Ghidra quick start has no row {rid}")
-        if not labels.exists():
-            out.append(f"{dev.name}: a Ghidra quick start but no ghidra-labels.csv")
-        elif "ghidra-labels.csv" not in sec:
-            out.append(f"{bf.relative_to(ROOT)}: Ghidra quick start doesn't link ghidra-labels.csv")
-    if labels.exists():
-        if not sec:
-            out.append(f"{dev.name}: ghidra-labels.csv but no '## Ghidra quick start' in boot-and-firmware.md")
+        if not files:
+            out.append(f"{dev.name}: a Ghidra quick start but no ghidra-labels*.csv")
+        for f in files:
+            if f.name not in sec:
+                out.append(f"{bf.relative_to(ROOT)}: Ghidra quick start doesn't link {f.name}")
+    elif files:
+        out.append(f"{dev.name}: ghidra-labels*.csv but no '## Ghidra quick start' in boot-and-firmware.md")
+    for labels in files:
+        if not re.fullmatch(r"ghidra-labels(-[a-z0-9]+)?\.csv", labels.name):
+            out.append(f"{labels.relative_to(ROOT)}: name it ghidra-labels.csv or ghidra-labels-PART.csv (lower case)")
         rows = list(csv.reader(labels.read_text(encoding="utf-8").splitlines()))
         if not rows or [c.strip() for c in rows[0]] != ["address", "name", "kind", "note"]:
             out.append(f"{labels.relative_to(ROOT)}: first line must be address,name,kind,note")
@@ -413,7 +417,6 @@ def ghidra_kit_problems(dev: Path) -> list[str]:
                 out.append(f"{labels.relative_to(ROOT)}:{n}: address {a} listed twice")
             seen.add(key)
     return out
-
 
 def main() -> int:
     problems = []

@@ -6,7 +6,7 @@ with your own copy of the image (we never publish images):
 | ID | Part | Where | What it holds |
 |---|---|---|---|
 | G1 | **Ghidra quick start** | a section of the device's `boot-and-firmware.md`, rows J1 to J6 | how to get from the image to a loaded, correctly mapped program |
-| G2 | **Labels file** | `ghidra-labels.csv` in the device folder | the routines, tables and RAM and I/O addresses we named, one line each |
+| G2 | **Labels file** | `ghidra-labels.csv` in the device folder; where the firmware is more than one image (a boot ROM and a disk OS, say), one file per image, `ghidra-labels-PART.csv`, each for its own Ghidra program | the routines, tables and RAM and I/O addresses we named, one line each |
 | G3 | **Import script** | [`import_labels.py`](import_labels.py) here | reads a labels file into the open program: functions made and named, labels set, notes as comments |
 
 ## The J rows
@@ -37,5 +37,5 @@ Only addresses and our own names and notes: no bytes from the image and no decom
 
 1. Load your image as J1 to J3 say, and let Ghidra analyse it.
 2. Script Manager → add this folder (or the downloaded `import_labels.py`) → run it and pick the device's
-   `ghidra-labels.csv`.
+   labels file for that image.
 3. Start from the J5 routines.
