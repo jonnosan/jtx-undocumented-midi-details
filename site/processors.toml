@@ -47,9 +47,17 @@ dsp = { family = "Maker's custom chip", part = "Korg MB661107 gate array, µPD62
 cpu = { family = "Analog Devices Blackfin", part = "ADSP-BF531 (V1 hardware: an Arm core)", rows = ["H1", "H2"], chips = ["bf"] }
 dsp = { family = "Analog Devices SHARC", part = "2 × ADSP-21065L", rows = ["H3"], chips = ["sharc21065"] }
 
+[devices.dm-pro]
+cpu = { family = "Not identified", part = "main and trigger processors not named", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "Not identified", part = "64-voice sample playback, 16 MB ROM; effects from the Q20", rows = ["P3", "P4"], chips = [] }
+
 [devices.dmx]
 cpu = { family = "Zilog Z80", part = "Z80, 2.456 MHz", rows = ["H1", "P1"], chips = ["z80"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "eight voice cards: 555 clock, counter, sample EPROM and AM6070 companding converter each", rows = ["P4", "H9"], chips = [] }
+
+[devices.dps-v55]
+cpu = { family = "Fujitsu F2MC-16", part = "MB90641A (F²MC-16L), 4 MHz crystal; DPS-V55", rows = ["P1", "H1"], chips = ["mb90641a"] }
+dsp = { family = "Maker's custom chip", part = "Sony CXD2707, 49.152 MHz crystal (DPS-V55)", rows = ["P3", "H2"], chips = ["cxd2707"] }
 
 [devices.dpx-1]
 cpu = { family = "Motorola 68k / ColdFire", part = "68000", rows = ["P1"], chips = ["m68000"] }
@@ -74,6 +82,10 @@ dsp = { family = "Not identified", part = "16 digital oscillators, chips not nam
 [devices.dsp1000p]
 cpu = { family = "Intel 8051 family", part = "8032 class", rows = ["H1"], chips = ["mcs51"] }
 dsp = { family = "TI TMS57002", part = "TMS57002", rows = ["H6"], chips = ["tms57002"] }
+
+[devices.dsp1424p]
+cpu = { family = "Not identified", part = "not named; very probably an 8051-family part as in the DSP1000P", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "Not identified", part = "a 24-bit DSP, not named; 46.875 kHz, the DSP1000P's TMS57002 rate", rows = ["P2", "H2"], chips = [] }
 
 [devices.dsp2024p]
 cpu = { family = "Intel 8051 family", part = "8032 class (Philips)", rows = ["H1"], chips = ["mcs51"] }
@@ -135,6 +147,10 @@ dsp = { family = "Maker's custom chip", part = "Casio/NEC gate arrays GAA, GAB, 
 cpu = { family = "Motorola 6809", part = "68A09, about 4.5 MHz oscillator (1.14 MHz bus)", rows = ["P1", "H1"], chips = ["m6809"] }
 dsp = { family = "TI TMS320", part = "3 × TMS32010 (or TMS320C10), 18.35 MHz, the PELs", rows = ["P4", "H11"], chips = ["tms32010"] }
 
+[devices.gt-pro]
+cpu = { family = "Not identified", part = "", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "Not identified", part = "twin COSM engines; chips not named in any source found", rows = ["P2"], chips = [] }
+
 [devices.hd1000]
 cpu = { family = "NEC 4-bit (µPD7500)", part = "µPD7502", rows = ["H1"], chips = ["upd7502"] }
 dsp = { family = "Maker's custom chip", part = "NEC µPD65010 gate array (by inference)", rows = ["H2"], chips = [] }
@@ -154,6 +170,10 @@ dsp = { family = "Maker's custom chip", part = "Roland ESP (Toshiba TC170C140): 
 [devices.jv-1080]
 cpu = { family = "Hitachi SuperH", part = "JV-1080: HD6437034 (SH-1), 64 KB inside; JV-880: HD6435328 (H8/532), 20 MHz", rows = ["P2", "J1", "P1", "H1"], chips = ["sh7034", "h8532"] }
 dsp = { family = "Maker's custom chip", part = "JV-1080: Roland XP (MBCS30109); JV-880: Roland GP4 (TC6116AF)", rows = ["P5", "J3", "H3"], chips = ["roland-xp", "roland-gp4"] }
+
+[devices.jamman]
+cpu = { family = "Zilog Z80", part = "Z80, clock not found", rows = ["P1", "H1"], chips = ["z80"] }
+dsp = { family = "Maker's custom chip", part = "Lexicon Lexichip with writable control store", rows = ["P2", "H2"], chips = ["lexichip-1"] }
 
 [devices.k2000]
 cpu = { family = "Motorola 68k / ColdFire", part = "Toshiba TMP68301 (68000 core), K2000; K2500 and K2600 not identified", rows = ["P1", "H1"], chips = ["tmp68301"] }
@@ -191,9 +211,17 @@ dsp = { family = "None (analogue or discrete circuits)", part = "six Curtis CEM3
 cpu = { family = "Motorola 68k / ColdFire", part = "MC68000 (Microwave I); MC68331, CPU32 core (Microwave II, XT, XTk)", rows = ["P1", "H1", "H6"], chips = ["m68000", "mc68331"] }
 dsp = { family = "Motorola DSP56k", part = "DSP56303, one or three (Microwave II); the Microwave I has a Waldorf ASIC and CEM analogue filters instead", rows = ["P2", "H7", "H4"], chips = ["dsp56303", "waldorf-mw1-asic"] }
 
+[devices.lxp-15]
+cpu = { family = "Not identified", part = "control processor not named; the diagnostics test a base ROM and banks A and B", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "Not identified", part = "master and slave audio processors with writable control stores (very probably Lexicon's own)", rows = ["P2", "H2"], chips = [] }
+
 [devices.midigal]
 cpu = { family = "Atmel AVR", part = "ATmega328P", rows = ["H1"], chips = ["avr328p"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
+
+[devices.midiverb-4]
+cpu = { family = "Intel 8051 family", part = "8051-type part (inferred), 12 MHz from the M4", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "Maker's custom chip", part = "Alesis M4 (2-27-0031); later boards possibly M4C (2-27-0044)", rows = ["P4", "H3"], chips = ["alesis-m4"] }
 
 [devices.minibrute-2s]
 cpu = { family = "Arm Cortex-M", part = "STM32F103xC class (Cortex-M3)", rows = ["H1"], chips = ["cm3-stm32f1"] }
@@ -262,6 +290,10 @@ dsp = { family = "Maker's custom chip", part = "E-mu G-chip (voices), H-chip (fi
 [devices.pcm80]
 cpu = { family = "x86", part = "NEC V40, with a Z80 as slave", rows = ["H1", "C3"], chips = ["v40", "z80"] }
 dsp = { family = "Motorola DSP56k", part = "DSP56002, with Lexicon's LexiChip-2 and Tacochip", rows = ["H2"], chips = ["dsp56002", "lexichip"] }
+
+[devices.planet-phatt]
+cpu = { family = "Motorola 68k / ColdFire", part = "MC68HC000 (68000), 10 MHz", rows = ["P1", "H1"], chips = ["m68000"] }
+dsp = { family = "Maker's custom chip", part = "E-mu voice chips, as the Orbit's G-chip and H-chip", rows = ["H5"], chips = ["emu-g"] }
 
 [devices.prophet-2002]
 cpu = { family = "Not identified", part = "", rows = ["P1"], chips = [] }
@@ -399,6 +431,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H7"
 cpu = { family = "NEC 8-bit (µPD78xx)", part = "µPD7811G, run as a µPD7810", rows = ["H9"], chips = ["upd7811"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H1"], chips = [] }
 
+[devices.tsr-24s]
+cpu = { family = "Not identified", part = "host CPU not named; 10 MHz on the TSR-24, 20 MHz on the TSR-24S", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "Maker's custom chip", part = "DigiTech S-DISC (24-bit data, 48-bit accumulator)", rows = ["P2", "H2"], chips = [] }
+
 [devices.tt606]
 cpu = { family = "Not identified", part = "", rows = [], chips = [] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H1"], chips = [] }
@@ -418,6 +454,10 @@ dsp = { family = "Maker's custom chip", part = "Roland ESP (inferred)", rows = [
 [devices.virus]
 cpu = { family = "Intel 8051 family", part = "SAB 80C535-N (A, B, Rack, Classic), SAF 80C515-L24N (C, Rack XL)", rows = ["P1", "H1"], chips = ["sab80c535", "mcs51"] }
 dsp = { family = "Motorola DSP56k", part = "DSP56303 (A), DSP56311 (B), DSP56362 (C)", rows = ["P2", "H2"], chips = ["dsp56303", "dsp56311", "dsp56362"] }
+
+[devices.voiceprism-plus]
+cpu = { family = "Not identified", part = "host processor not named in a public source", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "Analog Devices ADSP-21xx", part = "ADSP-2181 (named by the self test); the VoiceCraft card's DSP not named", rows = ["P4", "H4"], chips = ["adsp2181"] }
 
 [devices.volca]
 cpu = { family = "Arm Cortex-M", part = "Cortex-M3; bass: Toshiba TMPM330", rows = ["H1", "H2"], chips = ["cm3-tmpm330"] }
@@ -1189,6 +1229,26 @@ found = [
   { name = "Tranilaudio/H3500_plugin tms32010", url = "https://github.com/Tranilaudio/H3500_plugin/blob/main/src/tms32010.h", match = "exact part", status = "working", scope = "three TMS32010 PELs on the H3000's global bus, bit-exact to its author's Python model" },
 ]
 
+[emulators.alesis-m4]
+chip = "Alesis M4 / M4C effects ASIC (MidiVerb 4, MicroVerb 4, NanoVerb)"
+found = []
+
+[emulators.lexichip-1]
+chip = "Lexicon Lexichip (first generation, with writable control store)"
+found = []
+
+[emulators.mb90641a]
+chip = "Fujitsu MB90641A (F²MC-16L)"
+found = [
+  { name = "MAME mb90640a", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/f2mc16/mb90640a.cpp", match = "exact part", status = "not stated", scope = "MB90641A on MAME's F²MC-16 core, with ports; used by the DPS-V55 skeleton" },
+  { name = "MAME dpsv55", url = "https://github.com/mamedev/mame/blob/master/src/mame/sony/dpsv55.cpp", match = "exact part", status = "partial", scope = "the DPS-V55 itself: CPU, EPROM, battery SRAM, LCD; skeleton, no sound, DSP not emulated" },
+  { name = "andrewandneil/f2mc-16-emulator", url = "https://github.com/andrewandneil/f2mc-16-emulator", match = "same family", status = "not stated", scope = "F²MC-16LX MB90540/545 series: CPU core, peripherals, flash, in Rust" },
+]
+
+[emulators.cxd2707]
+chip = "Sony CXD2707"
+found = []
+
 # ---------- Toolchains: what to read, build and run code with, per CPU family ----------
 # [toolchains."FAMILY"], one per cpu.family above ("Not identified" excepted), in the order the Processors page shows them:
 #   id          the row ID on the page (P1, P2…)
@@ -1551,3 +1611,18 @@ ghidra_url = "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidr
 disassemblers = []
 compilers = []
 emulators = []
+
+[toolchains."Fujitsu F2MC-16"]
+id = "P24"
+ghidra = "Ghidra-Rare module"
+ghidra_how = "F2MC-16LX, a community module (from mehmooda/F2MC-16LX)"
+ghidra_url = "https://github.com/aleph-void/AV-Ghidra-SLEIGH-Fujitsu-F2MC16LX/blob/ghidra-rare/GHIDRA-RARE.md"
+disassemblers = [
+  { name = "MAME unidasm (f2mc16)", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/f2mc16/f2mc16d.cpp" },
+  { name = "mehmooda/F2MC-16LX (Ghidra)", url = "https://github.com/mehmooda/F2MC-16LX" },
+]
+compilers = []
+emulators = [
+  { name = "MAME f2mc16 (MB90570, MB90610A, MB90640A families)", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/f2mc16" },
+  { name = "andrewandneil/f2mc-16-emulator", url = "https://github.com/andrewandneil/f2mc-16-emulator" },
+]
