@@ -71,7 +71,7 @@ The 1999 K2000-series guide on Kurzweil's site describes this flash boot loader 
 ## Ghidra quick start
 
 For your own session on your own copy of the K2000 OS 2.0J ([R1](sources.md#R1)). The labels file is
-[ghidra-labels.csv](ghidra-labels.csv) (12 entries for the OS image, functions and code sites: the SysEx receive parser and its
+[ghidra-labels.csv](ghidra-labels.csv) (14 entries for the OS image, functions and code sites: the SysEx receive code and its
 header checks, the VAST DSP-name lookup, the diagnostics strings), loaded by
 [import_labels.py](../ghidra/import_labels.py) ([how](../ghidra/README.md)). Its addresses are run-time addresses,
 with the image at `0x100000`.
@@ -82,7 +82,7 @@ with the image at `0x100000`.
 | J2 | Language | Ghidra's built-in `68000:BE:32:default`, raw binary loader, big-endian; base `0x100000` (see J6). Auto-analysis then finds 1,801 functions | code |
 | J3 | Memory blocks | the OS image at `0x100000`–`0x1FFFFF`, read and execute; work RAM at `0x0` (after boot); setup ROM `0x280000`–`0x2BFFFF`; PRAM `0x400000`; Calvin `0x500000`–`0x5004FF`; the two Hobbes chips at `0x600000` and `0x680000`; LCD `0x700000`–`0x700003`, low byte lane; RAM `0x780000`–`0x78FFFF`; the swap-bit register `0x7E0000` (bit 4). The CPU is a TMP68301: its on-chip serial ports, timers, interrupt controller and DMA are memory-mapped and added by hand; MIDI is on its serial port | code (the base); reported, the other blocks ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
 | J4 | Entry points | the reset vectors are read at `0x0` before the swap (stack `0x00020000`, start `0x12`), so they are not in a base-`0x100000` program at those addresses; the boot sets the swap bit and runs on from `0x100000` ([B4](#B4)). MAME's two-second jump through `0x80` is an emulator shortcut ([B5](#B5)) | code; reported ([MAME krz2000.cpp](https://github.com/mamedev/mame/blob/master/src/mame/kurzweil/krz2000.cpp)) |
-| J5 | Where to start | the SysEx receive parser `0x15B1CC`–`0x15B788` and its byte reader `0x15B3E8`; header checks: device `0x15B58C`, product `0x15B5B4`, manufacturer `0x15B5E4`, `F0` `0x15B618`, `F7` `0x15B620`. Once a header passes, the parser calls `0x160300` and `0x10BED0`: follow those to find the message-type dispatcher, which is not located. The VAST DSP-block name lookup `0x115C48` (common tail `0x116106`); a generic format and copy helper `0x10894E`; the diagnostics strings `0x1A5080` | code |
+| J5 | Where to start | the SysEx receive code `0x15B1CC`–`0x15B788` (`0x15B1CC` itself is a byte-compare helper) and its byte reader `0x15B3E8`; header checks: device `0x15B58C`, product `0x15B5B4`, manufacturer `0x15B5E4`, `F0` `0x15B618`, `F7` `0x15B620`; the body reader `0x160300` and the 7-bit value reader `0x15FE20`; the MIDI Scope history `0x10BED0`; the diagnostics strings at `0x1A5080` | code |
 | J6 | Traps | **the base is `0x100000`, not `0x0`**: the vectors sit at `0x0`, but at base `0x0` every absolute reference dangles (2,085 of them land in `0x100000`–`0x1FFFFF`, none low) and fewer functions are found. **A `cmpi` chain is not a dispatcher until its cases are read**: the one at `0x115C48` compares values from `01` to `44`, which look like K2 message types and PANEL button codes, but each case loads a DSP block-name string | code |
 
 ## Open questions

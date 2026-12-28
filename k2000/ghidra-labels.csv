@@ -1,13 +1,15 @@
 address,name,kind,note
-0x100000,os_runtime_base,data,"OS runtime base; program ROM maps here after the boot swap bit (not 0x0)"
-0x10894E,fmt_or_copy_helper,function,"generic format/copy helper (0xNNNN selector in D1w)"
-0x115C48,vast_dsp_name_lookup,function,"VAST DSP-block-ID -> name-string lookup; NOT a SysEx dispatcher"
-0x116106,vast_name_lookup_tail,function,"common tail of the DSP-name lookup (returns name ptr in A4)"
-0x15B1CC,sysex_rx_parser,function,"SysEx/MIDI receive parser (0x15B1CC-0x15B788); F0 07 <dev> 78 envelope"
-0x15B3E8,sysex_getbyte,function,"get-byte helper feeding the parser"
-0x15B58C,hdr_check_device,function,"header: stored device-ID compare (0x7F omni)"
-0x15B5B4,hdr_check_product,function,"header: product-ID compare (0x78); confirms 0x78 on the K2000"
-0x15B5E4,hdr_check_mfr,function,"header: manufacturer-ID compare (0x07 Kurzweil)"
-0x15B618,hdr_check_f0,function,"header: SysEx start F0"
-0x15B620,hdr_check_f7,function,"SysEx end F7"
-0x1A5080,diagnostics_strings,data,"DIAGNOSTICS string block (K2000J Diagnostic...); 1+2+3 entry documented"
+0x100000,os_runtime_base,data,OS runtime base; program ROM maps here after the boot swap bit (not 0x0)
+0x115C48,vast_dsp_name_lookup,function,VAST DSP-block-ID -> name-string lookup; NOT a SysEx dispatcher
+0x116106,vast_name_lookup_tail,function,common tail of the DSP-name lookup (returns name ptr in A4)
+0x10BED0,midi_scope_history,function,shifts a 7-entry MIDI-event history ring; feeds the MIDI Scope monitor
+0x15B1CC,memcmp_bytes,function,byte-compare loop (memcmp-style); returns equal/not-equal
+0x15B3E8,sysex_getbyte,function,SysEx get-byte helper; reads the next MIDI byte (used across the parser)
+0x15B58C,hdr_check_device,data,code site: SysEx header: stored device-ID compare (0x7F omni)
+0x15B5B4,hdr_check_product,data,code site: SysEx header: product-ID compare (0x78); confirms 0x78 on the K2000
+0x15B5E4,hdr_check_mfr,data,code site: SysEx header: manufacturer-ID compare (0x07 Kurzweil)
+0x15B618,hdr_check_f0,data,code site: SysEx header: start byte F0
+0x15B620,hdr_check_f7,data,code site: SysEx end byte F7
+0x15FE20,sysex_read_value_7bit,function,multi-byte 7-bit value reader (LSB-first 7-bit groups); K2 value encoding
+0x160300,sysex_body_reader,function,reads a structured SysEx body via the 7-bit reader; branches on sub-type 1/6
+0x1A5080,diagnostics_strings,data,DIAGNOSTICS string block (K2000J Diagnostic...); 1+2+3 entry documented
