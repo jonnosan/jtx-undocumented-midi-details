@@ -43,6 +43,10 @@ dsp = { family = "Analog Devices SHARC", part = "same chip as the CPU", rows = [
 cpu = { family = "Intel MCS-96", part = "Intel 8097BH, 12 MHz, 8-bit external bus", rows = ["P1", "H1"], chips = ["i8095"] }
 dsp = { family = "Maker's custom chip", part = "Roland LA32 (MB87136A) voices; HG61H20R36F reverb", rows = ["H5", "H6"], chips = ["roland-la32", "roland-mt32-reverb"] }
 
+[devices.d4]
+cpu = { family = "Intel 8051 family", part = "80C31, 12 MHz", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "Maker's custom chip", part = "Alesis DM3 sound ASIC (DM3ET0, the DM3AG family), PCM54 DAC; the DM5 adds a D56IFT ASIC and AK4319 DACs", rows = ["P4", "H7", "H8"], chips = ["alesis-dm3ag"] }
+
 [devices.ddd-1]
 cpu = { family = "NEC 8-bit (µPD78xx)", part = "µPD78C10, 12 MHz (some sources call it Zilog)", rows = ["P1", "H1"], chips = ["upd7811"] }
 dsp = { family = "Maker's custom chip", part = "Korg MB661107 gate array, µPD624C multiplying DAC", rows = ["P3", "H2", "H6"], chips = [] }
@@ -94,6 +98,10 @@ dsp = { family = "Not identified", part = "a 24-bit DSP, not named; 46.875 kHz, 
 [devices.dsp2024p]
 cpu = { family = "Intel 8051 family", part = "8032 class (Philips)", rows = ["H1"], chips = ["mcs51"] }
 dsp = { family = "TI TMS57002", part = "TMS57002", rows = ["H2"], chips = ["tms57002"] }
+
+[devices.dsx]
+cpu = { family = "Zilog Z80", part = "Z80, 2.4576 MHz (4.9152 MHz crystal halved)", rows = ["H1", "P1"], chips = ["z80"] }
+dsp = { family = "None (no audio)", part = "", rows = ["K10"], chips = [] }
 
 [devices.e6400]
 cpu = { family = "Motorola 68k / ColdFire", part = "68C020", rows = ["H1"], chips = ["m68020"] }
@@ -227,6 +235,10 @@ dsp = { family = "Not identified", part = "master and slave audio processors wit
 cpu = { family = "x86", part = "NEC V50 (µPD70216), 16 MHz", rows = ["P1", "H1"], chips = ["v50"] }
 dsp = { family = "Maker's custom chip", part = "Korg MB87402 tone generators, MB87404 filters (VDF), MB87405 effects (MDE)", rows = ["H3", "H4", "H5"], chips = ["korg-m1-chips"] }
 
+[devices.mc-50]
+cpu = { family = "Zilog Z80", part = "Hitachi HD64180R1F6 (Z180 family), 10 MHz crystal", rows = ["P1", "H1"], chips = ["z180"] }
+dsp = { family = "None (no audio)", part = "", rows = ["K6"], chips = [] }
+
 [devices.midigal]
 cpu = { family = "Atmel AVR", part = "ATmega328P", rows = ["H1"], chips = ["avr328p"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
@@ -246,6 +258,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "24 DCOs clocked
 [devices.mks-80]
 cpu = { family = "Intel 8051 family", part = "three P8051-319 with external 2764 EPROMs: master on the CPU board, one slave per module board", rows = ["P1", "H1", "H4"], chips = ["mcs51"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "16 VCOs (CEM3340, Rev 5 IR3R03), IR3109 filters (Rev 5 IR3R05 VCF/VCA)", rows = ["K1", "K2"], chips = [] }
+
+[devices.mmt-8]
+cpu = { family = "Intel 8051 family", part = "80C31 (8031 in the service manual's text), 12 MHz", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "None (no audio)", part = "", rows = ["K6"], chips = [] }
 
 [devices.morpheus]
 cpu = { family = "Motorola 68k / ColdFire", part = "68020 (MC68020), clock not stated", rows = ["P1", "H1"], chips = ["m68020"] }
@@ -311,6 +327,10 @@ dsp = { family = "Motorola DSP56k", part = "DSP56002, with Lexicon's LexiChip-2 
 cpu = { family = "Motorola 68k / ColdFire", part = "MC68HC000 (68000), 10 MHz", rows = ["P1", "H1"], chips = ["m68000"] }
 dsp = { family = "Maker's custom chip", part = "E-mu voice chips, as the Orbit's G-chip and H-chip", rows = ["H5"], chips = ["emu-g"] }
 
+[devices.procussion]
+cpu = { family = "Motorola 68k / ColdFire", part = "MC68000P10, 10 MHz, with an MC68901 MFP (as MAME's Proteus/1 XR machine)", rows = ["P1", "H1", "H3"], chips = ["m68000"] }
+dsp = { family = "Maker's custom chip", part = "E-mu Proteus/1 sound chip, 32 voices, 4 MB sample ROM", rows = ["P4", "H4"], chips = ["emu-proteus1"] }
+
 [devices.prophet-2002]
 cpu = { family = "Not identified", part = "", rows = ["P1"], chips = [] }
 dsp = { family = "None (analogue or discrete circuits)", part = "8 × CEM3379 filter and amplifier; the playback logic not identified", rows = ["K4", "H1"], chips = [] }
@@ -323,6 +343,10 @@ dsp = { family = "Maker's custom chip", part = "E-mu Proteus/1 sound chip, 32 vo
 cpu = { family = "Arm Cortex-M", part = "STM32F4 (Cortex-M4)", rows = ["H1"], chips = ["cm4-stm32f4"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 
+[devices.q-80]
+cpu = { family = "Not identified", part = "", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "None (no audio)", part = "", rows = ["K1"], chips = [] }
+
 [devices.qsr]
 cpu = { family = "Hitachi H8/500", part = "Hitachi H8/510 (HD6415108), 20 MHz crystal (QS7 and QS6.1; QSR inferred)", rows = ["P1", "H1"], chips = ["h8510"] }
 dsp = { family = "Maker's custom chip", part = "Alesis SG sound generator and FX effects ASICs", rows = ["H4", "H5"], chips = ["alesis-qs-sg", "alesis-qs-fx"] }
@@ -330,6 +354,10 @@ dsp = { family = "Maker's custom chip", part = "Alesis SG sound generator and FX
 [devices.quadraverb]
 cpu = { family = "Intel 8051 family", part = "80C31", rows = ["H1"], chips = ["mcs51"] }
 dsp = { family = "Maker's custom chip", part = "Alesis DASP 24", rows = ["C3"], chips = ["alesis-fx"] }
+
+[devices.qx5fd]
+cpu = { family = "Not identified", part = "", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "None (no audio)", part = "", rows = ["P4"], chips = [] }
 
 [devices.qy70]
 cpu = { family = "Hitachi H8", part = "2 × H8/3002", rows = ["H1", "H2"], chips = ["h83002"] }
@@ -390,6 +418,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["P4"
 [devices.s950]
 cpu = { family = "x86", part = "NEC V30, 8 MHz", rows = ["H1"], chips = ["v30"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["K1"], chips = [] }
+
+[devices.sds-9]
+cpu = { family = "Intel 8051 family", part = "Intel 8031, 12 MHz, with an 8255 PPI (from an owner's schematic)", rows = ["P1", "H1", "H6"], chips = ["mcs51"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "software bass through a ZN428 DAC; snare and rim EPROM players (counters, DAC0800); analogue toms", rows = ["K1", "K2", "K3"], chips = [] }
 
 [devices.sg01]
 cpu = { family = "x86", part = "NEC µPD70236 (V53), clock not stated", rows = ["P1", "H1"], chips = ["v53"] }
@@ -506,6 +538,14 @@ dsp = { family = "Not identified", part = "", rows = [], chips = [] }
 [devices.x7000]
 cpu = { family = "Zilog Z80", part = "Z80, 4 MHz; the X7000 adds a µPD78C11 keyboard processor", rows = ["H1", "H2"], chips = ["z80", "upd7811"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["K1"], chips = [] }
+
+[devices.xd-5]
+cpu = { family = "Not identified", part = "not identified; a reviewer says it is based on the K4, which has a NEC µPD78310", rows = ["P1", "H1", "H2"], chips = [] }
+dsp = { family = "Not identified", part = "Kawai tone generator: 32 sources, 256 waves, digital filters", rows = ["P2", "P3"], chips = [] }
+
+[devices.xe8]
+cpu = { family = "Not identified", part = "not identified; the XR10, its likely sibling, has a µPD78C10", rows = ["P1", "H1", "H3"], chips = [] }
+dsp = { family = "Not identified", part = "Akai custom sound IC, 8 voices, 16-bit PCM", rows = ["P2", "H2"], chips = [] }
 
 [devices.z4]
 cpu = { family = "Arm (application class)", part = "Intel SA-1110 StrongARM, 176.9 MHz", rows = ["H1", "P1"], chips = ["strongarm"] }
