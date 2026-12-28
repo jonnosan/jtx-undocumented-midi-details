@@ -44,7 +44,7 @@ procussion = { note = "Remote Edit: MIDI notes 0–5 press MASTER, EDIT, CURSOR,
 [capabilities.any-page-by-message]
 title = "Every page or parameter reachable by message"
 about = "No key presses, but messages set every page, parameter or preset."
-devices = ["quadraverb", "bass-station-2", "bigsky", "sr18", "minibrute-2s", "iconnectivity", "s3000xl", "a5000", "r-8", "matrix-1000", "virus", "jp-8080", "jv-1080", "h3000", "gt-pro", "dm-pro", "lxp-15", "u-220", "d4", "procussion"]
+devices = ["quadraverb", "bass-station-2", "bigsky", "sr18", "minibrute-2s", "iconnectivity", "s3000xl", "a5000", "r-8", "matrix-1000", "virus", "jp-8080", "jv-1080", "h3000", "gt-pro", "dm-pro", "lxp-15", "u-220", "d4", "procussion", "proteus"]
 
 [capabilities.any-page-by-message.notes]
 quadraverb = { note = "Any page opens by SysEx; display cannot be read back", file = "menu-map.md", anchor = "N2" }
@@ -67,6 +67,7 @@ lxp-15 = { note = "Any parameter by SysEx; store and recall by event request", f
 u-220 = { note = "Address-mapped RQ1/DT1 reads and writes every parameter", file = "midi-documented.md", anchor = "D3" }
 d4 = { note = "NRPNs select any parameter, the display follows; NRPN 2F stores", file = "menu-map.md", anchor = "Remote navigation" }
 procussion = { note = "SysEx 03 sets any kit, zone, stack or master parameter", file = "midi-documented.md", anchor = "X4" }
+proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", file = "midi-documented.md", anchor = "W8" }
 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
@@ -133,7 +134,7 @@ h3000 = { note = "Eventide's SELFTEST EPROM in an effect socket runs diagnostics
 voiceprism-plus = { note = "Left, Preview and Store at power-on: built-in self test", file = "boot-and-firmware.md", anchor = "K1" }
 jamman = { note = "RESET/BYPASS + FUNCTION at power-on: 16 diagnostics and tools", file = "boot-and-firmware.md", anchor = "K1" }
 lxp-15 = { note = "VIEW held at power-on: 33 diagnostics; Clear All RAM erases", file = "boot-and-firmware.md", anchor = "K1" }
-proteus = { note = "Two buttons held at power-on open diagnostics, Initialize included (reported)", file = "boot-and-firmware.md", anchor = "K1" }
+proteus = { note = "Power-on keys open 13-item diagnostics (code); XR 2.00 dormant serial monitor", file = "boot-and-firmware.md", anchor = "K1" }
 morpheus = { note = "Reported: both cursor keys at power-on open diagnostics (UltraProteus)", file = "boot-and-firmware.md", anchor = "K1" }
 k1000 = { note = "Both PROGRAM buttons at power-on start the Test Supervisor (code, untried)", file = "boot-and-firmware.md", anchor = "K1" }
 u-220 = { note = "Reported: test modes on both units, with battery check and Memory Initialize", file = "boot-and-firmware.md", anchor = "K2" }
@@ -314,7 +315,7 @@ dps-v55 = { note = "One 27C1000 EPROM at IC704; Sony issued no update", file = "
 dsp1424p = { note = "No update documented; relatives use socketed EPROMs", file = "boot-and-firmware.md", anchor = "U1" }
 dm-pro = { note = "No update file or loader published; route not known", file = "boot-and-firmware.md", anchor = "U1" }
 lxp-15 = { note = "Banked program ROM; the II upgrade went through dealers", file = "boot-and-firmware.md", anchor = "U1" }
-proteus = { note = "Two program EPROMs; updates were new chip pairs", file = "boot-and-firmware.md", anchor = "U1" }
+proteus = { note = "Two program EPROMs; 2.05 has no firmware-download command (code)", file = "boot-and-firmware.md", anchor = "U1" }
 k1000 = { note = "OS, SETUP and wave ROMs are socketed EPROMs; upgrades are chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 u-220 = { note = "One program EPROM or mask ROM; no loader known", file = "boot-and-firmware.md", anchor = "U1" }
 d-110 = { note = "Socketed 27C256 EPROM; updates were service-centre chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
@@ -381,7 +382,7 @@ mmt-8 = { note = "OpenMMT-8, JAM-8 and SLOP-8 replace the EPROM; reported", file
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "qx5fd", "mmt-8", "q-80", "dsx", "d4", "procussion", "xe8", "xd-5", "sds-9"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -442,7 +443,6 @@ dps-v55 = { note = "Documents and MAME only; Sony's MIDI guide not found", file 
 dsp1424p = { note = "Documents only; try the DSP1000P's undocumented SysEx set", file = "README.md", anchor = "S2" }
 dm-pro = { note = "Documents only; Alesis's SysEx specification covers the card protocol", file = "README.md", anchor = "S2" }
 lxp-15 = { note = "Documents only; Lexicon documents all eight SysEx types", file = "README.md", anchor = "S2" }
-proteus = { note = "Documents only; front-panel SysEx a lead from the SoundEngine", file = "README.md", anchor = "S2" }
 morpheus = { note = "Documents only; program chips and versions not found", file = "README.md", anchor = "S2" }
 k1000 = { note = "Documents only; no SysEx document found", file = "README.md", anchor = "S2" }
 sg01 = { note = "Documents only; the manual's SysEx chapter not read", file = "README.md", anchor = "S2" }
