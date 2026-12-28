@@ -163,7 +163,7 @@ nord-rack-2 = { note = "2X: a magic value at reset enters a MIDI OS loader (code
 [capabilities.field-update]
 title = "Firmware updatable by the owner"
 about = "The maker issued updates an owner can install (by SysEx, USB, card, floppy, audio or a web page)."
-devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge", "bcr32", "mr-8", "mr-8mk2", "tt606", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000xl", "s5000", "z4", "mpc2000", "s-550", "s-700", "sp-404", "tx16w", "a5000", "asr-10", "k2000", "virus", "microwave", "jp-8080", "voiceprism-plus"]
+devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge", "bcr32", "mr-8", "mr-8mk2", "tt606", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000xl", "s5000", "z4", "mpc2000", "s-550", "s-700", "sp-404", "tx16w", "a5000", "asr-10", "k2000", "virus", "virus-ti", "microwave", "jp-8080", "voiceprism-plus"]
 
 [capabilities.field-update.notes]
 e6400 = { note = "OS update from floppy, offered by the boot block at power-on", file = "boot-and-firmware.md", anchor = "U1" }
@@ -214,6 +214,7 @@ a5000 = { note = "A4000/A5000: OS file to flash by DISK, LOAD OS", file = "boot-
 asr-10 = { note = "OS loads from floppy or SCSI each boot; new OS disks", file = "boot-and-firmware.md", anchor = "U1" }
 k2000 = { note = "K2500 and K2600: OS into flash from floppy or SCSI; K2000 EPROMs", file = "boot-and-firmware.md", anchor = "U2" }
 virus = { note = "OS as a SysEx MIDI file; checked, then burnt on STORE", file = "boot-and-firmware.md", anchor = "U1" }
+virus-ti = { note = "USB update package through Access's Control Center", file = "boot-and-firmware.md", anchor = "U1" }
 microwave = { note = "Microwave II: OS as a MIDI file, any time; format decoded", file = "boot-and-firmware.md", anchor = "U2" }
 jp-8080 = { note = "JP-8000: OS 1.05 as an SMF; SysEx updater in boot code", file = "boot-and-firmware.md", anchor = "U1" }
 voiceprism-plus = { note = "SysEx files over MIDI after a panel code; flash erased first", file = "boot-and-firmware.md", anchor = "U1" }
@@ -557,6 +558,7 @@ matrix-6r = ["Matrix 6R", "Matrix6R", "Matrix-6", "Matrix 6", "Matrix6", "Oberhe
 mks-80 = ["MKS80", "MKS 80", "Super Jupiter", "Roland Super Jupiter", "Roland MKS-80", "MPG-80"]
 mks-70 = ["MKS70", "MKS 70", "Super JX", "Roland Super JX", "JX-10", "JX10", "JX 10", "Roland MKS-70", "PG-800"]
 virus = ["Access Virus", "Virus A", "Virus B", "Virus C", "Virus Rack", "Virus Rack XL", "Virus Classic", "Virus kc", "Virus Indigo"]
+virus-ti = ["Access Virus TI", "Virus TI", "Virus TI2", "Virus TI Snow", "Virus Snow"]
 microwave = ["Waldorf Microwave", "Microwave I", "Microwave 1", "MW1", "Microwave II", "Microwave 2", "MW2", "Microwave XT", "Microwave XTk", "MWXT"]
 nord-rack-2 = ["Nord Rack 2", "Nord Lead 2", "Nord Rack 2X", "Nord Lead 2X", "NL2", "NL2X", "Clavia Nord Lead 2", "Clavia Nord Rack 2"]
 jp-8080 = ["JP8080", "JP 8080", "Roland JP-8080", "JP-8000", "JP8000", "JP 8000", "Roland JP-8000"]
@@ -651,6 +653,7 @@ groups = [
   { why = "one program lineage and voice design", devices = ["matrix-1000", "matrix-6r"] },
   { why = "same maker", devices = ["dmx", "dpx-1", "matrix-6r", "matrix-1000", "dsx"] },
   { why = "Roland MKS rack synthesizers of the mid-1980s", devices = ["mks-80", "mks-70"] },
+  { why = "same maker and SysEx frame; the TI's DSP boot stream uses the classic commands", devices = ["virus", "virus-ti"] },
   { why = "late-1990s synths on Motorola DSP56300 chips", devices = ["virus", "microwave", "nord-rack-2", "a-station"] },
   { why = "virtual analogue synths of 1996–98", devices = ["virus", "nord-rack-2", "jp-8080"] },
   { why = "same host CPU, a 68331, beside DSP56300-family chips", devices = ["microwave", "nord-rack-2"] },

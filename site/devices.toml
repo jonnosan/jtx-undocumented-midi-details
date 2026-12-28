@@ -136,6 +136,7 @@ tx81z = { kind = "synth", form = "rack" }
 u-220 = { kind = "synth", form = "rack" }
 vf-1 = { kind = "fx", form = "rack" }
 virus = { kind = "synth", form = "desktop" }
+virus-ti = { kind = "synth", form = "desktop" }
 voiceprism-plus = { kind = "fx", form = "rack" }
 volca = { kind = "synth", form = "desktop" }
 x7000 = { kind = "sampler", form = "keyboard-with-rack-family" }

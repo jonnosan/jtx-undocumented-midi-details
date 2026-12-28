@@ -527,6 +527,10 @@ dsp = { family = "Maker's custom chip", part = "Roland ESP (inferred)", rows = [
 cpu = { family = "Intel 8051 family", part = "SAB 80C535-N (A, B, Rack, Classic), SAF 80C515-L24N (C, Rack XL)", rows = ["P1", "H1"], chips = ["sab80c535", "mcs51"] }
 dsp = { family = "Motorola DSP56k", part = "DSP56303 (A), DSP56311 (B), DSP56362 (C)", rows = ["P2", "H2"], chips = ["dsp56303", "dsp56311", "dsp56362"] }
 
+[devices.virus-ti]
+cpu = { family = "Intel 8051 family", part = "ST uPSD3212CV, 8051 family (reported), code not read", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "Motorola DSP56k", part = "DSP56300 family, code read: two DSP56367 (TI), two DSP56321 (TI2) (reported)", rows = ["P2", "H2", "A1"], chips = ["dsp56300"] }
+
 [devices.voiceprism-plus]
 cpu = { family = "Not identified", part = "host processor not named in a public source", rows = ["P1", "H1"], chips = [] }
 dsp = { family = "Analog Devices ADSP-21xx", part = "ADSP-2181 (named by the self test); the VoiceCraft card's DSP not named", rows = ["P4", "H4"], chips = ["adsp2181"] }
