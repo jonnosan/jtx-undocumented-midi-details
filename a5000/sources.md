@@ -19,10 +19,10 @@ Facts are paraphrased from these documents, not quoted.
 | R2 | A5000 OS 1.50, second CPU: `0475slv1.pgm` | 403,666 bytes | `819b3f67537b2eaabf765af8b85f174416e01c743ab2a4ff1bb268dc43bad6ff` | Yamaha's A5000 1.50 download, the same collection |
 | R3 | R1 decoded ([file-formats.md](file-formats.md#os-update-file)), loaded at `0x040000` | 1,664,000 bytes | `641f5acfc85a06360b659ccbc0f7ea172884c22ded6c85ce4c413b668965138e` | decoded here |
 | R4 | R2 decoded, loaded at `0x040000` | 489,472 bytes | `03a80fd24c63a784ebce371d2e567199ffbc6fcb639e02dfa56f227f5a9bf9a6` | decoded here |
-| R5 | A4000/A5000 OS 1.07, MIDI update: `main.mid` | 2,523,614 bytes | MAIN-MID-SHA | Yamaha's 1.07 MIDI update, the same collection |
-| R6 | A5000 OS 1.07, MIDI update: `sub.mid` | 721,124 bytes | SUB-MID-SHA | the same |
+| R5 | A4000/A5000 OS 1.07, MIDI update: `main.mid` | 2,523,614 bytes | `05cfcf6368ff5e5809e12356b45880d88987198fdc13e57d3c1374caf1be4039` | Yamaha's 1.07 MIDI update, the same collection |
+| R6 | A5000 OS 1.07, MIDI update: `sub.mid` | 721,124 bytes | `e9582987cce4cc1ceb7225324361d25f3ed0fa71ad6a276bd10c91ef6e044f04` | the same |
 
-The two 1.50 downloads: `Yamaha - A4000 - OSv1.5.zip` (998,234 bytes, SHA-256 `29abb41473d64c4ffa08fa128460accdf6a6505edf295ab3a322daf34fa74cc1`) and `Yamaha - A5000 - OSv1.5.zip` (1,293,822 bytes, SHA-256 `d44ca3cd63581a8338c04327059a5165d4e3734680fb95bd53313294fb3d31fd`); each matched the collection's own SHA-1. Each holds a readme in Japanese, the source of [W6, W7](boot-and-firmware.md#what-the-a4000a5000-versions-change) and [K3](boot-and-firmware.md#K3). The [A-Series emulator](https://github.com/finny76/A5005-FB) read the same 1.50 build, which it reports as `V1.50A`. The A3000 was not read.
+The two 1.50 downloads: `Yamaha - A4000 - OSv1.5.zip` (998,234 bytes, SHA-256 `29abb41473d64c4ffa08fa128460accdf6a6505edf295ab3a322daf34fa74cc1`) and `Yamaha - A5000 - OSv1.5.zip` (1,293,822 bytes, SHA-256 `d44ca3cd63581a8338c04327059a5165d4e3734680fb95bd53313294fb3d31fd`); each matched the collection's own SHA-1. The 1.07 MIDI files come from `Yamaha - A4000_A5000 - OSv1.07.zip` (SHA-256 `dea07284ed931cb3831572119aaf1170d9d115473cc775d85ee2b077326b1754`). Each holds a readme in Japanese, the source of [W6, W7](boot-and-firmware.md#what-the-a4000a5000-versions-change) and [K3](boot-and-firmware.md#K3). The [A-Series emulator](https://github.com/finny76/A5005-FB) read the same 1.50 build, which it reports as `V1.50A`. The A3000 was not read.
 
 ## Tools
 
