@@ -4,7 +4,7 @@ Everything the firmware accepts or sends that no maker's document for this devic
 
 ## Summary
 
-None found. The K2000 OS 2.0J was read off line: its receive parser checks the documented header, `F0 07 dd 78` ([below](#receive-envelope-in-the-k2000-20j-code)), but the per-type dispatcher behind it was not located, so no undocumented message type is known (code). The K2500 and K2600 OS were not read, and no unit was tried. The remote panel and screen read are documented by Kurzweil ([midi-documented.md](midi-documented.md#remote-panel-and-screen)); what others have measured while using them is below. The Pong game's notes on channel 16 are described by Kurzweil's support FAQ, though not by the manual ([midi-documented.md](midi-documented.md#channel-and-real-time-messages), [menu-map.md](menu-map.md#states)).
+None found. The K2000 OS 2.0J was read off line: its receive code checks the documented header, `F0 07 dd 78`, and its object dispatcher carries out Kurzweil's documented message types, among them the remote panel in both directions (button events in, screen text and graphics out), with a Sample Dump Standard receiver beside it ([below](#receive-envelope-in-the-k2000-20j-code)); four non-standard type bytes are not worked out (code). The K2500 and K2600 OS were not read, and no unit was tried. The remote panel and screen read are documented by Kurzweil ([midi-documented.md](midi-documented.md#remote-panel-and-screen)); what others have measured while using them is below. The Pong game's notes on channel 16 are described by Kurzweil's support FAQ, though not by the manual ([midi-documented.md](midi-documented.md#channel-and-real-time-messages), [menu-map.md](menu-map.md#states)).
 
 ## Messages
 
@@ -23,10 +23,10 @@ Addresses are of 2.0J at its run-time base, `0x100000` ([B4](boot-and-firmware.m
 | H3 | Manufacturer | `0x15B5E4` | compared with `07`, Kurzweil | code |
 | H4 | Product | `0x15B5B4` | compared with `78`: the documented product byte applies to the K2000, which [psobot/k2000](https://github.com/psobot/k2000) had verified only on a K2500 | code |
 | H5 | Device ID | `0x15B58C`, `0x15B5D0` | compared with the stored SysEx ID, with `7F` accepted as any, as Kurzweil documents ([V2](midi-documented.md#V2)) | code |
-| H6 | `7E` | in the same parser | also recognised; probably the universal non-real-time header that Sample Dump Standard uses ([V5](midi-documented.md#V5)) | code; the purpose inferred |
-| H7 | After the header | calls to `0x160300` and `0x10BED0` | `0x10BED0` shifts a seven-entry history of MIDI events, the MIDI Scope monitor's buffer; `0x160300` reads the message body | code |
-| H8 | Body reading | `0x160300`, values through `0x15FE20` | the body is read field by field, branching on sub-type bytes; `0x15FE20` reads multi-byte values as 7-bit groups, least significant first, the value encoding Kurzweil documents | code |
-| H9 | No jump table | the receive path as a whole | SysEx is handled by a byte-by-byte state machine, not by one table of message types, so there is no single dispatcher to find | code |
+| H6 | Branch on the ID byte | `0x15B5E4` | Kurzweil's `07` goes to the object dispatcher ([H7](#H7)); the universal non-real-time `7E` goes to the sample dump receiver ([H9](#H9)) | code |
+| H7 | Object dispatcher | `0x15B788`, values read as 7-bit groups, most significant first, by `0x15B630` | a chain of compares on the message-type byte; what each branch does matches Kurzweil's documented types: `00` sends an object, `01` loads one into RAM (after an exists check at `0x15E3C4` and an allocation at `0x15D332`), `04`–`0F` the object and bank operations | code; the names from the documents |
+| H8 | Remote panel, carried out | `14` → `0x101722`; `15` `0x15D1D0`, `16` `0x15D1F4`, `17` `0x15D218`, `18` `0x15D23C` | PANEL reads button codes in a loop and hands each to the user-interface event routine, as if pressed; ALLTEXT, PARAMVALUE, PARAMNAME and GETGRAPHICS each open a reply, read the LCD text (`0x15326E`) or the graphics buffer (`0x153450`), send it byte by byte (`0x15C29E`, between `0x15C4E6` and `0x15C46E`) and close it: the documented remote panel works in both directions | code |
+| H9 | Sample Dump Standard receiver | `0x160300`, values read as 7-bit groups, least significant first, by `0x15FE20` | header (`01`), data packets (`02`) with a checksum at `0x15F92C` answered by ACK (`0x15FFCC`) or NAK (`0x15FFA6`), request (`03`), and WAIT, NAK and ACK (`7C`, `7E`, `7F`); `0x10BED0`, also called after a header, keeps a seven-entry history of MIDI events for the MIDI Scope monitor | code; the standard named from its behaviour |
 
 The order `F0`, `07`, device ID, `78` and a type byte matches the documented frame ([V1](midi-documented.md#V1)). Strings in the image corroborate the documented object model: object and bank dump prompts, a per-sample dump, a bad-object error and a MIDI Scope monitor that names every incoming message type (code).
 
@@ -51,5 +51,5 @@ The K2000 OS 2.0J image was disassembled in Ghidra and the receive parser read f
 | Q1 | Whether the K2 answers a Universal Identity Request, and with what |
 | Q2 | Whether message types between `11h` and `14h`, or above `19h`, do anything |
 | Q3 | Whether the boot loader listens to MIDI at all |
-| Q4 | Which documented message types each branch of the state machine implements ([H9](#H9)): naming them, and settling whether PANEL, ALLTEXT and GETGRAPHICS are carried out or only recognised, needs the functions bounded by hand |
-| Q5 | Whether 2.0J implements ALLTEXT, GETGRAPHICS and PANEL, or only recognises the header; [lentferj/k2kremote](https://github.com/lentferj/k2kremote) reports them working on a K2000R ([N1](#N1)) |
+| Q4 | What the non-standard type bytes `78`, `79`, `7C` and `7E` do in the object dispatcher ([H7](#H7)) |
+| Q5 | Whether DUMP and LOAD keep every documented detail (offsets, sizes, both data forms); the branches were matched to the documents by what they do, not traced line by line |
