@@ -837,6 +837,11 @@ def starter(d, readme, procs, by_device):
                   + ' · '
                   + ('awesome list: ' + ", ".join(aw) if aw else '<span class="meta">not on the <a href="https://github.com/Lapin/awesome-music-gear-firmware">awesome list</a></span>')
                   + '</dd>')
+    ref = ([f'<a href="https://www.vintagesynth.com/{p}">{html.escape(lab)}</a>' for lab, p in dirs.get("vintagesynth", {}).get(slug, [])],
+           [f'<a href="https://en.wikipedia.org/wiki/{urllib.parse.quote(t.replace(" ", "_"))}">{html.escape(t)}</a>' for t in dirs.get("wikipedia", {}).get(slug, [])])
+    if ref[0] or ref[1]:
+        fields.append('<dt>Reference</dt><dd>' + " · ".join(x for x in (("Vintage Synth Explorer: " + ", ".join(ref[0])) if ref[0] else "",
+                                                                     ("Wikipedia: " + ", ".join(ref[1])) if ref[1] else "") if x) + '</dd>')
     fields.append(f'<dt>Start here</dt><dd><a href="/{slug}/boot-and-firmware/">Boot and firmware</a> · '
                   f'<a href="/{slug}/hardware/">Hardware</a> · <a href="/{slug}/midi-undocumented/">Undocumented MIDI</a></dd>')
     return f'<div data-pagefind-ignore><b>Firmware starter</b><dl class="fs">{"".join(fields)}</dl></div>'
