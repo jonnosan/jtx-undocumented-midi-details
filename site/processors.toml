@@ -304,8 +304,8 @@ cpu = { family = "Arm (application class)", part = "ARM9 class, part not identif
 dsp = { family = "Not identified", part = "", rows = [], chips = [] }
 
 [devices.nord-rack-2]
-cpu = { family = "Motorola 68k / ColdFire", part = "MC68331, CPU32 core (Nord Lead 2X); the Nord Lead 2's not confirmed", rows = ["P1", "H1"], chips = ["mc68331"] }
-dsp = { family = "Motorola DSP56k", part = "2 × DSP56362 (2X); DSP56002 on the Nord Lead 2, four reported", rows = ["P2", "H2", "H3"], chips = ["dsp56362", "dsp56002"] }
+cpu = { family = "Motorola 68k / ColdFire", part = "MC68331, CPU32 core (Nord Lead 2X, code); the Nord Lead 2's not confirmed", rows = ["P1", "H1"], chips = ["mc68331"] }
+dsp = { family = "Motorola DSP56k", part = "2 × DSP56362 (2X: voice and output/mixer programs, code); DSP56002 on the Nord Lead 2, four reported", rows = ["P2", "H2", "H3", "D2", "D3"], chips = ["dsp56362", "dsp56002"] }
 
 [devices.octatrack]
 cpu = { family = "Motorola 68k / ColdFire", part = "ColdFire, likely MCF5445x", rows = ["H1"], chips = ["coldfire"] }

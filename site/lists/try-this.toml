@@ -186,6 +186,8 @@ rows = [
   { device = "mr-8mk2", try = "In MTC mode press PLAY and STOP while recording MIDI OUT.", learn = "Whether Machine Control messages are ever sent", file = "midi-undocumented.md", anchor = "U6" },
   { device = "mr-8mk2", try = "Press MENU and note the page that opens and how to reach the others.", learn = "Which setup page comes first, and their order", file = "menu-map.md", anchor = "M2" },
   { device = "nord-rack-2", try = "Send F0 33 00 04 1C 00 F7 (device ID = global channel − 1) to a Nord Rack 2 on OS 1.06 and record MIDI OUT.", learn = "Whether OS 1.06 has the 2X's undocumented controller request", file = "midi-undocumented.md", anchor = "Q1" },
+  { device = "nord-rack-2", try = "Send F0 33 00 04 1C 00 F7 to a Nord Lead 2X or Rack 2X and record MIDI OUT.", learn = "Whether the byte stream the code sends back is the part's CCs", file = "midi-undocumented.md", anchor = "U3" },
+  { device = "nord-rack-2", try = "Send F0 33 00 04 0E 00 F7, then F0 33 00 04 0B 00 F7, to a 2X and record each reply.", learn = "Which patch-request numbering the 2X answers: the manual's or the code's", file = "midi-documented.md", anchor = "W3" },
   { device = "octatrack", try = "Send F0 7E 7F 06 01 F7 to MIDI IN in normal use and record MIDI OUT.", learn = "Whether the stock OS answers any SysEx", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "opsix", try = "With nothing unsaved, press STEP 1, 4, 6 and 9 together.", learn = "Whether a hidden snake game starts", file = "menu-map.md", anchor = "S56" },
   { device = "opsix", try = "Press PAGE <, PAGE > and ALGO together, then SHIFT and PAGE > to the Stats page.", learn = "Whether the hidden pages show CPU use, voices and temperature", file = "menu-map.md", anchor = "S53" },
