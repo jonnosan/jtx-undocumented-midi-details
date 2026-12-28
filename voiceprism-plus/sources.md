@@ -21,10 +21,10 @@ linked through the Wayback Machine.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | host OS 1.05 (Philips XA) | 524,288 bytes | FULLHASH-MISSING | a third-party archive of EPROM images |
-| R2 | host OS 1.05 with demo content | 524,288 bytes | FULLHASH-MISSING | the same archive |
-| R3 | voice engine `vmx306` (ADSP-2181) | 262,144 bytes | FULLHASH-MISSING | the same archive |
-| R4 | VoiceCraft card 1.14 (DSP56362) | 524,288 bytes | FULLHASH-MISSING | the same archive |
+| R1 | host OS 1.05 (Philips XA) | 524,288 bytes | 84227b07d78a350633b1b3a3e5e0dffa3951467b956bd4125af350a551d43793 | a third-party archive of EPROM images |
+| R2 | host OS 1.05 with demo content | 524,288 bytes | df2a6c2852c8757f05eed0fd0b9a2b32b0d3ae8dcfb42058c2d1034ce7cb4cfe | the same archive |
+| R3 | voice engine `vmx306` (ADSP-2181) | 262,144 bytes | 419d33ad066f6bd66ad1a2898390afe3fc53c0ca7d6b01a5dc3f9500e240740b | the same archive |
+| R4 | VoiceCraft card 1.14 (DSP56362) | 524,288 bytes | d0dd7c227e03fe513c57b65c4f059e252f84c6179705d42f1d5f1acdd3dbb4bf | the same archive |
 
 TC distributed its updates as SysEx files; none of those was read.
 
