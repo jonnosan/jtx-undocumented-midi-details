@@ -24,7 +24,7 @@ address,name,kind,note
 0xCDC6,op09_edit_exit,function,op 0x09: exit/recall edit mode (undocumented)
 0xCE03,op0A_bank_select,function,op 0x0A: Bank Select bank*100+0x7AD7 = 1000 patches (documented)
 0xCE8F,op0C_bank_lock_off,function,op 0x0C: Bank Lock off; clears 0x752A (documented)
-0xCEE6,op06_set_param,function,op 0x06: set single patch parameter param#+value (manual-match TBD)
+0xCEE6,op06_remote_param_edit,function,op 0x06: remote parameter edit pp vv (documented); attr table 0xDE13
 0xCF21,op0B_matrix_slot,function,op 0x0B: set mod-matrix routing slot 0-9 (documented)
 0xBDCA,op0F_mode_activate,function,op 0x0F: operating-mode transition/activate (undocumented)
 0xC9E6,sysex_opcode_table,table,16 big-endian handler addresses for opcodes 0x00-0x0F
