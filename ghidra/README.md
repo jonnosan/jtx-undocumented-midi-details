@@ -35,7 +35,13 @@ Only addresses and our own names and notes: no bytes from the image and no decom
 
 ## Using it
 
+The script is Python 3 for **PyGhidra**, which comes with Ghidra 11.3 and later; start Ghidra with
+`support/pyghidraRun` rather than the usual launcher (a plain launch has no Python 3).
+
 1. Load your image as J1 to J3 say, and let Ghidra analyse it.
 2. Script Manager → add this folder (or the downloaded `import_labels.py`) → run it and pick the device's
    labels file for that image.
 3. Start from the J5 routines.
+
+Without the GUI: `support/pyghidraRun -H PROJECT_DIR PROJECT -process PROGRAM -scriptPath DIR -postScript import_labels.py LABELS.csv`.
+With the Jython extension installed instead, change the script's `@runtime` line to `Jython`.
