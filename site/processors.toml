@@ -39,9 +39,17 @@ dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 cpu = { family = "Analog Devices SHARC", part = "part not identified, 366 MHz", rows = ["H1"], chips = ["sharc214xx-unknown"] }
 dsp = { family = "Analog Devices SHARC", part = "same chip as the CPU", rows = ["H1"], chips = ["sharc214xx-unknown"] }
 
+[devices.ddd-1]
+cpu = { family = "NEC 8-bit (µPD78xx)", part = "µPD78C10, 12 MHz (some sources call it Zilog)", rows = ["P1", "H1"], chips = ["upd7811"] }
+dsp = { family = "Maker's custom chip", part = "Korg MB661107 gate array, µPD624C multiplying DAC", rows = ["P3", "H2", "H6"], chips = [] }
+
 [devices.deq2496]
 cpu = { family = "Analog Devices Blackfin", part = "ADSP-BF531 (V1 hardware: an Arm core)", rows = ["H1", "H2"], chips = ["bf"] }
 dsp = { family = "Analog Devices SHARC", part = "2 × ADSP-21065L", rows = ["H3"], chips = ["sharc21065"] }
+
+[devices.dmx]
+cpu = { family = "Zilog Z80", part = "Z80, 2.456 MHz", rows = ["H1", "P1"], chips = ["z80"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "eight voice cards: 555 clock, counter, sample EPROM and AM6070 companding converter each", rows = ["P4", "H9"], chips = [] }
 
 [devices.dpx-1]
 cpu = { family = "Motorola 68k / ColdFire", part = "68000", rows = ["P1"], chips = ["m68000"] }
@@ -50,6 +58,14 @@ dsp = { family = "Not identified", part = "eight voice circuits; no converter or
 [devices.drum-station]
 cpu = { family = "Panasonic MN1880", part = "MN1880 family", rows = ["P1"], chips = ["mn1880"] }
 dsp = { family = "Analog Devices ADSP-21xx", part = "ADSP-2181", rows = ["P2"], chips = ["adsp2181"] }
+
+[devices.drumtraks]
+cpu = { family = "Zilog Z80", part = "Z80A, 4 MHz, with an 8253 timer and a 6800-family MIDI UART", rows = ["H1", "H5", "P1"], chips = ["z80"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "six channels: sample ROM, counter, VCO clock and 8-bit multiplying converter each; filters on bass and toms", rows = ["P4", "K7"], chips = [] }
+
+[devices.drumulator]
+cpu = { family = "Zilog Z80", part = "Z80, 2.5 MHz, with Z80 CTC", rows = ["H1", "H2", "P1"], chips = ["z80"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "E-mu's register-file controller (2114 registers, adders, microcode PROM) driving one shared companding converter; SSM2044 tom filters", rows = ["P4", "K1", "H9"], chips = [] }
 
 [devices.dsm-1]
 cpu = { family = "Zilog Z80", part = "HD64180 or Z80 (one source says both)", rows = ["P1", "H1"], chips = ["z80", "z180"] }
@@ -118,6 +134,10 @@ dsp = { family = "Maker's custom chip", part = "Casio/NEC gate arrays GAA, GAB, 
 [devices.hd1000]
 cpu = { family = "NEC 4-bit (µPD7500)", part = "µPD7502", rows = ["H1"], chips = ["upd7502"] }
 dsp = { family = "Maker's custom chip", part = "NEC µPD65010 gate array (by inference)", rows = ["H2"], chips = [] }
+
+[devices.hr-16]
+cpu = { family = "Intel 8051 family", part = "Intel 8031 (80C31 in MAME), 12 MHz", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "Maker's custom chip", part = "Alesis DM3AG sample playback ASIC, PCM54 DAC", rows = ["P4", "H7"], chips = ["alesis-dm3ag"] }
 
 [devices.iconnectivity]
 cpu = { family = "Not identified", part = "", rows = ["H9"], chips = [] }
@@ -223,9 +243,21 @@ dsp = { family = "Maker's custom chip", part = "Alesis DASP 24", rows = ["C3"], 
 cpu = { family = "Hitachi H8", part = "2 × H8/3002", rows = ["H1", "H2"], chips = ["h83002"] }
 dsp = { family = "Maker's custom chip", part = "Yamaha SWP00", rows = ["H3"], chips = ["swp00"] }
 
+[devices.r-8]
+cpu = { family = "NEC 78K/II", part = "µPD78210 (R-8) or µPD78213 (R-8M, R-8 MkII), 12 MHz", rows = ["P1", "H1"], chips = ["upd78k2"] }
+dsp = { family = "Maker's custom chip", part = "Roland LP: MB87419 + MB87420, 32 voices", rows = ["P4", "H4"], chips = ["roland-lp"] }
+
 [devices.rev2496]
 cpu = { family = "Arm7TDMI", part = "Triscend TA7S04", rows = ["H2"], chips = ["arm7-ta7s"] }
 dsp = { family = "Analog Devices SHARC", part = "ADSP-21161N", rows = ["H1"], chips = ["sharc21161"] }
+
+[devices.rx5]
+cpu = { family = "Motorola 6809", part = "Hitachi HD63B09E (6809)", rows = ["P1", "H1"], chips = ["m6809"] }
+dsp = { family = "Maker's custom chip", part = "Yamaha 2 × YM3907 (ADG) and YM3908 (WDP); 12 × YM3014 DACs", rows = ["P4", "H5", "H6"], chips = ["ym3907-ym3908"] }
+
+[devices.rz-1]
+cpu = { family = "NEC 8-bit (µPD78xx)", part = "µPD7811G-120, 12 MHz, with 4 KB of program inside", rows = ["P1", "H1"], chips = ["upd7811"] }
+dsp = { family = "Maker's custom chip", part = "two NEC µPD934G percussion generators, 10-bit DAC", rows = ["H4", "H5"], chips = ["upd934g"] }
 
 [devices.s-550]
 cpu = { family = "Intel MCS-96", part = "8095-90 (S-550); 8095-90 / N8097-90 (S-330)", rows = ["P1"], chips = ["i8095"] }
@@ -283,6 +315,10 @@ dsp = { family = "Maker's custom chip", part = "Roland BMC (MKII); WSP (SX); TC2
 cpu = { family = "Arm Cortex-M", part = "Cypress/Spansion FM3 (Cortex-M3)", rows = ["C1"], chips = ["cm3-fm3"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 
+[devices.sr-16]
+cpu = { family = "Intel 8051 family", part = "80C31, 12 MHz", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "Maker's custom chip", part = "Alesis DM3AG sample playback ASIC", rows = ["P4", "H4"], chips = ["alesis-dm3ag"] }
+
 [devices.sr18]
 cpu = { family = "Analog Devices Blackfin", part = "ADSP-BF531", rows = ["H1"], chips = ["bf"] }
 dsp = { family = "Analog Devices Blackfin", part = "same chip as the CPU", rows = ["H1"], chips = ["bf"] }
@@ -306,6 +342,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H1"
 [devices.tr-606]
 cpu = { family = "NEC 4-bit (µCOM-43)", part = "µPD650C-128", rows = ["H1"], chips = ["upd650"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H7"], chips = [] }
+
+[devices.tr-626]
+cpu = { family = "Hitachi 6800 family", part = "HD63701Y0 (one-time PROM) or HD6301Y0 (mask ROM), program inside; TR-505 HD6301Y0", rows = ["P1", "H1"], chips = ["hd6301y"] }
+dsp = { family = "Maker's custom chip", part = "Roland MB63H114 address counter; MB671189 gate array (TR-626)", rows = ["P4", "H4", "H5"], chips = ["rd63h114", "roland-mb671189"] }
 
 [devices.tr-707]
 cpu = { family = "Hitachi 6800 family", part = "HD6303X", rows = ["H1"], chips = ["hd6303x"] }
@@ -965,4 +1005,43 @@ found = [
 chip = "Hitachi HD64180 (Zilog Z180)"
 found = [
   { name = "MAME z180", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/z180/z180.cpp", match = "exact part", status = "working", scope = "Z180 and HD64180 with MMU, DMA, timers and serial ports" },
+]
+
+[emulators.hd6301y]
+chip = "HD6301Y0 / HD63701Y0"
+found = [
+  { name = "MAME m6801 (HD6301Y0)", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/m6800/m6801.cpp", match = "exact part", status = "not stated", scope = "HD6301Y and HD6301Y0 with on-chip I/O; the one-time-PROM HD63701Y0 is the same core" },
+]
+
+[emulators.roland-mb671189]
+chip = "Roland MB671189 gate array"
+found = []
+
+[emulators.upd78k2]
+chip = "NEC µPD78210 / µPD78213 (78K/II)"
+found = [
+  { name = "MAME upd78k2", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/upd78k/upd78k2.cpp", match = "exact part", status = "not stated", scope = "78K/II cores including the µPD78210 and µPD78213" },
+]
+
+[emulators.roland-lp]
+chip = "Roland LP (MB87419 / MB87420)"
+found = [
+  { name = "MAME roland_lp", url = "https://github.com/mamedev/mame/blob/master/src/devices/sound/roland_lp.cpp", match = "exact part", status = "partial", scope = "LP registers, rates, loops and sample playback; several registers unknown" },
+  { name = "gearmulator LP core", url = "https://github.com/dsp56300/gearmulator/tree/main/source/ronaldo/custom_chips/lp", match = "exact part", status = "not stated", scope = "32-voice LP with DPCM decode and envelopes; chorus and tremolo voices not modelled" },
+]
+
+[emulators.alesis-dm3ag]
+chip = "Alesis DM3AG"
+found = [
+  { name = "MAME alesis_dm3ag", url = "https://github.com/mamedev/mame/blob/master/src/mame/alesis/alesis_a.cpp", match = "exact part", status = "partial", scope = "DM3AG sample playback from the mask ROMs into a PCM54 DAC; volume, panning and output 2 not emulated" },
+]
+
+[emulators.ym3907-ym3908]
+chip = "Yamaha YM3907 (ADG) and YM3908 (WDP)"
+found = []
+
+[emulators.upd934g]
+chip = "NEC µPD934G percussion generator"
+found = [
+  { name = "MAME upd934g", url = "https://github.com/mamedev/mame/blob/master/src/devices/sound/upd934g.cpp", match = "exact part", status = "working", scope = "Four-channel sample playback from ROM or RAM; accent and mute modelled as volume only" },
 ]

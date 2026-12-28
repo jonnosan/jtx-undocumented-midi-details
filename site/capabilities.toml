@@ -11,7 +11,7 @@
 [capabilities.remote-panel]
 title = "Remote front panel"
 about = "Buttons can be pressed and/or the display read over MIDI, USB or SCSI: on stock firmware, by the maker's document, or by the code (see each page for which, and whether it was tried on a unit)."
-devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station", "pyramid", "kordbot", "electribe-2", "eos-ultra", "s3000xl", "s5000", "z4", "a5000", "asr-10", "k2000"]
+devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station", "pyramid", "kordbot", "electribe-2", "eos-ultra", "s3000xl", "s5000", "z4", "a5000", "asr-10", "k2000", "hr-16"]
 
 [capabilities.remote-panel.notes]
 e6400 = { note = "Stock EOS: every key, the wheel, the screen and LEDs over SysEx", file = "midi-undocumented.md", anchor = "X1" }
@@ -34,11 +34,12 @@ z4 = { note = "Akai's SysEx presses keys and clicks the screen; screen read over
 a5000 = { note = "Documented switch-remote SysEx presses every key and knob; no screen read", file = "midi-documented.md", anchor = "Switch remote" }
 asr-10 = { note = "Documented virtual button press; reported unusable on OS 3.53", file = "midi-documented.md", anchor = "X10" }
 k2000 = { note = "Documented SysEx: any button, alpha wheel, text and graphics screen read", file = "midi-documented.md", anchor = "P1" }
+hr-16 = { note = "Service-manual SysEx presses RECORD, selects patterns, drives step edit", file = "midi-documented.md", anchor = "S2" }
 
 [capabilities.any-page-by-message]
 title = "Every page or parameter reachable by message"
 about = "No key presses, but messages set every page, parameter or preset."
-devices = ["quadraverb", "bass-station-2", "bigsky", "sr18", "minibrute-2s", "iconnectivity", "s3000xl", "a5000"]
+devices = ["quadraverb", "bass-station-2", "bigsky", "sr18", "minibrute-2s", "iconnectivity", "s3000xl", "a5000", "r-8"]
 
 [capabilities.any-page-by-message.notes]
 quadraverb = { note = "Any page opens by SysEx; display cannot be read back", file = "menu-map.md", anchor = "N2" }
@@ -49,11 +50,12 @@ minibrute-2s = { note = "Every MIDI Control Center setting set by one SysEx mess
 iconnectivity = { note = "Configuration protocol reads and writes every setting and the mode", file = "menu-map.md", anchor = "Remote navigation" }
 s3000xl = { note = "S3000XL: SysEx miscellaneous byte 91 sets the mode; 11 crashes", file = "midi-undocumented.md", anchor = "U1" }
 a5000 = { note = "Documented parameter change for every sample, program, system setting", file = "midi-documented.md", anchor = "Parameter change and request" }
+r-8 = { note = "Address-mapped SysEx sets every parameter; the R-8M answers requests", file = "midi-documented.md", anchor = "X4" }
 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "fz-10m"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1"]
 
 [capabilities.service-mode.notes]
 studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
@@ -97,6 +99,13 @@ sp-404 = { note = "SP-404: PITCH+VINYL SIM+HOLD at power-on, test mode, erases d
 a5000 = { note = "Undescribed Test Entry message; firmware test-mode tables reported", file = "midi-undocumented.md", anchor = "U1" }
 asr-10 = { note = "COMMAND then ENV1: versions, analog inputs, MIDI loop, monitors, ESP tests", file = "boot-and-firmware.md", anchor = "K2" }
 fz-10m = { note = "DISPLAY held at power-on adds System Tools (FZ-1 service manual)", file = "boot-and-firmware.md", anchor = "K1" }
+dmx = { note = "Oberheim's diagnostic EPROM in U18: nine tests, 0 to 8", file = "boot-and-firmware.md", anchor = "K4" }
+drumtraks = { note = "ENTER+7 and ENTER+8: MIDI and clock loop-back service tests", file = "boot-and-firmware.md", anchor = "K9" }
+drumulator = { note = "E-mu's debug PROM set runs 14 tests; hidden RS-232 computer mode", file = "boot-and-firmware.md", anchor = "The debug package" }
+tr-626 = { note = "TR-505: CLEAR + INST/METRO at power-on, ten tests; one erases RAM", file = "boot-and-firmware.md", anchor = "K4" }
+r-8 = { note = "R-8 MkII service test mode; entry keys not legible in copy found", file = "boot-and-firmware.md", anchor = "K3" }
+hr-16 = { note = "QUANT + MIDI/UTIL at power-on: self test; erases memory", file = "boot-and-firmware.md", anchor = "K1" }
+rz-1 = { note = "Four keys at power-on start a RAM test (reported by MAME)", file = "boot-and-firmware.md", anchor = "K1" }
 
 [capabilities.reset-loader]
 title = "Hidden factory loader at reset"
@@ -199,7 +208,7 @@ k2000 = { note = "Boot loader stays when the OS is missing; install again", file
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1"]
 
 [capabilities.rom-only.notes]
 orbit-9090 = { note = "Two EPROMs; no flash or software update, chips only", file = "boot-and-firmware.md", anchor = "U1" }
@@ -232,11 +241,21 @@ prophet-2002 = { note = "Program EPROMs, swapped to update; some code also on ea
 dpx-1 = { note = "Two program EPROMs, swapped by service centres; no loader", file = "boot-and-firmware.md", anchor = "U1" }
 fz-10m = { note = "Program in two EPROMs; no loader; program files run from disk", file = "boot-and-firmware.md", anchor = "U1" }
 dsm-1 = { note = "Program runs without a disk; no update route found (inferred)", file = "boot-and-firmware.md", anchor = "U1" }
+dmx = { note = "Two program EPROMs, swapped to update; no loader", file = "boot-and-firmware.md", anchor = "U1" }
+drumtraks = { note = "One program EPROM, U206, swapped to update", file = "boot-and-firmware.md", anchor = "U1" }
+drumulator = { note = "One program EPROM; P2.00 and P3.00 were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
+tr-626 = { note = "Program inside the CPU; SysEx added only by a CPU swap", file = "boot-and-firmware.md", anchor = "U1" }
+r-8 = { note = "Program on one 128 KB EPROM; updates were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
+hr-16 = { note = "Program on one EPROM; versions 1.01–2.03 were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
+sr-16 = { note = "Program in ROM, no loader; updates were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
+rx5 = { note = "Program on two banked EPROMs; no update route", file = "boot-and-firmware.md", anchor = "U1" }
+ddd-1 = { note = "Program on a 27C256 EPROM; no loader", file = "boot-and-firmware.md", anchor = "U1" }
+rz-1 = { note = "Program in the CPU's mask ROM and a mask ROM beside it", file = "boot-and-firmware.md", anchor = "U1" }
 
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
-devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w"]
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w", "rz-1"]
 
 [capabilities.alternative-firmware.notes]
 e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
@@ -271,11 +290,12 @@ mpc2000 = { note = "Third-party modifications for both models, published as asse
 s-700 = { note = "S-760: third-party OS Next and S-760FX, clean-room boot ROM", file = "README.md", anchor = "F6" }
 sp-404 = { note = "DOOM OS, SP-ETC, Side-Piece, Tallfree (MKII); EXTRAfirmware, 404Next (SX)", file = "README.md", anchor = "F6" }
 tx16w = { note = "Typhoon, NuEdge's replacement OS; Typhoon 2000 free since 2000", file = "boot-and-firmware.md", anchor = "V6" }
+rz-1 = { note = "R-Massive's v2.0u on an EPROM; a µPD7810 swap; reported", file = "boot-and-firmware.md", anchor = "A1" }
 
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s01", "s3000", "s5000", "z4", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "dpx-1", "asr-10", "k2000", "fz-10m", "dsm-1"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s01", "s3000", "s5000", "z4", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "dpx-1", "asr-10", "k2000", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -314,6 +334,15 @@ asr-10 = { note = "Documents only; no firmware read", file = "README.md", anchor
 k2000 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 fz-10m = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 dsm-1 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
+dmx = { note = "Documents only; the Revision 4 dump SysEx is unpublished", file = "README.md", anchor = "S2" }
+drumtraks = { note = "None found; documents only, no firmware read", file = "README.md", anchor = "S2" }
+drumulator = { note = "No MIDI as built; retrofit MIDI known only from reports", file = "README.md", anchor = "S2" }
+tr-626 = { note = "Documents only; no program dump is public for either model", file = "README.md", anchor = "S2" }
+r-8 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
+hr-16 = { note = "Documents only; the service manual documents eleven SysEx commands", file = "README.md", anchor = "S2" }
+sr-16 = { note = "Documents only; the SysEx dump format is unpublished", file = "README.md", anchor = "S2" }
+rx5 = { note = "Documents only; the bulk dump format is unpublished", file = "README.md", anchor = "S2" }
+ddd-1 = { note = "Documents only; Korg documents its SysEx in the owner's manual", file = "README.md", anchor = "S2" }
 
 [aliases]
 fbq2496 = ["Feedback Destroyer Pro", "FBQ 2496", "FBQ-2496"]
@@ -397,6 +426,16 @@ asr-10 = ["ASR-10R", "ASR10", "ASR 10", "ASR-10 Rack", "ASR-88", "EPS-16 Plus", 
 k2000 = ["K2000R", "K2000RS", "K2000S", "K2vx", "K2vxR", "K2000VP", "K2500", "K2500R", "K2500RS", "K2500X", "K2600", "K2600R", "K2600RS", "K2600X", "K2661", "Kurzweil K2"]
 fz-10m = ["FZ10M", "FZ 10M", "FZ-10", "FZ-1", "FZ1", "FZ-20M", "FZ20M", "Hohner HS-1"]
 dsm-1 = ["DSM1", "DSM 1", "Korg DSM-1", "DSS-1", "DSS1"]
+dmx = ["Oberheim DMX", "DMX MIDI", "Oberheim DX", "DX", "DXa"]
+drumtraks = ["DrumTraks", "Drum Traks", "Drumtracks", "Model 400", "SCI 400", "Sequential Drumtraks"]
+drumulator = ["E-mu Drumulator", "Emu Drumulator", "E-mu Drum-u-lator"]
+tr-626 = ["TR626", "TR 626", "TR-505", "TR505", "TR 505", "Roland TR-626", "Roland TR-505"]
+r-8 = ["R8", "R 8", "R-8M", "R8M", "R-8 MkII", "R-8MKII", "R8 MKII", "Roland R-8", "Human Rhythm Composer", "SN-R8"]
+hr-16 = ["HR16", "HR 16", "HR-16B", "HR16B", "HR-16:B", "Alesis HR-16"]
+sr-16 = ["SR16", "SR 16", "Alesis SR-16", "Alesis SR16"]
+rx5 = ["RX-5", "RX 5", "Yamaha RX5", "Yamaha RX-5", "Digital Rhythm Programmer"]
+ddd-1 = ["DDD1", "DDD 1", "Dynamic Digital Drums", "Korg DDD-1", "DDD-5", "DDD5", "DSB-1"]
+rz-1 = ["RZ1", "RZ 1", "Casio RZ-1", "Digital Sampling Rhythm Composer"]
 
 # Firmware this project patched or wrote: the wiki's "Patched firmware" page, in this order.
 [patched-firmware]
@@ -414,11 +453,11 @@ groups = [
   { why = "modelled on it, or its model", devices = ["tt606", "tr-606"] },
   { why = "modelled on it, or its model", devices = ["tr-8", "tr-808"] },
   { why = "modelled on it, or its model", devices = ["tr-8", "tr-909"] },
-  { why = "Roland TR series", devices = ["tr-707", "tr-808", "tr-909", "tr-606", "tr-8"] },
+  { why = "Roland TR series", devices = ["tr-707", "tr-808", "tr-909", "tr-606", "tr-8", "tr-626"] },
   { why = "same maker", devices = ["a-station", "bass-station", "bass-station-2", "drum-station"] },
-  { why = "same maker", devices = ["quadraverb", "sr18"] },
-  { why = "Korg", devices = ["electribe-2", "kp3plus", "opsix", "sq-1", "volca"] },
-  { why = "same maker", devices = ["qy70", "su200"] },
+  { why = "same maker", devices = ["quadraverb", "sr18", "hr-16", "sr-16"] },
+  { why = "Korg", devices = ["electribe-2", "kp3plus", "opsix", "sq-1", "volca", "ddd-1"] },
+  { why = "same maker", devices = ["qy70", "su200", "rx5"] },
   { why = "same maker, one design's three generations", devices = ["lm-1", "linndrum", "linn-9000"] },
   { why = "E-mu's Emulator line, one generation after another", devices = ["emulator", "emulator-ii", "emulator-iii", "emulator-iv", "e6400", "eos-ultra"] },
   { why = "E-mu's Emax line and its successor", devices = ["emax", "emax-ii", "esi"] },
@@ -435,4 +474,16 @@ groups = [
   { why = "same maker; the A3000 imports TX16W waves", devices = ["tx16w", "a5000"] },
   { why = "plays their disks", devices = ["dpx-1", "emulator-ii", "prophet-2002", "s900"] },
   { why = "AIRA companion; the SP-404A was made to work with it", devices = ["sp-404", "tr-8"] },
+  { why = "rival sample drum machines of 1981–84", devices = ["dmx", "drumulator", "drumtraks", "linndrum"] },
+  { why = "same build: a converter and sample EPROM for each voice", devices = ["dmx", "lm-1"] },
+  { why = "same maker, same SysEx ID", devices = ["drumtraks", "prophet-2002"] },
+  { why = "E-mu's drum machines, one generation after another", devices = ["drumulator", "sp-12", "sp-1200"] },
+  { why = "same voice circuit, the MB63H114 address counter", devices = ["tr-707", "tr-626"] },
+  { why = "Roland PCM drum machines, one generation after another", devices = ["tr-707", "tr-626", "r-8"] },
+  { why = "Alesis drum machines, one generation after another", devices = ["hr-16", "sr-16", "sr18"] },
+  { why = "same CPU and sound chip", devices = ["hr-16", "sr-16"] },
+  { why = "same CPU family (6809)", devices = ["rx5", "tx16w"] },
+  { why = "Korg units of the mid 1980s with the same device inquiry", devices = ["ddd-1", "dsm-1"] },
+  { why = "Casio", devices = ["fz-10m", "rz-1"] },
+  { why = "sampling drum machines of 1986", devices = ["rz-1", "ddd-1"] },
 ]
