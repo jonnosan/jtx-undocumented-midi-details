@@ -176,7 +176,7 @@ cpu = { family = "Not identified", part = "", rows = ["H9"], chips = [] }
 dsp = { family = "Not identified", part = "", rows = ["H9"], chips = [] }
 
 [devices.jp-8080]
-cpu = { family = "Hitachi H8", part = "H8/3002, 16 MHz", rows = ["P1", "H1"], chips = ["h83002"] }
+cpu = { family = "Hitachi H8", part = "H8/3002, advanced mode, 16 MHz", rows = ["P1", "H1"], chips = ["h83002"] }
 dsp = { family = "Maker's custom chip", part = "Roland ESP (Toshiba TC170C140): five on the JP-8080, four on the JP-8000", rows = ["P2", "H2"], chips = ["roland-esp"] }
 
 [devices.jv-1080]
