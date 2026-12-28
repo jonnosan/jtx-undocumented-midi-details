@@ -34,6 +34,10 @@ REPO = "https://github.com/jonnosan/jtx-undocumented-midi-details"
 PAGES_REPO = "jonnosan/jamtronix-wiki"
 TITLE = "jamtronix wiki"
 TAGLINE = "undocumented MIDI and hardware details"
+# Cloudflare Web Analytics, for wiki.jamtronix.com only. The token is public by design (it is in every page). What it
+# does is told to visitors in the footer and in site/about.md, "Privacy": change those with it.
+ANALYTICS = ("<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+             "data-cf-beacon='{\"token\": \"187116da799c4072a3709d70a4f1ec6e\"}'></script>")
 SECTIONS = [("README.md", "overview", "Overview"), ("midi-documented.md", "midi-documented", "Documented MIDI"),
             ("midi-undocumented.md", "midi-undocumented", "Undocumented MIDI"), ("hardware.md", "hardware", "Hardware"),
             ("boot-and-firmware.md", "boot-and-firmware", "Boot and firmware"),
@@ -432,8 +436,8 @@ def page(path, title, body, description="", modified=None, extra_head="", search
 <nav><a href="/devices/">Devices</a><a href="/makers/">Makers</a><a href="/processors/">Processors</a><a href="/tables/">Tables</a><a href="/capabilities/">Capabilities</a><a href="/patched-firmware/">Patched firmware</a><a href="/topics/">Topics</a><a href="/contributing/">Contributing</a><a href="/about/">About</a></nav>
 {search_box}</header>
 <div class="grid">{toc}<main data-pagefind-body>{body}</main></div>
-<footer>CC0 · source: <a href="{REPO}">{REPO.removeprefix('https://')}</a> · built {nice_date(BUILD_DATE)} from {BUILD_COMMIT}</footer>
-<script>{JS}</script>{MERMAID if 'class="mermaid"' in body else ""}</body></html>"""
+<footer>CC0 · source: <a href="{REPO}">{REPO.removeprefix('https://')}</a> · built {nice_date(BUILD_DATE)} from {BUILD_COMMIT} · visits are counted without cookies (<a href="/about/#privacy">privacy</a>)</footer>
+<script>{JS}</script>{MERMAID if 'class="mermaid"' in body else ""}{ANALYTICS}</body></html>"""
 
 
 def write(rel, text):
