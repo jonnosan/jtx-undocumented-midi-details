@@ -356,7 +356,7 @@ cpu = { family = "Intel MCS-96", part = "8095-90 (S-550); 8095-90 / N8097-90 (S-
 dsp = { family = "Maker's custom chip", part = "Roland RF5C36 (S-550) or SA-16 (S-330) sampler, Fujitsu MB654419U + TVF16 filter", rows = ["P3"], chips = ["roland-sa16", "roland-mb654419u"] }
 
 [devices.s-700]
-cpu = { family = "Intel MCS-96", part = "80C196KB (S-770 by its service notes; S-760, 16 MHz, reported)", rows = ["P1", "H1"], chips = ["i80c196"] }
+cpu = { family = "Intel MCS-96", part = "80C196KB (S-770 by its service notes); S-760: 80C196KB/KC by its OS code, 16 MHz reported", rows = ["P1", "H1", "H14"], chips = ["i80c196"] }
 dsp = { family = "Maker's custom chip", part = "Fujitsu MB87422 / MB87423 wave gate arrays and a filter gate array (S-770); Roland sampler ICs and a TC24SC220AF output DSP (S-760)", rows = ["H9", "H10"], chips = ["roland-s700-wave"] }
 
 [devices.s01]

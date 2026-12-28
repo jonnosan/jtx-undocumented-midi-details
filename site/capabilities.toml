@@ -107,7 +107,7 @@ s1000 = { note = "S1100 manual: MARK/# + NAME, then +/<, opens hardware tests", 
 s3000 = { note = "MARK/# + NAME, then +/<: wave memory test (MAME)", file = "boot-and-firmware.md", anchor = "K1" }
 s3000xl = { note = "S2000: PAGE UP held at power-on runs a wave memory test", file = "boot-and-firmware.md", anchor = "K1" }
 mpc2000 = { note = "Service manual test mode: SHIFT+MIXER, OPEN WINDOW, SHIFT+0", file = "boot-and-firmware.md", anchor = "B2" }
-s-700 = { note = "S-770 Hacker Menu: F2 at power-on, then a named sample", file = "boot-and-firmware.md", anchor = "B3" }
+s-700 = { note = "S-770 Hacker Menu; S-760 monitor Setup Menu, Self Check; OS Hacker Mode", file = "README.md", anchor = "F10" }
 sp-404 = { note = "SP-404: PITCH+VINYL SIM+HOLD at power-on, test mode, erases data", file = "boot-and-firmware.md", anchor = "B15" }
 a5000 = { note = "Undescribed Test Entry message; firmware test-mode tables reported", file = "midi-undocumented.md", anchor = "U1" }
 asr-10 = { note = "COMMAND then ENV1: versions, analog inputs, MIDI loop, monitors, ESP tests", file = "boot-and-firmware.md", anchor = "K2" }
@@ -363,7 +363,7 @@ d-110 = { note = "Rosetta OS patches your own 1.10 dump; Rosetta ROM adds sample
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -390,7 +390,6 @@ s5000 = { note = "No firmware read; others' USB captures reported", file = "READ
 mpc3000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 mpc2000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 s-550 = { note = "No firmware read; documents and MAME only", file = "README.md", anchor = "S2" }
-s-700 = { note = "No firmware read; documents and service notes only", file = "README.md", anchor = "S2" }
 tx16w = { note = "Documents only; Yamaha's panel and bulk SysEx never published", file = "README.md", anchor = "S2" }
 a5000 = { note = "Documents only; debug monitor reported by an emulator project", file = "README.md", anchor = "S2" }
 prophet-2002 = { note = "Documents only; CPU and program not studied by anyone found", file = "README.md", anchor = "S2" }
