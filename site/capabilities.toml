@@ -67,7 +67,7 @@ u-220 = { note = "Address-mapped RQ1/DT1 reads and writes every parameter", file
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110"]
 
 [capabilities.service-mode.notes]
 studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mode", file = "boot-and-firmware.md", anchor = "K1" }
@@ -111,6 +111,7 @@ sp-404 = { note = "SP-404: PITCH+VINYL SIM+HOLD at power-on, test mode, erases d
 a5000 = { note = "Undescribed Test Entry message; firmware test-mode tables reported", file = "midi-undocumented.md", anchor = "U1" }
 asr-10 = { note = "COMMAND then ENV1: versions, analog inputs, MIDI loop, monitors, ESP tests", file = "boot-and-firmware.md", anchor = "K2" }
 fz-10m = { note = "DISPLAY held at power-on adds System Tools (FZ-1 service manual)", file = "boot-and-firmware.md", anchor = "K1" }
+dsm-1 = { note = "Factory TEST menu in the code; power-on keys not pinned", file = "boot-and-firmware.md", anchor = "Test menu" }
 dmx = { note = "Oberheim's diagnostic EPROM in U18: nine tests, 0 to 8", file = "boot-and-firmware.md", anchor = "K4" }
 drumtraks = { note = "ENTER+7 and ENTER+8: MIDI and clock loop-back service tests", file = "boot-and-firmware.md", anchor = "K9" }
 drumulator = { note = "E-mu's debug PROM set runs 14 tests; hidden RS-232 computer mode", file = "boot-and-firmware.md", anchor = "The debug package" }
@@ -133,6 +134,7 @@ morpheus = { note = "Reported: both cursor keys at power-on open diagnostics (Ul
 k1000 = { note = "Both PROGRAM buttons at power-on start the Test Supervisor (code, untried)", file = "boot-and-firmware.md", anchor = "K1" }
 u-220 = { note = "Reported: test modes on both units, with battery check and Memory Initialize", file = "boot-and-firmware.md", anchor = "K2" }
 d-110 = { note = "Enter + Number − at power-on: service tests; RAM tests erase", file = "boot-and-firmware.md", anchor = "K1" }
+dpx-1 = { note = "Keys reading as D (0x44) at power-on: 16 service tests; untried", file = "boot-and-firmware.md", anchor = "B7" }
 
 [capabilities.reset-loader]
 title = "Hidden factory loader at reset"
@@ -273,7 +275,7 @@ mpc3000 = { note = "OS in two EPROMs; no loader known, chip swaps only", file = 
 prophet-2002 = { note = "Program EPROMs, swapped to update; some code also on each floppy", file = "boot-and-firmware.md", anchor = "U1" }
 dpx-1 = { note = "Two program EPROMs, swapped by service centres; no loader", file = "boot-and-firmware.md", anchor = "U1" }
 fz-10m = { note = "Program in two EPROMs; no loader; program files run from disk", file = "boot-and-firmware.md", anchor = "U1" }
-dsm-1 = { note = "Program runs without a disk; no update route found (inferred)", file = "boot-and-firmware.md", anchor = "U1" }
+dsm-1 = { note = "Three EPROMs; no owner update route found (inferred)", file = "boot-and-firmware.md", anchor = "U1" }
 dmx = { note = "Two program EPROMs, swapped to update; no loader", file = "boot-and-firmware.md", anchor = "U1" }
 drumtraks = { note = "One program EPROM, U206, swapped to update", file = "boot-and-firmware.md", anchor = "U1" }
 drumulator = { note = "One program EPROM; P2.00 and P3.00 were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
@@ -358,7 +360,7 @@ d-110 = { note = "Rosetta OS patches your own 1.10 dump; Rosetta ROM adds sample
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s01", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "dpx-1", "asr-10", "k2000", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s01", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -391,11 +393,9 @@ s-700 = { note = "No firmware read; documents and service notes only", file = "R
 tx16w = { note = "Documents only; Yamaha's panel and bulk SysEx never published", file = "README.md", anchor = "S2" }
 a5000 = { note = "Documents only; debug monitor reported by an emulator project", file = "README.md", anchor = "S2" }
 prophet-2002 = { note = "Documents only; CPU and program not studied by anyone found", file = "README.md", anchor = "S2" }
-dpx-1 = { note = "No firmware read; manual, addendum and service manual only", file = "README.md", anchor = "S2" }
 asr-10 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 k2000 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 fz-10m = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
-dsm-1 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 dmx = { note = "Documents only; the Revision 4 dump SysEx is unpublished", file = "README.md", anchor = "S2" }
 drumtraks = { note = "None found; documents only, no firmware read", file = "README.md", anchor = "S2" }
 drumulator = { note = "No MIDI as built; retrofit MIDI known only from reports", file = "README.md", anchor = "S2" }

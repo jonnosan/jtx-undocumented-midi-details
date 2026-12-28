@@ -64,8 +64,8 @@ cpu = { family = "Fujitsu F2MC-16", part = "MB90641A (F²MC-16L), 4 MHz crystal;
 dsp = { family = "Maker's custom chip", part = "Sony CXD2707, 49.152 MHz crystal (DPS-V55)", rows = ["P3", "H2"], chips = ["cxd2707"] }
 
 [devices.dpx-1]
-cpu = { family = "Motorola 68k / ColdFire", part = "68000", rows = ["P1"], chips = ["m68000"] }
-dsp = { family = "Not identified", part = "eight voice circuits; no converter or filter chip named in the documents", rows = ["P4"], chips = [] }
+cpu = { family = "Motorola 68k / ColdFire", part = "MC68000, 10 MHz, with a 68901 MFP for MIDI", rows = ["P1", "H1", "H5"], chips = ["m68000"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "eight voices from logic-stepped sample addresses, 8254 pitch clocks and one shared 12-bit converter", rows = ["K9", "H6", "H11"], chips = [] }
 
 [devices.drum-station]
 cpu = { family = "Panasonic MN1880", part = "MN1880 family", rows = ["P1"], chips = ["mn1880"] }
@@ -80,7 +80,7 @@ cpu = { family = "Zilog Z80", part = "Z80, 2.5 MHz, with Z80 CTC", rows = ["H1",
 dsp = { family = "None (analogue or discrete circuits)", part = "E-mu's register-file controller (2114 registers, adders, microcode PROM) driving one shared companding converter; SSM2044 tom filters", rows = ["P4", "K1", "H9"], chips = [] }
 
 [devices.dsm-1]
-cpu = { family = "Zilog Z80", part = "HD64180 or Z80 (one source says both)", rows = ["P1", "H1"], chips = ["z80", "z180"] }
+cpu = { family = "Zilog Z80", part = "HD64180 / Z180 family, confirmed from the code; exact part not determined", rows = ["P1", "H1"], chips = ["z180"] }
 dsp = { family = "Not identified", part = "16 digital oscillators, chips not named; analogue NJM2069 filters", rows = ["K3", "H2"], chips = [] }
 
 [devices.dsp1000p]
