@@ -82,7 +82,7 @@ rows = [
   { device = "s-700", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "By the charts: real-time and song messages not used", file = "midi-documented.md", anchor = "C11" },
   { device = "s01", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "The chart lists clock, commands and song position as not recognised", file = "midi-documented.md", anchor = "D9" },
   { device = "s3000xl", sends = "not stated", follows = "not stated", start_stop = "option", song_position = "not stated", note = "A hard-disk take can be set to start on MIDI Start", file = "midi-documented.md", anchor = "E6" },
-  { device = "s5000", sends = "not stated", follows = "not stated", start_stop = "not stated", song_position = "not stated", note = "No chart read; it plays MIDI song files in its set lists", file = "midi-documented.md", anchor = "Y1" },
+  { device = "s5000", sends = "not stated", follows = "not stated", start_stop = "not stated", song_position = "not stated", note = "No chart read; plays MIDI song files; parser takes Song Position (code)", file = "midi-documented.md", anchor = "Y1" },
   { device = "s612", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "From the chart, which is hard to read; untried", file = "midi-documented.md", anchor = "C7" },
   { device = "s900", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "From the chart; untried", file = "midi-documented.md", anchor = "C9" },
   { device = "s950", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "From the chart; untried", file = "midi-documented.md", anchor = "C8" },

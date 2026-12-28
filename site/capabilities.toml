@@ -30,7 +30,7 @@ electribe-2 = { note = "BLECH-patched units only: buttons, knobs, display read; 
 eos-ultra = { note = "Reported on Ultras: keys, wheel and screen reads over SysEx", file = "midi-undocumented.md", anchor = "R2" }
 emulator-iv = { note = "EOS 3.00b code: keys, wheel, LEDs, LCD drawing; no screen read; untried", file = "midi-undocumented.md", anchor = "X1" }
 s3000xl = { note = "Stock S2000 OS: SCSI command 20 presses keys, wheel, mode; reported", file = "midi-undocumented.md", anchor = "R5" }
-s5000 = { note = "Akai's SysEx presses keys; screen and meters read over USB (reported)", file = "midi-undocumented.md", anchor = "X1" }
+s5000 = { note = "SysEx key presses, USB screen read (reported); untraced in the code", file = "midi-undocumented.md", anchor = "X1" }
 z4 = { note = "SysEx key presses and screen clicks reported; USB MIDI inject in code", file = "midi-documented.md", anchor = "P1" }
 a5000 = { note = "Documented switch-remote SysEx presses every key and knob; no screen read", file = "midi-documented.md", anchor = "Switch remote" }
 asr-10 = { note = "Documented virtual button press; reported unusable on OS 3.53", file = "midi-documented.md", anchor = "X10" }
@@ -210,7 +210,7 @@ voiceprism-plus = { note = "SysEx files over MIDI after a panel code; flash eras
 [capabilities.recoverable]
 title = "Protected boot loader (a bad update is recoverable)"
 about = "A loader or factory image the update does not overwrite, so a failed update can be redone."
-devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix", "bcr32", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "s900", "s1000", "s3000xl", "s-550", "s-700", "sp-404", "tx16w", "asr-10", "k2000", "z4", "voiceprism-plus"]
+devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix", "bcr32", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "s900", "s1000", "s3000xl", "s-550", "s-700", "sp-404", "tx16w", "asr-10", "k2000", "s5000", "z4", "voiceprism-plus"]
 
 [capabilities.recoverable.notes]
 e6400 = { note = "Boot block never rewritten; any good OS floppy recovers a broken OS", file = "boot-and-firmware.md", anchor = "U4" }
@@ -222,6 +222,7 @@ bass-station-2 = { note = "Bootloader probably keeps a failed update from trappi
 bigsky = { note = "Updater's recovery path reaches the boot loader with a dead application", file = "boot-and-firmware.md", anchor = "F4" }
 deq2496 = { note = "Official updates leave the boot loader alone; failed update redone; reported", file = "boot-and-firmware.md", anchor = "U3" }
 midigal = { note = "AVR boot-section loader not rewritten; probably recoverable", file = "boot-and-firmware.md", anchor = "U5" }
+s5000 = { note = "Flash boot block runs a recovery disk; updates sparing it not known", file = "boot-and-firmware.md", anchor = "B4" }
 opsix = { note = "USB Boot Mode through Korg's USB Boot Utility", file = "boot-and-firmware.md", anchor = "U3" }
 bcr32 = { note = "Boot loader never overwritten; encoder hold at power-on recovers", file = "boot-and-firmware.md", anchor = "B3" }
 emulator-ii = { note = "Hard-disk model boots and reformats from its software floppy", file = "boot-and-firmware.md", anchor = "U3" }
@@ -363,7 +364,7 @@ d-110 = { note = "Rosetta OS patches your own 1.10 dump; Rosetta ROM adds sample
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "s-550", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -386,7 +387,6 @@ x7000 = { note = "No firmware read; its SysEx is undescribed", file = "README.md
 s900 = { note = "No firmware read; peek, poke and call reported by others", file = "README.md", anchor = "S2" }
 s950 = { note = "No firmware read; the S900's service messages untried here", file = "README.md", anchor = "S2" }
 s3000 = { note = "Only findings carried over from S1000 and XL models", file = "README.md", anchor = "S2" }
-s5000 = { note = "No firmware read; others' USB captures reported", file = "README.md", anchor = "S2" }
 mpc3000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 mpc2000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 s-550 = { note = "No firmware read; documents and MAME only", file = "README.md", anchor = "S2" }
