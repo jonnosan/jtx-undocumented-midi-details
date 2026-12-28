@@ -243,7 +243,7 @@ voiceprism-plus = { note = "Loader survives a flash erase; resend clear-flash an
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01"]
 
 [capabilities.rom-only.notes]
 orbit-9090 = { note = "Two EPROMs; no flash or software update, chips only", file = "boot-and-firmware.md", anchor = "U1" }
@@ -269,6 +269,7 @@ linn-9000 = { note = "Program EPROMs; no loader found, chip swaps only", file = 
 sp-12 = { note = "Program in EPROMs; updates were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 s612 = { note = "One 8 KB EPROM; no loader, so chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
 x7000 = { note = "One 16 KB EPROM; no loader, so chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
+s01 = { note = "Program in one of two 27C256 EPROMs; no loader found", file = "boot-and-firmware.md", anchor = "U1" }
 s950 = { note = "Akai's updates are EPROM swaps; third-party OS boots from floppy", file = "boot-and-firmware.md", anchor = "U1" }
 mpc60 = { note = "Four program EPROMs; updates are chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 mpc3000 = { note = "OS in two EPROMs; no loader known, chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
@@ -360,7 +361,7 @@ d-110 = { note = "Rosetta OS patches your own 1.10 dump; Rosetta ROM adds sample
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s01", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "asr-10", "k2000", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "gt-pro", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -383,7 +384,6 @@ s612 = { note = "No firmware read; its SysEx is undescribed", file = "README.md"
 x7000 = { note = "No firmware read; its SysEx is undescribed", file = "README.md", anchor = "S2" }
 s900 = { note = "No firmware read; peek, poke and call reported by others", file = "README.md", anchor = "S2" }
 s950 = { note = "No firmware read; the S900's service messages untried here", file = "README.md", anchor = "S2" }
-s01 = { note = "Own SysEx format never published; no firmware read", file = "README.md", anchor = "S2" }
 s3000 = { note = "Only findings carried over from S1000 and XL models", file = "README.md", anchor = "S2" }
 s5000 = { note = "No firmware read; others' USB captures reported", file = "README.md", anchor = "S2" }
 mpc3000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }

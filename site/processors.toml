@@ -360,7 +360,7 @@ cpu = { family = "Intel MCS-96", part = "80C196KB (S-770 by its service notes; S
 dsp = { family = "Maker's custom chip", part = "Fujitsu MB87422 / MB87423 wave gate arrays and a filter gate array (S-770); Roland sampler ICs and a TC24SC220AF output DSP (S-760)", rows = ["H9", "H10"], chips = ["roland-s700-wave"] }
 
 [devices.s01]
-cpu = { family = "Not identified", part = "", rows = ["H1"], chips = [] }
+cpu = { family = "Mitsubishi MELPS 740", part = "MELPS 740 family, part and clock not identified", rows = ["P1", "H1"], chips = ["m740"] }
 dsp = { family = "Not identified", part = "", rows = ["H2"], chips = [] }
 
 [devices.s1000]
@@ -581,6 +581,12 @@ found = [
   { name = "60cycle/redbean", url = "https://github.com/60cycle/redbean/tree/main/sim", match = "exact part", status = "working", scope = "PODxt's ADSP-21065L board: adapted MAME 21062 core, serial-port DMA, flash, SDRAM" },
   { name = "MAME sharc", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/sharc/sharc.cpp", match = "same family", status = "working", scope = "ADSP-21060/21062 core with DMA and some I/O registers; no 21065L device" },
   { name = "sharc-toolchain sharcsim", url = "https://github.com/stellar-aria/sharc-toolchain/tree/dev/sim", match = "same family", status = "working", scope = "Standalone ADSP-21060 program simulator on MAME's core; no DMA, external memory, timers" },
+]
+
+[emulators.m740]
+chip = "Mitsubishi MELPS 740"
+found = [
+  { name = "MAME m740", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/m6502/m740.cpp", match = "core only", status = "not stated", scope = "the MELPS 740 CPU core and its instruction set; the S01's part and peripherals are not identified" },
 ]
 
 [emulators.mn1880]
@@ -1758,4 +1764,19 @@ emulators = [
   { name = "Nuked-SC55 (H8/532)", url = "https://github.com/nukeykt/Nuked-SC55" },
   { name = "gearmulator h8500 (H8/532, H8/510)", url = "https://github.com/dsp56300/gearmulator/tree/main/source/cpu/h8500" },
   { name = "OpenAM-QS61 (H8/510, clean-room)", url = "https://github.com/alanmarcero/OpenAM-QS61" },
+]
+
+[toolchains."Mitsubishi MELPS 740"]
+id = "P26"
+ghidra = "Ghidra-Rare module"
+ghidra_how = "M740 (MELPS 740), a community module based on Ghidra pull request 5012"
+ghidra_url = "https://github.com/aleph-void/AV-Ghidra-SLEIGH-Mitsubishi-M740/blob/ghidra-rare/GHIDRA-RARE.md"
+disassemblers = [
+  { name = "MAME unidasm (m740)", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/m6502/m740d.cpp" },
+]
+compilers = [
+  { name = "AS (MELPS-740)", url = "http://john.ccac.rwth-aachen.de:8000/as/cpulist.html" },
+]
+emulators = [
+  { name = "MAME m740 (M740 core; M5074x, M50734, M3745x, M37640 parts)", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/m6502" },
 ]
