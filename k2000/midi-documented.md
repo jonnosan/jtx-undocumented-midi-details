@@ -96,4 +96,4 @@ Details in [sources.md](sources.md).
 
 ## Where the unit differs from the documents
 
-Nothing measured or read from code. The K2600 guide's table gives Yes and No the same codes as soft buttons E and F (`26`, `27`) (documented).
+Nothing measured. The K2000 OS 2.0J's receive parser checks the documented header (`F0`, `07`, device ID with `7F` as any, `78`), so the frame in [V1](#V1) holds for the K2000 (code; [H1 to H5](midi-undocumented.md#H1)); its message-type handlers were not located. The K2600 guide's table gives Yes and No the same codes as soft buttons E and F (`26`, `27`) (documented).
