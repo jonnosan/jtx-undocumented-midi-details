@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [midi-documented.md](midi-documented.md) | Added Windows behaviour and CC switch exceptions; manual date |
 | C7 | 27 Dec 2026 | [hardware.md](hardware.md) | USB network mode per OS; VOLUME in diagrams |
 | C6 | 27 Dec 2026 | [sources.md](sources.md#documents) | Owner's manual publication date |

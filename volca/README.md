@@ -13,6 +13,11 @@ per-model differences in tables. Models read so far: **volca bass** and **volca 
 | I6 | Study level | firmware read |
 | I7 | Released | bass 2013, beats 2013 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Korg_Volca)) |
 | I8 | Latest official firmware | bass 1.02 (10 Sept 2019), beats 1.04 (3 Oct 2019) (documented: [Korg](https://www.korg.com/us/support/download/product/0/141/)) |
+| I9 | Program storage | Microcontroller flash at `0x0`: bass application 64 KB, beats 32 KB (code: [H3](hardware.md#H3)); on the beats a second bank holds the factory test and factory patterns ([B26](boot-and-firmware.md#B26)) |
+| I10 | Update path | A WAV played into SYNC IN, FUNC + PLAY held at power-on (documented: update guide, code: [B9](boot-and-firmware.md#B9)); the receiver is in the application, not a separate boot loader ([firmware update](boot-and-firmware.md#firmware-update), code) |
+| I11 | Tools to start with | Ghidra ARM Cortex (Thumb-2), base `0x0` (code: [H1](hardware.md#H1)); [Emil's decoder and encoder](https://uglyduck.vajn.icu/ep/archive/2018/01/MIDI_Note_Velocity_for_Korg_Volca_FM.html) and [Ludo6431's monotribe decoder](https://gist.github.com/Ludo6431/1431500) handle the update audio (reported); no emulator is known |
+| I12 | Hazards | A power cut during an update loses the memories and settings (code: [firmware update](boot-and-firmware.md#firmware-update)); the receiver overwrites the application it runs in, with no separate loader to fall back on (inferred); SysEx `40` and `4C` overwrite the pattern or a memory ([U10](midi-undocumented.md#U10), [U11](midi-undocumented.md#U11)) |
+| I13 | How a custom build gets in | a crafted update WAV, as [REWORKD](https://github.com/labestiaroot/vbassreworkd), [BEATROOTS](https://github.com/pauloricca/beatroots) and [a bass velocity and legato patch](https://github.com/mpasserini/volca-bass-custom-firmware) do (reported: [custom firmware](boot-and-firmware.md#custom-firmware-feasibility-only)); MEMORY + PLAY skips the version check, so the stock update can go back on ([B28](boot-and-firmware.md#B28), code) |
 
 ## Status
 

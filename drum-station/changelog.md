@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C16 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C15 | 27 Dec 2026 | [firmware-1.4.md](firmware-1.4.md) | Key codes, restoring user memory, chip used |
 | C14 | 27 Dec 2026 | [hardware.md](hardware.md), [sound-chip.md](sound-chip.md), [midi-documented.md](midi-documented.md) | RAM end, AUDITION drum, voice start, program change |
 | C13 | 27 Dec 2026 | [menu-map.md](menu-map.md), [sources.md](sources.md), [README.md](README.md) | Panel lights, emulator plugin, date |

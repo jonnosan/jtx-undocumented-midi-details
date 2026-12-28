@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2014 (documented: [Roland](https://www.roland.com/us/company/press_releases/2014/1781/)) |
 | I8 | Latest official firmware | 1.61 (January 2019) (documented: [Roland](https://www.roland.com/us/support/by_product/tr-8/updates_drivers/9d8e26ad-8810-479e-84d7-13d3f1362497/)) |
+| I9 | Program storage | A 4 MB MX25L3206E SPI flash (reported: [H4](hardware.md#H4)); the application runs decompressed in SDRAM at `0x60000000` (code: [H1](hardware.md#H1)); four modules, Okumura LZSS ([firmware images](boot-and-firmware.md#firmware-images)) |
+| I10 | Update path | `TR8_UPD.BIN` over USB mass storage, step [1] held at power-on (documented: [firmware update](boot-and-firmware.md#firmware-update)); the updater writes blocks `0x30`–`0x3DF` only and checks each by read-back and byte-sum (code) |
+| I11 | Tools to start with | Ghidra ARM Cortex (Thumb-2) for the ESC2, base `0x60000000` (code); [tr8-re](https://github.com/yo1frenchtoast/tr8-re) has a MIDI monitor and patcher, [roland-plugout-reveng](https://github.com/enorrmann/roland-plugout-reveng) the DSP family's tools (reported); no emulator of the unit is known |
+| I12 | Hazards | Test page M-9 erases all patterns, kits and settings without asking (code: [B1](boot-and-firmware.md#B1)); a power cut during the flash write is the one unrecoverable case ([firmware update](boot-and-firmware.md#firmware-update), code; Roland warns); SysEx can change a flash flag or commit a DSP image ([R5](midi-undocumented.md#R5), [D4](midi-undocumented.md#D4)) |
+| I13 | How a custom build gets in | a patched `TR8_UPD.BIN` by the normal update, with no signature to pass (code: [firmware images](boot-and-firmware.md#firmware-images)); step [1] always reaches the updater, which is never rewritten, so the stock file can be reflashed (code; reported) |
 
 ## This device is already well documented elsewhere
 

@@ -10,6 +10,11 @@
 | I6 | Study level | firmware read |
 | I7 | Released | 1983 (documented: [Roland](https://www.roland.com/us/roland-50th-anniversary/1980s/)) |
 | I8 | Latest official firmware | v4.0 (February 1985) (documented) |
+| I9 | Program storage | One 8 KB 2764 EPROM or 2364 mask ROM at IC609, the µPD7811 running ROM-less (documented); whether IC609 is socketed is not stated; patterns sit in two battery-backed banks ([H9, H10](hardware.md#H9), [E1, E2](boot-and-firmware.md#E1)) |
+| I10 | Update path | ROM swap at IC609 (documented); Roland's Ver. 2 ROMs and the v4.0 bulletin 100236 both went this way; no update path is in the firmware ([firmware update](boot-and-firmware.md#firmware-update), [E5](boot-and-firmware.md#E5)) |
+| I11 | Tools to start with | [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare)'s µPD78xx module, [lemus-dev/lemus](https://github.com/lemus-dev/lemus) to run both ROMs (code, reported); lemus models the board and runs v1.0 and v4.0; annotated listings: [Jacquot-SFE/tr-909-analysis](https://github.com/Jacquot-SFE/tr-909-analysis) ([T1 to T3](sources.md#tools)) |
+| I12 | Hazards | SysEx data blocks are written straight into the current bank as they arrive (documented, code); v1.0 reboots on System Reset `FF` (code, [X6](midi-documented.md#X6), [U4](midi-undocumented.md#U4)); TRACK 1 + PATTERN 1 at power-on replaces Bank I on v1.0 (code, [K1](boot-and-firmware.md#K1)); step key 1 aborts a transfer with no message to the host (code, [K6](boot-and-firmware.md#K6)) |
+| I13 | How a custom build gets in | A new 8 KB EPROM at IC609, undone by refitting a known-good ROM (documented, inferred); untried; a ROM cartridge marked `96 69` is called at boot, a test-cartridge hook (code, [K4](boot-and-firmware.md#K4), [W1 to W4](boot-and-firmware.md#W1)); the aftermarket [Revolution 909](https://addictiveinstruments.fr/en/kits/1-revolution909.html) board carries new firmware (reported, [E6](boot-and-firmware.md#E6)) |
 
 Its voices are also modelled in software by the [TR-8](../tr-8/).
 

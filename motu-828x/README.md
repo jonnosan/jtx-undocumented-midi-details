@@ -14,6 +14,11 @@ firmware update file; nothing was tried on a unit.
 | I6 | Study level | firmware read |
 | I7 | Released | 2014 (reported: [CDM, 21 Jan 2014](https://cdm.link/motu-828x-favorite-audio-interface-gets-thunderbolt-treatment/)) |
 | I8 | Latest official firmware | v1.03 is the build read here (`828x.bin`); whether a later one exists was not checked [code] |
+| I9 | Program storage | ARM flash above a 16 KB boot loader, plus an AT45-class serial flash (code, inferred: [B1](boot-and-firmware.md#B1)); the application sits in the AT91SAM7S256's flash from `0x4000`, the FPGA bitstream and DSP program in the serial flash (code: [M2](hardware.md#M2), [C4](hardware.md#C4)) |
+| I10 | Update path | MOTU's firmware updater, run on a computer (documented: [U1](boot-and-firmware.md#U1)); one file with ARM, FPGA and DSP sections, each with a byte sum (code: [U2](boot-and-firmware.md#U2)) |
+| I11 | Tools to start with | an ARM7TDMI disassembler for the AT91SAM7S256 application (code: [F1](#F1)); a TMS320C6722 disassembler for the DSP program, not yet used here (code: [F2](#F2)); no emulator for the whole unit is listed |
+| I12 | Hazards | a gated DEBUG MENU with destructive items is in the ARM code (code: [F6](#F6)); a vendor-HID debug channel is there too (code); whether the boot loader checks more than byte sums, and how to recover, is not known ([Q1](boot-and-firmware.md#Q1), [Q2](boot-and-firmware.md#Q2)) |
+| I13 | How a custom build gets in | A rebuilt update file with its byte sums fixed, the likely route as no signature was seen (inferred: [U3](boot-and-firmware.md#U3)); untried; the boot loader is not in the file and was not read ([Q1](boot-and-firmware.md#Q1)) |
 
 ## Status
 

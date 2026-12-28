@@ -13,6 +13,11 @@ was de-substituted and disassembled, so its USB control channel, power-on servic
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2024 (reported: [recordingmag.com](https://www.recordingmag.com/tascam-introduces-studio-bridge-interface/)) |
 | I8 | Latest official firmware | V1.01 (2 April 2026) (documented: [tascam.jp](https://tascam.jp/int/product/studio_bridge/download)) |
+| I9 | Program storage | Flash, by the commands that write it, the part not identified (code, inferred); an external boot loader, not in the update file, loads the LDR blocks into SRAM and SDRAM ([boot sequence](boot-and-firmware.md#boot-sequence), [memory map](boot-and-firmware.md#memory-map-from-the-ldr-block-targets)); settings in an EEPROM ([C4](hardware.md#C4)) |
+| I10 | Update path | An update file on the SD card, with STOP + REW at power-on (code, documented); or TASCAM's Update Manager over the USB control channel ([U1](boot-and-firmware.md#U1), [U2](boot-and-firmware.md#U2)); STOP + REC + REW downgrades ([K3](boot-and-firmware.md#K3)) |
+| I11 | Tools to start with | Ghidra with a Blackfin module, after undoing the byte substitution (code); the module is from [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare); `bfin-elf` objdump for what the decompiler misses ([sources.md](sources.md)); the image is a Blackfin LDR boot stream ([F4](boot-and-firmware.md#F4), [F5](boot-and-firmware.md#F5)); no emulator known |
+| I12 | Hazards | USB update commands write flash, and command `3A` rewrites the serial number (code); never send control ids `21`, `25`, `26` ([C4](midi-undocumented.md#C4), [X6](midi-undocumented.md#X6)); long runs of USB probes froze a unit ([H14](menu-map.md#H14), measured 14 Dec 2026); the factory test's ROM and CARD tests write the EEPROM and the card ([factory test mode](boot-and-firmware.md#the-factory-test-mode-k1)) |
+| I13 | How a custom build gets in | A rebuilt image, substituted again, through the STOP + REW card update (inferred); checks beyond the LDR header checksums are not known ([F3](boot-and-firmware.md#F3), [F5](boot-and-firmware.md#F5)); the STOP + REC + REW downgrade is a way back ([K3](boot-and-firmware.md#K3), code) |
 
 ## Status
 

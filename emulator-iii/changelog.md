@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C4 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C3 | 28 Dec 2026 | [hardware.md](hardware.md), [boot-and-firmware.md](boot-and-firmware.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [menu-map.md](menu-map.md), [README.md](README.md), [sources.md](sources.md) | Technical, EIIIX and memory manuals read: chips, map, MIDI, dbmon |
 | C2 | 28 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#a-monitor-in-the-boot-rom), [sources.md](sources.md), [README.md](README.md) | Boot ROM 2.0 read: reset path and monitor |
 | C1 | 28 Dec 2026 | All files | First published |

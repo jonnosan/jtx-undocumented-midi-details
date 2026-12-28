@@ -14,6 +14,11 @@ MIDIpal firmware, or one of MidiSizer's own (MidiArp, MidiSeq, MidiDisp and othe
 | I6 | Study level | documents only |
 | I7 | Released | not found |
 | I8 | Latest official firmware | one version per application: MidiArp 1.14 (April 2026), MidiSeq 1.16 (December 2025) (documented: [midisizer.com](https://midisizer.com/)) |
+| I9 | Program storage | The ATmega328P's own flash, with a boot loader (documented); how boot loader and app divide it is not published; settings sit in the CPU's EEPROM, with an optional external 24LC128 ([H5](hardware.md#H5), [P1](hardware.md#P1), [U5](boot-and-firmware.md#U5)) |
+| I10 | Update path | SysEx update file over MIDI IN, with the encoder held at power-on (documented); a [Web MIDI updater](https://www.kvitek.com/midisizer/midigal) sends it; two boot loaders take different files ([K2](boot-and-firmware.md#K2), [U1 to U4](boot-and-firmware.md#firmware-update)) |
+| I11 | Tools to start with | Source to build from: [pichenettes/midipal](https://github.com/pichenettes/midipal) on [pichenettes/avril](https://github.com/pichenettes/avril) (documented); its `hex2sysex.py` makes update files; MidiSizer's test-firmware source on the [MidiGAL page](https://midisizer.com/midigal/) is offered as a base; the closed apps ship as AVR images readable off line (inferred, [B3, B4](boot-and-firmware.md#B3)) |
+| I12 | Hazards | MIDIpal SysEx command `01` writes straight into the settings EEPROM (documented); command `02` reboots the unit into another app (documented, [M1, M2](midi-documented.md#M1)); a unit may refuse files made for the other boot loader (documented, [U4](boot-and-firmware.md#U4)); the switch held at power-on resets MidiSizer firmware's settings (documented, [K3](boot-and-firmware.md#K3)) |
+| I13 | How a custom build gets in | An update file made with `hex2sysex.py`, sent to the boot loader (reported); undone by sending the old firmware again (inferred); the boot loader is not rewritten by an update, and an ISP header recovers anything else (inferred, [B4](boot-and-firmware.md#B4), [U5](boot-and-firmware.md#U5)) |
 
 ## Status
 

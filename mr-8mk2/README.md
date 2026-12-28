@@ -10,6 +10,11 @@
 | I6 | Study level | firmware read |
 | I7 | Released | not found |
 | I8 | Latest official firmware | MR-8mkII 1.05, MR-8HD 1.31 (documented: [Fostex, archived](http://web.archive.org/web/20240728010758/https://fostexinternational.com/docs/tech_support/multitracker_software_updates.shtml)) |
+| I9 | Program storage | Flash, executed in place at `0x60000000` (code: [H2](hardware.md#H2)); the chip is not identified ([Q2](boot-and-firmware.md#Q2)) |
+| I10 | Update path | A `.MOT` file on the card, which the unit writes to flash (code: [U1](boot-and-firmware.md#U1)); its name must match `MR8M*.MOT`; one v1.05 image carries both model names ([G1](boot-and-firmware.md#G1)) |
+| I11 | Tools to start with | Ghidra ARM, little-endian, base `0x60000000` (code: [H1](hardware.md#H1)); the update is a Motorola S-record file ([G1](boot-and-firmware.md#G1)); no emulator is known |
+| I12 | Hazards | Recovery from a failed card update is not determined (code: [U1](boot-and-firmware.md#U1)); Card Format erases every song on the card ([K1](menu-map.md#K1), code), and Disk Format the hard disk ([S8](menu-map.md#S8)) |
+| I13 | How a custom build gets in | a modified `.MOT` file on the card, by the update route (inferred); whether a bad one can be undone is not known ([Q3](boot-and-firmware.md#Q3)) |
 
 ## Status
 

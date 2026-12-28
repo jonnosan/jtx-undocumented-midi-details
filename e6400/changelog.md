@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C6 | 28 Dec 2026 | [README.md](README.md) | Linked the new Emulator IV and EOS Ultra folders |
 | C4 | 27 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#remote-disk-product-21-commands-0507-f0-18-21-dd-cc-sub-) | Disk list commands tried; bank load did nothing |
 | C5 | 27 Dec 2026 | [hardware.md](hardware.md#diagnostics) | RAM test turns Output Boost off |

@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | not found |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | one socketed 27C512 EPROM, U19, the whole 8051 code space (documented, code: [F1](boot-and-firmware.md#F1), [C1](hardware.md#C1)); the archived dumps have address lines A0 to A7 reversed (code: [F2](boot-and-firmware.md#F2)); the programs live in battery-backed RAM ([S3](#S3)) |
+| I10 | Update path | none in the field: no update message and no loader (code, inferred: [U1](boot-and-firmware.md#U1)); a new firmware is a new 27C512 in the socket, which is what the Plus upgrade itself is (documented: [F1](boot-and-firmware.md#F1); inferred: [U2](boot-and-firmware.md#U2)) |
+| I11 | Tools to start with | an 8051 disassembler for the 80C31, once A0 to A7 are put back in order (code: [H1](hardware.md#H1), [F2](boot-and-firmware.md#F2)); [Lemus](https://github.com/lemus-dev/lemus) emulates the whole unit and decoded the DASP 24's instructions (reported: [R2](sources.md#R2)) |
+| I12 | Hazards | BYPASS + PROGRAM at power-on overwrites all 100 programs, without asking (code, untried: [K2](boot-and-firmware.md#K2)); program dumps with SYSEX ENABLE on are written at once, with no checksum (code: [H7](menu-map.md#H7)); command `04` writes raw bytes to the effects chip (code: [N14](midi-undocumented.md#N14)) |
+| I13 | How a custom build gets in | a new 27C512 burnt and swapped into the socket (code, inferred: [U2](boot-and-firmware.md#U2)); undone by refitting the old EPROM (inferred: [U3](boot-and-firmware.md#U3)); the image needs its A0 to A7 order and the checksum in its last two bytes (code: [F2](boot-and-firmware.md#F2)) |
 
 ## Status
 

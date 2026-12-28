@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C7 | 27 Dec 2026 | [hardware.md](hardware.md#io) | Jack sizes, headphone impedance, battery power |
 | C6 | 27 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Diagram: CV OUT and tempo clock; filter description |
 | C5 | 27 Dec 2026 | [sources.md](sources.md) | Owner's manual dated December 1981 |

@@ -4,5 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C2 | 27 Dec 2026 | [hardware.md](hardware.md#memory-map) | RAM base is inferred; copy byte at 0xA016 |
 | C1 | 26 Dec 2026 | All files | First published |

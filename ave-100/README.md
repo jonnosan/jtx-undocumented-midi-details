@@ -14,6 +14,11 @@ guitar pedals.
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2026 (reported: [Thomann](https://www.thomann.nl/audota_ave_100_vocal_multi_effects.htm)) |
 | I8 | Latest official firmware | V1.2.0 (29 Oct 2026) (documented: [en.audota.com](https://en.audota.com/products/ave-100)) |
+| I9 | Program storage | 8 MB QSPI flash on FlexSPI: boot loader, application, settings (code: [C3](hardware.md#C3)); the application sits at 0x60010000 and is copied to ITCM at start (code: [F3](boot-and-firmware.md#F3)); the loader at 0x60000000 is in no update file (code: [B1](boot-and-firmware.md#B1)) |
+| I10 | Update path | an update file over USB HID from the boot loader (documented, measured 24 Dec 2026: [U1](boot-and-firmware.md#U1)); Anti-Feedback + Recorder held at power-on; the file comes inside Audota's updater (code: [F1](boot-and-firmware.md#F1)), and the protocol works from a web page (measured 24 Dec 2026: [U10](boot-and-firmware.md#U10)) |
+| I11 | Tools to start with | an Arm Cortex-M7 disassembler for the NXP i.MX RT1052 (code: [H1](hardware.md#H1)); no emulator for the whole unit is listed; the `.mr` container and the update protocol are laid out in [F2](boot-and-firmware.md#F2) and [U3](boot-and-firmware.md#U3) (code) |
+| I12 | Hazards | a wrong update sender can overwrite the boot loader, with no USB recovery (code: [U9](boot-and-firmware.md#U9)); C + B at power-on rewrites the pads' calibration (code: [B4](boot-and-firmware.md#B4)); flash writes are not verified, so a power cut can lose a 4 KB sector (code: [M10](hardware.md#M10)); the per-unit record at flash 0x121000 should not be erased (code: [M9](hardware.md#M9)) |
+| I13 | How a custom build gets in | a patched image over the stock update protocol, as [AVE-100 MIDI++](https://github.com/jonnosan/ave100-midiplusplus) does (measured 24 and 25 Dec 2026: [H8](#H8)); there is no checksum or signature (code; measured 24 Dec 2026: [F4](boot-and-firmware.md#F4)); undone by installing stock V1.2.0 from update mode, which never overwrites the loader (measured 24 Dec 2026: [U5](boot-and-firmware.md#U5)) |
 
 ## Status
 

@@ -10,6 +10,14 @@
 | I6 | Study level | tried on a unit / firmware read / documents only |
 | I7 | Released | year, with a tag and a link, or "not found" |
 | I8 | Latest official firmware | version and date, with a tag and a link, or "not found" |
+| I9 | Program storage | where the program lives and how it is held: mask ROM in the CPU, EPROMs (socketed?), flash, or loaded from disk at each boot; with a tag, or "not known" |
+| I10 | Update path | how the maker's updates get in: EPROM swap, a disk or card, an update file over MIDI or USB, none; with a tag, or "not known" |
+| I11 | Tools to start with | the disassembler setting for the CPU, an emulator for the whole device if there is one, file tools; with a tag, or "not known" |
+| I12 | Hazards | what can harm the unit or its data while you work: ungated memory writes, dumps that overwrite, a loader on a power-on key, an unrecoverable flash; with a tag, or "not known" |
+| I13 | How a custom build gets in | the route a build of your own would take (a boot disk, new EPROMs, an update file) and whether it can be undone; with a tag, or "not known" |
+
+Rows I9 to I13 are the device's firmware starter: the wiki shows each one's first clause, up to the first `;`, in a box
+at the top of the device page, so keep that clause short (at most 100 characters) and put the detail after the `;`.
 
 ## Status
 

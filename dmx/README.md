@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | November 1981 (documented: [Oberheim, DMX service manual, March 1982](https://polynominal.com/repair/oberheim-dmx/oberheim-dmx-service-manual.pdf)); [Wikipedia](https://en.wikipedia.org/wiki/Oberheim_DMX) and [MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp) give 1980 (reported) |
 | I8 | Latest official firmware | Revision 4, the MIDI / Memory Expansion software (documented: [Oberheim, DMX Revision 4 addendum](https://www.electrongate.com/dmxfiles/DMX_MIDI_addendum.pdf)); its version number not found |
+| I9 | Program storage | Two 2732 EPROMs, 8 KB, at U18 and U17 (documented); socketed by inference, since update kits and the diagnostic EPROM go in them (inferred); each voice card holds its sound in an EPROM of its own ([firmware images](boot-and-firmware.md#firmware-images), [H2](hardware.md#H2), [U3](boot-and-firmware.md#U3)) |
+| I10 | Update path | EPROM swap, no loader (documented); Oberheim sold update kits (ECO 308), and Revision 4 came with the MIDI / Memory Expansion hardware ([U1, U2](boot-and-firmware.md#U1)) |
+| I11 | Tools to start with | [MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp)'s DMX driver emulates the early DMX, voice cards included (reported); it carries ROM sets 1.00, 2.21 and the debug EPROM ([A1](sources.md#A1)); Oberheim's diagnostic EPROM in U18 runs nine service tests on a unit (documented, [K4](boot-and-firmware.md#K4)) |
+| I12 | Hazards | ERASE held at power-on clears all memory, ignoring memory protect (documented); a Revision 4 whole-memory SysEx dump replaces the receiver's memory without asking (documented, [X4](midi-documented.md#X4)); the diagnostic EPROM's memory and battery tests write a pattern into RAM (documented, [K1](boot-and-firmware.md#K1), [T5](boot-and-firmware.md#T5)) |
+| I13 | How a custom build gets in | New EPROMs in U18 and U17, undone by refitting the old ones (inferred); untried; there is no loader and nothing is written to a chip ([U1, U4](boot-and-firmware.md#U1)) |
 
 ## Status
 

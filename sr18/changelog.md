@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [firmware-v2.07.md](firmware-v2.07.md) | Writer address, PLAY and STOP codes, held keys, warnings |
 | C7 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md) | Power-on selector, Diagnostics keys, update hazards |
 | C6 | 27 Dec 2026 | All other pages | Key table, flash layout, bass notes, lights, samples |

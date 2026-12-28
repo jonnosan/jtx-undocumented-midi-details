@@ -10,6 +10,11 @@
 | I6 | Study level | firmware read |
 | I7 | Released | keyboard 1993, Super 1997 (reported: [Wikipedia](https://en.wikipedia.org/wiki/Novation_Digital_Music_Systems)); Rack 1995 (reported: [MAME](https://github.com/mamedev/mame/blob/master/src/mame/novation/basssta.cpp); its MIDI chart is dated 1 April 1995) |
 | I8 | Latest official firmware | not found: no version list from Novation. The highest builds seen are Rack v1.5 and Super v1.9 |
+| I9 | Program storage | EPROM on the Rack (32 KB) and Super (64 KB), inside the CPU on the keyboard (reported, code); whether the EPROMs are socketed is not stated; user programs and settings sit in an EEPROM ([V1 to V3](boot-and-firmware.md#firmware-images), [C2, C3](hardware.md#C2)) |
+| I10 | Update path | EPROM swap on the Rack and Super (code, documented); no update message is in the Rack's SysEx code and none is in the manuals; the keyboard's route is not known ([U1](boot-and-firmware.md#U1)) |
+| I11 | Tools to start with | [MAME](https://github.com/mamedev/mame/blob/master/src/devices/cpu/mn1880/mn1880d.cpp)'s MN1880 decoder, and the [Lemus](https://github.com/lemus-dev/lemus/tree/main/machines/bsrack) Rack core, which runs v1.5 (reported, code); the v1.5 listing here was made with a recursive-descent pass over that decoder ([T1, T2](sources.md#tools)) |
+| I12 | Hazards | An all dump overwrites the Rack's user programs unless WRITE is on Protect (code); a type `02` dump with a wrong byte overwrites them too ([R2, R3](midi-undocumented.md#R3)), and v1.5 has no way to restore them itself (reported: [Lemus](https://github.com/lemus-dev/lemus/tree/main/machines/bsrack), [K2](boot-and-firmware.md#K2)); SAVE + WRITE at power-on refills the Super's 150 RAM programs with the factory sounds (documented, [K1](boot-and-firmware.md#K1)); moving all 17 knobs at once can hang v1.5 until power-off (reported: [Lemus](https://github.com/lemus-dev/lemus/tree/main/machines/bsrack), [U3](boot-and-firmware.md#U3)) |
+| I13 | How a custom build gets in | New EPROMs in the Rack or Super, undone by refitting the old chips (inferred); untried; no route is known for the keyboard, whose program is inside its CPU ([U1, U2](boot-and-firmware.md#firmware-update), [V1](boot-and-firmware.md#V1)) |
 
 ## Status
 

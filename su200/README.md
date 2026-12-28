@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1999-2000 (reported) |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | The CPU's on-chip flash, an H8S/2357 F-ZTAT (measured 20 Dec 2026: the chips, inferred: that the code is there); no other program memory on the board ([W1](boot-and-firmware.md#W1), [H2](hardware.md#H2)) |
+| I10 | Update path | none for owners: SysEx is ignored and no card update file is listed (documented: [U1](boot-and-firmware.md#U1), [U2](boot-and-firmware.md#U2)); no update was ever found ([W2](boot-and-firmware.md#W2)) |
+| I11 | Tools to start with | the H8 module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare) for the H8S/2357 (measured 20 Dec 2026: markings); no image is published, so a read needs Hitachi's writer mode with the chip off the board ([U5](boot-and-firmware.md#U5), inferred); no emulator is known |
+| I12 | Hazards | The CPU's serial boot mode erases the whole flash before taking a program (inferred: [U4](boot-and-firmware.md#U4)); BANK A + B + C at power-on initialises the internal memory ([B3](boot-and-firmware.md#B3), documented); a power cut during a write damages the samples ([B2](boot-and-firmware.md#B2)) |
+| I13 | How a custom build gets in | the CPU's serial boot mode, which erases the stock firmware first (inferred: [U4](boot-and-firmware.md#U4)); with no image of it anywhere, it could not be put back (inferred) |
 
 ## Status
 

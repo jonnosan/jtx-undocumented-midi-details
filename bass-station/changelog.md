@@ -4,5 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C2 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Block diagrams: what is analogue, what is digital |
 | C1 | 26 Dec 2026 | All files | First published |

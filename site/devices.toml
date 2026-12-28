@@ -1,0 +1,104 @@
+# The wiki's device data (site/build.py), kept by hand: what kind of device each folder is and its physical form, for the
+# home page's filters and data/devices.json. check.py makes sure every device folder is here once, with a known kind and form.
+#
+# kind: synth / drum machine / sampler / sequencer / fx / controller / interface / other
+# form: rack / desktop / pedal / keyboard / keyboard-with-rack-family (a keyboard with a rack version) / other
+# A folder covering several models takes the main subject's kind and form. The release year is not here: it comes from
+# row I7 of the device's README.
+
+a-station = { kind = "synth", form = "rack" }
+a5000 = { kind = "sampler", form = "rack" }
+asr-10 = { kind = "sampler", form = "keyboard-with-rack-family" }
+ave-100 = { kind = "fx", form = "desktop" }
+bass-station = { kind = "synth", form = "keyboard-with-rack-family" }
+bass-station-2 = { kind = "synth", form = "keyboard" }
+bcr32 = { kind = "controller", form = "desktop" }
+bigsky = { kind = "fx", form = "pedal" }
+ddd-1 = { kind = "drum machine", form = "desktop" }
+deq2496 = { kind = "fx", form = "rack" }
+dmx = { kind = "drum machine", form = "desktop" }
+dpx-1 = { kind = "sampler", form = "rack" }
+drum-station = { kind = "drum machine", form = "rack" }
+drumtraks = { kind = "drum machine", form = "desktop" }
+drumulator = { kind = "drum machine", form = "desktop" }
+dsm-1 = { kind = "sampler", form = "rack" }
+dsp1000p = { kind = "fx", form = "rack" }
+dsp2024p = { kind = "fx", form = "rack" }
+e6400 = { kind = "sampler", form = "rack" }
+electribe-2 = { kind = "synth", form = "desktop" }
+emax = { kind = "sampler", form = "keyboard-with-rack-family" }
+emax-ii = { kind = "sampler", form = "keyboard-with-rack-family" }
+emulator = { kind = "sampler", form = "keyboard" }
+emulator-ii = { kind = "sampler", form = "keyboard" }
+emulator-iii = { kind = "sampler", form = "keyboard-with-rack-family" }
+emulator-iv = { kind = "sampler", form = "rack" }
+eos-ultra = { kind = "sampler", form = "rack" }
+esi = { kind = "sampler", form = "rack" }
+fbq2496 = { kind = "fx", form = "rack" }
+fcb1010 = { kind = "controller", form = "pedal" }
+fz-10m = { kind = "sampler", form = "rack" }
+hd1000 = { kind = "fx", form = "rack" }
+hr-16 = { kind = "drum machine", form = "desktop" }
+iconnectivity = { kind = "interface", form = "desktop" }
+k2000 = { kind = "synth", form = "rack" }
+kordbot = { kind = "sequencer", form = "desktop" }
+kp3plus = { kind = "fx", form = "desktop" }
+linn-9000 = { kind = "drum machine", form = "desktop" }
+linndrum = { kind = "drum machine", form = "desktop" }
+lm-1 = { kind = "drum machine", form = "desktop" }
+midigal = { kind = "other", form = "desktop" }
+minibrute-2s = { kind = "synth", form = "desktop" }
+motu-828-2024 = { kind = "interface", form = "rack" }
+motu-828es = { kind = "interface", form = "rack" }
+motu-828mk3 = { kind = "interface", form = "rack" }
+motu-828x = { kind = "interface", form = "rack" }
+mpc2000 = { kind = "sampler", form = "desktop" }
+mpc3000 = { kind = "sampler", form = "desktop" }
+mpc60 = { kind = "sampler", form = "desktop" }
+mr-8 = { kind = "other", form = "desktop" }
+mr-8mk2 = { kind = "other", form = "desktop" }
+octatrack = { kind = "sampler", form = "desktop" }
+opsix = { kind = "synth", form = "keyboard" }
+orbit-9090 = { kind = "synth", form = "rack" }
+pcm80 = { kind = "fx", form = "rack" }
+prophet-2002 = { kind = "sampler", form = "rack" }
+pyramid = { kind = "sequencer", form = "desktop" }
+quadraverb = { kind = "fx", form = "rack" }
+qy70 = { kind = "sequencer", form = "other" }
+r-8 = { kind = "drum machine", form = "desktop" }
+rev2496 = { kind = "fx", form = "rack" }
+rx5 = { kind = "drum machine", form = "desktop" }
+rz-1 = { kind = "drum machine", form = "desktop" }
+s-550 = { kind = "sampler", form = "rack" }
+s-700 = { kind = "sampler", form = "rack" }
+s01 = { kind = "sampler", form = "rack" }
+s1000 = { kind = "sampler", form = "rack" }
+s3000 = { kind = "sampler", form = "rack" }
+s3000xl = { kind = "sampler", form = "rack" }
+s5000 = { kind = "sampler", form = "rack" }
+s612 = { kind = "sampler", form = "rack" }
+s900 = { kind = "sampler", form = "rack" }
+s950 = { kind = "sampler", form = "rack" }
+sp-12 = { kind = "drum machine", form = "desktop" }
+sp-1200 = { kind = "drum machine", form = "desktop" }
+sp-404 = { kind = "sampler", form = "desktop" }
+sq-1 = { kind = "sequencer", form = "desktop" }
+sr-16 = { kind = "drum machine", form = "desktop" }
+sr18 = { kind = "drum machine", form = "desktop" }
+studio-bridge = { kind = "interface", form = "desktop" }
+su200 = { kind = "sampler", form = "desktop" }
+tb-303 = { kind = "synth", form = "desktop" }
+td-3 = { kind = "synth", form = "desktop" }
+tr-606 = { kind = "drum machine", form = "desktop" }
+tr-626 = { kind = "drum machine", form = "desktop" }
+tr-707 = { kind = "drum machine", form = "desktop" }
+tr-8 = { kind = "drum machine", form = "desktop" }
+tr-808 = { kind = "drum machine", form = "desktop" }
+tr-909 = { kind = "drum machine", form = "desktop" }
+tt606 = { kind = "drum machine", form = "desktop" }
+tx16w = { kind = "sampler", form = "rack" }
+vf-1 = { kind = "fx", form = "rack" }
+volca = { kind = "synth", form = "desktop" }
+x7000 = { kind = "sampler", form = "keyboard-with-rack-family" }
+z4 = { kind = "sampler", form = "rack" }
+zillion = { kind = "sequencer", form = "desktop" }

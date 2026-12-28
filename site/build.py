@@ -33,7 +33,7 @@ SITE = "https://wiki.jamtronix.com"
 REPO = "https://github.com/jonnosan/jtx-undocumented-midi-details"
 PAGES_REPO = "jonnosan/jamtronix-wiki"
 TITLE = "jamtronix wiki"
-TAGLINE = "undocumented MIDI and hardware details"
+TAGLINE = "Starting points for custom firmware on vintage synths, drum machines, samplers and effects"
 # Cloudflare Web Analytics, for wiki.jamtronix.com only. The token is public by design (it is in every page). What it
 # does is told to visitors in the footer and in site/about.md, "Privacy": change those with it.
 ANALYTICS = ("<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
@@ -175,6 +175,22 @@ def span(first, last):
 def row_tag(path, anchor):
     """The provenance tag of the row with this ID, as the page gives it (empty for a heading)."""
     return "; ".join(strip_md(t) for _, row, t in check.tag_spots(path) if row == anchor)
+
+
+def readme_value(text, rid):
+    """The value cell of row rid of a device README's first table, as Markdown ('' if it has none)."""
+    m = re.search(rf"^\| {rid} \| [^|]+ \| (.*?) \|\s*$", text, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def release_year(i7):
+    """The year a device came out, from README row I7: its first year, skipping a model name such as 'Prophet 2000 1985';
+    a range such as '1999-2000' gives its first year."""
+    text = re.sub(r"\]\([^)]*\)", "]", i7)
+    for m in re.finditer(r"(?<![\w/-])(19[5-9]\d|20[0-2]\d)(?![\w/]|-(?!(?:19[5-9]\d|20[0-2]\d)\b))", text):
+        if not re.match(r" (?:19[5-9]\d|20[0-2]\d)\b", text[m.end():]):
+            return int(m.group(1))
+    return None
 
 
 # ---------- the top-level README's device table ----------
@@ -353,6 +369,7 @@ th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:
 .tabs a{padding:.2rem .55rem;text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:.3rem .3rem 0 0}
 .tabs a.on{border-color:var(--line);background:var(--hi);font-weight:600}.tabs a:hover{background:var(--hi)}
 .box{border:1px solid var(--line);border-radius:.4rem;padding:.4rem .8rem;margin:.6rem 0;background:var(--hi)}
+.fs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1rem .9rem;margin:.3rem 0}.fs dt{color:var(--mut)}.fs dd{margin:0}
 .hl{opacity:0;text-decoration:none;margin-left:.3em;font-weight:normal}h2:hover .hl,h3:hover .hl,h4:hover .hl{opacity:.6}
 .grid{display:block}@media(min-width:1150px){body.wide{max-width:90rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}
 #toc{position:sticky;top:.5rem;max-height:96vh;overflow:auto;order:2}}#toc{font-size:.88em}#toc ul{padding-left:1em;margin:.2rem 0}
@@ -380,9 +397,12 @@ if(a.id!=='cite')history.replaceState(null,'',a.getAttribute('href'));navigator.
 const t=document.createElement('div');t.className='copied';t.textContent=a.id==='cite'?'Citation copied':'Link copied';
 document.body.appendChild(t);setTimeout(()=>t.remove(),1500);});});
 const toc=document.getElementById('toc');if(toc&&matchMedia('(max-width:1149px)').matches)toc.open=false;
-const fl=document.querySelectorAll('.filters select');if(fl.length){const run=()=>{const want={};fl.forEach(x=>want[x.name]=x.value);let n=0;
-document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=Object.entries(want).every(([k,v])=>!v||(' '+r.dataset[k]+' ').includes(' '+v+' '));
-r.classList.toggle('hide',!ok);n+=ok;});document.getElementById('devcount').textContent=n;};fl.forEach(x=>x.addEventListener('change',run));}
+const fl=[...document.querySelectorAll('.filters select,.filters input')];if(fl.length){const run=()=>{let n=0;
+document.querySelectorAll('#devtable tbody tr').forEach(r=>{const ok=fl.every(x=>x.type==='checkbox'?(!x.checked||(!!r.dataset.year&&+r.dataset.year<+x.value))
+:(!x.value||(' '+r.dataset[x.name]+' ').includes(' '+x.value+' ')));r.classList.toggle('hide',!ok);n+=ok;});
+document.getElementById('devcount').textContent=n;};const q=new URLSearchParams(location.search);
+fl.forEach(x=>{if(q.has(x.name)){if(x.type==='checkbox')x.checked=true;else x.value=q.get(x.name);}x.addEventListener('change',run);});
+if(fl.some(x=>q.has(x.name)))run();}
 const rp=document.getElementById('report');if(rp){rp.addEventListener('click',()=>{const u=new URL(rp.href);
 const row=location.hash?(' '+location.hash.slice(1)):'';u.searchParams.set('title',rp.dataset.title+row+': ');
 u.searchParams.set('body','Page: '+location.href+'\\n\\nWhat is wrong, and how you know:\\n');rp.href=u.toString();});}})();
@@ -483,6 +503,13 @@ def build():
     page_map["README.md"] = ("/about/", "")
     page_map["CONTRIBUTING.md"] = ("/contributing/", "")
 
+    lists = {f.stem: tomllib.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "site" / "lists").glob("*.toml")}
+    kinds = tomllib.loads((ROOT / "site" / "devices.toml").read_text(encoding="utf-8"))
+    by_device = {}   # list key -> device -> [(row ID, row, source URL, tag)]
+    for key in ("software", "dont-send"):
+        for row in list_rows(lists[key], by_slug, page_map):
+            by_device.setdefault(key, {}).setdefault(row[1]["device"], []).append(row)
+
     data_devices, sitemap, llms_devices = [], [], []
     filt = ('<p id="filter" class="meta">Show rows: <button data-tag="" class="on">all</button>'
             + "".join(f'<button data-tag="{t}">{pill(t)}</button>' for t in TAGS) + ' <span id="fcount"></span></p>')
@@ -500,6 +527,14 @@ def build():
         dates = {url: last_change(f) for f, url, _, _ in pages}
         mod, commit = max(dates.values())
         d["study"] = study(folder)
+        readme = (folder / "README.md").read_text(encoding="utf-8")
+        d["kind"], d["form"] = kinds[slug]["kind"], kinds[slug]["form"]
+        d["year"] = release_year(readme_value(readme, "I7"))
+        d["storage"] = strip_md(readme_value(readme, "I9")) or None
+        d["update"] = strip_md(readme_value(readme, "I10")) or None
+        d["emulator"] = [r["name"] for _, r, _, _ in by_device["software"].get(slug, []) if r["kind"] == "emulator" and r.get("for_unit", True)]
+        d["custom_fw"] = [r["name"] for _, r, _, _ in by_device["software"].get(slug, [])
+                       if r["kind"] == "alternative firmware" and r.get("for_unit", True)]
         d["aliases"] = caps.get("aliases", {}).get(slug, [])
         tabs = "".join(f'<a href="{u}" class="{{on{u}}}">{html.escape(tab_name(d, n, j))}</a>' for j, (_, u, n, _) in enumerate(pages))
         for i, (f, url, name, about) in enumerate(pages):
@@ -527,13 +562,14 @@ def build():
                 mark, label = STATUS[key]
                 when = f" ({span(first, last)})" if first else ""
                 fw = re.search(r"\| I3 \| [^|]+\| (.+?) \|", text)
+                facts = " · ".join(html.escape(str(x)) for x in (d["year"], d["form"], d["kind"]) if x)
                 rel = ", ".join(f'<a href="/{o}/">{html.escape(by_slug[o]["name"])}</a> ({html.escape(why)})'
                                 for o, why in related(slug, caps.get("related", {}).get("groups", [])))
-                box = (f'<div class="box"><b>{mark} {label.capitalize()}</b>{when}'
+                box = (f'<div class="box" id="firmware-starter"><b>{mark} {label.capitalize()}</b>{when}' + (f" · {facts}" if facts else "")
                        + (f' · firmware studied: {html.escape(clip(strip_md(fw.group(1)), 120))}' if fw and key != "documents" else "")
-                       + f'<br>Start here: {html.escape(clip(d["undocumented"], 220))} → <a href="/{slug}/midi-undocumented/">Undocumented MIDI</a>'
-                       + (f'<br>Related: {rel}' if rel else "")
-                       + (f'<br><span class="meta">Also known as: {html.escape(", ".join(d["aliases"]))}</span>' if d["aliases"] else "")
+                       + starter(d, text, procs, by_device)
+                       + (f'Related: {rel}' if rel else "")
+                       + (f'{"<br>" if rel else ""}<span class="meta">Also known as: {html.escape(", ".join(d["aliases"]))}</span>' if d["aliases"] else "")
                        + "</div>")
                 body = re.sub(r"(</h1>)", r"\1" + box.replace("\\", "\\\\"), body, count=1)
             page_title = page_title_of(title, name, i)
@@ -554,7 +590,7 @@ def build():
                              "source": f"{REPO}/tree/main/{slug}"})
         key = d["study"][0]
         card(f"og/{slug}.png", title, clip(d["undocumented"], 100), f"{STATUS[key][1].capitalize()} · {clip(d['cpu'], 60)}")
-        llms_devices.append(f"- [{title}]({SITE}/{slug}/index.md) ({STATUS[key][1]}): {clip(d['undocumented'], 200)}")
+        llms_devices.append(f"- [{title}]({SITE}/{slug}/index.md) ({STATUS[key][1]}): " + llms_summary(d, readme, procs))
         d["mod"] = mod
 
     # home: search, then the device table with filters, then what's new
@@ -567,24 +603,31 @@ def build():
                + opts("maker", "Maker", [(maker_slug(m), m) for m in sorted({d["maker"] for d in devices}, key=str.lower)])
                + opts("cpu", "CPU family", [(slugify(f), f) for f in sorted(set(cpu_family.values()))])
                + opts("caps", "Capability", [(k, c["title"]) for k, c in capmap.items()])
-               + opts("status", "Status", [(k, f"{m} {l}") for k, (m, l) in STATUS.items()]) + "</p>")
+               + opts("kind", "Kind", [(slugify(k), k) for k in check.KINDS if any(d["kind"] == k for d in devices)])
+               + opts("form", "Form", [(slugify(f), f) for f in check.FORMS if any(d["form"] == f for d in devices)])
+               + '<label><input type="checkbox" name="before" value="2010"> Before 2010</label>'
+               + opts("status", "Study level", [(k, f"{m} {l}") for k, (m, l) in STATUS.items()])
+               + f' <span id="devcount">{len(devices)}</span> of {len(devices)} devices</p>')
     rows = "".join(
         f'<tr data-maker="{maker_slug(d["maker"])}" data-cpu="{slugify(cpu_family.get(d["slug"], ""))}" '
-        f'data-caps="{" ".join(k for k, c in capmap.items() if d["slug"] in c["devices"])}" data-status="{d["study"][0]}">'
-        f'<td><a href="/{d["slug"]}/">{html.escape(d["name"])}</a></td><td>{html.escape(d["maker"])}</td>'
+        f'data-caps="{" ".join(k for k, c in capmap.items() if d["slug"] in c["devices"])}" data-status="{d["study"][0]}" '
+        f'data-kind="{slugify(d["kind"])}" data-form="{slugify(d["form"])}" data-year="{d["year"] or ""}">'
+        f'<td><a href="/{d["slug"]}/">{html.escape(d["name"])}</a></td><td>{html.escape(d["maker"])}</td><td>{d["year"] or ""}</td>'
         f'<td style="white-space:nowrap" title="{STATUS[d["study"][0]][1]}">{STATUS[d["study"][0]][0]} {STATUS[d["study"][0]][1]}</td>'
         f'<td>{html.escape(clip(d["undocumented"], 160))}</td></tr>'
         for d in sorted(devices, key=lambda x: x["name"].lower()))
-    home = (f"<h1>{TITLE}</h1><p>What music hardware does over MIDI beyond what its makers documented, and how it is put "
-            f"together. Every fact carries a provenance tag: {' '.join(pill(t) for t in TAGS)} "
-            f'(<a href="/about/#provenance">what they mean</a>).</p>'
-            f'<h2 id="devices">Devices (<span id="devcount">{len(devices)}</span> of {len(devices)})</h2>{filters}'
-            f'<table id="devtable" class="stack"><thead><tr><th>Device</th><th>Maker</th><th>Status</th><th>What\'s interesting</th></tr></thead>'
+    home = (f"<h1>{TITLE}</h1><p>{TAGLINE}: for each device, its CPU and the tools that read it, where its program lives, "
+            "how an update gets in, whether it can be emulated, what can go wrong, and what it does over MIDI beyond what its "
+            f"maker documented. Every fact carries a provenance tag: {' '.join(pill(t) for t in TAGS)} "
+            f'(<a href="/about/#provenance">what they mean</a>). New to this? <a href="/topics/starting-a-firmware-project/">Starting a firmware project</a>.</p>'
+            f'<h2 id="devices">Devices</h2>{filters}'
+            f'<table id="devtable" class="stack"><thead><tr><th>Device</th><th>Maker</th><th>Year</th><th>Status</th><th>What\'s interesting</th></tr></thead>'
             f"<tbody>{rows}</tbody></table>"
             f'<h2 id="new">What\'s new</h2><table><tbody>{"".join(r for r, _ in news[:5])}</tbody></table>'
             f'<p class="meta"><a href="/feed.xml">Feed (Atom)</a> of the latest {len(news)} changes</p>')
-    write("index.html", page("/", f"{TITLE}: {TAGLINE}", home, "Undocumented MIDI, hardware and firmware details of music "
-                             "gear, with a provenance tag on every fact.", BUILD_DATE))
+    write("index.html", page("/", f"{TITLE}: {TAGLINE}", home, "Starting points for custom firmware on vintage music gear: "
+                             "CPUs and toolchains, program storage, update paths, emulators, hazards and undocumented MIDI, "
+                             "with a provenance tag on every fact.", BUILD_DATE))
     sitemap.append(("/", BUILD_DATE))
     feed(news)
 
@@ -644,7 +687,6 @@ def build():
 
     # tables: one page per site/lists/*.toml, and the versions table from the READMEs
     tables = [("processors", "Processors", "Every device by its CPU and by its DSP or sound chip, with software emulations of each chip")]
-    lists = {f.stem: tomllib.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "site" / "lists").glob("*.toml")}
     for key, t in sorted(lists.items(), key=lambda x: x[1]["order"]):
         write(f"tables/{key}/index.html", page(f"/tables/{key}/", t["title"], list_page(t, by_slug, page_map), t["about"]))
         write(f"data/{key}.json", json.dumps(list_json(t, by_slug, page_map), ensure_ascii=False, indent=1))
@@ -704,22 +746,24 @@ def build():
             for sl in c["devices"] for n in [c["notes"][sl]] for u, tag in [source_of({"device": sl, **n}, by_slug, page_map)]]}
          for k, c in caps["capabilities"].items()], ensure_ascii=False, indent=1))
     write("data/devices.json", json.dumps(data_devices, ensure_ascii=False, indent=1))
-    write("llms.txt", f"# {TITLE}\n\n> Undocumented MIDI, hardware and firmware details of music gear, with a provenance tag "
-          "(documented, code, measured, reported, inferred) on every fact. CC0. Every page is also served as "
+    write("llms.txt", f"# {TITLE}\n\n> {TAGLINE}: each device's CPU and toolchain, program storage, update path, emulators, "
+          "custom firmware and hazards, then its undocumented MIDI, with a provenance tag "
+          "(documented, code, measured, reported, inferred) on every fact. Start with "
+          f"[Starting a firmware project]({SITE}/topics/starting-a-firmware-project/index.md). CC0. Every page is also served as "
           "Markdown at <page>/index.md.\n\n## Devices\n\n" + "\n".join(llms_devices)
           + "\n\n## Before sending anything to a device\n\n"
           f"Read [Messages not to send]({SITE}/data/dont-send.json): messages that erase, reboot, recalibrate or write flash. "
           "It lists what the pages know of; other messages may do harm too.\n"
-          + f"\n## Data\n\n- [Device index (JSON)]({SITE}/data/devices.json): maker, CPU, DSP, status, capabilities, dates\n"
+          + f"\n## Data\n\n- [Device index (JSON)]({SITE}/data/devices.json): maker, kind, form, year, CPU, DSP, program storage, update path, emulators, custom firmware, status, capabilities, dates\n"
           f"- [Capabilities (JSON)]({SITE}/data/capabilities.json): every list with its notes, source rows and tags\n"
           + "".join(f"- [{t['title']} (JSON)]({SITE}/data/{k}.json): {t['about']}\n" for k, t in sorted(lists.items(), key=lambda x: x[1]["order"]))
-          + f"- [Processors (JSON)]({SITE}/data/processors.json): every device by CPU and DSP, with software emulations of each chip\n"
+          + f"- [Processors (JSON)]({SITE}/data/processors.json): every device by CPU and DSP, software emulations of each chip, and the toolchain for each CPU family (Ghidra, disassemblers, compilers, emulator cores)\n"
           f"- Menu maps (JSON): {SITE}/data/<device>/menu-map.json\n\n## About\n\n- [How this is made, provenance tags]({SITE}/about/index.md)\n"
           f"- [Contributing]({SITE}/contributing/index.md)\n- [Source repository]({REPO})\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{m}</lastmod></url>\n" for u, m in sitemap) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    card("og/site.png", "Undocumented MIDI and hardware details", f"{len(devices)} devices, every fact tagged with its provenance",
+    card("og/site.png", "Starting points for custom firmware", f"{len(devices)} vintage synths, drum machines, samplers and effects, every fact tagged",
          "wiki.jamtronix.com · CC0")
     write("CNAME", "wiki.jamtronix.com\n")
     write(".nojekyll", "")
@@ -728,6 +772,77 @@ def build():
     subprocess.run([sys.executable, "-m", "pagefind", "--site", str(OUT), "--silent"], check=True)
     print(f"built {OUT.relative_to(ROOT)}/: {len(devices)} devices, {len(makers)} makers, "
           f"{len(caps.get('capabilities', {}))} capabilities, {len(topics)} topics, {len(sitemap)} sitemap entries")
+
+
+STARTER_CLIP = 110   # characters of each field the lead box shows
+STARTER_ROWS = [("Program", "I9"), ("Update", "I10"), ("Build in", "I13")]
+
+
+def cpu_line(slug, procs):
+    """(text, link) of the device's CPU: 'NEC V30, 8 MHz (x86)', linked to its row on the hardware page."""
+    c = procs["devices"][slug]["cpu"]
+    hw = section_url(slug, "hardware.md", "hardware")
+    if c["family"] == "Not identified":
+        return "not identified" + (f": {c['part']}" if c["part"] else ""), hw + (f"#{c['rows'][0]}" if c["rows"] else "")
+    # The family goes after the first ';'-part (the main model's chip), so a later model's chip isn't read as it
+    first, sep, rest = c["part"].partition("; ")
+    text = f"{first} ({c['family']}){sep}{rest}" if c["part"] else c["family"]
+    return text, hw + (f"#{c['rows'][0]}" if c["rows"] else "")
+
+
+def starter(d, readme, procs, by_device):
+    """The 'Firmware starter' box at the top of a device's overview: where to begin on its firmware. Each field is
+    clipped and links to the row or table it comes from; a README without rows I9 to I13 yet just has fewer fields."""
+    slug = d["slug"]
+    fields = []
+
+    def add(label, text, url):
+        fields.append(f'<dt>{label}</dt><dd><a href="{url}">{html.escape(clip(text, STARTER_CLIP))}</a></dd>')
+
+    def rows_of(kind):
+        rs = [x for x in by_device["software"].get(slug, []) if x[1]["kind"] == kind and x[1].get("for_unit", True)]
+        if not rs:
+            return '<span class="meta">none known</span>'
+        out = ", ".join(f'<a href="{url}">{html.escape(r["name"])}</a>' for _, r, url, _ in rs[:3])
+        return out + (f' and <a href="/tables/software/?device={slug}">{len(rs) - 3} more</a>' if len(rs) > 3 else "")
+
+    text, url = cpu_line(slug, procs)
+    add("CPU", text, url)
+    tc = procs.get("toolchains", {}).get(procs["devices"][slug]["cpu"]["family"])
+    if tc:
+        add("Ghidra", f"{tc['ghidra']} ({tc['ghidra_how'].split('; ')[0]})", f"/processors/#{tc['id']}")
+    for label, rid in STARTER_ROWS[:2]:
+        if readme_value(readme, rid):
+            add(label, check.first_clause(readme_value(readme, rid)), f"#{rid}")
+    fields.append(f'<dt>Emulator</dt><dd>{rows_of("emulator")}</dd>')
+    fields.append(f'<dt>Custom FW</dt><dd>{rows_of("alternative firmware")}</dd>')
+    if readme_value(readme, "I13"):
+        add("Build in", check.first_clause(readme_value(readme, "I13")), "#I13")
+    n = len(by_device["dont-send"].get(slug, []))
+    msgs = (f'<a href="/tables/dont-send/?device={slug}">{n} message{"s" if n != 1 else ""} not to send</a>' if n
+            else '<span class="meta">no messages listed not to send</span>')
+    hz = readme_value(readme, "I12")
+    hz = f'<a href="#I12">{html.escape(clip(check.first_clause(hz), STARTER_CLIP))}</a>; ' if hz else ""
+    fields.append(f"<dt>Hazards</dt><dd>{hz}{msgs}</dd>")
+    fields.append(f'<dt>Start here</dt><dd><a href="/{slug}/boot-and-firmware/">Boot and firmware</a> · '
+                  f'<a href="/{slug}/hardware/">Hardware</a> · <a href="/{slug}/midi-undocumented/">Undocumented MIDI</a></dd>')
+    return f'<div data-pagefind-ignore><b>Firmware starter</b><dl class="fs">{"".join(fields)}</dl></div>'
+
+
+def llms_summary(d, readme, procs):
+    """A device's line in llms.txt: the firmware facts first, then what it does over MIDI."""
+    c = procs["devices"][d["slug"]]["cpu"]
+    tc = procs.get("toolchains", {}).get(c["family"])
+    parts = [f"CPU {cpu_line(d['slug'], procs)[0]}"]
+    if tc:
+        parts.append(f"Ghidra {tc['ghidra']}")
+    for label, rid in (("program", "I9"), ("update", "I10"), ("custom build", "I13")):
+        if readme_value(readme, rid):
+            parts.append(f"{label}: {clip(check.first_clause(readme_value(readme, rid)), 90)}")
+    parts.append("emulator: " + (", ".join(d["emulator"][:3]) or "none known"))
+    if d["custom_fw"]:
+        parts.append("custom firmware: " + ", ".join(d["custom_fw"][:3]))
+    return "; ".join(parts) + f". MIDI: {clip(d['undocumented'], 140)}"
 
 
 def related(slug, groups):
@@ -856,10 +971,11 @@ def processors_page(devices, procs):
             "that runs code for the chip, or models it, and say how close the match is; <a href=\"#emulations\">what each one covers</a> "
             "and how far along it is, by its own account, is below. A core alone won't run a device's firmware without its peripherals. "
             "\"None found\" means a search turned up nothing. A chip named without a row ID isn't stated on the hardware page: "
-            "it follows from what the device is.</p>"
+            "it follows from what the device is. <a href=\"#toolchains\">The toolchains</a> below give, per CPU family, what reads, "
+            "builds and runs its code.</p>"
             '<table id="proctable"><thead><tr><th>ID</th>' + head("device", "Device") + head("cpu", "CPU", True)
             + "<th>CPU emulations</th>" + head("dsp", "DSP or sound chip") + "<th>DSP emulations</th></tr></thead><tbody>"
-            + "".join(r[3] for r in sorted(rows)) + "</tbody></table>"
+            + "".join(r[3] for r in sorted(rows)) + "</tbody></table>" + toolchains_table(devices, procs)
             + '<h2 id="emulations">The emulations</h2><table class="stack"><thead><tr><th>ID</th><th>Chip</th><th>Emulation</th><th>Match</th><th>State</th>'
             "<th>What it covers</th></tr></thead><tbody>" + "".join(
                 f'<tr><td><a class="rid" id="{k}-{i}" href="#{k}-{i}">{k}-{i}</a></td><td>{html.escape(em["chip"])}</td>'
@@ -867,6 +983,32 @@ def processors_page(devices, procs):
                 f'<td>{html.escape(e["status"])}</td><td>{html.escape(e["scope"])}</td></tr>'
                 for k, em in sorted(procs["emulators"].items(), key=lambda x: x[1]["chip"].lower()) for i, e in enumerate(em["found"], 1))
             + "</tbody></table>" + SORT_JS)
+
+
+def toolchains_table(devices, procs):
+    """Per CPU family: Ghidra's support, other disassemblers, compilers and assemblers, emulator cores, and its devices."""
+    def links(es):
+        return "<br>".join(f'<a href="{html.escape(e["url"])}">{html.escape(e["name"])}</a>' for e in es) or '<span class="meta">none found</span>'
+
+    count = {}
+    for d in devices:
+        count[procs["devices"][d["slug"]]["cpu"]["family"]] = count.get(procs["devices"][d["slug"]]["cpu"]["family"], 0) + 1
+    rows = "".join(
+        f'<tr><td><a class="rid" id="{t["id"]}" href="#{t["id"]}">{t["id"]}</a></td><td>{html.escape(f)}</td>'
+        f'<td data-h="Ghidra"><a href="{html.escape(t["ghidra_url"])}">{html.escape(t["ghidra"])}</a><br><span class="meta">{html.escape(t["ghidra_how"])}</span></td>'
+        f'<td data-h="Other disassemblers">{links(t["disassemblers"])}</td><td data-h="Compilers and assemblers">{links(t["compilers"])}</td>'
+        f'<td data-h="Emulator cores">{links(t["emulators"])}</td><td data-h="Devices">{count.get(f, 0)}</td></tr>'
+        for f, t in sorted(procs.get("toolchains", {}).items(), key=lambda x: int(x[1]["id"][1:])))
+    return ('<h2 id="toolchains">Toolchains</h2><p>What to read, build and run code with, for each CPU family above. '
+            '"Built in" means Ghidra\'s own <a href="https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors">'
+            'processor list</a> has it; "Ghidra-Rare module" means a separate install from '
+            '<a href="https://github.com/aleph-void/Ghidra-Rare/releases">aleph-void/Ghidra-Rare\'s releases</a>. '
+            '<a href="https://github.com/mamedev/mame/blob/master/src/tools/unidasm.cpp">MAME\'s unidasm</a> disassembles every '
+            'CPU MAME has a core for, and AS is <a href="http://john.ccac.rwth-aachen.de:8000/as/cpulist.html">Alfred Arnold\'s '
+            'macro assembler</a>. Each entry links to where its support is shown. "None found" means we found none, not that there '
+            'is none. The CPU emulation column above, and the table below, list the emulations of each exact part.</p>'
+            '<table class="stack"><thead><tr><th>ID</th><th>CPU family</th><th>Ghidra</th><th>Other disassemblers</th>'
+            f"<th>Compilers and assemblers</th><th>Emulator cores</th><th>Devices</th></tr></thead><tbody>{rows}</tbody></table>")
 
 
 SORT_JS = """<script>(()=>{const t=document.getElementById('proctable'),b=t.tBodies[0],hs=[...t.querySelectorAll('[data-sort]')];

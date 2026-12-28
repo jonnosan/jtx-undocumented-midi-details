@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C10 | 27 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Diagrams redrawn from the firmware; DSP internals added |
 | C9 | 27 Dec 2026 | [hardware.md](hardware.md#memory-map) | Controller and DSP addresses; chip roles |
 | C8 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md) | Two cipher keys; boot sequence from code |

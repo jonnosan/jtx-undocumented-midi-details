@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [hardware.md](hardware.md#io) | volca bass headphone output is dual mono |
 | C7 | 27 Dec 2026 | [README.md](README.md) | What was checked on units |
 | C6 | 27 Dec 2026 | [sources.md](sources.md) | volca fm owner's manual links |

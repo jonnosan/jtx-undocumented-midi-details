@@ -12,6 +12,11 @@ Run from the repo root: python3 check.py. Reads files only. Checks, per device f
   owner/repo, links outside the repo directly, and no "reported" tag cites prior art by its sources.md ID;
 - every folder has a menu-map.md, which has the template's headings, passes menumap.py's checks (every move leads to a
   state, every written path works, every row has a tag) and is linked from the top-level README;
+- README.md has the five firmware-starter rows I9 to I13 (FIRMWARE_ROWS), each with a provenance tag or "not known",
+  and a first clause (up to the first ";") of at most FIRST_CLAUSE characters, which the wiki's lead box shows. A
+  folder in NOT_YET is excused until it is filled, and is reported once its five rows are all there;
+- every folder has an entry in site/devices.toml (kind and form, for the wiki's filters), with a known kind and form;
+- site/processors.toml has a [toolchains] entry for every CPU family it names, with an ID, a Ghidra value and links;
 - every "measured" tag (in a Tag column, or bracketed in prose) carries its date right after it, as in
   "measured 15 Dec 2026", "measured 11–17 Dec 2026" or "measured 11 and 17 Dec 2026";
 - no firmware-like files (binaries, SysEx dumps, disk images) anywhere in the repo;
@@ -41,6 +46,17 @@ CHANGELOG_FROM = "2026-12-25"  # changes from this day on need a row; the folder
 CHANGELOG_WORDS = 12
 NOT_DEVICES = {"TEMPLATE", "site"}  # site/ holds the wiki generator; _site/ (its output) is skipped by the "_" rule
 NOT_ALLOWED = {".bin", ".rom", ".img", ".syx", ".mid", ".exe", ".zip", ".iso", ".hex", ".e4b", ".wav", ".aif", ".aiff"}
+
+# The firmware-starter rows of every device README (the wiki's lead box shows the first clause of each)
+FIRMWARE_ROWS = [("I9", "Program storage"), ("I10", "Update path"), ("I11", "Tools to start with"), ("I12", "Hazards"),
+                 ("I13", "How a custom build gets in")]
+FIRST_CLAUSE = 100
+# Folders excused from rows I9 to I13 while a roll-out is under way (empty since 28 Dec 2026, when every folder had
+# them). A folder put here is reported once its five rows are in.
+NOT_YET: set[str] = set()
+KINDS = ("synth", "drum machine", "sampler", "sequencer", "fx", "controller", "interface", "other")
+FORMS = ("rack", "desktop", "pedal", "keyboard", "keyboard-with-rack-family", "other")
+GHIDRA = ("built in", "Ghidra-Rare module", "none")
 
 
 def headings(path: Path) -> list[str]:
@@ -123,6 +139,74 @@ def processor_problems(data: dict, names: set[str]) -> list[str]:
     for k, em in emulators.items():
         found += [f"{where}: emulators: {k}: name, match, status, scope or https url missing" for e in em["found"]
                   if not (all(e.get(x) for x in ("name", "match", "status", "scope")) and e.get("url", "").startswith("https://"))]
+    return found
+
+
+TAGGED = re.compile(r"[\[(][^\])]*?\b(?:documented|code|measured|reported|inferred)\b")
+
+
+def first_clause(value: str) -> str:
+    """The part of a row's value the wiki's lead box shows: up to the first ';', without links' targets or tags."""
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
+    text = re.split(r"(?<!\\);", text, maxsplit=1)[0]
+    text = re.sub(r"\s*[\[(][^\])]*?\b(?:documented|code|measured|reported|inferred)\b[^\])]*[\])]", "", text)
+    return re.sub(r"[*`]", "", text).strip(" ,.")
+
+
+def firmware_row_problems(readme: Path) -> list[str]:
+    """Rows I9 to I13: there, under their names, not empty, tagged (or "not known"), with a short first clause."""
+    text, found = readme.read_text(encoding="utf-8"), []
+    rel = readme.relative_to(ROOT)
+    for rid, name in FIRMWARE_ROWS:
+        m = re.search(rf"^\| {rid} \| ([^|]+?) \|(.*)\|\s*$", text, re.M)
+        if not m:
+            found.append(f"{rel}: no row {rid} '{name}'")
+            continue
+        if m.group(1) != name:
+            found.append(f"{rel}: row {rid} must be named '{name}', not '{m.group(1)}'")
+        value = m.group(2).strip()
+        if not value:
+            found.append(f"{rel}: row {rid} '{name}' is empty (write \"not known\" if nothing is)")
+        elif not (TAGGED.search(value) or value.lower().startswith("not known")):
+            found.append(f"{rel}: row {rid} '{name}' has no provenance tag (or \"not known\")")
+        elif len(first_clause(value)) > FIRST_CLAUSE:
+            found.append(f"{rel}: row {rid}: first clause over {FIRST_CLAUSE} characters (the lead box shows it; end it with ';')")
+    return found
+
+
+def device_data_problems(data: dict, names: set[str]) -> list[str]:
+    """What is wrong in site/devices.toml, the kind and form of each device."""
+    where = "site/devices.toml"
+    found = [f"{where}: no device folder {s!r}" for s in sorted(set(data) - names)]
+    found += [f"{where}: {s} missing" for s in sorted(names - set(data))]
+    for slug, d in sorted(data.items()):
+        if d.get("kind") not in KINDS:
+            found.append(f"{where}: {slug}: kind must be one of {', '.join(KINDS)}")
+        if d.get("form") not in FORMS:
+            found.append(f"{where}: {slug}: form must be one of {', '.join(FORMS)}")
+    return found
+
+
+def toolchain_problems(data: dict) -> list[str]:
+    """site/processors.toml's [toolchains]: one per CPU family, each with an ID, a Ghidra value and a link on every entry."""
+    where, tc = "site/processors.toml", data.get("toolchains", {})
+    families = {d["cpu"]["family"] for d in data.get("devices", {}).values()} - {"Not identified"}
+    found = [f"{where}: toolchains: no entry for CPU family {f!r}" for f in sorted(families - set(tc))]
+    found += [f"{where}: toolchains: {f!r} is the CPU family of no device" for f in sorted(set(tc) - families)]
+    ids = [t.get("id") for t in tc.values()]
+    found += [f"{where}: toolchains: ID {i} used twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for f, t in tc.items():
+        if not re.fullmatch(r"P\d+", t.get("id", "")):
+            found.append(f"{where}: toolchains.{f}: no id (P1, P2…)")
+        if t.get("ghidra") not in GHIDRA:
+            found.append(f"{where}: toolchains.{f}: ghidra must be one of {', '.join(GHIDRA)}")
+        if not t.get("ghidra_how") or not t.get("ghidra_url", "").startswith("http"):
+            found.append(f"{where}: toolchains.{f}: ghidra_how or ghidra_url missing")
+        for col in ("disassemblers", "compilers", "emulators"):
+            if col not in t:
+                found.append(f"{where}: toolchains.{f}: no {col} list (empty if none was found)")
+            found += [f"{where}: toolchains.{f}.{col}: an entry without a name or a link" for e in t.get(col, [])
+                      if not (e.get("name") and e.get("url", "").startswith("http"))]
     return found
 
 
@@ -310,6 +394,12 @@ def main() -> int:
             problems.append(f"{dev.name}/README.md: no 'Findings as of' row")
         if readme.exists() and study_level(readme) not in STUDY:
             problems.append(f"{dev.name}/README.md: row I6 'Study level' must be one of {', '.join(STUDY)}")
+        if readme.exists():
+            rows = firmware_row_problems(readme)
+            if dev.name not in NOT_YET:
+                problems += rows
+            elif not rows:
+                problems.append(f"check.py: {dev.name} has rows I9 to I13 now; take it out of NOT_YET")
         if (dev / "sources.md").exists():
             problems += link_problems(dev)
         for f in sorted(dev.glob("*.md")):
@@ -358,6 +448,14 @@ def main() -> int:
     if procs.exists():
         import tomllib
         problems += processor_problems(tomllib.loads(procs.read_text(encoding="utf-8")), {d.name for d in devices})
+        problems += toolchain_problems(tomllib.loads(procs.read_text(encoding="utf-8")))
+    import tomllib
+    dd = ROOT / "site" / "devices.toml"
+    if dd.exists():
+        problems += device_data_problems(tomllib.loads(dd.read_text(encoding="utf-8")), {d.name for d in devices})
+    else:
+        problems.append("site/devices.toml: missing (kind and form of every device)")
+    problems += [f"check.py: NOT_YET names {s!r}, which is no device folder" for s in sorted(NOT_YET - {d.name for d in devices})]
     for f in sorted((ROOT / "site" / "lists").glob("*.toml")):
         import tomllib
         problems += list_problems(f.name, tomllib.loads(f.read_text(encoding="utf-8")), {d.name for d in devices})

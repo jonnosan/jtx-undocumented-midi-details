@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | MKI 2010, MKII 2017 (reported: [Synthtopia](https://www.synthtopia.com/content/2017/10/06/elektron-octatrack-mkii-now-shipping/)) |
 | I8 | Latest official firmware | OS 1.40C (27 March 2025) (documented: [elektron.se](https://elektron.se/support-downloads/octatrack-mkii)) |
+| I9 | Program storage | the OS image runs at `0x40000400`, below a boot loader that updates leave alone (reported: [B4](boot-and-firmware.md#B4), [K3](boot-and-firmware.md#K3)); which chip holds it is not known; patterns and parts in battery-backed RAM, projects on Compact Flash (documented: [H6](hardware.md#H6)) |
+| I10 | Update path | an OS `.bin` from the card, or `.syx` over DIN MIDI from the startup menu (documented: [U1](boot-and-firmware.md#U1), [U2](boot-and-firmware.md#U2)); unit to unit with SEND UPGRADE (documented: [U3](boot-and-firmware.md#U3)); Elektron publishes both files (documented: [B1](boot-and-firmware.md#B1)) |
+| I11 | Tools to start with | [OCTAMAX](https://github.com/mxldyn/octamax) decodes and rebuilds the OS file (reported: [AF2](boot-and-firmware.md#AF2)); a ColdFire disassembler, likely MCF5445x, big-endian (reported: [H1](hardware.md#H1)); [octemu](https://github.com/markandrus/octemu) and [octa-panel](https://github.com/timhastie/octa-panel) emulate the unit for testing mods (reported: [AF7](boot-and-firmware.md#AF7), [AF8](boot-and-firmware.md#AF8)); [octalab](https://github.com/nordseele/octalab) maps memory caves on the MKI (reported: [AF4](boot-and-firmware.md#AF4)) |
+| I12 | Hazards | the OS may rewrite the boot loader after an upgrade: don't switch off (reported, documented: [K2](boot-and-firmware.md#K2)); wait until it has started; EMPTY RESET clears the battery-backed RAM (documented: [K1](boot-and-firmware.md#K1)); an MKI may refuse an MKII image (reported: [B5](boot-and-firmware.md#B5)) |
+| I13 | How a custom build gets in | a patched stock OS 1.40C file, installed like Elektron's, as about 35 mods do (reported: [F1](#F1), [AF1](boot-and-firmware.md#AF1)); the file is not signed (reported: [B2](boot-and-firmware.md#B2)); undone with MIDI UPGRADE and a stock OS, since the mods never touch the boot loader (reported: [K3](boot-and-firmware.md#K3)) |
 
 ## Status
 

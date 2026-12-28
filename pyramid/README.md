@@ -10,6 +10,11 @@
 | I6 | Study level | tried on a unit |
 | I7 | Released | 2015 (reported: [Synthtopia](https://www.synthtopia.com/content/2015/05/22/pyramid-sequencer-now-available-for-pre-order/)) |
 | I8 | Latest official firmware | PyraOS 4.03 (10 October 2023) (documented: [squarp.net](https://squarp.net/legacy/pyramid/firmware/)) |
+| I9 | Program storage | STM32F4 flash: PyraOS at `0x08010000`, the Boot7 boot loader in the first 64 KB (code, measured 17 Dec 2026: [F1](boot-and-firmware.md#F1), [F3](boot-and-firmware.md#F3)) |
+| I10 | Update path | `PyraOs.bin` on a FAT32 SD card, menu encoder held at power-on (documented: [P1](boot-and-firmware.md#P1), [P2](boot-and-firmware.md#P2)); the boot loader does it, so a unit whose PyraOS won't start still updates ([P3](boot-and-firmware.md#P3), measured 17 Dec 2026) |
+| I11 | Tools to start with | Ghidra ARM Cortex (Thumb-2) at base `0x08010000` (code: [F1](boot-and-firmware.md#F1)); 4.03 is a debug build whose failed checks name their source files ([F4](boot-and-firmware.md#F4), code); [jtx-remote](https://github.com/jonnosan/jtx-remote) drives a patched unit ([T9](pyraos-4.03-m3.md#T9), measured 24 Dec 2026); no public emulator |
+| I12 | Hazards | Every SD update, and FX at power-on, erase the settings and CV calibration (code: [P5](boot-and-firmware.md#P5), [B2](boot-and-firmware.md#B2)); `PyraOs.bin` must lie below 4 GB on the card ([P6](boot-and-firmware.md#P6)); the patched build's POKE and CALL can crash a running unit ([status](pyraos-4.03-m3.md#status)) |
+| I13 | How a custom build gets in | a patched `PyraOs.bin` by the normal SD update, as [PyraOS 4.03-M3](pyraos-4.03-m3.md) is (measured 24 Dec 2026: [T1](pyraos-4.03-m3.md#T1)); no CRC or signature, only a version field ([P4](boot-and-firmware.md#P4)); undone by flashing stock 4.03 the same way ([installing](pyraos-4.03-m3.md#installing)) |
 
 ## Status
 

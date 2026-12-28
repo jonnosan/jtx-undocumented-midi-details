@@ -10,6 +10,11 @@
 | I6 | Study level | firmware read |
 | I7 | Released | 1997 (reported) |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | Socketed 2 MB mask ROM for the main CPU, 27C160 pinout (code, measured 24 Dec 2026); the sub-CPU and wave ROMs are soldered and not read; user data sits in battery-backed SRAM ([F1 to F3](boot-and-firmware.md#F1), [U2, U3](boot-and-firmware.md#U2)) |
+| I10 | Update path | None: a mask ROM with no loader (code); there is no owner-installable file ([U1](boot-and-firmware.md#U1), [F4](boot-and-firmware.md#F4)) |
+| I11 | Tools to start with | Ghidra's H8/300H module on the main ROM, [MAME](https://github.com/mamedev/mame/blob/master/src/mame/yamaha/ymqy70.cpp)'s qy70 driver to run it (code); the emulation has no sub CPU ([T1, T2](sources.md#tools), [X1](boot-and-firmware.md#X1)); [yamaha-qy70/qy70-tools](https://github.com/yamaha-qy70/qy70-tools) backs up songs over TO HOST |
+| I12 | Hazards | One SysEx message reboots into test mode, where another erases all (code); untested on hardware ([U5](midi-undocumented.md#U5), [H3](menu-map.md#H3)); bulk-mode `5F` dumps and clears replace or erase songs and styles without a question (code, [U7](midi-undocumented.md#U7), [H8, H9](menu-map.md#H8)); OCT DOWN + OCT UP + the leftmost black key at power-on erases user memory (code, [B2](boot-and-firmware.md#B2)); the screen-dump start can overwrite stored songs (code, [H16](menu-map.md#H16)) |
+| I13 | How a custom build gets in | A 27C160-class EPROM in the main ROM socket, undone by refitting the mask ROM (inferred); untried on a unit; no ROM self-check was found, and the MX29F1615 flash is reported pin-compatible (reported: [SukkoPera/OpenKickstartSwitcher](https://github.com/SukkoPera/OpenKickstartSwitcher), [U2](boot-and-firmware.md#U2), [X1 to X5](boot-and-firmware.md#what-a-replacement-main-rom-has-to-satisfy)) |
 
 ## Status
 

@@ -10,6 +10,11 @@
 | I6 | Study level | documents only |
 | I7 | Released | 1992: the MIDI chart is dated September 1992 (documented), reviews appeared in November and December 1992 (reported: [Music Technology](https://www.muzines.co.uk/articles/akai-s01-sampler/2362), [Recording Musician](https://www.muzines.co.uk/articles/steal-of-the-century/3001)); [Vintage Synth Explorer](https://www.vintagesynth.com/akai/s01) gives 1993 |
 | I8 | Latest official firmware | not found |
+| I9 | Program storage | Probably two 27C256 EPROMs, 32 KB each (inferred: an owner's dump is described that way); the CPU is not known ([hardware.md](hardware.md#P2)) |
+| I10 | Update path | not known: no maker's update was found; changing the program would mean changing EPROMs ([boot-and-firmware.md](boot-and-firmware.md#U1), inferred) |
+| I11 | Tools to start with | not known: the CPU is not identified ([Q1](boot-and-firmware.md#Q1)); no emulator or disk tool is listed here |
+| I12 | Hazards | A received bulk dump presumably overwrites memory (inferred); the manual gives no warning; no firmware was read and no test mode is documented ([menu-map.md](menu-map.md#K2)) |
+| I13 | How a custom build gets in | Likely new program EPROMs, if that is what the chips are (inferred: [U1](boot-and-firmware.md#U1)); untried |
 
 ## Status
 
