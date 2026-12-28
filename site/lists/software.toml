@@ -201,6 +201,7 @@ rows = [
   { device = "esi", name = "samplerdisc", kind = "other tool", what = "Converts EMU3 CD-ROM images to WAV", url = "https://github.com/bmxcode/samplerdisc", file = "sources.md", anchor = "A6" },
   { device = "esi", name = "EMXP", kind = "other tool", what = "ESI-32, 2000 and 4000 files and disks", url = "https://www.emxp.net/", file = "sources.md", anchor = "A7" },
   { device = "esi", name = "MAME emu3", kind = "emulator", what = "Emulator III skeleton driver (not the ESI); not working", url = "https://github.com/mamedev/mame/blob/master/src/mame/emusys/emu3.cpp", file = "sources.md", anchor = "A17", for_unit = false },
+  { device = "fbq2496", name = "ghidra-sharc", kind = "other tool", what = "Ghidra processor module for the ADSP-214xx SHARC, with an ADI boot-stream loader", url = "https://github.com/roblg/ghidra-sharc", file = "sources.md", anchor = "P4" },
   { device = "fbq2496", name = "REW", kind = "editor or librarian", what = "Room EQ Wizard: measures a room and sends filters to the unit by CC", url = "https://www.roomeqwizard.com/", file = "sources.md", anchor = "P3" },
   { device = "fcb1010", name = "UnO firmwares", kind = "alternative firmware", what = "UnO, UnO2, UnO4Kemper and FCB-505 replacement firmwares", url = "https://www.fcb1010.eu/uno.html", file = "sources.md", anchor = "A2" },
   { device = "fcb1010", name = "EurekaPROM", kind = "alternative firmware", what = "Another replacement firmware, revisions 1.1 to 3.2", url = "https://sites.google.com/a/eurekasound.com/www/eurekaprom", file = "sources.md", anchor = "A4" },

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C5 | 28 Dec 2026 | [README.md](README.md), [sources.md](sources.md) | Release year and its sources |
 | C4 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13; tags inline; Presets, Processor renumbered |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C2 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Added a table of physical connections |
