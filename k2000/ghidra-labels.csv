@@ -6,7 +6,7 @@ address,name,kind,note
 0x15B1CC,memcmp_bytes,function,"byte-compare loop (memcmp-style); returns equal/not-equal"
 0x15B3E8,sysex_getbyte,function,"SysEx get-byte helper; reads the next MIDI byte (used across the parser)"
 0x15B58C,hdr_check_device,data,"code site: SysEx header device-ID compare (0x7F omni) in the receive routine"
-0x15B5B4,hdr_check_product,data,"code site: SysEx header product-ID compare (0x78; 0x64 also)"
+0x15B5B4,hdr_check_product,data,"code site: product-ID compare; only 0x78 reaches 0x15B788 (0x64 not dispatched)"
 0x15B5E4,hdr_check_mfr,data,"code site: SysEx mfr branch (0x07 Kurzweil -> 0x15B788 / 0x7E universal)"
 0x15B618,hdr_check_f0,data,"code site: SysEx start-byte F0 test in the receive routine"
 0x15B620,hdr_check_f7,data,"code site: SysEx end-byte F7 test in the receive routine"
