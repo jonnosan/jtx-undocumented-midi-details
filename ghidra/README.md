@@ -1,0 +1,41 @@
+# Ghidra quick start kit
+
+For a device whose firmware we have read, two things let you start your own Ghidra session where ours left off,
+with your own copy of the image (we never publish images):
+
+| ID | Part | Where | What it holds |
+|---|---|---|---|
+| G1 | **Ghidra quick start** | a section of the device's `boot-and-firmware.md`, rows J1 to J6 | how to get from the image to a loaded, correctly mapped program |
+| G2 | **Labels file** | `ghidra-labels.csv` in the device folder | the routines, tables and RAM and I/O addresses we named, one line each |
+| G3 | **Import script** | [`import_labels.py`](import_labels.py) here | reads a labels file into the open program: functions made and named, labels set, notes as comments |
+
+## The J rows
+
+| ID | Row | What it says |
+|---|---|---|
+| J1 | Image | which build, its size and SHA-256 (as in the folder's sources), and how to unpack it to the bytes Ghidra loads |
+| J2 | Language | the exact Ghidra language ID and compiler spec, and any processor option to set |
+| J3 | Memory blocks | each block to create: file offset or source, load address, length, and overlays or banks |
+| J4 | Entry points | reset and interrupt vectors and any other entry, with what each is |
+| J5 | Where to start | the few routines and tables that open up the rest: MIDI receive, the SysEx parser and its dispatch table, the display and key scan; the full list is the labels file |
+| J6 | Traps | what cost us time: a composite image, a shifted base, overlays linked away from their file position, data in code |
+
+## The labels file
+
+CSV with a header line `address,name,kind,note`:
+
+| ID | Column | Values |
+|---|---|---|
+| L1 | `address` | hex, with or without `0x`; `space::addr` for an overlay or another address space |
+| L2 | `name` | our name for it: letters, digits and underscores |
+| L3 | `kind` | `function`, `table`, `data`, `ram` or `io` |
+| L4 | `note` | one line, at most 80 characters |
+
+Only addresses and our own names and notes: no bytes from the image and no decompiled text.
+
+## Using it
+
+1. Load your image as J1 to J3 say, and let Ghidra analyse it.
+2. Script Manager → add this folder (or the downloaded `import_labels.py`) → run it and pick the device's
+   `ghidra-labels.csv`.
+3. Start from the J5 routines.

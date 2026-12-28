@@ -44,7 +44,7 @@ CHANGELOG = "changelog.md"
 CHANGELOG_HEAD = ["ID", "Date", "File / section", "Change"]
 CHANGELOG_FROM = "2026-12-25"  # changes from this day on need a row; the folders' earlier history is in git
 CHANGELOG_WORDS = 12
-NOT_DEVICES = {"TEMPLATE", "site"}  # site/ holds the wiki generator; _site/ (its output) is skipped by the "_" rule
+NOT_DEVICES = {"TEMPLATE", "site", "ghidra"}  # site/ holds the wiki generator; _site/ (its output) is skipped by the "_" rule
 NOT_ALLOWED = {".bin", ".rom", ".img", ".syx", ".mid", ".exe", ".zip", ".iso", ".hex", ".e4b", ".wav", ".aif", ".aiff"}
 
 # The firmware-starter rows of every device README (the wiki's lead box shows the first clause of each)
@@ -363,6 +363,58 @@ def link_problems(dev: Path) -> list[str]:
     return problems
 
 
+LABEL_KINDS = ("function", "table", "data", "ram", "io")
+J_ROWS = ("J1", "J2", "J3", "J4", "J5", "J6")
+
+
+def ghidra_kit_problems(dev: Path) -> list[str]:
+    """The optional Ghidra kit (ghidra/README.md): rows J1-J6 under "## Ghidra quick start" in boot-and-firmware.md,
+    and ghidra-labels.csv. Either needs the other; the CSV holds addresses and our names only."""
+    import csv
+    out = []
+    bf = dev / "boot-and-firmware.md"
+    text = bf.read_text(encoding="utf-8") if bf.exists() else ""
+    sec = text.partition("\n## Ghidra quick start\n")[2].partition("\n## ")[0]
+    labels = dev / "ghidra-labels.csv"
+    if not sec and not labels.exists():
+        return out
+    if sec:
+        for rid in J_ROWS:
+            if not re.search(rf"^\| {rid} \|", sec, re.M):
+                out.append(f"{bf.relative_to(ROOT)}: Ghidra quick start has no row {rid}")
+        if not labels.exists():
+            out.append(f"{dev.name}: a Ghidra quick start but no ghidra-labels.csv")
+        elif "ghidra-labels.csv" not in sec:
+            out.append(f"{bf.relative_to(ROOT)}: Ghidra quick start doesn't link ghidra-labels.csv")
+    if labels.exists():
+        if not sec:
+            out.append(f"{dev.name}: ghidra-labels.csv but no '## Ghidra quick start' in boot-and-firmware.md")
+        rows = list(csv.reader(labels.read_text(encoding="utf-8").splitlines()))
+        if not rows or [c.strip() for c in rows[0]] != ["address", "name", "kind", "note"]:
+            out.append(f"{labels.relative_to(ROOT)}: first line must be address,name,kind,note")
+        seen = set()
+        for n, r in enumerate(rows[1:], 2):
+            if not r or r[0].startswith("#"):
+                continue
+            if len(r) != 4:
+                out.append(f"{labels.relative_to(ROOT)}:{n}: needs 4 columns")
+                continue
+            a, name, kind, note = (c.strip() for c in r)
+            if not re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*::)?(0x)?[0-9A-Fa-f]+", a):
+                out.append(f"{labels.relative_to(ROOT)}:{n}: address {a!r} is not hex (or space::hex)")
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+                out.append(f"{labels.relative_to(ROOT)}:{n}: name {name!r}: letters, digits, underscores")
+            if kind not in LABEL_KINDS:
+                out.append(f"{labels.relative_to(ROOT)}:{n}: kind {kind!r} not one of {', '.join(LABEL_KINDS)}")
+            if len(note) > 80:
+                out.append(f"{labels.relative_to(ROOT)}:{n}: note over 80 characters")
+            key = a.lower().replace("0x", "")
+            if key in seen:
+                out.append(f"{labels.relative_to(ROOT)}:{n}: address {a} listed twice")
+            seen.add(key)
+    return out
+
+
 def main() -> int:
     problems = []
     top = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -406,6 +458,7 @@ def main() -> int:
             problems += undated_measured(f)
             problems += [f"{f.relative_to(ROOT)}: {p}" for p in table_problems(f)]
         problems += changelog_problems(dev)
+        problems += ghidra_kit_problems(dev)
         if not re.search(rf"\]\({re.escape(dev.name)}/?\)", top):
             problems.append(f"README.md: the device table doesn't link {dev.name}/")
     for f in ROOT.rglob("*"):
