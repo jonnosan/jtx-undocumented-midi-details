@@ -532,7 +532,7 @@ cpu = { family = "Intel 8051 family", part = "ST uPSD3212CV, 8051 family (report
 dsp = { family = "Motorola DSP56k", part = "DSP56300 family, code read: two DSP56367 (TI), two DSP56321 (TI2) (reported)", rows = ["P2", "H2", "A1"], chips = ["dsp56300"] }
 
 [devices.voiceprism-plus]
-cpu = { family = "Philips XA", part = "Philips XA, XA-G3 class (opcode match and TC's service document)", rows = ["P1", "H1"], chips = ["philips-xa"] }
+cpu = { family = "Philips XA", part = "Philips XA, XA-G3 class (opcode match, the OS disassembled, and TC's service document)", rows = ["P1", "H1"], chips = ["philips-xa"] }
 dsp = { family = "Analog Devices ADSP-21xx", part = "ADSP-2181 at U28, IVL's voice DSP (runs vmx306); VoiceCraft card: Motorola DSP56362", rows = ["P4", "H4", "H8"], chips = ["adsp2181", "dsp56362"] }
 
 [devices.volca]
@@ -1323,7 +1323,7 @@ found = [
 [emulators.philips-xa]
 chip = "Philips XA (80C51XA, XA-G3)"
 found = [
-  { name = "MAME xa", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/xa", match = "same family", status = "not stated", scope = "MAME's XA directory: the XA disassembler (xadasm) that identified the VoicePrism Plus host, beside its XA CPU device" },
+  { name = "MAME xa", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/xa", match = "same family", status = "not stated", scope = "MAME's XA directory: the XA disassembler (xadasm) that identified and disassembled the VoicePrism Plus host OS, beside its XA CPU device" },
 ]
 
 [emulators.alesis-m4]

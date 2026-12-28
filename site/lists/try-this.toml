@@ -336,7 +336,7 @@ rows = [
   { device = "vf-1", try = "Open the UTILITY row and turn past both ends.", learn = "Which icon comes first, and whether the row wraps", file = "menu-map.md", anchor = "Q3" },
   { device = "virus", try = "Send an Identity Request, F0 7E 7F 06 01 F7, and record MIDI OUT.", learn = "Whether the Virus answers it, and with which version bytes", file = "midi-undocumented.md", anchor = "Q3" },
   { device = "virus", try = "Record MIDI OUT while one Virus sends its OS to another (STORE at power-on, VALUE +, STORE, STORE, VALUE +).", learn = "Whether the packets match the format Gearmulator decodes from Access's files", file = "midi-undocumented.md", anchor = "X1" },
-  { device = "voiceprism-plus", try = "Send F0 7E 7F 06 01 F7 and record MIDI OUT.", learn = "Whether the unit answers a Universal Identity Request, and its bytes", file = "midi-undocumented.md", anchor = "X7" },
+  { device = "voiceprism-plus", try = "Send F0 7E 7F 06 01 F7 and record MIDI OUT.", learn = "Whether the unit answers a Universal Identity Request; its SysEx receiver builds no reply, so very probably not", file = "midi-undocumented.md", anchor = "X7" },
   { device = "voiceprism-plus", try = "Send the documented voice 1 off and on messages and watch the voice mix page.", learn = "Whether the parameter edit works on a plain VoicePrism without the card", file = "midi-documented.md", anchor = "S9" },
   { device = "volca", try = "On the bass, hold FUNC and turn LFO RATE while a pattern plays.", learn = "Whether the LFO locks to the tempo", file = "menu-map.md", anchor = "C26" },
   { device = "volca", try = "On the beats, hold FUNC and turn STUTTER TIME while a pattern plays.", learn = "Whether the stutter locks to the tempo", file = "menu-map.md", anchor = "C27" },
