@@ -1,13 +1,13 @@
 address,name,kind,note
-0x100000,os_runtime_base,data,OS run-time base: the program ROM sits here once boot sets the swap bit
-0x10894E,fmt_or_copy_helper,function,"generic format or copy helper, selector word in D1; called throughout"
-0x115C48,vast_dsp_name_lookup,function,VAST DSP-block ID to name-string lookup; not a SysEx dispatcher
-0x116106,vast_name_lookup_tail,data,"code site: shared tail of the DSP-name lookup, name pointer returned in A4"
-0x15B1CC,sysex_rx_parser,function,"MIDI/SysEx receive byte parser, to 0x15B788; checks the F0 07 dd 78 header"
-0x15B3E8,sysex_getbyte,function,get-byte helper feeding the parser
-0x15B58C,hdr_check_device,data,"code site: header, stored device-ID compare (7F = any)"
-0x15B5B4,hdr_check_product,data,"code site: header, product-ID compare (78)"
-0x15B5E4,hdr_check_mfr,data,"code site: header, manufacturer-ID compare (07, Kurzweil)"
-0x15B618,hdr_check_f0,data,code site: SysEx start F0 recognised
-0x15B620,hdr_check_f7,data,code site: SysEx end F7 recognised
-0x1A5080,diagnostics_strings,data,"DIAGNOSTICS suite string block, K2000J Diagnostic 1.0"
+0x100000,os_runtime_base,data,"OS runtime base; program ROM maps here after the boot swap bit (not 0x0)"
+0x10894E,fmt_or_copy_helper,function,"generic format/copy helper (0xNNNN selector in D1w)"
+0x115C48,vast_dsp_name_lookup,function,"VAST DSP-block-ID -> name-string lookup; NOT a SysEx dispatcher"
+0x116106,vast_name_lookup_tail,function,"common tail of the DSP-name lookup (returns name ptr in A4)"
+0x15B1CC,sysex_rx_parser,function,"SysEx/MIDI receive parser (0x15B1CC-0x15B788); F0 07 <dev> 78 envelope"
+0x15B3E8,sysex_getbyte,function,"get-byte helper feeding the parser"
+0x15B58C,hdr_check_device,function,"header: stored device-ID compare (0x7F omni)"
+0x15B5B4,hdr_check_product,function,"header: product-ID compare (0x78); confirms 0x78 on the K2000"
+0x15B5E4,hdr_check_mfr,function,"header: manufacturer-ID compare (0x07 Kurzweil)"
+0x15B618,hdr_check_f0,function,"header: SysEx start F0"
+0x15B620,hdr_check_f7,function,"SysEx end F7"
+0x1A5080,diagnostics_strings,data,"DIAGNOSTICS string block (K2000J Diagnostic...); 1+2+3 entry documented"
