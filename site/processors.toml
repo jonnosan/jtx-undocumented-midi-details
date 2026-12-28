@@ -428,8 +428,8 @@ cpu = { family = "Zilog Z80", part = "Z80, 4 MHz; the X7000 adds a µPD78C11 key
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["K1"], chips = [] }
 
 [devices.z4]
-cpu = { family = "Arm (application class)", part = "Intel StrongARM (part not stated)", rows = ["H1", "P1"], chips = ["strongarm"] }
-dsp = { family = "Maker's custom chip", part = "Akai sampling engine (the \"Z-96\" LSI)", rows = ["H2"], chips = [] }
+cpu = { family = "Arm (application class)", part = "Intel SA-1110 StrongARM, 176.9 MHz", rows = ["H1", "P1"], chips = ["strongarm"] }
+dsp = { family = "Maker's custom chip", part = "Akai voice LSI (the \"Z-96\" LSI; MB87L185, inferred)", rows = ["H2"], chips = [] }
 
 [devices.zillion]
 cpu = { family = "Not identified", part = "socketed 28-pin ATmega", rows = ["H4"], chips = [] }
@@ -935,8 +935,8 @@ found = [
 [emulators.strongarm]
 chip = "Intel StrongARM (SA-110 / SA-1110)"
 found = [
-  { name = "MAME sa1110", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/arm7/arm7.cpp", match = "same family", status = "working", scope = "SA-1110 StrongARM core (with the sa1110 peripheral device); the Z4/Z8's exact part is not known" },
-  { name = "QEMU strongarm", url = "https://github.com/qemu/qemu/blob/master/hw/arm/strongarm.c", match = "same family", status = "working", scope = "SA-1110 with its on-chip peripherals, for the Collie board; the Z4/Z8's exact part is not known" },
+  { name = "MAME sa1110", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/arm7/arm7.cpp", match = "exact part", status = "working", scope = "SA-1110 StrongARM core (with the sa1110 peripheral device); the Z4/Z8's CPU is an SA-1110" },
+  { name = "QEMU strongarm", url = "https://github.com/qemu/qemu/blob/master/hw/arm/strongarm.c", match = "exact part", status = "working", scope = "SA-1110 with its on-chip peripherals, for the Collie board; the Z4/Z8's CPU is an SA-1110" },
 ]
 
 [emulators.i8095]

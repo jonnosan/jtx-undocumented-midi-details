@@ -30,7 +30,7 @@ electribe-2 = { note = "BLECH-patched units only: buttons, knobs, display read; 
 eos-ultra = { note = "Reported on Ultras: keys, wheel and screen reads over SysEx", file = "midi-undocumented.md", anchor = "R2" }
 s3000xl = { note = "Stock S2000 OS: SCSI command 20 presses keys, wheel, mode; reported", file = "midi-undocumented.md", anchor = "R5" }
 s5000 = { note = "Akai's SysEx presses keys; screen and meters read over USB (reported)", file = "midi-undocumented.md", anchor = "X1" }
-z4 = { note = "Akai's SysEx presses keys and clicks the screen; screen read over USB", file = "midi-documented.md", anchor = "P1" }
+z4 = { note = "SysEx key presses and screen clicks reported; USB MIDI inject in code", file = "midi-documented.md", anchor = "P1" }
 a5000 = { note = "Documented switch-remote SysEx presses every key and knob; no screen read", file = "midi-documented.md", anchor = "Switch remote" }
 asr-10 = { note = "Documented virtual button press; reported unusable on OS 3.53", file = "midi-documented.md", anchor = "X10" }
 k2000 = { note = "Documented SysEx: any button, alpha wheel, text and graphics screen read", file = "midi-documented.md", anchor = "P1" }
@@ -177,7 +177,7 @@ s900 = { note = "Akai's disk OS 2.x and 4.0 boot from floppy over ROM 1.2", file
 s1000 = { note = "Akai issued OS 2.00 free on floppy; a disk OS overrides ROM", file = "boot-and-firmware.md", anchor = "U1" }
 s3000xl = { note = "S2000 loads its OS from floppy or hard disk at each start", file = "boot-and-firmware.md", anchor = "U1" }
 s5000 = { note = "OS from floppy at power-on, or over USB with ak.Sys", file = "boot-and-firmware.md", anchor = "U1" }
-z4 = { note = "Flash OS, updated with Akai's ak.Sys over USB", file = "boot-and-firmware.md", anchor = "U2" }
+z4 = { note = "In-OS updater writes flash below the boot block; files via ak.Sys", file = "boot-and-firmware.md", anchor = "U5" }
 mpc2000 = { note = "XL writes flash from an OS file; Classic boots OS from disk", file = "boot-and-firmware.md", anchor = "U2" }
 s-550 = { note = "OS on floppy at every boot; Roland still offers the images", file = "boot-and-firmware.md", anchor = "U1" }
 s-700 = { note = "OS on floppy or hard disk; Roland still offers 2.25 and 2.24", file = "boot-and-firmware.md", anchor = "U1" }
@@ -193,7 +193,7 @@ jp-8080 = { note = "JP-8000 only: OS 1.05 as an SMF; none issued for the JP-8080
 [capabilities.recoverable]
 title = "Protected boot loader (a bad update is recoverable)"
 about = "A loader or factory image the update does not overwrite, so a failed update can be redone."
-devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix", "bcr32", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "s900", "s1000", "s3000xl", "s-550", "s-700", "sp-404", "tx16w", "asr-10", "k2000"]
+devices = ["e6400", "a-station", "pyramid", "td-3", "kordbot", "bass-station-2", "bigsky", "deq2496", "midigal", "opsix", "bcr32", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "s900", "s1000", "s3000xl", "s-550", "s-700", "sp-404", "tx16w", "asr-10", "k2000", "z4"]
 
 [capabilities.recoverable.notes]
 e6400 = { note = "Boot block never rewritten; any good OS floppy recovers a broken OS", file = "boot-and-firmware.md", anchor = "U4" }
@@ -221,6 +221,7 @@ sp-404 = { note = "MKII loader never rewritten by a normal update; reported", fi
 tx16w = { note = "Nothing is written inside; any system floppy boots it", file = "boot-and-firmware.md", anchor = "U1" }
 asr-10 = { note = "Boot ROM only loads the OS; any good OS disk restarts it", file = "boot-and-firmware.md", anchor = "U3" }
 k2000 = { note = "Boot loader stays when the OS is missing; install again", file = "boot-and-firmware.md", anchor = "U5" }
+z4 = { note = "Updater never writes the top 128 KB boot block; USB OSLoader recovery", file = "boot-and-firmware.md", anchor = "L2" }
 
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
@@ -324,7 +325,7 @@ microwave = { note = "Tallent Edition patches the Microwave II's 2.33 update; re
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s01", "s3000", "s5000", "z4", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "dpx-1", "asr-10", "k2000", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "esi", "s612", "x7000", "s900", "s950", "s01", "s3000", "s5000", "mpc3000", "mpc2000", "s-550", "s-700", "tx16w", "a5000", "prophet-2002", "dpx-1", "asr-10", "k2000", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "virus", "microwave", "nord-rack-2", "jp-8080", "tx81z", "jv-1080", "h3000"]
 
 [capabilities.not-yet-studied.notes]
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
@@ -350,7 +351,6 @@ s950 = { note = "No firmware read; the S900's service messages untried here", fi
 s01 = { note = "Own SysEx format never published; no firmware read", file = "README.md", anchor = "S2" }
 s3000 = { note = "Only findings carried over from S1000 and XL models", file = "README.md", anchor = "S2" }
 s5000 = { note = "No firmware read; others' USB captures reported", file = "README.md", anchor = "S2" }
-z4 = { note = "No firmware read; a screen read over USB reported", file = "README.md", anchor = "S2" }
 mpc3000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 mpc2000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 s-550 = { note = "No firmware read; documents and MAME only", file = "README.md", anchor = "S2" }
