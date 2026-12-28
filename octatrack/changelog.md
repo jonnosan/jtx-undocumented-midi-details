@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 28 Dec 2026 | [sources.md](sources.md) | More earlier projects credited |
 | C5 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C4 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |
 | C3 | 26 Dec 2026 | [hardware.md](hardware.md#io) | Whether USB can power the unit |

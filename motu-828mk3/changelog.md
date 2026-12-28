@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C29 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C28 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C27 | 28 Dec 2026 | [hardware.md](hardware.md#dsp-program-firewire-v106) | DSP cache, stored form, multi-frame loop at 2× and 4× |
 | C26 | 28 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#inside-the-boot-loader) | Boot loader read: own FPGA image, PAGE, start order |

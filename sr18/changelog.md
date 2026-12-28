@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 28 Dec 2026 | [sources.md](sources.md), [README.md](README.md#I11), [firmware-v2.07.md](firmware-v2.07.md#operating-a-unit-remotely) | Other projects credited; facts they report added; flash-writer sub-ops named |
 | C9 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [firmware-v2.07.md](firmware-v2.07.md) | Writer address, PLAY and STOP codes, held keys, warnings |
 | C7 | 27 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md) | Power-on selector, Diagnostics keys, update hazards |

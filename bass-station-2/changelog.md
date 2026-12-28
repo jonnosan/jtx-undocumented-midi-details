@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C7 | 27 Dec 2026 | [file-formats.md](file-formats.md#formats), [midi-undocumented.md](midi-undocumented.md) | Overlay frame header and patch message lengths |
 | C6 | 27 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Distortion sits before the amplifier |

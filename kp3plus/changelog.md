@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C22 | 28 Dec 2026 | [sources.md](sources.md), [hardware.md](hardware.md#H8) | Other projects credited; facts they report added |
 | C21 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C20 | 28 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#an-unofficial-firmware-kpand0ra), [hardware.md](hardware.md) | New: kpand0ra, our unofficial firmware with loadable effects |
 | C19 | 28 Dec 2026 | [menu-map.md](menu-map.md), [README.md](README.md) | What was seen on a unit |

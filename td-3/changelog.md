@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 28 Dec 2026 | [sources.md](sources.md), [README.md](README.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C7 | 27 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#messages) | Poly Chain mode and status: earlier publications credited |
 | C6 | 27 Dec 2026 | [compare-td-3-tb-303.md](compare-td-3-tb-303.md) | TB-303 release year 1981 |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 28 Dec 2026 | [sources.md](sources.md), [README.md](README.md), [hardware.md](hardware.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C7 | 27 Dec 2026 | [midi-documented.md](midi-documented.md), [hardware.md](hardware.md) | Notes without 7X7, more messages, diagram fixes, Ghidra |
 | C6 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |

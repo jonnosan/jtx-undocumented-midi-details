@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 28 Dec 2026 | [sources.md](sources.md) | Other projects credited |
 | C7 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C6 | 27 Dec 2026 | [sources.md](sources.md) | Service manual source wording |
 | C4 | 26 Dec 2026 | [sound-chip.md](sound-chip.md) | New page: DSP56002 programs, memory, block loading |
