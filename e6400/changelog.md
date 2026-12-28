@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [sources.md](sources.md), [boot-and-firmware.md](boot-and-firmware.md#U12) | Other projects credited; facts they report added |
 | C7 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C6 | 28 Dec 2026 | [README.md](README.md) | Linked the new Emulator IV and EOS Ultra folders |

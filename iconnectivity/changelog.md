@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [sources.md](sources.md), [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents) | More earlier projects credited |
 | C7 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C6 | 27 Dec 2026 | [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents) | Behaviour measured on units, port numbers |

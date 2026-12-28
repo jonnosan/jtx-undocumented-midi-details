@@ -4,5 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C2 | 29 Dec 2026 | [README.md](README.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [hardware.md](hardware.md), [boot-and-firmware.md](boot-and-firmware.md), [menu-map.md](menu-map.md), [file-formats.md](file-formats.md), [sources.md](sources.md) | Firmware read: SysEx dispatch, opcode 07, memory map, patch store, boot |
 | C1 | 28 Dec 2026 | All files | First published |
