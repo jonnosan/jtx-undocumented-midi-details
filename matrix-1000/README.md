@@ -24,7 +24,7 @@ at the top of the device page.
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete for Oberheim's owner's manual: notes, controllers, NRPN and RPN editing, the bank change by controller, and nine SysEx opcodes with the patch and global layouts, an Identity Reply | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | the 1.11 SysEx engine read: its sixteen-entry opcode table, the opcodes it ignores (among them the documented group mode), three undocumented opcodes, where the Identity Reply's version comes from, and no Tune Request; others' readings of the parser and the custom builds | [midi-undocumented.md](midi-undocumented.md) |
+| S2 | Undocumented MIDI | the 1.11 SysEx engine read: its sixteen-entry opcode table, the opcodes it only passes on to MIDI Out (among them the documented group mode), three undocumented opcodes, where the Identity Reply's version comes from, and no Tune Request; others' readings of the parser and the custom builds | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | complete at block level from others' code readings and emulators: 6809 at 2 MHz, four DCO timer chips, a system timer, ACIA, the DAC and CV multiplexers, banked patch EPROM and RAM | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | EPROM versions and lineages, the reset key, test mode and calibration, ECO 1207, the reset and IRQ vectors | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the 134-byte patch and 172-byte global layouts from the manual; the patch EPROM's 80-byte record by others | [file-formats.md](file-formats.md) |
