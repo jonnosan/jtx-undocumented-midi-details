@@ -287,6 +287,10 @@ dsp = { family = "TI TMS320", part = "on-chip TMS320C674x", rows = ["C1"], chips
 cpu = { family = "Arm Cortex-A", part = "TI DRA7xx/AM57xx (dual Cortex-A15)", rows = ["C1"], chips = ["cm15-dra7"] }
 dsp = { family = "TI TMS320", part = "on-chip C66x (DSP1)", rows = ["C2"], chips = ["c66x"] }
 
+[devices.mp-44]
+cpu = { family = "MOS 6502", part = "a 6502 family CPU (code); the part not identified", rows = ["P1"], chips = [] }
+dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
+
 [devices.mpc2000]
 cpu = { family = "x86", part = "NEC V53 (V53A in MAME), with a µPD78C10 panel processor", rows = ["H1", "H2"], chips = ["v53", "upd7811"] }
 dsp = { family = "Maker's custom chip", part = "Akai L7A1045 (L6028 DSP-A)", rows = ["H3"], chips = ["l7a1045"] }
@@ -1855,4 +1859,20 @@ disassemblers = [
 compilers = []
 emulators = [
   { name = "MAME xa", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/xa" },
+]
+
+[toolchains."MOS 6502"]
+id = "P28"
+ghidra = "built in"
+ghidra_how = "6502, 6502:LE:16:default"
+ghidra_url = "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors/6502"
+disassemblers = [
+  { name = "MAME unidasm", url = "https://github.com/mamedev/mame/blob/master/src/tools/unidasm.cpp" },
+]
+compilers = [
+  { name = "cc65 (C compiler and ca65 assembler)", url = "https://github.com/cc65/cc65" },
+  { name = "AS (6502)", url = "http://john.ccac.rwth-aachen.de:8000/as/cpulist.html" },
+]
+emulators = [
+  { name = "MAME m6502", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/m6502" },
 ]

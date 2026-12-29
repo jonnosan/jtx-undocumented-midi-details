@@ -76,6 +76,7 @@ motu-828-2024 = { kind = "interface", form = "rack" }
 motu-828es = { kind = "interface", form = "rack" }
 motu-828mk3 = { kind = "interface", form = "rack" }
 motu-828x = { kind = "interface", form = "rack" }
+mp-44 = { kind = "sequencer", form = "rack" }
 mpc2000 = { kind = "sampler", form = "desktop" }
 mpc3000 = { kind = "sampler", form = "desktop" }
 mpc60 = { kind = "sampler", form = "desktop" }
