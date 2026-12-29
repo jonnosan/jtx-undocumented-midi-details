@@ -146,6 +146,7 @@ virus = { kind = "synth", form = "desktop" }
 virus-ti = { kind = "synth", form = "desktop" }
 voiceprism-plus = { kind = "fx", form = "rack" }
 volca = { kind = "synth", form = "desktop" }
+vt-5 = { kind = "controller", form = "desktop" }
 x7000 = { kind = "sampler", form = "keyboard-with-rack-family" }
 xd-5 = { kind = "drum machine", form = "rack" }
 xe8 = { kind = "drum machine", form = "rack" }

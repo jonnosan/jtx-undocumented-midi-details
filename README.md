@@ -163,6 +163,7 @@ repo (`--serve` to look at it locally).
 | D144 | [Xpander and Matrix-12](xpander/) | Oberheim | **Matrix-12 main 1.1, Xpander main 1.2 and 1.0, voice 1.4 read** | two Motorola 6809s, main and voice (code); three on the Matrix-12 (inferred) | yes: Oberheim's MIDI specification as transcribed: 14 SysEx commands incl. page select, page edit, **programmer switches** and **display text**, no checksum | none found: the code sends the documented header and page-select echo; no extra receive command found (not all branches followed) | both CPUs' maps from MAME | EPROM swaps at a service centre; CLEAR at power-on resets memory; SERVICE tests | 29 Dec 2026 |
 | D145 | [Rave-O-Lution 309](rave-o-lution-309/) | Quasimidi | **OS 2.0E read** (MAME's set); 3.00a seen on a unit | Philips 80C552 family (code; MAME names the part) | partial: the German manual's channel, controller and dump messages; its SysEx section is missing | the **SysEx format from the code** (`F0 3F dd 25`: dump `44`, request `52`, wave clear, identity reply); a hidden **board test** at power-on | not known | OS chip swap; WRITE at power-on wipes memory | 29 Dec 2026 |
 | D146 | [ATR-1a Auto-Tune (and ATR-1)](atr-1a/) | Antares | none: no dump is public; the manual shows 1.3, its chart 1.13 | not identified | yes: owner's manual Rev 1.0, seven SysEx messages (mode, bypass, system, program and song records), controllers, chart; receive only | none known | not known | socketed program chip; ATR-1 to ATR-1a by chip swap | 29 Dec 2026 |
+| D147 | [Voicetracker VT-5](vt-5/) | Fairlight | **rev 8.0 (12-86) read** (its screen says Version 3) | Motorola 68008, 8 MHz (code; clock reported) | none from the maker: a 1986 review and an owner's page; what it sends from the code | **no SysEx at all**; MIDI In is a second note source; MIDI Out's controller numbers are set by the user; the serial port prints the screen | from the code: a flat 64 KB program, the I/O and the framebuffer | two PROMs, no loader; no test mode | 29 Dec 2026 |
 ## What is never here
 
 - **No firmware images**, stock or decoded, and no factory samples or presets. Where we read an image we give its
@@ -361,6 +362,7 @@ python3 menumap.py json orbit-9090                      # the whole map as data
 | MM144 | [Xpander and Matrix-12](xpander/menu-map.md) | pages, master sub-pages and service tests, from the manuals | yes for pressing (page select, page edit, programmer switches); no for reading |
 | MM145 | [Rave-O-Lution 309](rave-o-lution-309/menu-map.md) | Edit, Write, Record and System pages, from the manual | no: no key press or display read documented |
 | MM146 | [ATR-1a Auto-Tune](atr-1a/menu-map.md) | every page from the manual | no: no key press or display read; mode, bypass and program by MIDI |
+| MM147 | [Voicetracker VT-5](vt-5/menu-map.md) | the five panel functions and the monitor menu, from a 1986 review | no: no remote panel, and no SysEx |
 
 [`TEMPLATE/`](TEMPLATE/) has the skeletons; `python3 check.py` checks that every device folder follows them. The wiki's
 cross-device tables are in [`site/`](site/): `processors.toml` (chips and emulations of them) and `lists/` (power-on keys,

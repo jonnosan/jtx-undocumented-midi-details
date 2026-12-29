@@ -567,6 +567,10 @@ dsp = { family = "Analog Devices ADSP-21xx", part = "ADSP-2181 at U28, IVL's voi
 cpu = { family = "Arm Cortex-M", part = "Cortex-M3; bass: Toshiba TMPM330", rows = ["H1", "H2"], chips = ["cm3-tmpm330"] }
 dsp = { family = "Not identified", part = "", rows = [], chips = [] }
 
+[devices.vt-5]
+cpu = { family = "Motorola 68k / ColdFire", part = "Motorola 68008, 8 MHz (code: 68000 code on an 8-bit bus; clock reported)", rows = ["P1", "H1"], chips = ["m68000"] }
+dsp = { family = "Software on the CPU", part = "", rows = ["K1"], chips = [] }
+
 [devices.x7000]
 cpu = { family = "Zilog Z80", part = "Z80, 4 MHz; the X7000 adds a µPD78C11 keyboard processor", rows = ["H1", "H2"], chips = ["z80", "upd7811"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["K1"], chips = [] }
