@@ -1,0 +1,29 @@
+# The repo's own checks on every pull request: check.py over the whole repo, and menumap.py on each device folder
+# the pull request touches. Standard library only, so nothing is installed.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # check.py reads the history to hold each changelog.md to its folder's changes
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: check.py
+        run: python3 check.py
+      - name: menumap.py on the folders changed
+        if: github.event_name == 'pull_request'
+        run: |
+          set -e
+          base="${{ github.event.pull_request.base.sha }}"
+          for d in $(git diff --name-only "$base" HEAD | cut -d/ -f1 | sort -u); do
+            if [ -f "$d/menu-map.md" ]; then python3 menumap.py check "$d"; fi
+          done

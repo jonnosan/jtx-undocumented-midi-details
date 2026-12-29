@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check that every device folder follows TEMPLATE/.
 
-Run from the repo root: python3 check.py. Reads files only. Checks, per device folder:
+Run from the repo root: python3 check.py, or python3 check.py SLUG... for some folders only (the repo-wide checks then
+report only what names them). Reads files only. Checks, per device folder:
+- no TODO is left in it (new_device.py marks what is to be filled in), nor on its lines of README.md and site/*.toml;
 - the seven template files are there;
 - each file has the template's ## headings, in the template's order (extra headings are fine);
 - README.md has a "Findings as of" row and a "Study level" row (tried on a unit, firmware read or documents only);
@@ -356,6 +358,31 @@ def changelog_problems(dev: Path) -> list[str]:
 
 
 STUDY = ("tried on a unit", "firmware read", "documents only")
+TODO = re.compile(r"\bTODO\b")
+TODO_FILES = ("README.md", "site/devices.toml", "site/processors.toml")
+
+
+def todo_problems(dev: Path) -> list[str]:
+    """Every TODO left in a device folder (new_device.py puts one wherever something is to be filled in)."""
+    return [f"{f.relative_to(ROOT)}:{n}: {line.strip()[:110]}" for f in sorted(dev.glob("*.md"))
+            for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1) if TODO.search(line)]
+
+
+def todo_lines_for(slug: str | None = None) -> list[str]:
+    """TODOs in the top-level README and the site data: all of them, or those on lines that name SLUG
+    (a [devices.SLUG] block in processors.toml counts as naming it)."""
+    out = []
+    for rel in TODO_FILES:
+        f, block = ROOT / rel, None
+        if not f.exists():
+            continue
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            m = re.match(r"^\[devices\.([a-z0-9-]+)\]", line)
+            if m or line.startswith("["):
+                block = m.group(1) if m else None
+            if TODO.search(line) and (slug is None or re.search(rf"\b{re.escape(slug)}\b", line) or block == slug):
+                out.append(f"{rel}:{n}: {line.strip()[:110]}")
+    return out
 
 
 def study_level(readme: Path) -> str | None:
@@ -453,12 +480,20 @@ def ghidra_kit_problems(dev: Path) -> list[str]:
             seen.add(key)
     return out
 
-def main() -> int:
+def main(argv: list[str]) -> int:
     problems = []
     top = (ROOT / "README.md").read_text(encoding="utf-8")
     devices = sorted(p for p in ROOT.iterdir()
                      if p.is_dir() and not p.name.startswith((".", "__", "_")) and p.name not in NOT_DEVICES)
+    only = set(argv)
+    unknown = only - {d.name for d in devices}
+    if unknown:
+        print(f"check: no device folder {', '.join(sorted(unknown))}")
+        return 2
     for dev in devices:
+        if only and dev.name not in only:
+            continue
+        problems += todo_problems(dev)
         mm = dev / MENU_MAP
         if not mm.exists():
             problems.append(f"{dev.name}/{MENU_MAP}: missing")
@@ -559,11 +594,18 @@ def main() -> int:
     for f in sorted((ROOT / "site" / "lists").glob("*.toml")):
         import tomllib
         problems += list_problems(f.name, tomllib.loads(f.read_text(encoding="utf-8")), {d.name for d in devices})
+    if only:  # the repo-wide checks' findings, only where they name a folder being checked
+        mine = re.compile(r"\b(?:" + "|".join(re.escape(s) for s in sorted(only)) + r")\b")
+        problems = [p for p in problems if mine.search(p)]
+        problems += [p for s in sorted(only) for p in todo_lines_for(s)]
+    else:
+        problems += todo_lines_for()
     for p in problems:
         print(p)
-    print("check: ok" if not problems else f"check: {len(problems)} problems")
+    todo = sum(1 for p in problems if TODO.search(p))
+    print("check: ok" if not problems else f"check: {len(problems)} problems" + (f" ({todo} TODO)" if todo else ""))
     return 1 if problems else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

@@ -630,9 +630,10 @@ xe8 = ["XE-8", "XE 8", "Akai XE8", "Akai XE-8", "XE8 MIDI Drum Expander"]
 xd-5 = ["XD5", "XD 5", "Kawai XD-5", "Kawai XD5", "XD-5 Percussion Synthesizer"]
 sds-9 = ["SDS9", "SDS 9", "Simmons SDS9", "Simmons SDS 9", "Simmons SDS-9"]
 
-# Firmware this project patched or wrote: the wiki's "Patched firmware" page, in this order.
+# Firmware written or patched for devices here: the wiki's "Patched firmware" page, in this order.
 [patched-firmware]
-# One entry per public firmware project of ours, the newest version: name, device folder, version, its own site and
+# One entry per public firmware project (ours, and others' by pull request, though those are better sent to altstrument
+# and the awesome list: AGENTS.md P3), the newest version: name, device folder, version, its own site and
 # source repo (where the firmware and its installer are), and the wiki's write-up page if there is one (its first
 # paragraph is shown); summary is shown instead when there is no page. A new release is a change to its version here.
 projects = [

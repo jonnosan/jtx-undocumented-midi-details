@@ -508,7 +508,7 @@ def build():
         for p in extras[d["slug"]]:
             page_map[f"{d['slug']}/{p.name}"] = (f"/{d['slug']}/{p.stem}/", "")
     for p in sorted(ROOT.glob("*.md")):
-        if p.name not in ("README.md", "CONTRIBUTING.md"):
+        if p.name not in ("README.md", "CONTRIBUTING.md", "AGENTS.md"):
             topics.append(p)
             page_map[p.name] = (f"/topics/{p.stem}/", "")
     for d in devices:
@@ -762,10 +762,10 @@ def build():
         items.append(f'<h2>{html.escape(pr["name"])} {html.escape(pr["version"])}</h2>'
                      f'<p class="meta"><a href="/{sl}/">{html.escape(full_name(by_slug[sl]))}</a> · ' + " · ".join(links) + "</p>" + body)
     write("patched-firmware/index.html", page("/patched-firmware/", "Patched firmware",
-          "<h1>Patched firmware</h1><p>Firmware written or patched by this project, each at its newest version, with its own site "
-          "and source. None of it is a maker's release; each says what it adds and what was tried on a unit. No maker's images "
+          "<h1>Patched firmware</h1><p>Firmware written or patched for devices here, each at its newest version, with its own site "
+          "and source. For other people's projects, see each device page's Directories line (altstrument and the awesome list). None of it is a maker's release; each says what it adds and what was tried on a unit. No maker's images "
           "are published here.</p>" + "".join(items),
-          "Firmware written or patched by this project"))
+          "Firmware written or patched for devices here"))
     sitemap.append(("/patched-firmware/", BUILD_DATE))
 
     # topics, about, contributing
@@ -809,7 +809,7 @@ def build():
           + "".join(f"- [{t['title']} (JSON)]({SITE}/data/{k}.json): {t['about']}\n" for k, t in sorted(lists.items(), key=lambda x: x[1]["order"]))
           + f"- [Processors (JSON)]({SITE}/data/processors.json): every device by CPU and DSP, software emulations of each chip, and the toolchain for each CPU family (Ghidra, disassemblers, compilers, emulator cores)\n"
           f"- Menu maps (JSON): {SITE}/data/<device>/menu-map.json\n\n## About\n\n- [How this is made, provenance tags]({SITE}/about/index.md)\n"
-          f"- [Contributing]({SITE}/contributing/index.md)\n- [Source repository]({REPO})\n")
+          f"- [Contributing]({SITE}/contributing/index.md); for an agent submitting a project: [AGENTS.md]({REPO}/blob/main/AGENTS.md)\n- [Source repository]({REPO})\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{m}</lastmod></url>\n" for u, m in sitemap) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

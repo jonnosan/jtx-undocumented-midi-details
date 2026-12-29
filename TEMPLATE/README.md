@@ -7,7 +7,7 @@
 | I3 | Firmware studied | build names and versions; addresses in this folder are for BUILD |
 | I4 | Units examined | what was tried on real hardware, and when |
 | I5 | Findings as of | date |
-| I6 | Study level | tried on a unit / firmware read / documents only |
+| I6 | Study level | tried on a unit / firmware read / documents only (the highest that applies) |
 | I7 | Released | year, with a tag and a link, or "not found" |
 | I8 | Latest official firmware | version and date, with a tag and a link, or "not found" |
 | I9 | Program storage | where the program lives and how it is held: mask ROM in the CPU, EPROMs (socketed?), flash, or loaded from disk at each boot; with a tag, or "not known" |

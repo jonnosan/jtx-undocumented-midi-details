@@ -13,7 +13,7 @@ it: `All rows: documented (owner's manual), unless a row says otherwise.`, and t
 Every device has this section, with at least one Mermaid diagram (check.py refuses a page without). A device that only
 moves MIDI or control shows its data paths, and says that solid arrows carry data. [drum-station](../drum-station/hardware.md#block-diagrams) (digital) and
 [bass-station](../bass-station/hardware.md#block-diagrams) (analogue) are the examples for sound. Mermaid `flowchart LR`, with their four
-colours (`classDef` lines copied as they are) and their key above the first diagram, itself a small diagram of coloured boxes:
+colours (`classDef` lines copied as they are) and their key above the first diagram, itself a small diagram of coloured boxes (it may run top to bottom):
 blue digital, amber analogue, green converter, grey socket. Solid arrows carry sound, dotted ones control. At most about 12 boxes in a diagram, a few words in each.
 
 ### Physical: chips and sockets

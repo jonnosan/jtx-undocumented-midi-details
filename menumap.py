@@ -201,11 +201,11 @@ class Map:
         for r in self.care:
             for x in ticked(r["Where"]):
                 if x not in known:
-                    add(f"{r['ID']}: {x} is not a state")
+                    add(f"{r['ID']}: {x} is not a state (backticks in Where mark state names; write a message or a move ID without them)")
         for r in self.trap_rows:
             for x in ticked(r["Trap"]):
                 if x not in known:
-                    add(f"{r['ID']}: {x} is not a state")
+                    add(f"{r['ID']}: {x} is not a state (backticks in Trap mark state names; write anything else without them)")
             if not r.get("Way out"):
                 add(f"{r['ID']}: a trap needs a way out, or \"unknown\"")
         for x in self.unsafe_moves - {m["id"] for m in self.moves}:
