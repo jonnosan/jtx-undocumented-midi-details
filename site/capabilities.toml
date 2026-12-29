@@ -96,7 +96,7 @@ studio-bridge = { note = "Track 1 REC + track 2 REC at power-on: factory test mo
 sr18 = { note = "Diagnostics menu on 2+3 at power-on; from code, untried", file = "boot-and-firmware.md", anchor = "M1" }
 deq2496 = { note = "GEQ + PEQ + DEQ at power-on: factory test of panel, hardware", file = "boot-and-firmware.md", anchor = "K4" }
 opsix = { note = "REC + DUP. + STEP 1 at power-on: Factory Test, and more", file = "boot-and-firmware.md", anchor = "K2" }
-qy70 = { note = "Reported: SONG + PATTERN + forward at power-on opens test mode", file = "boot-and-firmware.md", anchor = "E1" }
+qy70 = { note = "Keys at power-on (reported) or one SysEx message (code) open test mode", file = "boot-and-firmware.md", anchor = "E1" }
 tr-707 = { note = "PATTERN CLEAR + INST SELECT at power-on: test mode", file = "boot-and-firmware.md", anchor = "K1" }
 tr-8 = { note = "Steps 14 + 16 at power-on: factory test menu M-1 to M-9", file = "boot-and-firmware.md", anchor = "B1" }
 pyramid = { note = "Encoder 1 at power-on starts a self-test; untried on a unit", file = "boot-and-firmware.md", anchor = "B4" }

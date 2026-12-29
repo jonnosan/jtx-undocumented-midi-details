@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 29 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#the-native-sequencer-command-set-model-5f), [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start) | Native sequencer SysEx (5F) mapped; Ghidra kit |
 | C7 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C6 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C5 | 27 Dec 2026 | [hardware.md](hardware.md#main-board) | More board parts; bulk-mode and clear messages |
