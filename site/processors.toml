@@ -375,6 +375,10 @@ dsp = { family = "Maker's custom chip", part = "Yamaha SWP00", rows = ["H3"], ch
 cpu = { family = "NEC 78K/II", part = "µPD78210 (R-8) or µPD78213 (R-8M, R-8 MkII), 12 MHz", rows = ["P1", "H1"], chips = ["upd78k2"] }
 dsp = { family = "Maker's custom chip", part = "Roland LP: MB87419 + MB87420, 32 voices", rows = ["P4", "H4"], chips = ["roland-lp"] }
 
+[devices.rave-o-lution-309]
+cpu = { family = "Intel 8051 family", part = "Philips 80C552 family, 12 MHz (code: its ADC, Timer 2 and ports 4 and 5 in use; MAME names the 80C552)", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "Not identified", part = "a custom sound chip, not identified", rows = ["H4"], chips = [] }
+
 [devices.regelwerk]
 cpu = { family = "Intel 8051 family", part = "8051 family, very probably an 80C32 with external ROM (code); the part not named", rows = ["P1", "H2"], chips = ["mcs51"] }
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }

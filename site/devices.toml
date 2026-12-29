@@ -98,6 +98,7 @@ quadraverb = { kind = "fx", form = "rack" }
 qx5fd = { kind = "sequencer", form = "desktop" }
 qy70 = { kind = "sequencer", form = "other" }
 r-8 = { kind = "drum machine", form = "desktop" }
+rave-o-lution-309 = { kind = "drum machine", form = "desktop" }
 regelwerk = { kind = "sequencer", form = "rack" }
 rev2496 = { kind = "fx", form = "rack" }
 rx5 = { kind = "drum machine", form = "desktop" }
