@@ -32,6 +32,7 @@ dsp1424p = { kind = "fx", form = "rack" }
 dsp2024p = { kind = "fx", form = "rack" }
 dsx = { kind = "sequencer", form = "desktop" }
 e6400 = { kind = "sampler", form = "rack" }
+eclipse = { kind = "fx", form = "rack" }
 electribe-2 = { kind = "synth", form = "desktop" }
 emax = { kind = "sampler", form = "keyboard-with-rack-family" }
 emax-ii = { kind = "sampler", form = "keyboard-with-rack-family" }
@@ -126,6 +127,7 @@ sq-r = { kind = "synth", form = "rack" }
 sr-16 = { kind = "drum machine", form = "desktop" }
 sr18 = { kind = "drum machine", form = "desktop" }
 studio-bridge = { kind = "interface", form = "desktop" }
+studio-vocalist = { kind = "fx", form = "rack" }
 su200 = { kind = "sampler", form = "desktop" }
 tb-303 = { kind = "synth", form = "desktop" }
 td-3 = { kind = "synth", form = "desktop" }
@@ -142,6 +144,7 @@ tx16w = { kind = "sampler", form = "rack" }
 tx81z = { kind = "synth", form = "rack" }
 u-220 = { kind = "synth", form = "rack" }
 vf-1 = { kind = "fx", form = "rack" }
+vhm5 = { kind = "fx", form = "desktop" }
 virus = { kind = "synth", form = "desktop" }
 virus-ti = { kind = "synth", form = "desktop" }
 voiceprism-plus = { kind = "fx", form = "rack" }

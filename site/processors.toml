@@ -111,6 +111,10 @@ dsp = { family = "None (no audio)", part = "", rows = ["K10"], chips = [] }
 cpu = { family = "Motorola 68k / ColdFire", part = "68C020", rows = ["H1"], chips = ["m68020"] }
 dsp = { family = "Maker's custom chip", part = "E-mu G-chip (voices), H-chip (filters); EMU8000 effects where fitted", rows = ["C9", "C10", "C11"], chips = ["emu-g", "emu8000"] }
 
+[devices.eclipse]
+cpu = { family = "Motorola DSP56k", part = "DSP56307, the only processor: audio, panel, MIDI and serial", rows = ["P1", "H1"], chips = ["dsp56300"] }
+dsp = { family = "Motorola DSP56k", part = "DSP56307 (DSP56300 family)", rows = ["P2", "H1"], chips = ["dsp56300"] }
+
 [devices.electribe-2]
 cpu = { family = "Arm (application class)", part = "TI AM1802 (ARM926EJ-S)", rows = ["H1"], chips = ["arm9-am1802"] }
 dsp = { family = "Analog Devices Blackfin", part = "ADSP-BF523", rows = ["H2"], chips = ["bf"] }
@@ -487,6 +491,10 @@ dsp = { family = "Analog Devices Blackfin", part = "same chip as the CPU", rows 
 cpu = { family = "Analog Devices Blackfin", part = "part not identified", rows = ["H1"], chips = ["bf"] }
 dsp = { family = "Analog Devices Blackfin", part = "same chip as the CPU", rows = ["H1"], chips = ["bf"] }
 
+[devices.studio-vocalist]
+cpu = { family = "Intel 8051 family", part = "8051 family, banked 128 KB EPROM (code)", rows = ["P1", "H2"], chips = ["mcs51"] }
+dsp = { family = "Not identified", part = "separate harmony DSP; its program is not in the host EPROM", rows = ["P3", "H4"], chips = [] }
+
 [devices.su200]
 cpu = { family = "Hitachi H8", part = "H8S/2357", rows = ["H1"], chips = ["h8s2357"] }
 dsp = { family = "Not identified", part = "under a soldered shield", rows = ["H7"], chips = [] }
@@ -550,6 +558,10 @@ dsp = { family = "Maker's custom chip", part = "Roland LP: MB87419 + MB87420, 32
 [devices.vf-1]
 cpu = { family = "Hitachi H8", part = "H8/300H family, part not identified", rows = ["C2"], chips = [] }
 dsp = { family = "Maker's custom chip", part = "Roland ESP (inferred)", rows = ["C1", "H2"], chips = [] }
+
+[devices.vhm5]
+cpu = { family = "Intel 8051 family", part = "8052 class (Timer 2 as the MIDI baud clock)", rows = ["P1", "H4"], chips = ["mcs51"] }
+dsp = { family = "Maker's custom chip", part = "custom microcoded DSP, microcode in two CY7C281 PROMs (U24, U25)", rows = ["P3", "H2", "H3"], chips = [] }
 
 [devices.virus]
 cpu = { family = "Intel 8051 family", part = "SAB 80C535-N (A, B, Rack, Classic), SAF 80C515-L24N (C, Rack XL)", rows = ["P1", "H1"], chips = ["sab80c535", "mcs51"] }
@@ -1910,4 +1922,17 @@ compilers = [
 ]
 emulators = [
   { name = "MAME mc68hc11", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/mc68hc11" },
+]
+
+[toolchains."Motorola DSP56k"]
+id = "P30"
+ghidra = "Ghidra-Rare module"
+ghidra_how = "DSP56300 (24-bit), a community module"
+ghidra_url = "https://github.com/aleph-void/AV-Ghidra-SLEIGH-Motorola-DSP56300/blob/ghidra-rare/GHIDRA-RARE.md"
+disassemblers = [
+  { name = "dsp56300/dsp56300", url = "https://github.com/dsp56300/dsp56300" },
+]
+compilers = []
+emulators = [
+  { name = "dsp56300/dsp56300", url = "https://github.com/dsp56300/dsp56300" },
 ]
