@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C7 | 30 Dec 2026 | [hardware.md](hardware.md#H11) | Two parts named U505 told apart |
 | C6 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C5 | 28 Dec 2026 | [file-formats.md](file-formats.md#how-the-22-code-reads-each-format), [midi-undocumented.md](midi-undocumented.md), [hardware.md](hardware.md#memory-map-as-the-22-code-uses-it), [boot-and-firmware.md](boot-and-firmware.md), [menu-map.md](menu-map.md#service-tests), [midi-documented.md](midi-documented.md#the-22-code-as-it-parses-midi), [README.md](README.md), [sources.md](sources.md) | Firmware read: format loaders, service menu, E-mu SysEx, I/O map |

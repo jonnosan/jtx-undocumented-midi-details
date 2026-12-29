@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [file-formats.md](file-formats.md), [hardware.md](hardware.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [scsi-smdi.md](scsi-smdi.md) | Tag line on single-source tables |
 | C11 | 30 Dec 2026 | [README.md](README.md), [midi-undocumented.md](midi-undocumented.md#X1) | Event forwarding named, not panel lockout |
 | C10 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C9 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |

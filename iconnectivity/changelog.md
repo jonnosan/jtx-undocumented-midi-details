@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C10 | 30 Dec 2026 | [README.md](README.md), [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents) | No stall on whole SysEx; host-port restart; Auracle X |
 | C9 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C8 | 28 Dec 2026 | [sources.md](sources.md), [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents) | More earlier projects credited |

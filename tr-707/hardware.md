@@ -7,6 +7,8 @@ Addresses are for MAME's dump (see [README.md](README.md)). The TR-727 uses the 
 
 ## I/O
 
+All rows: documented (Service Notes and owner's manual), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MASTER OUT L | out | jack (size not stated) | mono unbalanced | drawn taking a two-contact plug |

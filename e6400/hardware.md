@@ -202,6 +202,8 @@ From a sweep of every absolute address in EOS 4.62, labelled by what the surroun
 
 **CPU RAM at run time** (1 MB unit) [code]:
 
+All rows: code (EOS 4.62, a 1 MB unit), unless a row says otherwise.
+
 | ID | Range | Contents |
 |---|---|---|
 | B1 | 0xF00400–0xF083FF | initialised data (32 KB), copied from flash 0x138000 at reset |
@@ -216,6 +218,8 @@ From a sweep of every absolute address in EOS 4.62, labelled by what the surroun
 ### Interrupts and timing
 
 **MFP vectors** (base 0x40) [code]:
+
+All rows: code (EOS 4.62), unless a row says otherwise.
 
 | ID | Vector | Source | Handler |
 |---|---|---|---|
