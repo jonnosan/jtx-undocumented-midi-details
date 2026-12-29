@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md#U4) | Reboot command `29` added to hazards |
 | C6 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C5 | 27 Dec 2026 | [hardware.md](hardware.md#block-diagrams), [midi-undocumented.md](midi-undocumented.md#open-questions) | Click output drawn; DAW mode question narrowed |
 | C4 | 26 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Added block diagrams |

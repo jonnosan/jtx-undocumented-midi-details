@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 30 Dec 2026 | [midi-documented.md](midi-documented.md#D9) | Flash-transfer row matches the SysEx document |
 | C12 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#the-boot-loader) | Boot loader read; application checksum; recovery tried on a unit |
 | C11 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C10 | 29 Dec 2026 | [hardware.md](hardware.md#inside-the-firmware) | DSP programs, clocks, memory, tasks, key numbers |
