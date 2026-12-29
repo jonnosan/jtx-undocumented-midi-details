@@ -146,6 +146,7 @@ xpander = [["Oberheim Xpander", "oberheim/xpander"], ["Oberheim Matrix-12", "obe
 # English Wikipedia article titles (a series article where the unit has none of its own); checked 29 Dec 2026.
 a5000 = ["Yamaha A3000"]
 asr-10 = ["Ensoniq ASR-10", "Ensoniq EPS-16 Plus"]
+atr-1a = ["AutoTune"]
 ddd-1 = ["Korg DDD-1"]
 dmx = ["Oberheim DMX"]
 drumulator = ["E-mu Drumulator"]

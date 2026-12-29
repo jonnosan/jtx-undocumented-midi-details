@@ -19,6 +19,10 @@ dsp = { family = "Maker's custom chip", part = "Yamaha SWP30B (two on the A5000)
 cpu = { family = "Motorola 68k / ColdFire", part = "MC68302 (68000 core with peripherals)", rows = ["P1", "H1"], chips = ["m68302"] }
 dsp = { family = "Maker's custom chip", part = "Ensoniq ES5506 OTTO (voices), ES5510 ESP (effects)", rows = ["H2", "H3"], chips = ["es5506", "es5510"] }
 
+[devices.atr-1a]
+cpu = { family = "Not identified", part = "not identified", rows = ["P1", "H6"], chips = [] }
+dsp = { family = "Not identified", part = "not identified; 56-bit processing fits a DSP56000-family part (inferred)", rows = ["P2", "H5"], chips = [] }
+
 [devices.ave-100]
 cpu = { family = "Arm Cortex-M", part = "NXP i.MX RT1052 (Cortex-M7)", rows = ["H1"], chips = ["cm7-imxrt"] }
 dsp = { family = "Software on the CPU", part = "", rows = ["H7"], chips = [] }
