@@ -146,7 +146,7 @@ rz-1 = { note = "Four keys at power-on start a RAM test (reported by MAME)", fil
 matrix-1000 = { note = "Extended Function 7: auto-calibrate, voice display, DAC zero", file = "boot-and-firmware.md", anchor = "Test mode" }
 matrix-6r = { note = "Master 52 key chords: DAC, HFO calibration; a power-on diagnostic path (code)", file = "boot-and-firmware.md", anchor = "Service modes" }
 mks-80 = { note = "CPU board DIP switch SW-1 to JIG after power-on: adjustment mode", file = "boot-and-firmware.md", anchor = "Test mode" }
-microwave = { note = "II: Frontpanel Test by held key or SysEx (code); I: Mode", file = "boot-and-firmware.md", anchor = "K2" }
+microwave = { note = "II: Frontpanel Test by key or SysEx; I: Mode, serial monitor", file = "boot-and-firmware.md", anchor = "K2" }
 tx81z = { note = "Service-manual test program at power-on; reloads factory data", file = "boot-and-firmware.md", anchor = "K2" }
 jv-1080 = { note = "Service-note test modes: JV-880 EDIT+COMPARE; JV-1080 through ROM Play", file = "boot-and-firmware.md", anchor = "K1" }
 h3000 = { note = "Eventide's SELFTEST EPROM in an effect socket runs diagnostics", file = "boot-and-firmware.md", anchor = "U3" }
