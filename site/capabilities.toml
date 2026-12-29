@@ -427,7 +427,7 @@ s950 = { note = "No firmware read; the S900's service messages untried here", fi
 s3000 = { note = "Only findings carried over from S1000 and XL models", file = "README.md", anchor = "S2" }
 mpc3000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 mpc2000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
-tx16w = { note = "Documents only; Yamaha's panel and bulk SysEx never published", file = "README.md", anchor = "S2" }
+tx16w = { note = "Yamaha's panel and bulk SysEx never published", file = "README.md", anchor = "S2" }
 prophet-2002 = { note = "Documents only; CPU and program not studied by anyone found", file = "README.md", anchor = "S2" }
 asr-10 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 fz-10m = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
