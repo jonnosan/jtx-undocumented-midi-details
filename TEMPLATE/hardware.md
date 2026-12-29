@@ -5,7 +5,8 @@
 Every physical connection: ID, port (panel label), dir, connector, signal, notes. Analogue audio says mono
 unbalanced, mono balanced or stereo (two channels on one jack); other ports say what they carry. "not stated"
 where the sources don't say. Every DC power input gives its polarity: centre positive, centre negative or
-"polarity not stated". Every USB device port says whether it can power the whole unit.
+"polarity not stated". Every USB device port says whether it can power the whole unit. Put the table's source above
+it: `All rows: documented (owner's manual), unless a row says otherwise.`, and tag any row with another basis in the row.
 
 ## Block diagrams
 

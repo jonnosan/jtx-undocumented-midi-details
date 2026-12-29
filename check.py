@@ -269,6 +269,41 @@ def table_problems(path: Path) -> list[str]:
     return found
 
 
+
+TAG_WORD = re.compile(r"\b(documented|code|measured|reported|inferred)\b")
+TAG_LINE = re.compile(r"^All rows: (documented|code|measured|reported|inferred)\b")
+UNTAGGED_EXEMPT_FILES = {"README.md", "sources.md", "changelog.md"}
+UNTAGGED_EXEMPT_COL2 = {"question", "document", "link", "project", "file", "source"}
+
+
+def untagged_tables(path: Path) -> list[str]:
+    """Every fact table carries its provenance (CONTRIBUTING N2): a tag column, a tag in every row, or one line
+    `All rows: TAG (source), unless a row says otherwise.` in the two lines above it. A README's index tables,
+    sources, changelogs, and tables of questions, documents or links are not fact tables."""
+    if path.name in UNTAGGED_EXEMPT_FILES:
+        return []
+    out, lines, i, in_code = [], path.read_text(encoding="utf-8").splitlines(), 0, False
+    while i < len(lines):
+        if lines[i].startswith("```"):
+            in_code = not in_code
+        if not in_code and lines[i].startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:|-]+\|?$", lines[i + 1]):
+            head = [h.lower().strip("* ") for h in split_row(lines[i])]
+            j = i + 2
+            while j < len(lines) and lines[j].startswith("|"):
+                j += 1
+            rows = lines[i + 2:j]
+            above = [l for l in lines[max(0, i - 4):i] if l.strip()][-2:]
+            if not (TAG_COLUMNS & set(head) or (len(head) > 1 and head[1] in UNTAGGED_EXEMPT_COL2)
+                    or any(TAG_LINE.match(l) for l in above) or all(TAG_WORD.search(r) for r in rows)):
+                bare = sum(1 for r in rows if not TAG_WORD.search(r))
+                out.append(f"line {i + 1}: table has no provenance ({bare} rows untagged): add a Tag column, "
+                           "a tag in each row, or an 'All rows: TAG (source)' line above it")
+            i = j
+            continue
+        i += 1
+    return out
+
+
 def changelog_problems(dev: Path) -> list[str]:
     """changelog.md: the table's shape, its dates newest first, short entries, real files, and a row for each change."""
     import subprocess
@@ -460,6 +495,7 @@ def main() -> int:
         for f in sorted(dev.glob("*.md")):
             problems += undated_measured(f)
             problems += [f"{f.relative_to(ROOT)}: {p}" for p in table_problems(f)]
+            problems += [f"{f.relative_to(ROOT)}: {p}" for p in untagged_tables(f)]
         problems += changelog_problems(dev)
         problems += ghidra_kit_problems(dev)
         if not re.search(rf"\]\({re.escape(dev.name)}/?\)", top):
