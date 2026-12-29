@@ -19,6 +19,8 @@ the sample dump is in [midi-documented.md](midi-documented.md).
 
 What each operation moves, from the owner's manual (documented):
 
+All rows: documented (owner's manual), unless a row says otherwise.
+
 | ID | Key | Operation | Moves |
 |---|---|---|---|
 | D0 | DISK 0 | Load sequences and sounds | everything |
