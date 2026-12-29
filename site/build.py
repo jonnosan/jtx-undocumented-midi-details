@@ -349,6 +349,42 @@ def mermaid(body):
                   lambda m: f'<pre class="mermaid">{m.group(1)}</pre>', body, flags=re.S)
 
 
+def panel_svg(slug, p):
+    """A device's panel.json as an inline SVG: plain boxes and the printed labels, each control a link to its row in
+    the menu map's Panel table (check.py holds the rows to the table), then a line with the positions' source."""
+    def esc(x):
+        return html.escape(str(x))
+    x0, y0, w, h = p["view"]
+    out = [f'<svg class="panel" viewBox="{x0} {y0} {w} {h}" role="img" aria-label="{esc(p["device"])} front panel">']
+    for s in sorted(p.get("shapes", []), key=lambda s: s["look"] == "lamp"):  # lights on top of the keys they sit on
+        out.append(f'<rect class="{esc(s["look"])}" x="{s["x"]}" y="{s["y"]}" width="{s["w"]}" height="{s["h"]}" rx="{s.get("r", 0)}"/>')
+    for t in p.get("texts", []):
+        out.append(f'<text x="{t["x"]}" y="{t["y"]}" font-size="{t.get("size", 14)}">{esc(t["text"])}</text>')
+    lamps = [o for o in out if 'class="lamp"' in o]
+    out = [o for o in out if o not in lamps]
+    for c in p["controls"]:
+        round_ = "r" in c
+        cls = "c" if c.get("row") else "x"
+        shape = (f'<circle class="{cls}" cx="{c["cx"]}" cy="{c["cy"]}" r="{c["r"]}"/>' if round_ else
+                 f'<rect class="{cls}" x="{c["x"]}" y="{c["y"]}" width="{c["w"]}" height="{c["h"]}" rx="{min(c["w"], c["h"]) * .12:.1f}"/>')
+        cx, cy = (c["cx"], c["cy"]) if round_ else (c["x"] + c["w"] / 2, c["y"] + c["h"] / 2)
+        lines = [x for x in c.get("text", c["label"]).split("\n") if x] if c["kind"] not in ("screen", "led", "socket") else []
+        across = c.get("w") or 2 * c["r"]
+        size = c.get("size") or max(6.0, min(16.0, (c.get("h") or 2 * c["r"]) / 3.2,
+                                         across * .9 / (.62 * max([len(x) for x in lines] or [1]))))
+        top = cy + size * .35 - size * .55 * (len(lines) - 1)
+        label = (f'<text x="{cx:.1f}" y="{top:.1f}" font-size="{size:.1f}">'
+                 + "".join(f'<tspan x="{cx:.1f}" dy="{0 if i == 0 else size * 1.1:.1f}">{esc(x)}</tspan>' for i, x in enumerate(lines))
+                 + "</text>") if lines else ""
+        name = c["label"].replace("\n", " ")
+        tip = f'{name}: Panel {c["row"]}' if c.get("row") else f'{name} ({c.get("why", "")})'
+        body = f"<title>{esc(tip)}</title>{shape}{label}"
+        out.append(f'<a href="#{esc(c["row"])}">{body}</a>' if c.get("row") else f"<g>{body}</g>")
+    out += lamps + ["</svg>"]
+    return ("".join(out) + f'<p class="meta">Drawn from <a href="{REPO}/blob/main/{slug}/panel.json">panel.json</a>, positions '
+            + bracket_pills("(" + esc(p["source"]) + ")") + "; each control links to its row below.</p>")
+
+
 def render(md_text, anchor_prefix, demote, here_dir, page_map, heading_prefix=""):
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
                            extension_configs={"toc": {"slugify": lambda v, s: (heading_prefix + slugify(v))}})
@@ -392,6 +428,7 @@ th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:
 th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
 .grid>main:only-child{grid-column:1/-1}
 .hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
+.panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 """
 
@@ -575,6 +612,9 @@ def build():
                     + f' · <a id="cite" href="#" data-cite="{html.escape(cite(page_title_of(title, name, i), url, fmod, fcommit))}">Cite</a></p>'
                     + '<nav class="tabs" data-pagefind-ignore>' + re.sub(r'class="\{on([^}]*)\}"', lambda m: 'class="on"' if m.group(1) == url else "", tabs) + "</nav>")
             body = render(text, "", 0, folder, page_map)
+            if f.name == "menu-map.md" and (folder / "panel.json").exists():
+                svg = panel_svg(slug, json.loads((folder / "panel.json").read_text(encoding="utf-8")))
+                body = re.sub(r'(<h2 id="panel">.*?</h2>)', lambda m: m.group(1) + svg, body, count=1)
             if i == 0:
                 key, first, last = d["study"]
                 mark, label = STATUS[key]
@@ -598,6 +638,8 @@ def build():
         mm = folder / "menu-map.md"
         if mm.exists():
             mp = menumap.Map(mm)
+            if (ROOT / slug / "panel.json").exists():
+                write(f"data/{slug}/panel.json", (ROOT / slug / "panel.json").read_text(encoding="utf-8"))
             for f in sorted((ROOT / slug).glob("ghidra-labels*.csv")):
                 write(f"data/{slug}/{f.name}", f.read_text(encoding="utf-8"))
             write(f"data/{slug}/menu-map.json", json.dumps(

@@ -22,7 +22,8 @@ delete this list from a device's page):
 
 ## Panel
 
-Table columns: ID, Control, What it does, Remote, Tag.
+Table columns: ID, Control, What it does, Remote, Tag. A `panel.json` beside this page (optional; CONTRIBUTING N14) is drawn here, each control
+linked to its row.
 
 ## Overview
 

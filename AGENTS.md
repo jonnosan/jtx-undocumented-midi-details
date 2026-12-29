@@ -49,4 +49,5 @@ listed at the top of [`site/devices.toml`](site/devices.toml).
 | Q5 | A template section doesn't apply (Traps for a script, a second DSP) | keep the heading and say so in one line ("None: no script can drive the panel."): check.py wants every heading |
 
 
-The labels file of a Ghidra kit (optional, CONTRIBUTING N13) is described in [ghidra/README.md](ghidra/README.md).
+The labels file of a Ghidra kit (optional, CONTRIBUTING N13) is described in [ghidra/README.md](ghidra/README.md). A front-panel
+drawing (optional, N14) is a `panel.json` beside the menu map, like [sr18/panel.json](sr18/panel.json).

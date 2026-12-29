@@ -25,6 +25,9 @@ report only what names them). Reads files only. Checks, per device folder:
 - every device named in site/capabilities.toml (the wiki's lists) has a folder, and every capability note names a
   row or heading that exists on its page;
 - site/processors.toml (the wiki's Processors page) has every device once, with rows that exist in its hardware.md;
+- an optional panel.json (the front panel drawn on the wiki's menu-map page) is JSON with device, source, view and
+  controls; its source carries a provenance tag (dated if measured); control ids are unique; every control names a row
+  of menu-map.md's Panel table or says why not, and every Panel row is drawn or listed under not_drawn;
 - every folder has a changelog.md: one table (ID, Date, File / section, Change), dates as "25 Dec 2026", newest
   first, each change at most 12 words, every file it names there; and each commit from CHANGELOG_FROM on that changed
   the folder's other files has a row dated that day or later.
@@ -358,6 +361,59 @@ def changelog_problems(dev: Path) -> list[str]:
 
 
 STUDY = ("tried on a unit", "firmware read", "documents only")
+PANEL_KINDS = {"key": "box", "slider": "box", "switch": "box", "screen": "box", "knob": "round", "wheel": "round",
+               "led": "round", "socket": "round"}
+
+
+def panel_problems(dev: Path) -> list[str]:
+    """The optional panel.json, the front panel the wiki draws on the menu-map page: its shape, a source with a
+    provenance tag (dated if measured), unique control ids, each control tied to a row of the menu map's Panel table
+    (or saying why not), and each Panel row drawn or listed under not_drawn with its reason."""
+    import json
+    f = dev / "panel.json"
+    if not f.exists():
+        return []
+    rel = f.relative_to(ROOT)
+    try:
+        p = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError as e:
+        return [f"{rel}: not JSON ({e})"]
+    out = [f"{rel}: no {k!r}" for k in ("device", "source", "view", "controls") if k not in p]
+    if out:
+        return out
+    if not TAG_WORD.search(p["source"]):
+        out.append(f"{rel}: source has no provenance tag (documented, code, measured, reported, inferred)")
+    elif "measured" in p["source"] and not DATED.search(p["source"]):
+        out.append(f"{rel}: source says measured without its date")
+    if not (isinstance(p["view"], list) and len(p["view"]) == 4):
+        out.append(f"{rel}: view must be [x, y, width, height]")
+    mm = dev / MENU_MAP
+    panel = mm.read_text(encoding="utf-8").partition("\n## Panel\n")[2].partition("\n## ")[0] if mm.exists() else ""
+    rows = set(re.findall(r"^\| ([A-Z]{1,3}\d+[a-z]?) \|", panel, re.M))
+    ids, drawn = set(), set()
+    for n, c in enumerate(p["controls"], 1):
+        cid = c.get("id") or f"#{n}"
+        if c.get("id") in ids:
+            out.append(f"{rel}: control id {cid} used twice")
+        ids.add(c.get("id"))
+        shape = PANEL_KINDS.get(c.get("kind"))
+        if not shape:
+            out.append(f"{rel}: {cid}: kind must be one of {', '.join(PANEL_KINDS)}")
+        elif any(k not in c for k in (("x", "y", "w", "h") if shape == "box" else ("cx", "cy", "r"))):
+            out.append(f"{rel}: {cid}: a {c['kind']} needs " + ("x, y, w, h" if shape == "box" else "cx, cy, r"))
+        if not c.get("label"):
+            out.append(f"{rel}: {cid}: no label")
+        if c.get("row"):
+            drawn.add(c["row"])
+            if c["row"] not in rows:
+                out.append(f"{rel}: {cid}: row {c['row']} is not in {MENU_MAP}'s Panel table")
+        elif not c.get("why"):
+            out.append(f"{rel}: {cid}: no row of the Panel table, and no 'why'")
+    not_drawn = p.get("not_drawn", {})
+    out += [f"{rel}: Panel row {r} is not drawn: give a control its row, or list it under not_drawn with the reason"
+            for r in sorted(rows - drawn - set(not_drawn))]
+    out += [f"{rel}: not_drawn {r}: no such Panel row" for r in sorted(set(not_drawn) - rows)]
+    return out
 TODO = re.compile(r"\bTODO\b")
 TODO_FILES = ("README.md", "site/devices.toml", "site/processors.toml")
 
@@ -533,6 +589,7 @@ def main(argv: list[str]) -> int:
             problems += [f"{f.relative_to(ROOT)}: {p}" for p in untagged_tables(f)]
         problems += changelog_problems(dev)
         problems += ghidra_kit_problems(dev)
+        problems += panel_problems(dev)
         if not re.search(rf"\]\({re.escape(dev.name)}/?\)", top):
             problems.append(f"README.md: the device table doesn't link {dev.name}/")
     for f in ROOT.rglob("*"):
