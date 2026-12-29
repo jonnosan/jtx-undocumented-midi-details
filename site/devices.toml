@@ -102,6 +102,7 @@ regelwerk = { kind = "sequencer", form = "rack" }
 rev2496 = { kind = "fx", form = "rack" }
 rx5 = { kind = "drum machine", form = "desktop" }
 rz-1 = { kind = "drum machine", form = "desktop" }
+s-220 = { kind = "sampler", form = "rack" }
 s-550 = { kind = "sampler", form = "rack" }
 s-700 = { kind = "sampler", form = "rack" }
 s01 = { kind = "sampler", form = "rack" }

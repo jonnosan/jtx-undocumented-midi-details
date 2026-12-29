@@ -391,6 +391,10 @@ dsp = { family = "Maker's custom chip", part = "Yamaha 2 × YM3907 (ADG) and YM3
 cpu = { family = "NEC 8-bit (µPD78xx)", part = "µPD7811G-120, 12 MHz, with 4 KB of program inside", rows = ["P1", "H1"], chips = ["upd7811"] }
 dsp = { family = "Maker's custom chip", part = "two NEC µPD934G percussion generators, 10-bit DAC", rows = ["H4", "H5"], chips = ["upd934g"] }
 
+[devices.s-220]
+cpu = { family = "Intel 8051 family", part = "Siemens SAB8032A, 12 MHz (S-220, MKS-100, S-10); 8051 code read", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "Maker's custom chip", part = "Roland RF5C36 sampler chip", rows = ["H3"], chips = ["roland-sa16"] }
+
 [devices.s-550]
 cpu = { family = "Intel MCS-96", part = "8095-90 (S-550); 8095-90 / N8097-90 (S-330)", rows = ["P1"], chips = ["i8095"] }
 dsp = { family = "Maker's custom chip", part = "Roland RF5C36 (S-550) or SA-16 (S-330) sampler, Fujitsu MB654419U + TVF16 filter", rows = ["P3"], chips = ["roland-sa16", "roland-mb654419u"] }

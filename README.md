@@ -159,6 +159,7 @@ repo (`--serve` to look at it locally).
 | D140 | [Regelwerk](regelwerk/) | Doepfer | **V1.70 and V1.71 read** (Doepfer's own files); V1.10–V1.71 listed with changes | 8051 family (code) | partial: dump header `F0 00 20 20 12 00 20` with preset, chunk and pattern types; no request | none: the receiver takes only the documented dump (command `20`, no checksum); a **test mode** named in the ROM | not known | EPROM swap; START at power-on formats memory | 29 Dec 2026 |
 | D141 | [Schaltwerk](schaltwerk/) | Doepfer | **V1.10 and V1.30 read in part** (start, strings, the two compared); V1.0–V1.31; Doepfer publishes V1.10, V1.20, V1.30, V1.31 | 8051 family (code) | partial: the same header; pattern, bank and song dumps; program-change pattern and song select | none found (receiver not traced); a **test mode** named in the ROM | not known | EPROM swap; START at power-on formats memory | 29 Dec 2026 |
 | D142 | [MP-44](mp-44/) | MIDItemp | **1.09 read** (floppy-drive version); no maker's document found; versions 0.92, 1.04, 1.09 | a 6502 (code) | none from the maker: a 1990 review's MIDI features | none: SysEx is passed on and recorded, never answered; no SysEx of its own, no remote panel | from the code: ROM at `0x8000`, I/O decoded over part of it | EPROM swap (reported); function files load from floppy | 29 Dec 2026 |
+| D143 | [S-220, MKS-100 and S-10](s-220/) | Roland | **S-220 1.04 read**, MKS-100 1.04 and S-10 2.07 for their receivers | Siemens SAB8032A, 8051 family (code; part reported), with an RF5C36 | yes: Roland SysEx model `10` with the full address map, incl. **remote edit control**, **LCD writes** and a version request (S-220) | none: 1.04 answers **fewer addresses than documented** (no LCD buffers); a **test mode** in the code | the 8032's external map from MAME | program in ROM, no update path documented | 29 Dec 2026 |
 ## What is never here
 
 - **No firmware images**, stock or decoded, and no factory samples or presets. Where we read an image we give its
@@ -353,6 +354,7 @@ python3 menumap.py json orbit-9090                      # the whole map as data
 | MM140 | [Regelwerk](regelwerk/menu-map.md) | the sixteen menus and transport keys, from the manual; pages listed, not mapped | no: MIDI sets fader values, clocks and dumps; no key press or display read |
 | MM141 | [Schaltwerk](schaltwerk/menu-map.md) | the sixteen menus and real-time keys, from the 1997 manual | no: program changes select patterns and songs; no key press or display read |
 | MM142 | [MP-44](mp-44/menu-map.md) | modes and numbered functions, from a 1990 review | no: no remote documented, and the code has none |
+| MM143 | [S-220, MKS-100 and S-10](s-220/menu-map.md) | modes and entry pages, from the manual | yes for edit modes, parameter steps and values (S-220 edit control); reading partial (current mode and parameter, LCD buffers) |
 
 [`TEMPLATE/`](TEMPLATE/) has the skeletons; `python3 check.py` checks that every device folder follows them. The wiki's
 cross-device tables are in [`site/`](site/): `processors.toml` (chips and emulations of them) and `lists/` (power-on keys,
