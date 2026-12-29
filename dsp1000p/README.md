@@ -5,16 +5,16 @@
 | I1 | Maker | Behringer (Music Tribe) |
 | I2 | Model(s) covered | the DSP1000P Virtualizer Pro (dual-engine multi-effects, 1998). Its sibling the DSP2024P shares the data-line scramble, the 8051 + DSP design and part of the firmware ([compared](../compare-virtualizer-dsp1000p-dsp2024p.md)). The DSP1200P Modulizer Pro is reported to be the same hardware with a different EPROM ([Circuitbenders](https://www.circuitbenders.co.uk/newsarchive/behringulizer.html)); it was not examined ([related models](hardware.md#related-models)) |
 | I3 | Firmware studied | the program EPROM labelled **REV 1.0a** (the only build seen), read in full. All addresses in this folder are for that build |
-| I4 | Units examined | one unit, over MIDI and audio (19–23 Dec 2026), running our [firmware 2.0](firmware-2.0.md), which handles the stock messages unchanged, and then test firmware of our own for the panel and the DSP. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
+| I4 | Units examined | one unit, over MIDI and audio (19–23 Dec 2026), with test firmware of our own for the panel and the DSP, and running our [VP303 3.03](vp303-3.03.md) since 21 Dec 2026. Findings tagged **measured** were confirmed on it; the rest are read from the firmware. The program EPROM was dumped off the chip and read off line (18 Dec 2026) |
 | I5 | Findings as of | 23 December 2026 |
 | I6 | Study level | tried on a unit |
 | I7 | Released | 1998 (reported) |
 | I8 | Latest official firmware | not found |
 | I9 | Program storage | Socketed 32 KB EPROM, its data bits 3 and 4 swapped on the board (code); the socket observed; presets and settings sit in a 1 KB I²C EEPROM ([F1 to F4](boot-and-firmware.md#F1), [U2](boot-and-firmware.md#U2)) |
 | I10 | Update path | None: no flash, no loader, no update file (code, inferred); a new program means burning a chip ([F2](boot-and-firmware.md#F2), [U1](boot-and-firmware.md#U1)) |
-| I11 | Tools to start with | Ghidra's 8051 setting once data bits 3 and 4 are swapped back (code); [MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002) for the six DSP programs; [SDCC](https://sdcc.sourceforge.net/)'s `sdas8051` to build; [jonnosan/jtx-remote](https://github.com/jonnosan/jtx-remote) holds the patcher and the host side of firmware 2.0's monitor ([T1 to T8](sources.md#tools)) |
-| I12 | Hazards | A whole-unit dump in receive mode overwrites every preset and setting (code); it has no checksum; CC 28 with store enable on stores over a preset (documented, [M7](midi-documented.md#M7), [TC2](menu-map.md#TC2)); EFFECT + STORE at power-on rewrites all 100 presets (documented, [K1](boot-and-firmware.md#K1)); on firmware 2.0 the monitor's poke writes the EEPROM directly (code, [A2](firmware-2.0.md#A2)) |
-| I13 | How a custom build gets in | A replacement EPROM, re-scrambled, with no checksum to pass (code, measured 19 Dec 2026); done for [firmware 2.0](firmware-2.0.md), and the from-scratch [jonnosan/virtualizer-303](https://github.com/jonnosan/virtualizer-303) replaces the whole program; refitting the stock chip undoes it (inferred); native downloaded code is not possible without added hardware (code, [U3](boot-and-firmware.md#U3)) |
+| I11 | Tools to start with | Ghidra's 8051 setting once data bits 3 and 4 are swapped back (code); [MAME's TMS57002 core](https://github.com/mamedev/mame/tree/master/src/devices/cpu/tms57002) for the six DSP programs; [SDCC](https://sdcc.sourceforge.net/)'s `sdas8051` to build; [jonnosan/virtualizer-303](https://github.com/jonnosan/virtualizer-303) has a whole replacement firmware's source, an 8051 board emulator and a TMS57002 simulator (documented; [T1 to T7](sources.md#tools)) |
+| I12 | Hazards | A whole-unit dump in receive mode overwrites every preset and setting (code); it has no checksum; CC 28 with store enable on stores over a preset (documented, [M7](midi-documented.md#M7), [TC2](menu-map.md#TC2)); EFFECT + STORE at power-on rewrites all 100 presets (documented, [K1](boot-and-firmware.md#K1)); on VP303 3.03 the monitor's poke writes the EEPROM directly, and saved setups overwrite presets (documented, [A2](vp303-3.03.md#A2)) |
+| I13 | How a custom build gets in | A replacement EPROM, re-scrambled, with no checksum to pass (code, measured 21 Dec 2026); done for the from-scratch [VP303 3.03](vp303-3.03.md) ([jonnosan/virtualizer-303](https://github.com/jonnosan/virtualizer-303)), which replaces the whole program; refitting the stock chip undoes it (inferred); native downloaded code is not possible without added hardware (code, [U3](boot-and-firmware.md#U3)) |
 
 ## Status
 
@@ -23,10 +23,10 @@
 | S1 | Documented MIDI | the manual's chart (program change + 11 CCs; it marks SysEx and clock ✕), restated and checked against the code | [midi-documented.md](midi-documented.md) |
 | S2 | Undocumented MIDI | **an undocumented SysEx set** `F0 00 20 32 dd 07 cc F7` — identify, a live read of the two level meters, a state read, and a **whole-unit dump on request**, which the panel's receive mode loads back; read from the code, the four replies confirmed on a unit | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | the 8051 family part, the **DSP (a TI TMS57002, identified from the code)**, its host port, **what each of its six programs does**, the **DSP address and value encoding behind every panel parameter** (ranges, EQ, mix, reverb times), the key codes, **which bit lights which LED**, the display and the serial EEPROM, and ~1.9 KB of unused EPROM; from the code, with the keys, the LEDs and how the DSP chip behaves measured on a unit | [hardware.md](hardware.md) |
-| S4 | Boot and firmware | the EPROM, the boot sequence and **two power-on key combinations** (a factory reset and an undocumented version display), a **power-on delay-RAM test with an undocumented "rr" fault display**; no in-field update, but a socketed EPROM: our **[firmware 2.0](firmware-2.0.md)** is built and running | [boot-and-firmware.md](boot-and-firmware.md) |
+| S4 | Boot and firmware | the EPROM, the boot sequence and **two power-on key combinations** (a factory reset and an undocumented version display), a **power-on delay-RAM test with an undocumented "rr" fault display**; no in-field update, but a socketed EPROM: our **[VP303 3.03](vp303-3.03.md)** runs from one | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the 1 KB serial EEPROM holds all 100 presets and the settings; that is what the dump transmits | [file-formats.md](file-formats.md) |
-| S6 | Menu map | the whole front panel from the code and the manual; stock firmware exposes no panel command, so **no script can drive a stock unit**; on 2.0 the monitor reads the display and presses keys | [menu-map.md](menu-map.md) |
-| S7 | Custom firmware | **2.0**: tempo sync of every delay and LFO to MIDI clock, freeze, tap tempo, half / double time, a SysEx monitor (memory, EEPROM and DSP read/write, a remote panel) and a meter stream; source and a patcher for your own chip; tested on a unit | [firmware-2.0.md](firmware-2.0.md) |
+| S6 | Menu map | the whole front panel from the code and the manual; stock firmware exposes no panel command, so **no script can drive a stock unit**; on [VP303 3.03](vp303-3.03.md) the monitor reads the display and presses keys | [menu-map.md](menu-map.md) |
+| S7 | Custom firmware | **VP303 3.03**, written from scratch: a 303-style bass synth, 606 and 808 style kits, a step sequencer, a DSP program of your own, and a SysEx monitor (memory, EEPROM and DSP read/write, DSP upload, a remote panel); tested on a unit | [vp303-3.03.md](vp303-3.03.md) |
 | S8 | Custom firmware, from scratch | **3.03** turns the unit into a bassline synth and drum machine; nothing of the original firmware is left. In a repository of its own | [virtualizer-303](https://github.com/jonnosan/virtualizer-303) |
 
 ## Main findings
@@ -60,13 +60,12 @@
    RAM: the full panel state (the 2½-digit number, both L/R ladders and the button LEDs) is a 16-byte buffer,
    and the key state is a 2-byte latch (every key code is in [hardware.md](hardware.md#keys), every LED's bit in
    [hardware.md](hardware.md#leds)). Reaching them
-   needs custom firmware [code; inferred]: on [firmware 2.0](firmware-2.0.md#a-remote-panel-through-the-monitor) the
-   monitor reads the display and presses keys through them [measured 19 Dec 2026].
+   needs custom firmware [code; inferred]: on [VP303 3.03](vp303-3.03.md#a-remote-panel-through-the-monitor) the
+   monitor reads the display and presses keys through RAM of its own [measured 28 Dec 2026].
 8. **Every panel parameter's DSP address is in the firmware's tables**, for all 32 effects: one routine per
    effect and parameter writes known DSP parameter words. The delay time is decoded in full: a length in
    **samples at 46.875 kHz** (12 MHz / 256) at DSP addresses `0x4B` (left) / `0x4C` (right), with a short gain
    dip around each change [code; measured 19 Dec 2026 (the sample rate: delays set from it time to within 0.5 ms on the unit)].
-   That is what [firmware 2.0](firmware-2.0.md)'s tempo sync writes.
 9. **What the six DSP programs do, and every parameter's value** [code; reverb times also checked on an emulator]: 14-comb
    reverbs with a gate in every one; a delay family whose Delay/Echo difference is a straight vs crossed feedback
    matrix plus a filter; a 10-band vocoder; a hard-clip vocal distortion with a built-in noise gate; a three-line
@@ -75,10 +74,9 @@
    crossfade, and **IN/OUT in External mode mutes** rather than bypasses ([hardware.md](hardware.md#what-the-dsp-programs-do)).
 10. **The EPROM is not full**: 1,957 bytes at `0x6377`–`0x6B1B` are unused (filled with `0x00`, not `0xFF`) — room
    for a patch without removing anything [code].
-11. **Custom firmware works**: [firmware 2.0](firmware-2.0.md) adds MIDI-clock sync of every delay time and LFO
-   rate, freeze on CC 64, tempo by CC 31 and by tapping, half / double time, a SysEx monitor and a meter stream,
-   in that free space and in zero words the DSP-program loaders can make instead of read. Burned and tested on a
-   unit [measured 19 Dec 2026].
+11. **Custom firmware works**: a replacement EPROM needs no checksum, only data lines D3/D4 exchanged; [VP303 3.03](vp303-3.03.md),
+   with a SysEx monitor (memory, EEPROM and DSP read/write, DSP upload) and a remote panel, has run on one unit since
+   21 Dec 2026 [measured 21–28 Dec 2026].
 12. **The hardware runs firmware written from scratch**: [virtualizer-303](https://github.com/jonnosan/virtualizer-303) (version 3.03) has its own
    8051 firmware and its own programs for the TMS57002. A 303-style bass voice with a second oscillator, 606- and 808-style
    drum kits, a step sequencer with MIDI clock, two LFOs, 8 saved setups, and room for one DSP program of your own sent over

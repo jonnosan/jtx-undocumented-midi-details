@@ -25,9 +25,9 @@ rev2496 = { note = "Documented NRPN keys and encoders, plus screen read; untried
 studio-bridge = { note = "Virtual front-panel key press over USB; screen cannot be read", file = "midi-undocumented.md", anchor = "X3" }
 sr18 = { note = "Unofficial V2.07 only: screen read and keys pressed; stock has neither", file = "firmware-v2.07.md", anchor = "T11" }
 qy70 = { note = "Screen dump over SysEx after a three-key start; no key press", file = "midi-undocumented.md", anchor = "U6" }
-a-station = { note = "Unofficial OS 3.0.x only: display read and keys injected; stock has neither", file = "os-3.0.03.md", anchor = "O6" }
-drum-station = { note = "Unofficial 1.4 only: display read and keys pressed; stock has neither", file = "firmware-1.4.md", anchor = "O6" }
-pyramid = { note = "Unofficial 4.03-M3 only: remote panel; stock has none", file = "pyraos-4.03-m3.md", anchor = "The SysEx protocol" }
+a-station = { note = "Unofficial OS 3.0.05 only: display read and keys injected; stock has neither", file = "os-3.0.05.md", anchor = "O6" }
+drum-station = { note = "Unofficial 1.4p2 only: display read and keys pressed; stock has neither", file = "firmware-1.4p2.md", anchor = "O6" }
+pyramid = { note = "Unofficial 4.03-M6 only: remote panel; stock has none", file = "pyraos-4.03-m6.md", anchor = "The SysEx protocol" }
 kordbot = { note = "With our disk0rd addition only: screen, keys, knobs", file = "README.md", anchor = "F7" }
 electribe-2 = { note = "BLECH-patched units only: buttons, knobs, display read; reported", file = "midi-undocumented.md", anchor = "U1" }
 eos-ultra = { note = "Reported on Ultras: keys, wheel and screen reads over SysEx", file = "midi-undocumented.md", anchor = "R2" }
@@ -368,13 +368,13 @@ electribe-2 = { note = "Hacktribe, Freetribe and other community firmware are li
 octatrack = { note = "octabam and other community OS mods are listed", file = "boot-and-firmware.md", anchor = "AF1" }
 fcb1010 = { note = "UnO, UnO2 and other replacement firmwares, sold as PROMs", file = "boot-and-firmware.md", anchor = "B4" }
 midigal = { note = "Runs the open-source MIDIpal firmware; custom builds possible", file = "boot-and-firmware.md", anchor = "B4" }
-pyramid = { note = "Our patched PyraOS 4.03-M3 adds a SysEx monitor and remote panel", file = "pyraos-4.03-m3.md", anchor = "PyraOS 4.03-M3: a patched PyraOS with a SysEx monitor and remote panel" }
+pyramid = { note = "Our pyram0d 4.03-M6: monitor, card fixes, SysEx send and receive", file = "pyraos-4.03-m6.md", anchor = "PyraOS 4.03-M6 (pyram0d): a patched PyraOS with a SysEx monitor, a mended card driver, and SysEx send and receive" }
 volca = { note = "Community firmware patches exist: REWORKD, BEATROOTS, a velocity patch", file = "boot-and-firmware.md", anchor = "Custom firmware (feasibility only)" }
 bcr32 = { note = "Maker's open-source demo firmware is a base for custom firmware", file = "boot-and-firmware.md", anchor = "Firmware images" }
 kordbot = { note = "Our disk0rd adds a browser panel and SysEx files", file = "boot-and-firmware.md", anchor = "U6" }
-a-station = { note = "Our OS 3.0.x adds a SysEx monitor and loads DSP programs", file = "os-3.0.03.md", anchor = "A-Station OS 3.0.03: an unofficial OS with a SysEx monitor" }
-drum-station = { note = "Our 1.4 adds a SysEx monitor and loads sound chip programs", file = "firmware-1.4.md", anchor = "Drum Station 1.4: an unofficial firmware with a SysEx monitor" }
-dsp1000p = { note = "Our firmware 2.0 patch, and virtualizer-303 written from scratch", file = "firmware-2.0.md", anchor = "The patcher" }
+a-station = { note = "Our OS 3.0.05 adds a SysEx monitor and loads DSP programs", file = "os-3.0.05.md", anchor = "A-Station OS 3.0.05: an unofficial OS with a SysEx monitor and DSP programs of your own" }
+drum-station = { note = "Our 1.4p2 adds a SysEx monitor and loads sound chip programs", file = "firmware-1.4p2.md", anchor = "Drum Station 1.4p2: an unofficial firmware with a SysEx monitor" }
+dsp1000p = { note = "Our VP303 3.03, a bass synth and drum firmware written from scratch", file = "vp303-3.03.md", anchor = "The SysEx monitor" }
 kp3plus = { note = "Our kpand0ra adds loadable effects, from SD card or over MIDI", file = "boot-and-firmware.md", anchor = "AF1" }
 ave-100 = { note = "Our AVE-100 MIDI++ adds a USB-MIDI mode and panel control", file = "README.md", anchor = "H8" }
 tb-303 = { note = "OS-303 on a board in the CPU socket", file = "sources.md", anchor = "R4" }
@@ -617,11 +617,11 @@ sds-9 = ["SDS9", "SDS 9", "Simmons SDS9", "Simmons SDS 9", "Simmons SDS-9"]
 # source repo (where the firmware and its installer are), and the wiki's write-up page if there is one (its first
 # paragraph is shown); summary is shown instead when there is no page. A new release is a change to its version here.
 projects = [
-  { name = "VP303", device = "dsp1000p", version = "3.03", site = "https://vp303.jamtronix.com", repo = "https://github.com/jonnosan/virtualizer-303", page = "dsp1000p/firmware-2.0.md" },
-  { name = "pyram0d", device = "pyramid", version = "4.03-M6", site = "https://pyram0d.jamtronix.com", repo = "https://github.com/jonnosan/pyram0d", page = "pyramid/pyraos-4.03-m3.md" },
+  { name = "VP303", device = "dsp1000p", version = "3.03", site = "https://vp303.jamtronix.com", repo = "https://github.com/jonnosan/virtualizer-303", page = "dsp1000p/vp303-3.03.md" },
+  { name = "pyram0d", device = "pyramid", version = "4.03-M6", site = "https://pyram0d.jamtronix.com", repo = "https://github.com/jonnosan/pyram0d", page = "pyramid/pyraos-4.03-m6.md" },
   { name = "kpand0ra", device = "kp3plus", version = "1.04-M4", site = "https://kpand0ra.jamtronix.com", repo = "https://github.com/jonnosan/kpand0ra", summary = "A small add-on for the KP3+'s own firmware, as a patch to 1.04 put on and taken off from the browser over WebUSB: ten effects selected over MIDI or from the SD card, with an effects kit and a demo unit on the page; tried on one unit, December 2026." },
-  { name = "astatdsp", device = "a-station", version = "OS 3.0.05", site = "https://astatdsp.jamtronix.com", repo = "https://github.com/jonnosan/astatdsp", page = "a-station/os-3.0.03.md" },
-  { name = "dstatdsp", device = "drum-station", version = "1.4p2", site = "https://dstatdsp.jamtronix.com", repo = "https://github.com/jonnosan/dstatdsp", page = "drum-station/firmware-1.4.md" },
+  { name = "astatdsp", device = "a-station", version = "OS 3.0.05", site = "https://astatdsp.jamtronix.com", repo = "https://github.com/jonnosan/astatdsp", page = "a-station/os-3.0.05.md" },
+  { name = "dstatdsp", device = "drum-station", version = "1.4p2", site = "https://dstatdsp.jamtronix.com", repo = "https://github.com/jonnosan/dstatdsp", page = "drum-station/firmware-1.4p2.md" },
   { name = "SR-18 firmware", device = "sr18", version = "V2.07", site = "https://sr18.jamtronix.com", repo = "https://github.com/jonnosan/sr18-librarian", page = "sr18/firmware-v2.07.md" },
   { name = "disk0rd", device = "kordbot", version = "1.0", site = "https://jtx-disk0rd.jamtronix.com", repo = "https://github.com/jonnosan/jtx-disk0rd", summary = "A firmware addition for the ISLA KordBot, with a browser page to put it on; it brings none of the maker's code. Version 1.0 runs on one unit, December 2026." },
   { name = "AVE-100 MIDI++", device = "ave-100", version = "patch 05", site = "https://ave100.jamtronix.com", repo = "https://github.com/jonnosan/ave100-midiplusplus", summary = "Alternative firmware for the Audota AVE-100 that adds USB-MIDI and control of the panel from a web page, with an installer that also reverts it; installed, reverted and recovered on one unit, December 2026." },

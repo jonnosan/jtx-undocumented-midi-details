@@ -78,9 +78,7 @@ flowchart LR
 
 ### Logical: modified firmware
 
-**[Firmware 2.0](firmware-2.0.md)** loads the stock DSP programs unchanged, so both diagrams above still hold. It adds control: tempo sync, freeze, tap tempo.
-
-**[virtualizer-303](https://github.com/jonnosan/virtualizer-303) 3.03** replaces everything: the DSP becomes a sound source. The physical diagram stays the same. This is its full bass voice; other programs put a shorter one beside a drum kit.
+**[VP303 3.03](vp303-3.03.md)** ([virtualizer-303](https://github.com/jonnosan/virtualizer-303)) replaces everything: the DSP becomes a sound source. The physical diagram stays the same. This is its full bass voice; other programs put a shorter one beside a drum kit.
 
 ```mermaid
 flowchart LR
@@ -109,7 +107,7 @@ flowchart LR
 
 ### Block by block
 
-| ID | Block | Stock and 2.0 | virtualizer-303 | Made in | Tag |
+| ID | Block | Stock | VP303 3.03 | Made in | Tag |
 |---|---|---|---|---|---|
 | BB1 | Sound source | none: it processes its inputs | oscillators and noise, or the live input | digital, DSP | code |
 | BB2 | Filter | low and high shelving EQ; band-passes in the vocoder; a crossover in the rotary | resonant low-pass, the 303's | digital, DSP | code |

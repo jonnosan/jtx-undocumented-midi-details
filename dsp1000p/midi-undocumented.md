@@ -12,7 +12,7 @@ has not been tried.
 - `4F` is a **whole-unit backup on request**, needing no panel action [code].
 - `44` reads the **two level meters live** (the values behind the front-panel L/R ladders). Every DSP program meters its **inputs**, not its outputs ([hardware.md](hardware.md#what-the-dsp-programs-do)) [code].
 - Every SysEx **command** is a query the unit answers; none writes a setting, presses a key or reads the panel
-  [code]. Our [firmware 2.0](firmware-2.0.md) adds a command `48`, a monitor that does all three. But a `4F` dump **can be loaded back**: the panel's dump-receive mode (MIDI page `d` = 1, then STORE)
+  [code]. Our [VP303 3.03](vp303-3.03.md) replaces the program and has a command `48`, a monitor that does all three. But a `4F` dump **can be loaded back**: the panel's dump-receive mode (MIDI page `d` = 1, then STORE)
   takes exactly that stream, from any unit once its device byte is `7F` ([below](#loading-a-dump-back)). Presets can also be restored one at a
   time as CCs ([midi-documented.md](midi-documented.md#backing-up-and-restoring-presets-as-ccs)).
 
@@ -70,8 +70,8 @@ receive is not reached from the SysEx parser at all: it is the panel handler for
 panel's state × key table), and its unpacker is reached by a jump rather than a call, so a search for callers of
 a 7→8 unpacker finds nothing — a pitfall worth knowing on this firmware.
 
-The four requests were then sent to a unit (19 Dec 2026): each reply came back as the code says. The unit runs
-our [firmware 2.0](firmware-2.0.md), whose parser hook passes these five-byte frames to the stock code unchanged.
+The four requests were then sent to a unit (19 Dec 2026), with the stock program's SysEx parser handling them:
+each reply came back as the code says.
 
 **Practical**: the unit answers SysEx only while its MIDI channel (menu page `c`) is a number. With channel `-`
 (MIDI off) it answers nothing, not even `7F` [measured 19 Dec 2026].

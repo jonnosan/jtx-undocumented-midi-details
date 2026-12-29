@@ -34,7 +34,7 @@ rows = [
   { device = "dsm-1", sends = "not stated", follows = "no", start_stop = "no", song_position = "no", note = "Only active sensing among real-time messages, by the manual's chart", file = "midi-documented.md", anchor = "C8" },
   { device = "dsp1424p", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "From the chart; untried", file = "midi-documented.md", anchor = "P5" },
   { device = "dsp2024p", sends = "not stated", follows = "no", start_stop = "no", song_position = "no", note = "Drops all real-time messages as they arrive", file = "midi-documented.md", anchor = "M6" },
-  { device = "dsp1000p", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "Stock firmware drops real-time bytes; custom firmware 2.0 follows clock", file = "midi-documented.md", anchor = "M10" },
+  { device = "dsp1000p", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "Stock firmware drops real-time bytes; our VP303 3.03 follows clock", file = "midi-documented.md", anchor = "M10" },
   { device = "dsx", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "No MIDI; its own 96-pulse clock jacks in and out, remote start by clock", file = "midi-documented.md", anchor = "N6" },
   { device = "e6400", sends = "option", follows = "option", start_stop = "yes", song_position = "no", note = "Start, Stop and Continue are obeyed but never sent", file = "midi-documented.md", anchor = "D11" },
   { device = "electribe-2", sends = "option", follows = "option", start_stop = "yes", song_position = "not stated", note = "Sent only with CLOCK MODE Internal; followed in Auto or External", file = "midi-documented.md", anchor = "R1" },
