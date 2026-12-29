@@ -27,6 +27,10 @@ dsp = { family = "Not identified", part = "not identified; 56-bit processing fit
 cpu = { family = "Arm Cortex-M", part = "NXP i.MX RT1052 (Cortex-M7)", rows = ["H1"], chips = ["cm7-imxrt"] }
 dsp = { family = "Software on the CPU", part = "", rows = ["H7"], chips = [] }
 
+[devices.avp-1]
+cpu = { family = "Not identified", part = "not identified", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "Not identified", part = "not identified; converters and sample rate not published", rows = ["P2", "H2"], chips = [] }
+
 [devices.bass-station]
 cpu = { family = "Panasonic MN1880", part = "MN1880 family", rows = ["P1"], chips = ["mn1880"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["P2"], chips = [] }

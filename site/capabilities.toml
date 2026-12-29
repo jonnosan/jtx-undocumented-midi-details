@@ -276,9 +276,10 @@ voiceprism-plus = { note = "Loader survives a flash erase; resend clear-flash an
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "fx2000", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "fx2000", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5", "avp-1"]
 
 [capabilities.rom-only.notes]
+avp-1 = { note = "No update route documented; how upgrades shipped is not known", file = "README.md", anchor = "I10" }
 vhm5 = { note = "27C512 program EPROM; no loader over MIDI", file = "boot-and-firmware.md", anchor = "U1" }
 studio-vocalist = { note = "EPROM swap only; no loader in the code", file = "boot-and-firmware.md", anchor = "U1" }
 vt-5 = { note = "Two PROMs; no loader over MIDI or the serial port", file = "boot-and-firmware.md", anchor = "U2" }
@@ -416,9 +417,10 @@ mc-50 = { note = "QUALEA-500, a third-party system disk (download to come); repo
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "fx2000", "atr-1a", "dsp1100p"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "fx2000", "atr-1a", "dsp1100p", "avp-1"]
 
 [capabilities.not-yet-studied.notes]
+avp-1 = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
 dsp1100p = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
 atr-1a = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }

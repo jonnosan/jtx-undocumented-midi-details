@@ -11,6 +11,7 @@ a5000 = { kind = "sampler", form = "rack" }
 asr-10 = { kind = "sampler", form = "keyboard-with-rack-family" }
 atr-1a = { kind = "fx", form = "rack" }
 ave-100 = { kind = "fx", form = "desktop" }
+avp-1 = { kind = "fx", form = "rack" }
 bass-station = { kind = "synth", form = "keyboard-with-rack-family" }
 bass-station-2 = { kind = "synth", form = "keyboard" }
 bcr32 = { kind = "controller", form = "desktop" }
