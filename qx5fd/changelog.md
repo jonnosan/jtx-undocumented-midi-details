@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra kit: more labels (bank, LCD, vectors, service menu) |
 | C6 | 30 Dec 2026 | [hardware.md](hardware.md) | Sources and tags for the remaining rows |
 | C5 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C4 | 30 Dec 2026 | [README.md](README.md), [midi-undocumented.md](midi-undocumented.md) | ROM read carried into status and findings |
