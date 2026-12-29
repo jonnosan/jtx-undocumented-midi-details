@@ -371,6 +371,10 @@ dsp = { family = "Maker's custom chip", part = "Yamaha SWP00", rows = ["H3"], ch
 cpu = { family = "NEC 78K/II", part = "µPD78210 (R-8) or µPD78213 (R-8M, R-8 MkII), 12 MHz", rows = ["P1", "H1"], chips = ["upd78k2"] }
 dsp = { family = "Maker's custom chip", part = "Roland LP: MB87419 + MB87420, 32 voices", rows = ["P4", "H4"], chips = ["roland-lp"] }
 
+[devices.regelwerk]
+cpu = { family = "Intel 8051 family", part = "8051 family, very probably an 80C32 with external ROM (code); the part not named", rows = ["P1", "H2"], chips = ["mcs51"] }
+dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
+
 [devices.rev2496]
 cpu = { family = "Arm7TDMI", part = "Triscend TA7S04", rows = ["H2"], chips = ["arm7-ta7s"] }
 dsp = { family = "Analog Devices SHARC", part = "ADSP-21161N", rows = ["H1"], chips = ["sharc21161"] }
@@ -422,6 +426,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["P4"
 [devices.s950]
 cpu = { family = "x86", part = "NEC V30, 8 MHz", rows = ["H1"], chips = ["v30"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["K1"], chips = [] }
+
+[devices.schaltwerk]
+cpu = { family = "Intel 8051 family", part = "8051 family, very probably an 80C32 with external ROM (code); the part not named", rows = ["P1", "H2"], chips = ["mcs51"] }
+dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 
 [devices.sds-9]
 cpu = { family = "Intel 8051 family", part = "Intel 8031, 12 MHz, with an 8255 PPI (from an owner's schematic)", rows = ["P1", "H1", "H6"], chips = ["mcs51"] }

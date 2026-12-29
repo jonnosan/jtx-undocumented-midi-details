@@ -97,6 +97,7 @@ quadraverb = { kind = "fx", form = "rack" }
 qx5fd = { kind = "sequencer", form = "desktop" }
 qy70 = { kind = "sequencer", form = "other" }
 r-8 = { kind = "drum machine", form = "desktop" }
+regelwerk = { kind = "sequencer", form = "rack" }
 rev2496 = { kind = "fx", form = "rack" }
 rx5 = { kind = "drum machine", form = "desktop" }
 rz-1 = { kind = "drum machine", form = "desktop" }
@@ -110,6 +111,7 @@ s5000 = { kind = "sampler", form = "rack" }
 s612 = { kind = "sampler", form = "rack" }
 s900 = { kind = "sampler", form = "rack" }
 s950 = { kind = "sampler", form = "rack" }
+schaltwerk = { kind = "sequencer", form = "rack" }
 sds-9 = { kind = "drum machine", form = "desktop" }
 sg01 = { kind = "synth", form = "rack" }
 sp-12 = { kind = "drum machine", form = "desktop" }
