@@ -11,9 +11,10 @@
 [capabilities.remote-panel]
 title = "Remote front panel"
 about = "Buttons can be pressed and/or the display read over MIDI, USB or SCSI: on stock firmware, by the maker's document, or by the code (see each page for which, and whether it was tried on a unit)."
-devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station", "pyramid", "kordbot", "electribe-2", "eos-ultra", "s3000xl", "s5000", "z4", "a5000", "asr-10", "k2000", "hr-16", "microwave", "tx81z", "tsr-24s", "emulator-iv", "procussion", "planet-phatt", "s-220", "xpander"]
+devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station", "pyramid", "kordbot", "electribe-2", "eos-ultra", "s3000xl", "s5000", "z4", "a5000", "asr-10", "k2000", "hr-16", "microwave", "tx81z", "tsr-24s", "emulator-iv", "procussion", "planet-phatt", "s-220", "xpander", "vf-1"]
 
 [capabilities.remote-panel.notes]
+vf-1 = { note = "Screen read by RQ1 7F 00 00; no key press; untried", file = "midi-undocumented.md", anchor = "U6" }
 xpander = { note = "Documented: key inject 0D, page select and edit, display text", file = "README.md", anchor = "F1" }
 s-220 = { note = "Documented edit control works in 1.04; LCD buffers not answered", file = "midi-documented.md", anchor = "X20" }
 planet-phatt = { note = "Code answers 17 screen dump and 19 key press; untried", file = "midi-undocumented.md", anchor = "X1" }
@@ -76,9 +77,10 @@ proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1"]
 
 [capabilities.service-mode.notes]
+vf-1 = { note = "CATEGORY + PARAMETER ► at power-on opens TEST MODE; Hard Check too", file = "boot-and-firmware.md", anchor = "K10" }
 eclipse = { note = "Factory self-test suite in the code; entry not traced", file = "boot-and-firmware.md", anchor = "ST1" }
 rave-o-lution-309 = { note = "Two keys at power-on start the QM309 Board-Test", file = "boot-and-firmware.md", anchor = "K2" }
 qx5fd = { note = "Key pattern at power-on runs a factory self-test", file = "boot-and-firmware.md", anchor = "B1" }
@@ -196,7 +198,7 @@ bass-station-2 = { note = "One SysEx restarts into the update bootloader; update
 pyramid = { note = "PyraOs.bin on SD card, loaded with the menu encoder held", file = "boot-and-firmware.md", anchor = "P2" }
 kp3plus = { note = "Maker's Windows updater sends the public update to the unit", file = "boot-and-firmware.md", anchor = "Firmware update" }
 rev2496 = { note = "Hold SETUP at power-on and send the SysEx update; reported", file = "boot-and-firmware.md", anchor = "U1" }
-vf-1 = { note = "WRITE + PARAMETER ◄ at power-on waits for update files on MIDI", file = "boot-and-firmware.md", anchor = "K2" }
+vf-1 = { note = "SysEx files in Flash Update; blocks rewritten in place", file = "boot-and-firmware.md", anchor = "K2" }
 bigsky = { note = "Updates over MIDI from Strymon Update or any SysEx sender", file = "boot-and-firmware.md", anchor = "F1" }
 iconnectivity = { note = "Maker's app resets into the boot loader and sends the file", file = "boot-and-firmware.md", anchor = "U1" }
 motu-828mk3 = { note = "MOTU's updater application over FireWire", file = "boot-and-firmware.md", anchor = "U1" }
@@ -417,7 +419,7 @@ mc-50 = { note = "QUALEA-500, a third-party system disk (download to come); repo
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "vf-1", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "fx2000", "atr-1a", "dsp1100p", "avp-1"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s612", "x7000", "s900", "s950", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "asr-10", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "fx2000", "atr-1a", "dsp1100p", "avp-1"]
 
 [capabilities.not-yet-studied.notes]
 avp-1 = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
@@ -428,7 +430,6 @@ fcb1010 = { note = "No firmware read; what to look for is listed", file = "READM
 motu-828mk3 = { note = "Not yet written up; Linux drivers are the protocol reference", file = "README.md", anchor = "S2" }
 zillion = { note = "No firmware read yet", file = "README.md", anchor = "S2" }
 midigal = { note = "Not studied; MidiSizer firmware is closed", file = "README.md", anchor = "S2" }
-vf-1 = { note = "Firmware read; its MIDI handling not yet written up", file = "README.md", anchor = "S2" }
 sq-1 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
 bcr32 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
 fbq2496 = { note = "No firmware or unit; only the manual's controller map", file = "README.md", anchor = "S2" }
