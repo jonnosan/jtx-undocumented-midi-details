@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 30 Dec 2026 | [hardware.md](hardware.md) | Sources and tags for the remaining rows |
 | C8 | 30 Dec 2026 | [README.md](README.md) | Version seen in a chip listing |
 | C7 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C6 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
