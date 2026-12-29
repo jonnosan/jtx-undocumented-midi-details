@@ -5,6 +5,8 @@ CPU ([sources.md](sources.md)). "inferred (emulator run)" is explained in the [R
 
 ## I/O
 
+All rows: documented (OM and SN), unless a row says otherwise.
+
 | ID | Port | Dir | Connector | Signal | Notes |
 |---|---|---|---|---|---|
 | IO1 | MASTER OUT HI | out | 1/4" TS | mono unbalanced | 6 V p-p, 1 kΩ |

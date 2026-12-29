@@ -219,6 +219,8 @@ Sources: [REWORKD](https://github.com/labestiaroot/vbassreworkd), [mpasserini/vo
 
 Key routines, for anyone reading the same builds:
 
+All rows: code.
+
 | ID | Routine | bass 1.02 | beats 1.04 |
 |---|---|---|---|
 | R1 | MIDI transmit enqueue | `0x00001bcc` | `0x00004654` |

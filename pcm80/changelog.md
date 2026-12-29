@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 30 Dec 2026 | [hardware.md](hardware.md), [sound-chip.md](sound-chip.md) | Tag line on single-source tables |
 | C10 | 30 Dec 2026 | [midi-documented.md](midi-documented.md#W4), [README.md](README.md) | Bank-select CCs; newest firmware seen |
 | C9 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C8 | 28 Dec 2026 | [sources.md](sources.md) | Other projects credited |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C6 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [ghidra-labels-os.csv](ghidra-labels-os.csv), [ghidra-labels-monitor.csv](ghidra-labels-monitor.csv) | Ghidra quick start and labels files |
 | C5 | 29 Dec 2026 | [README.md](README.md), [hardware.md](hardware.md), [boot-and-firmware.md](boot-and-firmware.md), [sources.md](sources.md) | Clean 1.11 boot monitor read: cold start, no bank latch |
 | C4 | 28 Dec 2026 | [README.md](README.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [hardware.md](hardware.md), [boot-and-firmware.md](boot-and-firmware.md), [file-formats.md](file-formats.md), [menu-map.md](menu-map.md), [sources.md](sources.md) | Firmware read: S-760 SysEx map, SDS, service modes |

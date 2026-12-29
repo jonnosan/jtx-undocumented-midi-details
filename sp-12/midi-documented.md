@@ -29,6 +29,8 @@ Details in [sources.md](sources.md).
 
 ### The note map
 
+All rows: documented (the owner's manual), unless a row says otherwise.
+
 | ID | Note | Sound | Note | Sound |
 |---|---|---|---|---|
 | T1 | C1 | Bass 1 | D#2 | Claps 2 |
