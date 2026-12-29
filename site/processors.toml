@@ -686,7 +686,7 @@ found = [
 chip = "Blackfin ADSP-BF5xx"
 found = [
   { name = "GDB sim/bfin", url = "https://github.com/gnutools/binutils-gdb/tree/master/sim/bfin", match = "exact part", status = "working", scope = "BF531 and BF523 models, core plus many peripherals; no BF60x model" },
-  { name = "Stijn-Jacobs/cdj-nxs2-qemu", url = "https://github.com/Stijn-Jacobs/cdj-nxs2-qemu/tree/main/hw/cdj/bfin", match = "exact part", status = "working", scope = "ADSP-BF531 core and peripherals, as far as Pioneer CDJ display firmware needs" },
+  { name = "Stijn-Jacobs/cdj-nxs2-qemu", url = "https://github.com/Stijn-Jacobs/cdj-nxs2-qemu/tree/main/hw/dj/bfin", match = "exact part", status = "working", scope = "ADSP-BF531 core and peripherals, as far as Pioneer CDJ display firmware needs" },
   { name = "op1emu/op1emu", url = "https://github.com/op1emu/op1emu", match = "same family", status = "partial", scope = "OP-1's ADSP-BF524, a BF523 sibling: JIT core, DMA, PPI, serial, NAND, timers, USB" },
   { name = "vapier/qemu target/bfin", url = "https://github.com/vapier/qemu/tree/bfin/target/bfin", match = "core only", status = "partial", scope = "QEMU port running user-mode Blackfin programs; bf523 and bf531 are selectable names, no usable peripherals" },
 ]
@@ -1338,7 +1338,7 @@ found = [
 [emulators.mc68331]
 chip = "MC68331 (CPU32)"
 found = [
-  { name = "gearmulator mc68k", url = "https://github.com/dsp56300/gearmulator/tree/main/source/cpu/mc68k", match = "exact part", status = "working", scope = "MC68331 on a Musashi CPU core with the on-chip serial, timer and port modules; runs the Microwave II and Nord Lead 2X OS" },
+  { name = "gearmulator mc68k", url = "https://github.com/dsp56300/mc68k", match = "exact part", status = "working", scope = "MC68331 on a Musashi CPU core with the on-chip serial, timer and port modules; runs the Microwave II and Nord Lead 2X OS" },
   { name = "MAME fscpu32", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/m68000/fscpu32.cpp", match = "core only", status = "not stated", scope = "CPU32 core; no 68331 peripherals" },
 ]
 

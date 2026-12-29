@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [sources.md](sources.md) | Dead links replaced |
 | C6 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C5 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C4 | 29 Dec 2026 | [sources.md](sources.md) | UltraLite AVB flash write-up |

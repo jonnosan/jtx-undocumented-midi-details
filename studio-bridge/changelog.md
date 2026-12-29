@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 30 Dec 2026 | [README.md](README.md) | Dead links replaced |
 | C9 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [hardware.md](hardware.md), [menu-map.md](menu-map.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md) | Tag line on single-source tables |
 | C8 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C7 | 30 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md#U4) | Reboot command `29` added to hazards |
