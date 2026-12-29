@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 29 Dec 2026 | [hardware.md](hardware.md) | Classic and TI DSP engines compared |
 | C6 | 29 Dec 2026 | [hardware.md](hardware.md#the-dsp-program-virus-c-66), [boot-and-firmware.md](boot-and-firmware.md) | Virus C DSP program read: start, engine, host and audio ports |
 | C5 | 29 Dec 2026 | [sources.md](sources.md) | Virus A dump in MAME's set named in sources |
 | C4 | 29 Dec 2026 | All files | Command set, update route, bank map, B compared, keys |
