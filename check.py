@@ -494,9 +494,17 @@ def main() -> int:
                     problems.append(f"site/capabilities.toml: {key}.notes.{slug}: note over 12 words")
             for slug in set(notes) - set(cap.get("devices", [])):
                 problems.append(f"site/capabilities.toml: {key}.notes.{slug}: not in the devices list")
-        for page in data.get("patched-firmware", {}).get("pages", []):
-            if not (ROOT / page).exists():
-                problems.append(f"site/capabilities.toml: patched-firmware: no file {page}")
+        for pr in data.get("patched-firmware", {}).get("projects", []):
+            label = pr.get("name", "?")
+            for key in ("name", "device", "version"):
+                if not pr.get(key):
+                    problems.append(f"site/capabilities.toml: patched-firmware {label}: no {key}")
+            if pr.get("device") and pr["device"] not in names:
+                problems.append(f"site/capabilities.toml: patched-firmware {label}: no device folder {pr['device']!r}")
+            if pr.get("page") and not (ROOT / pr["page"]).exists():
+                problems.append(f"site/capabilities.toml: patched-firmware {label}: no file {pr['page']}")
+            if not pr.get("page") and not pr.get("summary"):
+                problems.append(f"site/capabilities.toml: patched-firmware {label}: needs a page or a summary")
         for slug in data.get("aliases", {}):
             if slug not in names:
                 problems.append(f"site/capabilities.toml: aliases: no device folder {slug!r}")

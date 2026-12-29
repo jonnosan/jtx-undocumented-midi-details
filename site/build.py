@@ -746,19 +746,25 @@ def build():
           + '<li><a href="/capabilities/">Capabilities</a> — which devices have a remote panel, a test mode, an update route and more</li></ul>',
           "One subject across every device"))
 
-    # patched firmware
+    # patched firmware: one entry per project, from capabilities.toml
     items = []
-    for rel in caps.get("patched-firmware", {}).get("pages", []):
-        f = ROOT / rel
-        sl = rel.split("/")[0]
-        first = next(b for b in re.split(r"\n\s*\n", f.read_text(encoding="utf-8")) if b.strip() and not b.startswith("#"))
-        fm, _ = last_change(f)
-        items.append(f'<h2><a href="/{sl}/{f.stem}/">{html.escape(first_heading(f) or f.stem)}</a></h2>'
-                     f'<p class="meta">{html.escape(full_name(by_slug[sl]))} · last changed {nice_date(fm)}</p>'
-                     + render(first, "", 0, f.parent, page_map))
+    for pr in caps.get("patched-firmware", {}).get("projects", []):
+        sl, rel = pr["device"], pr.get("page")
+        links = [f'<a href="{html.escape(pr[k])}">{t}</a>' for k, t in (("site", "site"), ("repo", "source")) if pr.get(k)]
+        if rel:
+            f = ROOT / rel
+            first = next(b for b in re.split(r"\n\s*\n", f.read_text(encoding="utf-8")) if b.strip() and not b.startswith("#"))
+            fm, _ = last_change(f)
+            links.append(f'<a href="/{sl}/{f.stem}/">write-up</a> (last changed {nice_date(fm)})')
+            body = render(first, "", 0, f.parent, page_map)
+        else:
+            body = f"<p>{html.escape(pr['summary'])}</p>"
+        items.append(f'<h2>{html.escape(pr["name"])} {html.escape(pr["version"])}</h2>'
+                     f'<p class="meta"><a href="/{sl}/">{html.escape(full_name(by_slug[sl]))}</a> · ' + " · ".join(links) + "</p>" + body)
     write("patched-firmware/index.html", page("/patched-firmware/", "Patched firmware",
-          "<h1>Patched firmware</h1><p>Firmware written or patched by this project. None of it is a maker's release; each page "
-          "says what it adds, how it was built and what was tried on a unit. No images are published here.</p>" + "".join(items),
+          "<h1>Patched firmware</h1><p>Firmware written or patched by this project, each at its newest version, with its own site "
+          "and source. None of it is a maker's release; each says what it adds and what was tried on a unit. No maker's images "
+          "are published here.</p>" + "".join(items),
           "Firmware written or patched by this project"))
     sitemap.append(("/patched-firmware/", BUILD_DATE))
 

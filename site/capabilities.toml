@@ -613,7 +613,20 @@ sds-9 = ["SDS9", "SDS 9", "Simmons SDS9", "Simmons SDS 9", "Simmons SDS-9"]
 
 # Firmware this project patched or wrote: the wiki's "Patched firmware" page, in this order.
 [patched-firmware]
-pages = ["e6400/eos-4.63.md", "sr18/firmware-v2.07.md", "pyramid/pyraos-4.03-m3.md", "dsp1000p/firmware-2.0.md", "a-station/os-3.0.03.md", "drum-station/firmware-1.4.md"]
+# One entry per public firmware project of ours, the newest version: name, device folder, version, its own site and
+# source repo (where the firmware and its installer are), and the wiki's write-up page if there is one (its first
+# paragraph is shown); summary is shown instead when there is no page. A new release is a change to its version here.
+projects = [
+  { name = "VP303", device = "dsp1000p", version = "3.03", site = "https://vp303.jamtronix.com", repo = "https://github.com/jonnosan/virtualizer-303", page = "dsp1000p/firmware-2.0.md" },
+  { name = "pyram0d", device = "pyramid", version = "4.03-M6", site = "https://pyram0d.jamtronix.com", repo = "https://github.com/jonnosan/pyram0d", page = "pyramid/pyraos-4.03-m3.md" },
+  { name = "kpand0ra", device = "kp3plus", version = "1.04-M4", site = "https://kpand0ra.jamtronix.com", repo = "https://github.com/jonnosan/kpand0ra", summary = "A small add-on for the KP3+'s own firmware, as a patch to 1.04 put on and taken off from the browser over WebUSB: ten effects selected over MIDI or from the SD card, with an effects kit and a demo unit on the page; tried on one unit, December 2026." },
+  { name = "astatdsp", device = "a-station", version = "OS 3.0.05", site = "https://astatdsp.jamtronix.com", repo = "https://github.com/jonnosan/astatdsp", page = "a-station/os-3.0.03.md" },
+  { name = "dstatdsp", device = "drum-station", version = "1.4p2", site = "https://dstatdsp.jamtronix.com", repo = "https://github.com/jonnosan/dstatdsp", page = "drum-station/firmware-1.4.md" },
+  { name = "SR-18 firmware", device = "sr18", version = "V2.07", site = "https://sr18.jamtronix.com", repo = "https://github.com/jonnosan/sr18-librarian", page = "sr18/firmware-v2.07.md" },
+  { name = "disk0rd", device = "kordbot", version = "1.0", site = "https://jtx-disk0rd.jamtronix.com", repo = "https://github.com/jonnosan/jtx-disk0rd", summary = "A firmware addition for the ISLA KordBot, with a browser page to put it on; it brings none of the maker's code. Version 1.0 runs on one unit, December 2026." },
+  { name = "AVE-100 MIDI++", device = "ave-100", version = "patch 05", site = "https://ave100.jamtronix.com", repo = "https://github.com/jonnosan/ave100-midiplusplus", summary = "Alternative firmware for the Audota AVE-100 that adds USB-MIDI and control of the panel from a web page, with an installer that also reverts it; installed, reverted and recovered on one unit, December 2026." },
+  { name = "EOS", device = "e6400", version = "4.63", page = "e6400/eos-4.63.md" },
+]
 
 # Devices worth reading together: each overview links the others in its groups, with the reason (the first group wins).
 [related]
