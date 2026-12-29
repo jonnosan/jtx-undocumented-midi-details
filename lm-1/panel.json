@@ -1,0 +1,714 @@
+{
+ "device": "LM-1",
+ "source": "reported ([Wikimedia Commons photo](https://commons.wikimedia.org/wiki/File:Linn_LM-1_Drum_Computer.jpg), public domain; positions approximate, perspective-corrected; PLAY/STOP identified by its light, inferred). Two knobs, two red buttons, two columns of six lights and the other small buttons are in the photo but left out: their names can't be read",
+ "view": [
+  0,
+  0,
+  920,
+  380
+ ],
+ "shapes": [
+  {
+   "look": "body",
+   "x": 0,
+   "y": 0,
+   "w": 920,
+   "h": 380,
+   "r": 6
+  },
+  {
+   "look": "outline",
+   "x": 140,
+   "y": 15,
+   "w": 115,
+   "h": 95,
+   "r": 6
+  },
+  {
+   "look": "outline",
+   "x": 262,
+   "y": 15,
+   "w": 113,
+   "h": 95,
+   "r": 6
+  },
+  {
+   "look": "outline",
+   "x": 380,
+   "y": 15,
+   "w": 72,
+   "h": 95,
+   "r": 6
+  },
+  {
+   "look": "outline",
+   "x": 460,
+   "y": 15,
+   "w": 456,
+   "h": 218,
+   "r": 6
+  },
+  {
+   "look": "outline",
+   "x": 20,
+   "y": 120,
+   "w": 235,
+   "h": 112,
+   "r": 6
+  },
+  {
+   "look": "outline",
+   "x": 260,
+   "y": 120,
+   "w": 190,
+   "h": 112,
+   "r": 6
+  },
+  {
+   "look": "outline",
+   "x": 5,
+   "y": 240,
+   "w": 275,
+   "h": 135,
+   "r": 6
+  },
+  {
+   "look": "outline",
+   "x": 285,
+   "y": 240,
+   "w": 155,
+   "h": 135,
+   "r": 6
+  },
+  {
+   "look": "outline",
+   "x": 460,
+   "y": 240,
+   "w": 456,
+   "h": 135,
+   "r": 6
+  },
+  {
+   "look": "lamp",
+   "x": 364,
+   "y": 268,
+   "w": 10,
+   "h": 10,
+   "r": 5
+  }
+ ],
+ "texts": [],
+ "controls": [
+  {
+   "kind": "key",
+   "id": "drum1a",
+   "label": "drum button, column 1, upper row, softer",
+   "row": "C1",
+   "x": 467,
+   "y": 262,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum1b",
+   "label": "drum button, column 1, lower row",
+   "row": "C1",
+   "x": 467,
+   "y": 300,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum2a",
+   "label": "drum button, column 2, upper row, softer",
+   "row": "C1",
+   "x": 517,
+   "y": 262,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum2b",
+   "label": "drum button, column 2, lower row",
+   "row": "C1",
+   "x": 517,
+   "y": 300,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum3a",
+   "label": "drum button, column 3, upper row, softer",
+   "row": "C1",
+   "x": 567,
+   "y": 262,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum3b",
+   "label": "drum button, column 3, lower row",
+   "row": "C1",
+   "x": 567,
+   "y": 300,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum4a",
+   "label": "drum button, column 4, upper row, softer",
+   "row": "C1",
+   "x": 617,
+   "y": 262,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum4b",
+   "label": "drum button, column 4, lower row",
+   "row": "C1",
+   "x": 617,
+   "y": 300,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum5a",
+   "label": "drum button, column 5, upper row, softer",
+   "row": "C1",
+   "x": 667,
+   "y": 262,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum5b",
+   "label": "drum button, column 5, lower row",
+   "row": "C1",
+   "x": 667,
+   "y": 300,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum6a",
+   "label": "drum button, column 6, upper row, softer",
+   "row": "C1",
+   "x": 717,
+   "y": 262,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum6b",
+   "label": "drum button, column 6, lower row",
+   "row": "C1",
+   "x": 717,
+   "y": 300,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum7a",
+   "label": "drum button, column 7, upper row, softer",
+   "row": "C1",
+   "x": 767,
+   "y": 262,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum7b",
+   "label": "drum button, column 7, lower row",
+   "row": "C1",
+   "x": 767,
+   "y": 300,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum8a",
+   "label": "drum button, column 8, upper row, softer",
+   "row": "C1",
+   "x": 817,
+   "y": 262,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum8b",
+   "label": "drum button, column 8, lower row",
+   "row": "C1",
+   "x": 817,
+   "y": 300,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum9a",
+   "label": "drum button, column 9, upper row, softer",
+   "row": "C1",
+   "x": 864,
+   "y": 262,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "drum9b",
+   "label": "drum button, column 9, lower row",
+   "row": "C1",
+   "x": 864,
+   "y": 300,
+   "w": 34,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit1a",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 93,
+   "y": 262,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit1b",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 93,
+   "y": 300,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit2a",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 131,
+   "y": 262,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit2b",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 131,
+   "y": 300,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit3a",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 168,
+   "y": 262,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit3b",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 168,
+   "y": 300,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit4a",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 205,
+   "y": 262,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit4b",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 205,
+   "y": 300,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit5a",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 241,
+   "y": 262,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "digit5b",
+   "label": "one of the 0–9 keys (which digit is not read)",
+   "row": "C2",
+   "x": 241,
+   "y": 300,
+   "w": 30,
+   "h": 30,
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "playstop",
+   "label": "PLAY/STOP",
+   "row": "C3",
+   "x": 344,
+   "y": 290,
+   "w": 36,
+   "h": 42
+  },
+  {
+   "kind": "slider",
+   "id": "fader1",
+   "label": "fader 1",
+   "row": "C9",
+   "x": 480,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan1",
+   "label": "pan switch 1",
+   "row": "C9",
+   "x": 480,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader2",
+   "label": "fader 2",
+   "row": "C9",
+   "x": 511,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan2",
+   "label": "pan switch 2",
+   "row": "C9",
+   "x": 511,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader3",
+   "label": "fader 3",
+   "row": "C9",
+   "x": 542,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan3",
+   "label": "pan switch 3",
+   "row": "C9",
+   "x": 542,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader4",
+   "label": "fader 4",
+   "row": "C9",
+   "x": 575,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan4",
+   "label": "pan switch 4",
+   "row": "C9",
+   "x": 575,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader5",
+   "label": "fader 5",
+   "row": "C9",
+   "x": 606,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan5",
+   "label": "pan switch 5",
+   "row": "C9",
+   "x": 606,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader6",
+   "label": "fader 6",
+   "row": "C9",
+   "x": 639,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan6",
+   "label": "pan switch 6",
+   "row": "C9",
+   "x": 639,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader7",
+   "label": "fader 7",
+   "row": "C9",
+   "x": 671,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan7",
+   "label": "pan switch 7",
+   "row": "C9",
+   "x": 671,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader8",
+   "label": "fader 8",
+   "row": "C9",
+   "x": 704,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan8",
+   "label": "pan switch 8",
+   "row": "C9",
+   "x": 704,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader9",
+   "label": "fader 9",
+   "row": "C9",
+   "x": 736,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan9",
+   "label": "pan switch 9",
+   "row": "C9",
+   "x": 736,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader10",
+   "label": "fader 10",
+   "row": "C9",
+   "x": 767,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan10",
+   "label": "pan switch 10",
+   "row": "C9",
+   "x": 767,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader11",
+   "label": "fader 11",
+   "row": "C9",
+   "x": 798,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan11",
+   "label": "pan switch 11",
+   "row": "C9",
+   "x": 798,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader12",
+   "label": "fader 12",
+   "row": "C9",
+   "x": 828,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan12",
+   "label": "pan switch 12",
+   "row": "C9",
+   "x": 828,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  },
+  {
+   "kind": "slider",
+   "id": "fader13",
+   "label": "fader 13",
+   "row": "C9",
+   "x": 857,
+   "y": 80,
+   "w": 10,
+   "h": 120,
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "pan13",
+   "label": "pan switch 13",
+   "row": "C9",
+   "x": 857,
+   "y": 30,
+   "w": 10,
+   "h": 18,
+   "text": ""
+  }
+ ],
+ "not_drawn": {
+  "C4": "in the photo the labels can't be read, so which button is which is not known",
+  "C5": "in the photo the labels can't be read, so which button is which is not known",
+  "C6": "in the photo the labels can't be read, so which button is which is not known",
+  "C7": "in the photo the labels can't be read, so which button is which is not known",
+  "C8": "in the photo the labels can't be read, so which button is which is not known"
+ }
+}
