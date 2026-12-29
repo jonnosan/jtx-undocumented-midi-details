@@ -136,6 +136,20 @@ def strip_md(text):
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 STUDY_KEYS = dict(zip(check.STUDY, ("unit", "firmware", "documents")))
 STATUS = {"unit": ("●", "tried on a unit"), "firmware": ("◐", "firmware read"), "documents": ("○", "documents only")}
+# the home page's "Find a device" groups: (label, [devices.toml values]). The /devices/ filter value of a group is its one
+# value, or for several values the label's slug (rows carry both their own value and their group's)
+HUB_KINDS = [("Samplers", ["sampler"]), ("Synths", ["synth"]), ("Drum machines", ["drum machine"]), ("Effects", ["fx"]),
+             ("Sequencers", ["sequencer"]), ("Interfaces and other", ["interface", "other", "controller"])]
+HUB_FORMS = [("Rack", ["rack"]), ("Desktop", ["desktop"]), ("Keyboard", ["keyboard", "keyboard-with-rack-family"]), ("Pedal", ["pedal"])]
+
+
+def hub_value(label, values):
+    return slugify(label if len(values) > 1 else values[0])
+
+
+HUB_KIND_OF = {v: hub_value(g, ms) for g, ms in HUB_KINDS for v in ms}
+HUB_FORM_OF = {v: hub_value(g, ms) for g, ms in HUB_FORMS for v in ms}
+HUB_CAPS = ["remote-panel", "service-mode", "field-update", "alternative-firmware"]   # the capabilities named on the home page
 
 
 def measured_days(spot):
@@ -377,6 +391,7 @@ th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:
 @media(max-width:640px){.stack thead{display:none}.stack tr{display:block;border:1px solid var(--line);margin:.4rem 0;padding:.2rem .4rem}.stack td{display:block;border:0;padding:.05rem 0}.stack td[data-h]:before{content:attr(data-h) ": ";color:var(--mut)}.stack td:empty{display:none}}
 th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
 .grid>main:only-child{grid-column:1/-1}
+.hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 """
 
@@ -429,7 +444,7 @@ def contents(body):
     return f'<details id="toc" open data-pagefind-ignore><summary>On this page</summary><ul>{"".join(items)}</ul></details>'
 
 
-def page(path, title, body, description="", modified=None, extra_head="", search=True, image="/og/site.png"):
+def page(path, title, body, description="", modified=None, extra_head="", search=True, image="/og/site.png", placeholder=None):
     canon = SITE + path
     body = re.sub(r"<table(?=[ >])", '<div class="tw"><table', body).replace("</table>", "</table></div>")
     toc = contents(body)
@@ -446,7 +461,8 @@ def page(path, title, body, description="", modified=None, extra_head="", search
         ld["description"] = description
     search_box = ('<div id="search"></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet">'
                   '<script src="/pagefind/pagefind-ui.js"></script><script>addEventListener("DOMContentLoaded",'
-                  '()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false}))</script>') if search else ""
+                  '()=>new PagefindUI({element:"#search",showSubResults:true,showImages:false'
+                  + (f',translations:{{placeholder:{json.dumps(placeholder)}}}' if placeholder else "") + '}))</script>') if search else ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · {TITLE}</title><meta name="description" content="{html.escape(description)}">
@@ -597,49 +613,72 @@ def build():
         llms_devices.append(f"- [{title}]({SITE}/{slug}/index.md) ({STATUS[key][1]}): " + llms_summary(d, readme, procs))
         d["mod"] = mod
 
-    # home: search, then the device table with filters, then what's new
+    # devices: the filterable table; the hub's links open it filtered by kind, form or study level (?kind=, ?form=, ?study=)
     news = whats_new(by_slug, 20)
     capmap = {k: c for k, c in caps.get("capabilities", {}).items()}
     def opts(name, label, values):
         return (f'<label>{label} <select name="{name}"><option value="">all</option>'
                 + "".join(f'<option value="{html.escape(v)}">{html.escape(t)}</option>' for v, t in values) + "</select></label>")
+    def tokens(d):   # a device's kind and form tokens: its own, plus its hub group's when that differs
+        return (" ".join(dict.fromkeys((slugify(d["kind"]), HUB_KIND_OF.get(d["kind"], slugify(d["kind"]))))),
+                " ".join(dict.fromkeys((slugify(d["form"]), HUB_FORM_OF.get(d["form"], slugify(d["form"]))))))
+    kinds_there = [k for k in check.KINDS if any(d["kind"] == k for d in devices)]
+    forms_there = [f for f in check.FORMS if any(d["form"] == f for d in devices)]
+    kind_groups = [(hub_value(g, ms), ", ".join(ms[:-1]) + " or " + ms[-1]) for g, ms in HUB_KINDS if len(ms) > 1]
+    form_groups = {hub_value(g, ms) for g, ms in HUB_FORMS if len(ms) > 1}
     filters = ('<p class="filters" data-pagefind-ignore>'
                + opts("maker", "Maker", [(maker_slug(m), m) for m in sorted({d["maker"] for d in devices}, key=str.lower)])
                + opts("cpu", "CPU family", [(slugify(f), f) for f in sorted(set(cpu_family.values()))])
                + opts("caps", "Capability", [(k, c["title"]) for k, c in capmap.items()])
-               + opts("kind", "Kind", [(slugify(k), k) for k in check.KINDS if any(d["kind"] == k for d in devices)])
-               + opts("form", "Form", [(slugify(f), f) for f in check.FORMS if any(d["form"] == f for d in devices)])
+               + opts("kind", "Kind", [(slugify(k), k) for k in kinds_there] + kind_groups)
+               + opts("form", "Form", [(slugify(f), f + (" (any)" if slugify(f) in form_groups else "")) for f in forms_there])
                + '<label><input type="checkbox" name="before" value="2010"> Before 2010</label>'
-               + opts("status", "Study level", [(k, f"{m} {l}") for k, (m, l) in STATUS.items()])
+               + opts("study", "Study level", [(k, f"{m} {l}") for k, (m, l) in STATUS.items()])
                + f' <span id="devcount">{len(devices)}</span> of {len(devices)} devices</p>')
     rows = "".join(
         f'<tr data-maker="{maker_slug(d["maker"])}" data-cpu="{slugify(cpu_family.get(d["slug"], ""))}" '
-        f'data-caps="{" ".join(k for k, c in capmap.items() if d["slug"] in c["devices"])}" data-status="{d["study"][0]}" '
-        f'data-kind="{slugify(d["kind"])}" data-form="{slugify(d["form"])}" data-year="{d["year"] or ""}">'
+        f'data-caps="{" ".join(k for k, c in capmap.items() if d["slug"] in c["devices"])}" data-study="{d["study"][0]}" '
+        f'data-kind="{tokens(d)[0]}" data-form="{tokens(d)[1]}" data-year="{d["year"] or ""}">'
         f'<td><a href="/{d["slug"]}/">{html.escape(d["name"])}</a></td><td>{html.escape(d["maker"])}</td><td>{d["year"] or ""}</td>'
         f'<td style="white-space:nowrap" title="{STATUS[d["study"][0]][1]}">{STATUS[d["study"][0]][0]} {STATUS[d["study"][0]][1]}</td>'
         f'<td>{html.escape(clip(d["undocumented"], 160))}</td></tr>'
         for d in sorted(devices, key=lambda x: x["name"].lower()))
-    home = (f"<h1>{TITLE}</h1><p>{TAGLINE}: for each device, its CPU and the tools that read it, where its program lives, "
-            "how an update gets in, whether it can be emulated, what can go wrong, and what it does over MIDI beyond what its "
-            f"maker documented. Every fact carries a provenance tag: {' '.join(pill(t) for t in TAGS)} "
-            f'(<a href="/about/#provenance">what they mean</a>). New to this? <a href="/topics/starting-a-firmware-project/">Starting a firmware project</a>.</p>'
-            f'<h2 id="devices">Devices</h2>{filters}'
-            f'<table id="devtable" class="stack"><thead><tr><th>Device</th><th>Maker</th><th>Year</th><th>Status</th><th>What\'s interesting</th></tr></thead>'
-            f"<tbody>{rows}</tbody></table>"
+    write("devices/index.html", page("/devices/", "Devices",
+          f'<h1>Devices ({len(devices)})</h1>{filters}'
+          f'<table id="devtable" class="stack"><thead><tr><th>Device</th><th>Maker</th><th>Year</th><th>Status</th><th>What\'s interesting</th></tr></thead>'
+          f"<tbody>{rows}</tbody></table>",
+          "Every device with its maker, year, study level and what is interesting, filterable by maker, CPU, capability, kind, form and study level"))
+    sitemap.append(("/devices/", BUILD_DATE))
+
+    # home: a short hub; search is in the header; every count comes from the data above
+    def link_list(name, items):
+        return " · ".join(f'<a href="/devices/?{name}={v}">{html.escape(t)} {n}</a>' for v, t, n in items if n)
+    n_makers = len({d["maker"] for d in devices})
+    n_topics = len(topics) + sum(p.stem.startswith("compare-") for d in devices for p in extras[d["slug"]])
+    by_kind = [(hub_value(g, ms), g, sum(d["kind"] in ms for d in devices)) for g, ms in HUB_KINDS]
+    by_form = [(hub_value(g, ms), g, sum(d["form"] in ms for d in devices)) for g, ms in HUB_FORMS]
+    by_study = [(k, l.capitalize(), sum(d["study"][0] == k for d in devices)) for k, (_, l) in STATUS.items()]
+    hub_caps = " · ".join(f'<a href="/capabilities/{k}/">{html.escape(capmap[k]["title"])}</a> {len(capmap[k]["devices"])}'
+                          for k in HUB_CAPS if k in capmap)
+    home = (f"<h1>{TITLE}</h1><p>{TAGLINE}.</p>"
+            '<h2 id="find">Find a device</h2><dl class="fs hub">'
+            f'<dt>By kind</dt><dd>{link_list("kind", by_kind)}</dd>'
+            f'<dt>By form</dt><dd>{link_list("form", by_form)}</dd>'
+            f'<dt>By study</dt><dd>{link_list("study", by_study)}</dd></dl>'
+            f'<p><a href="/devices/">All devices</a> (the full table, {len(devices)}) → · <a href="/makers/">Makers</a> ({n_makers}) →</p>'
+            '<h2 id="start">Start here</h2><dl class="fs hub">'
+            f'<dt><a href="{page_map["starting-a-firmware-project.md"][0]}">Starting a firmware project</a></dt><dd>what to find first, the tools per CPU</dd>'
+            '<dt><a href="/processors/">Processors</a></dt><dd>devices by CPU and DSP, with emulators of each chip</dd>'
+            f'<dt><a href="/capabilities/">Capabilities</a></dt><dd>{hub_caps}</dd>'
+            f'<dt><a href="/topics/">Topics</a></dt><dd>{n_topics} comparisons and cross-device pages</dd></dl>'
             f'<h2 id="new">What\'s new</h2><table><tbody>{"".join(r for r, _ in news[:5])}</tbody></table>'
-            f'<p class="meta"><a href="/feed.xml">Feed (Atom)</a> of the latest {len(news)} changes</p>')
+            f'<p class="meta"><a href="/feed.xml">More changes</a> → (Atom feed of the latest {len(news)})</p>')
     write("index.html", page("/", f"{TITLE}: {TAGLINE}", home, "Starting points for custom firmware on vintage music gear: "
                              "CPUs and toolchains, program storage, update paths, emulators, hazards and undocumented MIDI, "
-                             "with a provenance tag on every fact.", BUILD_DATE))
+                             "with a provenance tag on every fact.", BUILD_DATE,
+                             placeholder=f"Search {len(devices)} devices, {n_makers} makers"))
     sitemap.append(("/", BUILD_DATE))
     feed(news)
-
-    # devices: one list, full names
-    lst = "".join(f'<li><a href="/{d["slug"]}/">{html.escape(full_name(d))}</a></li>'
-                  for d in sorted(devices, key=lambda x: (x["maker"] + " " + x["name"]).lower()))
-    write("devices/index.html", page("/devices/", "Devices", f"<h1>Devices ({len(devices)})</h1><ul>{lst}</ul>", "Every device, by full name"))
-    sitemap.append(("/devices/", BUILD_DATE))
 
     # makers
     makers = {}
@@ -772,7 +811,7 @@ def build():
          "wiki.jamtronix.com · CC0")
     write("CNAME", "wiki.jamtronix.com\n")
     write(".nojekyll", "")
-    write("404.html", page("/404.html", "Not found", '<h1>Not found</h1><p><a href="/">Back to the device list</a></p>', search=False))
+    write("404.html", page("/404.html", "Not found", '<h1>Not found</h1><p><a href="/">Back to the home page</a> · <a href="/devices/">All devices</a></p>', search=False))
 
     subprocess.run([sys.executable, "-m", "pagefind", "--site", str(OUT), "--silent"], check=True)
     print(f"built {OUT.relative_to(ROOT)}/: {len(devices)} devices, {len(makers)} makers, "
