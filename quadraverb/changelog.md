@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C11 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C10 | 28 Dec 2026 | [README.md](README.md), [sources.md](sources.md) | Release year and its sources |
 | C9 | 28 Dec 2026 | [sources.md](sources.md), [sound-chip.md](sound-chip.md) | More earlier projects credited |

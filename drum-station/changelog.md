@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C18 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C17 | 28 Dec 2026 | [sources.md](sources.md) | Other projects credited |
 | C16 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C15 | 27 Dec 2026 | [firmware-1.4.md](firmware-1.4.md) | Key codes, restoring user memory, chip used |

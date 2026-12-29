@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C30 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C29 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C28 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C27 | 28 Dec 2026 | [hardware.md](hardware.md#dsp-program-firewire-v106) | DSP cache, stored form, multi-frame loop at 2× and 4× |

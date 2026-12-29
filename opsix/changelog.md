@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C10 | 28 Dec 2026 | [sources.md](sources.md), [midi-undocumented.md](midi-undocumented.md#network-services) | More related projects credited |
 | C9 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [midi-documented.md](midi-documented.md) | Added Windows behaviour and CC switch exceptions; manual date |
