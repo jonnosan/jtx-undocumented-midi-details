@@ -364,7 +364,7 @@ cpu = { family = "Intel 8051 family", part = "80C31", rows = ["H1"], chips = ["m
 dsp = { family = "Maker's custom chip", part = "Alesis DASP 24", rows = ["C3"], chips = ["alesis-fx"] }
 
 [devices.qx5fd]
-cpu = { family = "Not identified", part = "", rows = ["P1", "H1"], chips = [] }
+cpu = { family = "Motorola 68HC11", part = "68HC11 family (code: the instruction set); the part not read", rows = ["P1", "H1"], chips = [] }
 dsp = { family = "None (no audio)", part = "", rows = ["P4"], chips = [] }
 
 [devices.qy70]
@@ -1883,4 +1883,19 @@ compilers = [
 ]
 emulators = [
   { name = "MAME m6502", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/m6502" },
+]
+
+[toolchains."Motorola 68HC11"]
+id = "P29"
+ghidra = "Ghidra-Rare module"
+ghidra_how = "HC11 module (MC68HC11), a community module; Ghidra's own MC6800 folder holds the 6805 and 6809 only"
+ghidra_url = "https://github.com/aleph-void/AV-Ghidra-SLEIGH-Motorola-HC11/blob/ghidra-rare/GHIDRA-RARE.md"
+disassemblers = [
+  { name = "MAME hc11dasm", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/mc68hc11/hc11dasm.cpp" },
+]
+compilers = [
+  { name = "AS (68HC11)", url = "http://john.ccac.rwth-aachen.de:8000/as/cpulist.html" },
+]
+emulators = [
+  { name = "MAME mc68hc11", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/mc68hc11" },
 ]
