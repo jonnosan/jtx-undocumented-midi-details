@@ -4,7 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
-| C8 | 29 Dec 2026 | [vp303-3.03.md](vp303-3.03.md), [README.md](README.md), [hardware.md](hardware.md), [file-formats.md](file-formats.md), [boot-and-firmware.md](boot-and-firmware.md), [midi-undocumented.md](midi-undocumented.md), [sources.md](sources.md) | VP303 3.03 page, renamed from firmware-2.0.md; folder states VP303 |
+| C8 | 29 Dec 2026 | [vp303-3.03.md](vp303-3.03.md), [README.md](README.md), [hardware.md](hardware.md), [file-formats.md](file-formats.md), [boot-and-firmware.md](boot-and-firmware.md), [midi-undocumented.md](midi-undocumented.md), [sources.md](sources.md), [firmware-2.0.md](firmware-2.0.md) | VP303 3.03 page added beside firmware 2.0 |
 | C7 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C6 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C5 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
