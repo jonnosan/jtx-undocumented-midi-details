@@ -571,6 +571,10 @@ dsp = { family = "Not identified", part = "Kawai tone generator: 32 sources, 256
 cpu = { family = "Not identified", part = "not identified; the XR10, its likely sibling, has a µPD78C10", rows = ["P1", "H1", "H3"], chips = [] }
 dsp = { family = "Not identified", part = "Akai custom sound IC, 8 voices, 16-bit PCM", rows = ["P2", "H2"], chips = [] }
 
+[devices.xpander]
+cpu = { family = "Motorola 6809", part = "two MC6809, main and voice; three on the Matrix-12 (code; the third inferred)", rows = ["P1", "H1", "H7"], chips = ["m6809"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "six CEM3374 dual VCOs and six CEM3372 VCF/VCAs; CVs from one multiplexed 14-bit DAC", rows = ["K1", "K2", "H12"], chips = [] }
+
 [devices.z4]
 cpu = { family = "Arm (application class)", part = "Intel SA-1110 StrongARM, 176.9 MHz", rows = ["H1", "P1"], chips = ["strongarm"] }
 dsp = { family = "Maker's custom chip", part = "Akai voice LSI (the \"Z-96\" LSI; MB87L185, inferred)", rows = ["H2"], chips = [] }

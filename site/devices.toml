@@ -147,5 +147,6 @@ volca = { kind = "synth", form = "desktop" }
 x7000 = { kind = "sampler", form = "keyboard-with-rack-family" }
 xd-5 = { kind = "drum machine", form = "rack" }
 xe8 = { kind = "drum machine", form = "rack" }
+xpander = { kind = "synth", form = "desktop" }
 z4 = { kind = "sampler", form = "rack" }
 zillion = { kind = "sequencer", form = "desktop" }

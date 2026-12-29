@@ -139,6 +139,7 @@ virus-ti = [["Access Virus TI", "access/virus-ti"]]
 volca = [["Korg Volca Bass", "korg/volca-bass"], ["Korg Volca Beats", "korg/volca-beats"]]
 x7000 = [["Akai X7000", "akai/x7000"], ["Akai S700", "akai/s700"]]
 xd-5 = [["Kawai XD-5", "kawai/xd-5"]]
+xpander = [["Oberheim Xpander", "oberheim/xpander"], ["Oberheim Matrix-12", "oberheim/matrix-12"]]
 
 [wikipedia]
 # English Wikipedia article titles (a series article where the unit has none of its own); checked 29 Dec 2026.
@@ -204,3 +205,4 @@ virus-ti = ["Access Virus"]
 volca = ["Korg Volca"]
 x7000 = ["Akai X7000"]
 xd-5 = ["Kawai XD-5"]
+xpander = ["Oberheim Xpander", "Oberheim Matrix synthesizers"]
