@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels-diag.csv](ghidra-labels-diag.csv) | Ghidra quick start and labels for the debug ROM |
 | C6 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C5 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C4 | 28 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#e-mus-debug-rom), [midi-undocumented.md](midi-undocumented.md), [README.md](README.md), [sources.md](sources.md) | IP341 dispatch and dormant scanner monitor read from image |

@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 30 Dec 2026 | [README.md](README.md) | Owner report on NRPNs; tags for rate, year |
 | C12 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C11 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C10 | 27 Dec 2026 | [hardware.md](hardware.md#block-diagrams) | Diagrams redrawn from the firmware; DSP internals added |

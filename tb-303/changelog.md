@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 30 Dec 2026 | [README.md](README.md), [midi-undocumented.md](midi-undocumented.md) | Loader named line-gated; one release year |
 | C11 | 30 Dec 2026 | [sources.md](sources.md) | SHA-256 of the program image |
 | C10 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C9 | 28 Dec 2026 | [sources.md](sources.md) | More earlier projects credited |
