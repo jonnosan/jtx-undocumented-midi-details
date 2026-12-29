@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C12 | 29 Dec 2026 | [pyraos-4.03-m6.md](pyraos-4.03-m6.md) | Rewritten for 4.03-M6; renamed from pyraos-4.03-m3.md |
 | C11 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C10 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |

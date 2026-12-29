@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C21 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C20 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C19 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C18 | 27 Dec 2026 | [menu-map.md](menu-map.md#remote-navigation) | Update-mode move; no longer says firmware unread |
