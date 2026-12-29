@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C8 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels files |
 | C7 | 28 Dec 2026 | [README.md](README.md), [sources.md](sources.md) | Release year and its sources |
 | C6 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
