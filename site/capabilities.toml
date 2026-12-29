@@ -34,7 +34,7 @@ electribe-2 = { note = "BLECH-patched units only: buttons, knobs, display read; 
 eos-ultra = { note = "Reported on Ultras: keys, wheel and screen reads over SysEx", file = "midi-undocumented.md", anchor = "R2" }
 emulator-iv = { note = "EOS 3.00b code: keys, wheel, LEDs, LCD drawing; no screen read; untried", file = "midi-undocumented.md", anchor = "X1" }
 s3000xl = { note = "Stock S2000 OS: SCSI command 20 presses keys, wheel, mode; reported", file = "midi-undocumented.md", anchor = "R5" }
-s5000 = { note = "SysEx key presses, USB screen read (reported); untraced in the code", file = "midi-undocumented.md", anchor = "X1" }
+s5000 = { note = "SysEx key presses (code); USB screen read reported, not in code", file = "midi-documented.md", anchor = "G13" }
 z4 = { note = "SysEx key presses and screen clicks reported; USB MIDI inject in code", file = "midi-documented.md", anchor = "P1" }
 a5000 = { note = "Documented switch-remote SysEx presses every key and knob; no screen read", file = "midi-documented.md", anchor = "Switch remote" }
 asr-10 = { note = "Documented virtual button press; reported unusable on OS 3.53", file = "midi-documented.md", anchor = "X10" }

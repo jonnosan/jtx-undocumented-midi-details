@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 30 Dec 2026 | [README.md](README.md), [midi-documented.md](midi-documented.md#G13), [ghidra-labels.csv](ghidra-labels.csv) | SysEx key presses traced into the panel key queue |
 | C7 | 30 Dec 2026 | [midi-documented.md](midi-documented.md#X6), [boot-and-firmware.md](boot-and-firmware.md#L7), [midi-undocumented.md](midi-undocumented.md), [ghidra-labels.csv](ghidra-labels.csv) | Load base pinned; 5E values keyed; get and set |
 | C6 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C5 | 28 Dec 2026 | [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [boot-and-firmware.md](boot-and-firmware.md), [hardware.md](hardware.md), [sources.md](sources.md), [README.md](README.md) | 17 SysEx handlers mapped; string section placed; ak.Sys mode table found |
