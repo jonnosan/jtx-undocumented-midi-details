@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels-bass.csv](ghidra-labels-bass.csv), [ghidra-labels-beats.csv](ghidra-labels-beats.csv) | Ghidra quick start and labels files |
 | C10 | 28 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C9 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C8 | 27 Dec 2026 | [hardware.md](hardware.md#io) | volca bass headphone output is dual mono |
