@@ -77,9 +77,11 @@ proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300"]
 
 [capabilities.service-mode.notes]
+spx990 = { note = "PAGE▲ + MEMORY + EDIT at power-on; code adds PORT, POWER tests", file = "boot-and-firmware.md", anchor = "K1" }
+m300 = { note = "Code holds a DEBUG> serial monitor; entry and port unknown", file = "README.md", anchor = "F6" }
 vf-1 = { note = "CATEGORY + PARAMETER ► at power-on opens TEST MODE; Hard Check too", file = "boot-and-firmware.md", anchor = "K10" }
 eclipse = { note = "Factory self-test suite in the code; entry not traced", file = "boot-and-firmware.md", anchor = "ST1" }
 rave-o-lution-309 = { note = "Two keys at power-on start the QM309 Board-Test", file = "boot-and-firmware.md", anchor = "K2" }
@@ -278,9 +280,13 @@ voiceprism-plus = { note = "Loader survives a flash erase; resend clear-flash an
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "fx2000", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5", "avp-1"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "fx2000", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5", "avp-1", "dsp1124p", "dsp1224p", "m300", "spx990"]
 
 [capabilities.rom-only.notes]
+dsp1124p = { note = "EPROM only; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "U1" }
+dsp1224p = { note = "One-time-programmable EPROM; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "U1" }
+m300 = { note = "ROM swap at U22, U23; 3.5 also needs a custom GAL", file = "boot-and-firmware.md", anchor = "U2" }
+spx990 = { note = "EPROM swap only: no loader, no SysEx download", file = "boot-and-firmware.md", anchor = "U1" }
 avp-1 = { note = "No update route documented; how upgrades shipped is not known", file = "README.md", anchor = "I10" }
 vhm5 = { note = "27C512 program EPROM; no loader over MIDI", file = "boot-and-firmware.md", anchor = "U1" }
 studio-vocalist = { note = "EPROM swap only; no loader in the code", file = "boot-and-firmware.md", anchor = "U1" }
@@ -489,6 +495,10 @@ sds-9 = { note = "Documents only; the MIDI chapter's byte detail not found", fil
 fx2000 = { note = "No firmware read; the DSP2024P's SysEx set not yet tried", file = "README.md", anchor = "S2" }
 
 [aliases]
+dsp1124p = ["DSP 1124P", "DSP-1124P", "DSP1124"]
+dsp1224p = ["DSP 1224P", "DSP-1224P", "DSP1224", "Modulizer Pro", "Behringer Modulizer Pro"]
+m300 = ["Lexicon 300", "Lexicon Model 300", "Model 300", "300L", "Lexicon 300L"]
+spx990 = ["SPX-990", "SPX 990", "Yamaha SPX990"]
 fx2000 = ["FX 2000", "FX-2000", "Virtualizer 3D", "Behringer Virtualizer 3D"]
 fbq2496 = ["Feedback Destroyer Pro", "FBQ 2496", "FBQ-2496"]
 bcr32 = ["BCR-32", "BCR 32", "Zaquencer", "BE 0715-AAW"]
@@ -645,7 +655,7 @@ projects = [
 # Devices worth reading together: each overview links the others in its groups, with the reason (the first group wins).
 [related]
 groups = [
-  { why = "same design", devices = ["dsp1000p", "dsp2024p"] },
+  { why = "same design: an 8051 loading a TMS57002 from a scrambled EPROM", devices = ["dsp1000p", "dsp2024p", "dsp1124p", "dsp1224p"] },
   { why = "same product line, another design", devices = ["dsp2024p", "fx2000"] },
   { why = "same product line", devices = ["mr-8", "mr-8mk2"] },
   { why = "same CPU family and design", devices = ["tr-808", "tr-606", "tb-303"] },

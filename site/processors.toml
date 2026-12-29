@@ -103,6 +103,14 @@ dsp = { family = "TI TMS57002", part = "TMS57002", rows = ["H6"], chips = ["tms5
 cpu = { family = "Not identified", part = "not named; very probably an 8051-family part as in the DSP1000P", rows = ["P1", "H1"], chips = [] }
 dsp = { family = "Not identified", part = "two 24-bit DSPs, not named; 46.875 kHz, the DSP1000P's TMS57002 rate", rows = ["P2", "H2"], chips = [] }
 
+[devices.dsp1124p]
+cpu = { family = "Intel 8051 family", part = "8032 class", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "TI TMS57002", part = "TMS57002", rows = ["P2", "H2"], chips = ["tms57002"] }
+
+[devices.dsp1224p]
+cpu = { family = "Intel 8051 family", part = "Intel 8032", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "TI TMS57002", part = "TMS57002", rows = ["P2", "H2"], chips = ["tms57002"] }
+
 [devices.dsp1424p]
 cpu = { family = "Not identified", part = "not named; very probably an 8051-family part as in the DSP1000P", rows = ["P1", "H1"], chips = [] }
 dsp = { family = "Not identified", part = "a 24-bit DSP, not named; 46.875 kHz, the DSP1000P's TMS57002 rate", rows = ["P2", "H2"], chips = [] }
@@ -234,6 +242,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["P4"
 [devices.lm-1]
 cpu = { family = "Zilog Z80", part = "Z80 (NEC µPD780C)", rows = ["H1"], chips = ["z80"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["P4"], chips = [] }
+
+[devices.m300]
+cpu = { family = "Motorola 68k / ColdFire", part = "68008 (8-bit bus), inferred from the code; an 8051-family front-panel controller", rows = ["P1", "H1", "H5"], chips = ["m68000", "mcs51"] }
+dsp = { family = "Maker's custom chip", part = "two proprietary Lexicon DSP engines (Machine A and B), programs downloaded by the host", rows = ["P2", "H2", "K7"], chips = [] }
 
 [devices.matrix-1000]
 cpu = { family = "Motorola 6809", part = "6809, 2 MHz E clock from an 8 MHz crystal (soldered in)", rows = ["P1", "H1"], chips = ["m6809"] }
@@ -478,6 +490,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "E-mu's discrete
 [devices.sp-404]
 cpu = { family = "Arm Cortex-M", part = "NXP i.MX RT1062 (Cortex-M7), MKII; SX: Renesas SH7263; SP-404: NEC µPD703107", rows = ["H1", "H8", "H11"], chips = ["cm7-imxrt"] }
 dsp = { family = "Maker's custom chip", part = "Roland BMC (MKII); WSP (SX); TC220C (SP-404)", rows = ["H2", "H9", "H12"], chips = ["roland-bmc"] }
+
+[devices.spx990]
+cpu = { family = "Hitachi 6800 family", part = "HD63B03YP (HD6303Y), 8 MHz", rows = ["H1"], chips = ["hd6303y"] }
+dsp = { family = "Maker's custom chip", part = "Yamaha YM6007 (DSP2), two YM6104 (DEQ2), YM3807 (MOD); effect blocks loaded by the host", rows = ["H6", "H7", "H8", "K3"], chips = [] }
 
 [devices.sq-1]
 cpu = { family = "Arm Cortex-M", part = "Cypress/Spansion FM3 (Cortex-M3)", rows = ["C1"], chips = ["cm3-fm3"] }
@@ -959,6 +975,12 @@ chip = "HD6303X"
 found = [
   { name = "MAME m6801 (HD6303X)", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/m6800/m6801.cpp", match = "exact part", status = "working", scope = "HD6303X with on-chip timers, serial port and I/O ports" },
   { name = "Lemus hd6303x (TR-707)", url = "https://github.com/lemus-dev/lemus/blob/main/machines/tr707/core/hd6303x.cpp", match = "exact part", status = "working", scope = "HD6303X with on-chip peripherals, standalone port of MAME's core" },
+]
+
+[emulators.hd6303y]
+chip = "HD6303Y"
+found = [
+  { name = "MAME m6801 (HD6303Y)", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/m6800/m6801.cpp", match = "exact part", status = "working", scope = "HD6303Y with on-chip timers, serial port and I/O ports" },
 ]
 
 [emulators.rd63h114]

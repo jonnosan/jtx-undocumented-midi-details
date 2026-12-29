@@ -30,6 +30,8 @@ drumulator = { kind = "drum machine", form = "desktop" }
 dsm-1 = { kind = "sampler", form = "rack" }
 dsp1000p = { kind = "fx", form = "rack" }
 dsp1100p = { kind = "fx", form = "rack" }
+dsp1124p = { kind = "fx", form = "rack" }
+dsp1224p = { kind = "fx", form = "rack" }
 dsp1424p = { kind = "fx", form = "rack" }
 dsp2024p = { kind = "fx", form = "rack" }
 dsx = { kind = "sequencer", form = "desktop" }
@@ -63,6 +65,7 @@ kp3plus = { kind = "fx", form = "desktop" }
 linn-9000 = { kind = "drum machine", form = "desktop" }
 linndrum = { kind = "drum machine", form = "desktop" }
 lm-1 = { kind = "drum machine", form = "desktop" }
+m300 = { kind = "fx", form = "rack" }
 matrix-1000 = { kind = "synth", form = "rack" }
 matrix-6r = { kind = "synth", form = "rack" }
 mc-50 = { kind = "sequencer", form = "desktop" }
@@ -124,6 +127,7 @@ sg01 = { kind = "synth", form = "rack" }
 sp-12 = { kind = "drum machine", form = "desktop" }
 sp-1200 = { kind = "drum machine", form = "desktop" }
 sp-404 = { kind = "sampler", form = "desktop" }
+spx990 = { kind = "fx", form = "rack" }
 sq-1 = { kind = "sequencer", form = "desktop" }
 sq-r = { kind = "synth", form = "rack" }
 sr-16 = { kind = "drum machine", form = "desktop" }
