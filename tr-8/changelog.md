@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 30 Dec 2026 | [panel.json](panel.json) | Panel re-measured from photos of a unit; lights, legends added |
 | C14 | 30 Dec 2026 | [panel.json](panel.json) | Top panel drawing, from the owner's manual |
 | C13 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C12 | 30 Dec 2026 | [README.md](README.md), [hardware.md](hardware.md) | Second processor's USB and MIDI role; sources |
