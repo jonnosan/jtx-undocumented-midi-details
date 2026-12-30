@@ -13,9 +13,9 @@ Facts are paraphrased from these documents, not quoted; screen texts are quoted 
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | µPD7811 internal mask ROM (`upd7811g-120`) | 4,096 bytes | not yet published here | the MAME `rz1` set, matching it byte for byte; not linked, as Casio never issued it |
-| R2 | program mask ROM (`program`), mapped at `4000` | 16,384 bytes | not yet published here | the MAME `rz1` set, matching it byte for byte; not linked |
-| R3 | sound ROMs `sound_a` (CM5) and `sound_b` (CM6) | 32,768 bytes each | not yet published here | the MAME `rz1` set, matching it byte for byte; identified only, not read |
+| R1 | µPD7811 internal mask ROM (`upd7811g-120`) | 4,096 bytes | `da38606405c83cad55b10f945bf55f324bb2d5c25c9e733e66cc7e8dfa9b88fe` | the MAME `rz1` set, matching it byte for byte; not linked, as Casio never issued it |
+| R2 | program mask ROM (`program`), mapped at `4000` | 16,384 bytes | `7d944d7b574568112eb298349991ebb6e1a5d2b53ee5b48e316ff9934c5b5eed` | the MAME `rz1` set, matching it byte for byte; not linked |
+| R3 | sound ROMs `sound_a` (CM5) and `sound_b` (CM6) | 32,768 bytes each | `sound_a` `98eae24b28a055c22b1c90525695fda5cc8d38255c570d866d6fe6495d159ba8`; `sound_b` `0ff39cdf9ed7fb683890b0bca056dab0528f545b72ca1b528b1dc03480ca483a` | the MAME `rz1` set, matching it byte for byte; identified only, not read |
 
 ## Tools
 
