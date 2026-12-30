@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C23 | 30 Dec 2026 | [menu-map.md](menu-map.md#panel), [panel.json](panel.json) | Front panel drawing from our web panel's layout |
 | C22 | 30 Dec 2026 | [hardware.md](hardware.md) | Dead links replaced |
 | C21 | 30 Dec 2026 | [hardware.md](hardware.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md) | Tag line on single-source tables |
 | C20 | 30 Dec 2026 | [README.md](README.md), [hardware.md](hardware.md#M8) | OS-identity page named; hazard row fixed |
