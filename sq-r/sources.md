@@ -4,7 +4,7 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | Ensoniq, SQ-R musician's manual | 1.00 | [ManualsLib](https://www.manualslib.com/manual/1309129/Ensoniq-Sq-R.html) | contents, rear panel, System bank, cards, reinitialise |
+| D1 | Ensoniq, SQ-R musician's manual | 1.00, 1990 | [ManualsLib](https://www.manualslib.com/manual/1309129/Ensoniq-Sq-R.html); a scan | contents, rear panel, System bank, cards, reinitialise, the front-panel drawing (p. 1-6) |
 | D2 | Ensoniq, SQ-1 Plus/SQ-2 musician's manual | 1.0 | [soundprogramming.net](https://soundprogramming.net/synthesizers/ensoniq/ensoniq-sq-1/) | the family's MIDI chart, the operating-system size, the keyboards' reinitialise |
 | D3 | Ensoniq, MIDI System Exclusive Implementation Specification (SQ-1 family) | 1.43 | not held here; transcribed by [lentferj/ensqsqed](https://github.com/lentferj/ensqsqed) | the header, message types and virtual buttons, as reported |
 
