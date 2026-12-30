@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [panel.json](panel.json) | Front panel drawn from listing photos |
 | C8 | 30 Dec 2026 | [hardware.md](hardware.md) | Sources and tags for the remaining rows |
 | C7 | 30 Dec 2026 | [hardware.md](hardware.md#memory-map), [ghidra-labels.csv](ghidra-labels.csv) | Status register 0x0D0001; wave-memory base; labels |
 | C6 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#U5), [README.md](README.md), [file-formats.md](file-formats.md), [boot-and-firmware.md](boot-and-firmware.md#Q2) | SysEx receiver and dump format from 2.06 |
