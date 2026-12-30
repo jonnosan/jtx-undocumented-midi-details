@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [panel.json](panel.json) | Unconfirmed keypad light removed |
 | C6 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing added |
 | C5 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C4 | 29 Dec 2026 | All files | Boot ROM read: serial debug monitor, call table, Ghidra kit |
