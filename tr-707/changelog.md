@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing measured from photos of a unit |
 | C10 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [compare-tr-707-808-909.md](compare-tr-707-808-909.md), [file-formats.md](file-formats.md), [hardware.md](hardware.md) | Tag lines and sources for every table row |
 | C9 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#K3) | The manual's name for the demo-restore keys |
 | C8 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
