@@ -433,7 +433,7 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "prophet-2002", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "prophet-2002", "fz-10m", "dmx", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1"]
 
 [capabilities.not-yet-studied.notes]
 avp-1 = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
@@ -460,7 +460,6 @@ tx16w = { note = "Yamaha's panel and bulk SysEx never published", file = "README
 prophet-2002 = { note = "Documents only; CPU and program not studied by anyone found", file = "README.md", anchor = "S2" }
 fz-10m = { note = "ROM read; SysEx commands after the Casio ID not decoded", file = "README.md", anchor = "S2" }
 dmx = { note = "Read builds are pre-MIDI; the Revision 4 dump SysEx is unpublished", file = "README.md", anchor = "F8" }
-drumtraks = { note = "None found; documents only, no firmware read", file = "README.md", anchor = "S2" }
 drumulator = { note = "No MIDI as built; OS 3.00 MIDI receive known from reports", file = "midi-undocumented.md", anchor = "U6" }
 tr-626 = { note = "Documents only; no program dump is public for either model", file = "README.md", anchor = "S2" }
 r-8 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }

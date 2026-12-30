@@ -31,7 +31,10 @@ All rows: documented (the operation manual's MIDI implementation), unless a row 
 | L6 | m to `0x1DFF` | — | pattern data |
 
 Songs and patterns live at `0x2392`–`0x3FFF`, songs from the bottom and patterns from the top. All of it is dumped,
-and the pointers must stay consistent or the unit can crash (documented).
+and the pointers must stay consistent or the unit can crash (documented). In the firmware the dump is RAM
+`0x2200`–`0x3FFF` sent as it is, so an offset is its address less `0x2200`; after a dump is received the unit
+restarts (code, [W7](midi-documented.md#W7), [W8](midi-documented.md#W8)). The packing routines also reorder the bits
+inside each nibble; the order is not yet written out (code, [W10](midi-documented.md#W10)).
 
 ### Song
 
