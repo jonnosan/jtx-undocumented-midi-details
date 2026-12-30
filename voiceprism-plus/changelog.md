@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 31 Dec 2026 | [menu-map.md](menu-map.md#C3) | Four soft knobs, not three |
 | C5 | 31 Dec 2026 | [panel.json](panel.json) | Front panel drawn from a listing photo |
 | C4 | 30 Dec 2026 | [sources.md](sources.md) | Dead links replaced |
 | C3 | 29 Dec 2026 | [README.md](README.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [hardware.md](hardware.md), [boot-and-firmware.md](boot-and-firmware.md), [menu-map.md](menu-map.md), [sources.md](sources.md) | Host OS disassembled: SysEx receiver, dump ID, flash routine |
