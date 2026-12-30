@@ -382,9 +382,10 @@ fx2000 = { note = "No update issued; program presumably in the controller's flas
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
-devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w", "rz-1", "matrix-1000", "matrix-6r", "mks-70", "microwave", "k1000", "d-110", "mmt-8", "mc-50"]
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w", "rz-1", "matrix-1000", "matrix-6r", "mks-70", "microwave", "k1000", "d-110", "mmt-8", "mc-50", "drumulator"]
 
 [capabilities.alternative-firmware.notes]
+drumulator = { note = "HKA D8KM board: a modified P3.00 program for each of eight kits", file = "hardware.md", anchor = "Logical: modified firmware" }
 e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
 sr18 = { note = "Our unofficial V2.07 adds a SysEx ping/peek/poke/call monitor", file = "firmware-v2.07.md", anchor = "SR-18 / XR20 \"V2.07\": an unofficial firmware with a SysEx monitor" }
 electribe-2 = { note = "Hacktribe, Freetribe and other community firmware are listed", file = "boot-and-firmware.md", anchor = "AF2" }
@@ -458,7 +459,7 @@ prophet-2002 = { note = "Documents only; CPU and program not studied by anyone f
 fz-10m = { note = "ROM read; SysEx commands after the Casio ID not decoded", file = "README.md", anchor = "S2" }
 dmx = { note = "Read builds are pre-MIDI; the Revision 4 dump SysEx is unpublished", file = "README.md", anchor = "F8" }
 drumtraks = { note = "None found; documents only, no firmware read", file = "README.md", anchor = "S2" }
-drumulator = { note = "No MIDI as built; retrofit MIDI known only from reports", file = "README.md", anchor = "S2" }
+drumulator = { note = "No MIDI as built; OS 3.00 MIDI receive known from reports", file = "midi-undocumented.md", anchor = "U6" }
 tr-626 = { note = "Documents only; no program dump is public for either model", file = "README.md", anchor = "S2" }
 r-8 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 hr-16 = { note = "Documents only; the service manual documents eleven SysEx commands", file = "README.md", anchor = "S2" }
