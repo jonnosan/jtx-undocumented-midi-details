@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing, from the user manual |
 | C10 | 30 Dec 2026 | [firmware-2.0.md](firmware-2.0.md), [hardware.md](hardware.md) | Tag line on single-source tables |
 | C9 | 30 Dec 2026 | [README.md](README.md), [midi-documented.md](midi-documented.md#D1) | Documented panel bulk dump; release date tagged |
 | C8 | 29 Dec 2026 | [vp303-3.03.md](vp303-3.03.md), [README.md](README.md), [hardware.md](hardware.md), [file-formats.md](file-formats.md), [boot-and-firmware.md](boot-and-firmware.md), [midi-undocumented.md](midi-undocumented.md), [sources.md](sources.md), [firmware-2.0.md](firmware-2.0.md) | VP303 3.03 page added beside firmware 2.0 |
