@@ -39,7 +39,7 @@
 | F6 | Eight voice cards, each a 555 clock, a counter, one sample EPROM (eight for the cymbal, across two slots) and an AM6070 companding converter; the Z80 only triggers them. Everything is on I/O ports; only ROM and RAM are memory | documented; reported ([MAME](https://github.com/mamedev/mame/blob/master/src/mame/oberheim/dmx.cpp)) |
 | F7 | Third-party: [Electrongate's MIDI board](https://www.electrongate.com/dmxfiles/dmxmidiupgrade.html) replaces the memory expansion board and is described as matching Oberheim's factory upgrade; [Kenton's interface](https://www.manualsdir.com/manuals/697116/kenton-dmx-oberheim.html) is a separate box with its own set-up button | reported |
 | F8 | **The read builds are all pre-MIDI**: 1.00, 2.21 and the diagnostic EPROM use only I/O ports `00`–`60` and have no serial-port code. The Revision 4 MIDI software has not been found as an image, so its SysEx stays known only from Oberheim's addendum | code |
-| F9 | At every start the 2.21 code checks a **RAM-valid byte at `0x2080` (`0x55`)** and re-initialises memory when it is missing; the tempo timer drives the Z80 in interrupt mode 1 (`RST 38` → `0x1926`) | code |
+| F9 | At every start the 2.21 code checks a **RAM-valid byte at `0x2080` (`0x55`)** and re-initialises memory when it is missing; the tempo timer interrupt lands at `RST 38` → `0x1926` (a normal start leaves the Z80 in interrupt mode 0; only the re-initialise path sets mode 1) | code |
 
 Related: [LinnDrum](../linndrum/) and [LM-1](../lm-1/), the Linn machines of the same years, built the same way from sample EPROMs and AM6070 converters; [Drumulator](../drumulator/) and [Drumtraks](../drumtraks/), the cheaper machines that followed.
 

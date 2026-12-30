@@ -39,7 +39,7 @@ image**, so everything on this site about its MIDI and SysEx comes from Oberheim
 | B5 | in the 2.21 code: reset jumps over the banner to `0x001C`, which waits, puts the stack at `0x2080`, sets up the ports and enables interrupts; `0x003B` copies a table into RAM | code |
 | B6 | the RAM check is a **valid byte at `0x2080`**: if it is not `0x55`, `0x008D` re-initialises memory (and sets interrupt mode 1). This is the code behind B2's power-on memory check, here in a pre-MIDI build | code; the link to B2 inferred |
 | B7 | start-up ends in the main loop at `0x01C3` | code |
-| B8 | the tempo timer (or Clock In, or tape sync) interrupts the Z80 in **interrupt mode 1**: `RST 38` at `0x0038` jumps to the tempo tick at `0x1926`, which toggles the click (port `50` bit 5) and steps the sequencer's counters at `0x20AB`–`0x20F1` | code |
+| B8 | the tempo timer (or Clock In, or tape sync) interrupts the Z80: a normal start never sets an interrupt mode, so the Z80 stays in mode 0 and, with the data bus reading `0xFF` during the acknowledge, executes `RST 38`; `0x0038` jumps to the tempo tick at `0x1926`, which toggles the click (port `50` bit 5) and steps the sequencer's counters at `0x20AB`–`0x20F1` | code |
 
 ### Power-on keys and hidden keys
 
@@ -102,7 +102,7 @@ All rows: code (our reading of the 2.21 image), unless a row says otherwise.
 | J1 | Image | 2.21 (Revision F), 8,192 bytes: U18 ("F0") at `0x0000` and U17 ("F1") at `0x1000`, joined in that order ([sources.md](sources.md#R1)) |
 | J2 | Language | `z80:LE:16:default` (built into Ghidra), base `0x0000` |
 | J3 | Memory blocks | ROM `0x0000`–`0x1FFF`; RAM `0x2000`–`0x3FFF`; the map repeats every 16 KB (documented, [A3](hardware.md#A3)); I/O ports `00`–`60` are Z80 I/O space, not memory ([O1](hardware.md#O1)) |
-| J4 | Entry points | reset `0x0000` (jumps to `0x001C`); interrupt `0x0038` (`RST 38`, interrupt mode 1) jumps to the tempo tick at `0x1926`. The diagnostic EPROM, a separate 4 KB image, starts at `0x0100` |
+| J4 | Entry points | reset `0x0000` (jumps to `0x001C`); interrupt `0x0038` (`RST 38`; mode 0 with the bus reading `0xFF`, or mode 1 after `0x008D`) jumps to the tempo tick at `0x1926`. The diagnostic EPROM, a separate 4 KB image, starts at `0x0100` |
 | J5 | Where to start | the start-up chain `0x001C` → `0x003B` → `0x01C3`; the key scan at `0x0974`; the display messages from `0x1C2E` (SELECT SEQ, RECORD SEQ, the cassette messages). Labels: [ghidra-labels.csv](ghidra-labels.csv) |
 | J6 | Traps | everything outside ROM and RAM is on `IN`/`OUT` ports, so mark the port numbers rather than memory; the banner at `0x0003`–`0x001B` is text, not code; addresses here are for 2.21, not 1.00 |
 
