@@ -35,6 +35,7 @@ dsp1224p = { kind = "fx", form = "rack" }
 dsp1424p = { kind = "fx", form = "rack" }
 dsp2024p = { kind = "fx", form = "rack" }
 dsx = { kind = "sequencer", form = "desktop" }
+dx7 = { kind = "synth", form = "keyboard" }
 e6400 = { kind = "sampler", form = "rack" }
 eclipse = { kind = "fx", form = "rack" }
 electribe-2 = { kind = "synth", form = "desktop" }

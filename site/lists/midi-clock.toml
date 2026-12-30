@@ -36,6 +36,7 @@ rows = [
   { device = "dsp2024p", sends = "not stated", follows = "no", start_stop = "no", song_position = "no", note = "Drops all real-time messages as they arrive", file = "midi-documented.md", anchor = "M6" },
   { device = "dsp1000p", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "Stock firmware drops real-time bytes; our VP303 3.03 follows clock", file = "midi-documented.md", anchor = "M10" },
   { device = "dsx", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "No MIDI; its own 96-pulse clock jacks in and out, remote start by clock", file = "midi-documented.md", anchor = "N6" },
+  { device = "dx7", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "No sequencer or arpeggiator; the manual lists active sensing as its only real-time message", file = "midi-documented.md", anchor = "C9" },
   { device = "e6400", sends = "option", follows = "option", start_stop = "yes", song_position = "no", note = "Start, Stop and Continue are obeyed but never sent", file = "midi-documented.md", anchor = "D11" },
   { device = "electribe-2", sends = "option", follows = "option", start_stop = "yes", song_position = "not stated", note = "Sent only with CLOCK MODE Internal; followed in Auto or External", file = "midi-documented.md", anchor = "R1" },
   { device = "emax", sends = "yes", follows = "option", start_stop = "option", song_position = "no", note = "Chart says no song position; a 1987 review found it followed", file = "midi-documented.md", anchor = "D10" },

@@ -123,6 +123,10 @@ dsp = { family = "TI TMS57002", part = "TMS57002", rows = ["H2"], chips = ["tms5
 cpu = { family = "Zilog Z80", part = "Z80, 2.4576 MHz (4.9152 MHz crystal halved)", rows = ["H1", "P1"], chips = ["z80"] }
 dsp = { family = "None (no audio)", part = "", rows = ["K10"], chips = [] }
 
+[devices.dx7]
+cpu = { family = "Hitachi 6800 family", part = "HD63B03RP main CPU; HD6805S1P-A33 sub-CPU (6805 family, mask ROM) for keyboard, panel and A/D", rows = ["P1", "H1", "H2"], chips = ["hd6303r", "hd6805s1"] }
+dsp = { family = "Maker's custom chip", part = "Yamaha YM21290 EGS (envelopes, pitch) and YM21280 OPS (six-operator FM)", rows = ["H7", "H11", "K1"], chips = ["ym21280-ym21290"] }
+
 [devices.e6400]
 cpu = { family = "Motorola 68k / ColdFire", part = "68C020", rows = ["H1"], chips = ["m68020"] }
 dsp = { family = "Maker's custom chip", part = "E-mu G-chip (voices), H-chip (filters); EMU8000 effects where fitted", rows = ["C9", "C10", "C11"], chips = ["emu-g", "emu8000"] }
@@ -1202,6 +1206,18 @@ chip = "6809 (MC6809, 68A09, HD63B09E)"
 found = [
   { name = "MAME m6809", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/m6809/m6809.cpp", match = "exact part", status = "working", scope = "MC6809 and MC6809E CPU cores; the HD63B09E is a second source of the 6809E" },
   { name = "Tranilaudio/H3500_plugin cpu6809", url = "https://github.com/Tranilaudio/H3500_plugin/blob/main/src/cpu6809.h", match = "exact part", status = "working", scope = "6809 core of the H3000/H3500 board emulation, running OS 2.17" },
+]
+
+[emulators.hd6805s1]
+chip = "Hitachi HD6805S1 (6805 family, mask ROM)"
+found = [
+  { name = "MAME m6805 (HD6805S1)", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/m6805/m68705.cpp", match = "exact part", status = "not stated", scope = "the HD6805S1 on MAME's 6805 core; used by MAME's DX7 skeleton with the dumped internal ROM" },
+]
+
+[emulators.ym21280-ym21290]
+chip = "Yamaha YM21280 (OPS) and YM21290 (EGS)"
+found = [
+  { name = "chiaccona/VDX7 OPS and EGS", url = "https://github.com/chiaccona/VDX7/blob/main/src/OPS.h", match = "exact part", status = "working", scope = "bit-accurate models of the DX7's OPS and EGS, driven by the real program on an emulated HD6303R" },
 ]
 
 [emulators.ym2409-ym2412]
