@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [panel.json](panel.json) | Virus b desktop front panel drawn from a listing photo |
 | C9 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C8 | 30 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md#F3), [sources.md](sources.md) | Bank map, DSP read, C 5.5, dump source |
 | C7 | 29 Dec 2026 | [hardware.md](hardware.md) | Classic and TI DSP engines compared |
