@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 30 Dec 2026 | [menu-map.md](menu-map.md#panel), [panel.json](panel.json) | Front panel drawing from our web panel's layout |
 | C9 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C8 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
 | C7 | 28 Dec 2026 | [sources.md](sources.md) | More earlier projects credited |
