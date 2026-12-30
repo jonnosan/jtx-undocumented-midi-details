@@ -149,7 +149,7 @@ dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["P4"
 
 [devices.emulator-ii]
 cpu = { family = "Zilog Z80", part = "2 × Z80A, 4 MHz (main and scanner)", rows = ["H1", "H2"], chips = ["z80"] }
-dsp = { family = "None (analogue or discrete circuits)", part = "discrete logic with a PROM-based controller (by inference)", rows = ["H9", "P4"], chips = [] }
+dsp = { family = "None (analogue or discrete circuits)", part = "E-mu's microcontroller: a state machine in logic with two PROMs", rows = ["K6", "H12"], chips = [] }
 
 [devices.emulator-iii]
 cpu = { family = "National NS32000", part = "NS32016, 10 MHz, with NS32081 FPU", rows = ["H1", "H3"], chips = ["ns32016"] }

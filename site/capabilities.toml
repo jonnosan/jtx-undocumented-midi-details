@@ -118,7 +118,7 @@ quadraverb = { note = "BYPASS + CONFIG at power-on: self-test; untried", file = 
 pcm80 = { note = "Buttons at power-on skip or select diagnostics; in the service manual", file = "boot-and-firmware.md", anchor = "K1" }
 kp3plus = { note = "TAP/RANGE + PROGRAM MEMORY at power-on: factory test program", file = "boot-and-firmware.md", anchor = "P3" }
 lm-1 = { note = "CHAIN ON-OFF, then RECORD + LAST ENTRY: memory test; service manual", file = "boot-and-firmware.md", anchor = "K1" }
-emulator-ii = { note = "Reported: a 1986 E-mu debug ROM replaces the boot ROM", file = "boot-and-firmware.md", anchor = "V2" }
+emulator-ii = { note = "Chip swap only: E-mu's IP341 terminal monitor, 14 commands (code)", file = "boot-and-firmware.md", anchor = "E-mu's debug ROM" }
 emulator-iii = { note = "Master, Special, 8, code 1-3-5-8: hidden diagnostics and trims", file = "boot-and-firmware.md", anchor = "D1" }
 emax = { note = "Master 8, then the unlisted 8: hidden diagnostics and filter trims", file = "boot-and-firmware.md", anchor = "H1" }
 emax-ii = { note = "Master, Special, the unlisted 9, code 3629: hidden diagnostics; reported", file = "boot-and-firmware.md", anchor = "K1" }
@@ -445,7 +445,7 @@ sq-1 = { note = "None found; no firmware read", file = "README.md", anchor = "S2
 bcr32 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
 fbq2496 = { note = "No firmware or unit; only the manual's controller map", file = "README.md", anchor = "S2" }
 emulator = { note = "No MIDI as built; documents only, no firmware read", file = "README.md", anchor = "S2" }
-emulator-ii = { note = "Documents only; no SysEx document or firmware read", file = "README.md", anchor = "S2" }
+emulator-ii = { note = "Board ROMs read, no MIDI there; the disk OS not read", file = "README.md", anchor = "S2" }
 emulator-iii = { note = "Documents only; EIIIX librarian's MIDI control not described", file = "README.md", anchor = "S2" }
 emax = { note = "E-mu's SysEx document restated; no firmware read", file = "README.md", anchor = "S2" }
 emax-ii = { note = "Emax II SysEx document not found; Emax commands reported", file = "README.md", anchor = "S2" }
