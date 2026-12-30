@@ -31,7 +31,7 @@ drum-station = { note = "Unofficial 1.4p2 only: display read and keys pressed; s
 pyramid = { note = "Unofficial 4.03-M6 only: remote panel; stock has none", file = "pyraos-4.03-m6.md", anchor = "The SysEx protocol" }
 kordbot = { note = "With our disk0rd addition only: screen, keys, knobs", file = "README.md", anchor = "F7" }
 electribe-2 = { note = "BLECH-patched units only: buttons, knobs, display read; reported", file = "midi-undocumented.md", anchor = "U1" }
-eos-ultra = { note = "Reported on Ultras: keys, wheel and screen reads over SysEx", file = "midi-undocumented.md", anchor = "R2" }
+eos-ultra = { note = "Reported on Ultras: keys, wheel, screen reads; 4.70 handler 0x348E8", file = "midi-undocumented.md", anchor = "R2" }
 emulator-iv = { note = "EOS 3.00b code: keys, wheel, LEDs, LCD drawing; no screen read; untried", file = "midi-undocumented.md", anchor = "X1" }
 s3000xl = { note = "Stock S2000 OS: SCSI command 20 presses keys, wheel, mode; reported", file = "midi-undocumented.md", anchor = "R5" }
 s5000 = { note = "SysEx key presses (code); USB screen read reported, not in code", file = "midi-documented.md", anchor = "G13" }
