@@ -1,6 +1,6 @@
 {
  "device": "MOTU 828x",
- "source": "reported ([Reverb listing 63989883](https://reverb.com/item/63989883), seen 30 Dec 2026; positions approximate); the photo is small, so the knobs by the phone sockets and the round button at the right are named by guess from the 828mk3's layout; the meter lights are drawn as one block",
+ "source": "reported ([Reverb listing 63989883](https://reverb.com/item/63989883), seen 30 Dec 2026; positions approximate); the photo is small, so the knobs by the phone sockets (each the level of the socket to its left) and the power button were named in review by Jonno Downes; the meter lights are drawn as one block",
  "view": [
   0,
   60,
@@ -179,7 +179,7 @@
   {
    "kind": "knob",
    "id": "vol1",
-   "label": "? volume knob, upper (headphone sign)",
+   "label": "phones 1 level (for the socket to its left)",
    "row": null,
    "cx": 335,
    "cy": 112,
@@ -190,7 +190,7 @@
   {
    "kind": "knob",
    "id": "vol2",
-   "label": "? volume knob, lower (headphone sign)",
+   "label": "phones 2 level (for the socket to its left)",
    "row": null,
    "cx": 335,
    "cy": 172,
@@ -332,7 +332,7 @@
   {
    "kind": "key",
    "id": "power",
-   "label": "? round button at the right (power, as on the 828mk3)",
+   "label": "power",
    "row": "P1",
    "x": 1528,
    "y": 192,
