@@ -492,7 +492,7 @@ cpu = { family = "Zilog Z80", part = "Z80A, 3.3 MHz, with Z80 CTC and SIO", rows
 dsp = { family = "None (analogue or discrete circuits)", part = "E-mu's discrete playback microcontroller (registers, adders, microcode PROM) driving one shared 12-bit DAC; SSM2044 filters", rows = ["H12", "H8", "H10"], chips = [] }
 
 [devices.sp-404]
-cpu = { family = "Arm Cortex-M", part = "NXP i.MX RT1062 (Cortex-M7), MKII; SX: Renesas SH7263; SP-404: NEC µPD703107", rows = ["H1", "H8", "H11"], chips = ["cm7-imxrt"] }
+cpu = { family = "Arm Cortex-M", part = "NXP i.MX RT1062 (Cortex-M7), MKII, on micro T-Kernel 2.00.44 (5.52 strings); SX: Renesas SH7263; SP-404: NEC µPD703107", rows = ["H1", "H8", "H11"], chips = ["cm7-imxrt"] }
 dsp = { family = "Maker's custom chip", part = "Roland BMC (MKII); WSP (SX); TC220C (SP-404)", rows = ["H2", "H9", "H12"], chips = ["roland-bmc"] }
 
 [devices.spx990]

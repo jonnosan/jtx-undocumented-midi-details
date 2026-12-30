@@ -140,7 +140,7 @@ s3000xl = { note = "S2000: PAGE UP held at power-on runs a wave memory test", fi
 mpc2000 = { note = "SHIFT+MIXER, OPEN WINDOW, SHIFT+0 (service manual); test menu in XL code", file = "boot-and-firmware.md", anchor = "B2" }
 mpc60 = { note = "Debug Functions screen in 2.14: sync values, sound memory; entry not traced", file = "boot-and-firmware.md", anchor = "D1" }
 s-700 = { note = "S-770 Hacker Menu; S-760 monitor Setup Menu, Self Check; OS Hacker Mode", file = "README.md", anchor = "F10" }
-sp-404 = { note = "SP-404: PITCH+VINYL SIM+HOLD at power-on, test mode, erases data", file = "boot-and-firmware.md", anchor = "B15" }
+sp-404 = { note = "MKII 5.52 code has a TEST MENU, entry untraced; SP-404 keys documented", file = "boot-and-firmware.md", anchor = "B17" }
 a5000 = { note = "Test Entry very probably restarts into the factory test program", file = "midi-undocumented.md", anchor = "U1" }
 asr-10 = { note = "COMMAND then ENV1: versions, analog inputs, MIDI loop, monitors, ESP tests", file = "boot-and-firmware.md", anchor = "K2" }
 fz-10m = { note = "DISPLAY at power-on adds System Tools (FZ-1, FZ-20M manuals); items in code", file = "boot-and-firmware.md", anchor = "K1" }
