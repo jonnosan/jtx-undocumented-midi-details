@@ -1178,12 +1178,12 @@
   {
    "kind": "led",
    "id": "drive_dot",
-   "label": "? round mark below the slot (light or lock, unlabelled)",
+   "label": "floppy drive activity light (unlabelled)",
    "row": null,
    "cx": 97,
    "cy": 83,
    "r": 3.5,
-   "why": "unlabelled; what it is cannot be read from the photos"
+   "why": "not in the Panel table; the panel prints no name for it"
   },
   {
    "kind": "slider",
