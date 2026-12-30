@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C14 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing measured from photos of a unit |
 | C13 | 30 Dec 2026 | [file-formats.md](file-formats.md), [hardware.md](hardware.md) | Tag line on single-source tables |
 | C12 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#X2), [hardware.md](hardware.md), [file-formats.md](file-formats.md#C3) | Test SysEx, panel buses, library files decoded |
 | C11 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
