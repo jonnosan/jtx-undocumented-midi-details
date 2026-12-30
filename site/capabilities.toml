@@ -490,7 +490,7 @@ sq-r = { note = "Documents only; Ensoniq's external MIDI specification not found
 mc-50 = { note = "Documents only; no SysEx of its own, no firmware read", file = "README.md", anchor = "S2" }
 mmt-8 = { note = "Documents only; stock software has no SysEx beyond the dump", file = "README.md", anchor = "S2" }
 q-80 = { note = "Documents only; no firmware read, CPU not identified", file = "README.md", anchor = "S2" }
-dsx = { note = "Documents only; no MIDI; the synth bus protocol documented", file = "README.md", anchor = "S2" }
+dsx = { note = "3.04 read: no MIDI, no remote panel; bus takeover documented", file = "README.md", anchor = "F8" }
 d4 = { note = "Documents only; Alesis's service manual documents every SysEx opcode", file = "README.md", anchor = "S2" }
 xe8 = { note = "Documents only; Akai never published the SysEx format", file = "README.md", anchor = "S2" }
 xd-5 = { note = "Documents only; Kawai's dump layouts not published", file = "README.md", anchor = "S2" }
