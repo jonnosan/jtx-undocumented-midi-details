@@ -133,14 +133,13 @@ From the [MAME driver](https://github.com/mamedev/mame/blob/master/src/mame/casi
 |---|---|---|---|
 | A1 | `0000`–`0FFF` | the CPU's internal ROM: reset, start-up at `00C0`, the vector table | reported; contents code |
 | A2 | `2000`–`3FFF` | data RAM (battery) | reported |
-| A3 | `4000`–`7FFF` | program mask ROM: the application, the MIDI routines (`5D04`, `6E03`) and the screen texts at `7C14` | reported; placement and contents code |
+| A3 | `4000`–`7FFF` | program mask ROM: the application, the MIDI input routine (`6E03`) and the screen texts at `7C14` | reported; placement and contents code |
 | A4 | `8000`–`8FFF` | µPD934G C registers, by address bits 8 and up | reported |
 | A5 | `9000`–`9FFF` | keypad read; µPD934G B registers on write | reported |
 | A6 | `A000`–`BFFF`, `C000`–`DFFF` | sample RAM 1 and 2 | reported |
 | A7 | `E000`–`E001` | LEDs | reported |
 | A8 | port B | LCD control, percussion generator reset, metronome trigger, power-on mute, the tom and BD channel switches | reported |
 | A9 | port C | MIDI, tape in and out, tape motor, sample-RAM switch, foot switch | reported |
-| A10 | the CPU's on-chip RAM | MIDI state; the SysEx send buffer at `FF64`, where the program writes Casio's ID `44` | code; that `FF64` is on-chip inferred |
 
 ## Sources
 

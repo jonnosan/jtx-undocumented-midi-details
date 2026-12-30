@@ -49,7 +49,7 @@ From our off-line read of the internal ROM and program ROM ([boot-and-firmware.m
 | ID | Finding | Tag |
 |---|---|---|
 | X1 | the MIDI input routine at `6E03` frames SysEx from `F0` to `F7`, beside the real-time messages | code |
-| X2 | the SysEx send routine at `5D04` writes Casio's ID `44` into a buffer at `FF64`, behind a flag in data RAM at `2000`; the bytes after the ID were not decoded, so U1–U8 were not checked against the code | code |
+| X2 | the byte run `44 01 00` (Casio's ID and the reported header's next two bytes) appears in the program at `5211` and `70DF`; the routines that send the dump were not traced, so U1–U8 were not checked against the code | code |
 | X3 | the program holds display texts for MIDI send and receive, `MIDI DATA FULL`, `MIDI DATA ERROR!` and a `MIDI=**/MT=**` choice between MIDI and tape; none is among the owner's manual's screens, and which state shows them was not traced | code |
 | X4 | no message reads the display or presses a key: the display is only written, and the MIDI surface is the channel settings, real-time messages and the SysEx dump | code |
 | X5 | the dump's header follows Casio's pattern, `F0 44`, a model pair, then `7n`, as the FZ-10M's documented `F0 44 02 00 7n` does ([FZ-10M](../fz-10m/midi-documented.md#V1)) | inferred |
@@ -66,5 +66,5 @@ utility and a WAV converter on that page. Here the program was read off line (X1
 | Q1 | Whether Casio's service manual documents these messages |
 | Q2 | Whether the RZ-1 accepts any other operation codes than `10`, `14`, `20`, `24` |
 | Q3 | Whether the dump works on channels other than 1 |
-| Q4 | What the send routine writes after `44`; the read so far does not show the `01 00` that R-Massive reports |
+| Q4 | Which routines build and send the dump; the `44 01 00` runs at `5211` and `70DF` are where to look |
 | Q5 | Which panel state shows the MIDI send and receive texts, and whether a key starts a dump |

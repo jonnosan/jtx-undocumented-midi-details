@@ -59,4 +59,4 @@ From our read of the program (code):
 | ID | Message | What the program does | Tag |
 |---|---|---|---|
 | W1 | Clock, Start, Continue, Stop (`F8`, `FA`, `FB`, `FC`) | handled by the MIDI input routine at `6E03`, as D3 and D4 document | code |
-| W2 | System exclusive | the same routine frames SysEx from `F0` to `F7`; the send routine at `5D04` writes Casio's ID `44` first, as Casio's other SysEx does ([FZ-10M V1](../fz-10m/midi-documented.md#V1)); the dump itself is in [midi-undocumented.md](midi-undocumented.md) | code |
+| W2 | System exclusive | the same routine frames SysEx from `F0` to `F7`; the byte run `44 01 00`, the start of the reported header and Casio's ID as in its other SysEx ([FZ-10M V1](../fz-10m/midi-documented.md#V1)), appears in the program at `5211` and `70DF`; the dump itself is in [midi-undocumented.md](midi-undocumented.md) | code |

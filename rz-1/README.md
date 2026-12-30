@@ -39,7 +39,7 @@
 | F6 | The owner's manual's note table seems to have its transmit and receive columns swapped: its pairs of notes fit the 35–64 receive range of the summary table, its single notes the 36–62 transmit range | documented (both tables); the swap inferred |
 | F7 | The program starts in the CPU's internal ROM: reset jumps to `00C0`, and the interrupt vectors there jump on to `4003`, `4006`, `4009` and `400C` in the program ROM, which so sits at `4000`–`7FFF`, as [MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp) maps it | code |
 | F8 | One MIDI input routine (`6E03`) handles clock, start, continue and stop, as documented, and frames SysEx from `F0` to `F7` | code |
-| F9 | The SysEx send routine (`5D04`) writes Casio's ID `44` into a buffer at `FF64`; the program also holds display texts for MIDI send and receive, `MIDI DATA FULL`, `MIDI DATA ERROR!` and `MIDI=**/MT=**`, none of them among the owner's manual's screens; which state shows them was not traced | code; that `FF64` is the CPU's on-chip RAM inferred |
+| F9 | The program holds the byte run `44 01 00` (Casio's ID and the reported header) at `5211` and `70DF`; it also holds display texts for MIDI send and receive, `MIDI DATA FULL`, `MIDI DATA ERROR!` and `MIDI=**/MT=**`, none of them among the owner's manual's screens; which state shows them was not traced | code |
 | F10 | No remote panel: nothing over MIDI reads the display or presses a key | code |
 
 Related: [TR-707](../tr-707/) and [DDD-1](../ddd-1/), drum machines of the same years; [FZ-10M](../fz-10m/), Casio's sampler, whose `F0 44 02 00 7n` header Casio documents ([V1](../fz-10m/midi-documented.md#V1)) where the RZ-1's `F0 44 01 00 7n` is only reported.
