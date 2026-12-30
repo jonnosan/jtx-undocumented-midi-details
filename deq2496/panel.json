@@ -1,0 +1,416 @@
+{
+ "device": "DEQ2496",
+ "source": "documented (DEQ2496 quick start guide, the Controls drawing, p. 7; positions approximate); the names of the three keys left of the display (PAGE, A, B) are the panel's, where the drawing prints A, B, C",
+ "view": [
+  0,
+  0,
+  2135,
+  195
+ ],
+ "key_text": "above",
+ "key_text_size": 8,
+ "shapes": [
+  {
+   "look": "body",
+   "x": 0,
+   "y": 0,
+   "w": 2135,
+   "h": 195,
+   "r": 4
+  },
+  {
+   "look": "outline",
+   "x": 119,
+   "y": 0,
+   "w": 0.5,
+   "h": 195,
+   "r": 0
+  },
+  {
+   "look": "outline",
+   "x": 2015,
+   "y": 0,
+   "w": 0.5,
+   "h": 195,
+   "r": 0
+  },
+  {
+   "look": "outline",
+   "x": 160,
+   "y": 7,
+   "w": 262,
+   "h": 182,
+   "r": 10
+  },
+  {
+   "look": "outline",
+   "x": 167,
+   "y": 17,
+   "w": 110,
+   "h": 108,
+   "r": 8
+  },
+  {
+   "look": "outline",
+   "x": 429,
+   "y": 7,
+   "w": 1128,
+   "h": 182,
+   "r": 10
+  },
+  {
+   "look": "outline",
+   "x": 572,
+   "y": 17,
+   "w": 625,
+   "h": 165,
+   "r": 10
+  },
+  {
+   "look": "outline",
+   "x": 1564,
+   "y": 7,
+   "w": 298,
+   "h": 182,
+   "r": 10
+  }
+ ],
+ "texts": [
+  {
+   "x": 229,
+   "y": 32,
+   "text": "CLIP",
+   "size": 7
+  },
+  {
+   "x": 229,
+   "y": 46,
+   "text": "-3",
+   "size": 7
+  },
+  {
+   "x": 229,
+   "y": 60,
+   "text": "-6",
+   "size": 7
+  },
+  {
+   "x": 229,
+   "y": 74,
+   "text": "-12",
+   "size": 7
+  },
+  {
+   "x": 229,
+   "y": 88,
+   "text": "-18",
+   "size": 7
+  },
+  {
+   "x": 229,
+   "y": 102,
+   "text": "-24",
+   "size": 7
+  },
+  {
+   "x": 229,
+   "y": 116,
+   "text": "-40",
+   "size": 7
+  },
+  {
+   "x": 1319,
+   "y": 39,
+   "text": "PUSH",
+   "size": 7
+  },
+  {
+   "x": 1319,
+   "y": 77,
+   "text": "TURN",
+   "size": 7
+  },
+  {
+   "x": 1307,
+   "y": 126,
+   "text": "PUSH",
+   "size": 7
+  },
+  {
+   "x": 1307,
+   "y": 164,
+   "text": "TURN",
+   "size": 7
+  },
+  {
+   "x": 1523,
+   "y": 137,
+   "text": "PUSH",
+   "size": 7
+  },
+  {
+   "x": 1520,
+   "y": 174,
+   "text": "TURN",
+   "size": 7
+  },
+  {
+   "x": 1944,
+   "y": 174,
+   "text": "POWER",
+   "size": 7
+  }
+ ],
+ "lines": [
+  {
+   "x1": 1172,
+   "y1": 57,
+   "x2": 1219,
+   "y2": 57
+  },
+  {
+   "x1": 1172,
+   "y1": 99,
+   "x2": 1359,
+   "y2": 99
+  },
+  {
+   "x1": 1172,
+   "y1": 137,
+   "x2": 1215,
+   "y2": 137
+  }
+ ],
+ "controls": [
+  {
+   "kind": "screen",
+   "id": "screen",
+   "label": "display",
+   "text": "",
+   "row": null,
+   "why": "a display; the Panel table lists controls only",
+   "x": 635,
+   "y": 42,
+   "w": 410,
+   "h": 115
+  },
+  {
+   "kind": "key",
+   "id": "rta",
+   "label": "RTA",
+   "text": "RTA",
+   "row": "C16",
+   "x": 332,
+   "y": 23,
+   "w": 61,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "compare",
+   "label": "COMPARE",
+   "text": "COMPARE",
+   "row": "C17",
+   "x": 320,
+   "y": 84,
+   "w": 60,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "meter",
+   "label": "METER",
+   "text": "METER",
+   "row": "C19",
+   "x": 177,
+   "y": 144,
+   "w": 60,
+   "h": 28
+  },
+  {
+   "kind": "key",
+   "id": "memory",
+   "label": "MEMORY",
+   "text": "MEMORY",
+   "row": "C18",
+   "x": 310,
+   "y": 144,
+   "w": 61,
+   "h": 28
+  },
+  {
+   "kind": "key",
+   "id": "page",
+   "label": "PAGE",
+   "text": "PAGE",
+   "row": "C6",
+   "x": 465,
+   "y": 23,
+   "w": 62,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "a",
+   "label": "A",
+   "text": "A",
+   "row": "C4",
+   "x": 457,
+   "y": 84,
+   "w": 60,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "b",
+   "label": "B",
+   "text": "B",
+   "row": "C5",
+   "x": 445,
+   "y": 144,
+   "w": 62,
+   "h": 28
+  },
+  {
+   "kind": "knob",
+   "id": "wheel1",
+   "label": "UPPER wheel",
+   "text": "",
+   "row": "C1",
+   "cx": 1262,
+   "cy": 62,
+   "r": 38
+  },
+  {
+   "kind": "knob",
+   "id": "wheel3",
+   "label": "LOWER wheel",
+   "text": "",
+   "row": "C3",
+   "cx": 1257,
+   "cy": 147,
+   "r": 38
+  },
+  {
+   "kind": "knob",
+   "id": "wheel2",
+   "label": "LARGE wheel",
+   "text": "",
+   "row": "C2",
+   "cx": 1437,
+   "cy": 102,
+   "r": 75
+  },
+  {
+   "kind": "key",
+   "id": "geq",
+   "label": "GEQ",
+   "text": "GEQ",
+   "row": "C7",
+   "x": 1589,
+   "y": 25,
+   "w": 61,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "peq",
+   "label": "PEQ",
+   "text": "PEQ",
+   "row": "C8",
+   "x": 1670,
+   "y": 25,
+   "w": 62,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "deq",
+   "label": "DEQ",
+   "text": "DEQ",
+   "row": "C9",
+   "x": 1752,
+   "y": 25,
+   "w": 60,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "width",
+   "label": "WIDTH",
+   "text": "WIDTH",
+   "row": "C10",
+   "x": 1602,
+   "y": 85,
+   "w": 62,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "fbd",
+   "label": "FBD",
+   "text": "FBD",
+   "row": "C12",
+   "x": 1683,
+   "y": 85,
+   "w": 62,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "dyn",
+   "label": "DYN",
+   "text": "DYN",
+   "row": "C11",
+   "x": 1765,
+   "y": 85,
+   "w": 60,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "util",
+   "label": "UTILITY",
+   "text": "UTILITY",
+   "row": "C15",
+   "x": 1592,
+   "y": 145,
+   "w": 62,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "io",
+   "label": "I/O",
+   "text": "I/O",
+   "row": "C13",
+   "x": 1672,
+   "y": 145,
+   "w": 62,
+   "h": 27
+  },
+  {
+   "kind": "key",
+   "id": "bypass",
+   "label": "BYPASS",
+   "text": "BYPASS",
+   "row": "C14",
+   "x": 1755,
+   "y": 145,
+   "w": 62,
+   "h": 27
+  },
+  {
+   "kind": "switch",
+   "id": "power",
+   "label": "POWER",
+   "text": "",
+   "row": null,
+   "why": "the mains switch; not in the Panel table",
+   "x": 1897,
+   "y": 42,
+   "w": 95,
+   "h": 110
+  }
+ ]
+}

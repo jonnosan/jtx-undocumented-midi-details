@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing, to scale from the quick start guide |
 | C14 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md) | Tag lines and sources for every table row |
 | C13 | 30 Dec 2026 | [midi-documented.md](midi-documented.md#D9) | Flash-transfer row matches the SysEx document |
 | C12 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#the-boot-loader) | Boot loader read; application checksum; recovery tried on a unit |
