@@ -57,6 +57,7 @@ hr-16 = { kind = "drum machine", form = "desktop" }
 iconnectivity = { kind = "interface", form = "desktop" }
 jp-8080 = { kind = "synth", form = "rack" }
 juno-106 = { kind = "synth", form = "keyboard-with-rack-family" }
+juno-60 = { kind = "synth", form = "keyboard" }
 jv-1080 = { kind = "synth", form = "rack" }
 jamman = { kind = "fx", form = "rack" }
 jv-880 = { kind = "synth", form = "rack" }

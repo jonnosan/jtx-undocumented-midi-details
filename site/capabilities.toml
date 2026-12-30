@@ -79,11 +79,12 @@ proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "mpc60", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "jv-880", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300", "fx2000", "prophet-2002", "rx5", "ddd-1", "electribe-2", "sh-101", "juno-106"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "mpc60", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "jv-880", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300", "fx2000", "prophet-2002", "rx5", "ddd-1", "electribe-2", "sh-101", "juno-106", "juno-60"]
 
 [capabilities.service-mode.notes]
 sh-101 = { note = "LOAD + KEY TRANSPOSE at power-on: test levels for adjustment", file = "boot-and-firmware.md", anchor = "K2" }
 juno-106 = { note = "KEY TRANSPOSE at power-on: the service notes' test mode", file = "boot-and-firmware.md", anchor = "K1" }
+juno-60 = { note = "Service notes: assigner, panel and RAM tests from keys and a plug", file = "boot-and-firmware.md", anchor = "K1" }
 electribe-2 = { note = "Power-on keys open Korg's factory tests; page names in 2.02", file = "boot-and-firmware.md", anchor = "K4" }
 prophet-2002 = { note = "Model 879 diagnostic disk with a footswitch in AUX at power-on", file = "boot-and-firmware.md", anchor = "K1" }
 
@@ -295,11 +296,12 @@ voiceprism-plus = { note = "Loader survives a flash erase; resend clear-flash an
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "jv-880", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5", "avp-1", "dsp1124p", "dsp1224p", "m300", "spx990", "sh-101", "juno-106"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "jv-880", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5", "avp-1", "dsp1124p", "dsp1224p", "m300", "spx990", "sh-101", "juno-106", "juno-60"]
 
 [capabilities.rom-only.notes]
 sh-101 = { note = "Mask ROM in the 80C49; no loader or update path", file = "boot-and-firmware.md", anchor = "U1" }
 juno-106 = { note = "EPROMs beside µPD7810s, or mask-ROM µPD7811s; chip swaps only", file = "boot-and-firmware.md", anchor = "U1" }
+juno-60 = { note = "Two mask-ROM 8049s; Roland changed IC56 by chip swap", file = "boot-and-firmware.md", anchor = "U1" }
 dsp1124p = { note = "EPROM only; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "U1" }
 dsp1224p = { note = "One-time-programmable EPROM; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "U1" }
 m300 = { note = "ROM swap at U22, U23; 3.5 also needs a custom GAL", file = "boot-and-firmware.md", anchor = "U2" }
@@ -394,11 +396,12 @@ sds-9 = { note = "27128 program EPROM at IC47; no loader documented", file = "bo
 [capabilities.alternative-firmware]
 title = "Alternative or patched firmware exists"
 about = "Someone has written or patched firmware for it (ours or others')."
-devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w", "rz-1", "matrix-1000", "matrix-6r", "mks-70", "microwave", "k1000", "d-110", "mmt-8", "mc-50", "drumulator", "sp-1200", "sh-101", "juno-106"]
+devices = ["e6400", "sr18", "electribe-2", "octatrack", "fcb1010", "midigal", "pyramid", "volca", "bcr32", "a-station", "kordbot", "drum-station", "dsp1000p", "ave-100", "kp3plus", "tb-303", "tr-808", "tr-606", "tr-909", "tr-8", "eos-ultra", "s900", "s950", "s1000", "s3000xl", "s5000", "mpc60", "mpc3000", "mpc2000", "s-700", "sp-404", "tx16w", "rz-1", "matrix-1000", "matrix-6r", "mks-70", "microwave", "k1000", "d-110", "mmt-8", "mc-50", "drumulator", "sp-1200", "sh-101", "juno-106", "juno-60"]
 
 [capabilities.alternative-firmware.notes]
 sh-101 = { note = "Tubbutec SH-1oh1, a commercial replacement CPU with MIDI", file = "sources.md", anchor = "A2" }
 juno-106 = { note = "Kiwi-106, a commercial upgrade with its own firmware (reported)", file = "boot-and-firmware.md", anchor = "U4" }
+juno-60 = { note = "Tubbutec Juno-66 replaces the assigner CPU", file = "boot-and-firmware.md", anchor = "U2" }
 drumulator = { note = "HKA D8KM board: a modified P3.00 program for each of eight kits", file = "hardware.md", anchor = "Logical: modified firmware" }
 e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "eos-4.63.md", anchor = "EOS 4.63: a patched Classic EOS with a SysEx monitor" }
 sr18 = { note = "Our unofficial V2.07 adds a SysEx ping/peek/poke/call monitor", file = "firmware-v2.07.md", anchor = "SR-18 / XR20 \"V2.07\": an unofficial firmware with a SysEx monitor" }
@@ -447,11 +450,12 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "juno-106"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "juno-106", "juno-60"]
 
 
 [capabilities.not-yet-studied.notes]
 juno-106 = { note = "Documents only; MAME's set names both 8 KB programs", file = "README.md", anchor = "I3" }
+juno-60 = { note = "Documents only; the -238 assigner image is in MAME", file = "README.md", anchor = "I3" }
 avp-1 = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
 dsp1100p = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
 atr-1a = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
@@ -508,6 +512,7 @@ sds-9 = { note = "6.0 read: no SysEx handler found, though dumps are documented"
 [aliases]
 sh-101 = ["SH101", "SH 101", "Roland SH-101"]
 juno-106 = ["Juno 106", "Juno106", "JU-106", "Roland Juno-106", "Juno-106S", "HS-60", "HS60"]
+juno-60 = ["Juno 60", "Juno60", "JU-60", "Roland Juno-60"]
 dsp1124p = ["DSP 1124P", "DSP-1124P", "DSP1124"]
 dsp1224p = ["DSP 1224P", "DSP-1224P", "DSP1224", "Modulizer Pro", "Behringer Modulizer Pro"]
 m300 = ["Lexicon 300", "Lexicon Model 300", "Model 300", "300L", "Lexicon 300L"]

@@ -211,6 +211,10 @@ dsp = { family = "Maker's custom chip", part = "Roland ESP (Toshiba TC170C140): 
 cpu = { family = "NEC 8-bit (µPD78xx)", part = "two µPD7810G (with 2764 EPROMs) or µPD7811G-101/-102, 12 MHz: master and slave", rows = ["P1", "H1", "H2"], chips = ["upd7811"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "six A1QH80017A VCF/VCA chips, three MC5534A wave generators, DCOs clocked by two 8253s", rows = ["H6", "H7", "K1"], chips = [] }
 
+[devices.juno-60]
+cpu = { family = "Intel MCS-48", part = "two NEC µPD8049C mask-ROM parts: IC56 assigner (-238, later -380), IC14 panel (-028)", rows = ["P1", "H1", "H2"], chips = ["mcs48"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "six DCOs clocked by two 8253 counters; IR3109 VCF, BA662 VCA per voice; MN3009 chorus", rows = ["K1", "H9", "H10"], chips = [] }
+
 [devices.jv-1080]
 cpu = { family = "Hitachi SuperH", part = "JV-1080: HD6437034 (SH-1), 64 KB inside; JV-880: HD6435328 (H8/532), 20 MHz", rows = ["P2", "J1", "P1", "H1"], chips = ["sh7034", "h8532"] }
 dsp = { family = "Maker's custom chip", part = "JV-1080: Roland XP (MBCS30109); JV-880: Roland GP4 (TC6116AF)", rows = ["P5", "J3", "H3"], chips = ["roland-xp", "roland-gp4"] }
@@ -1988,13 +1992,13 @@ emulators = [
 [toolchains."Intel MCS-48"]
 id = "P31"
 ghidra = "built in"
-ghidra_how = "8048 (the MCS-48 family, the 80C49 included)"
+ghidra_how = "8048, which covers the 8049 and 8039; program memory in 2 KB banks (SEL MB0, MB1)"
 ghidra_url = "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors/8048"
 disassemblers = [
-  { name = "MAME unidasm", url = "https://github.com/mamedev/mame/blob/master/src/tools/unidasm.cpp" },
+  { name = "MAME unidasm", url = "https://github.com/mamedev/mame/blob/master/src/devices/cpu/mcs48/mcs48dsm.cpp" },
 ]
 compilers = [
-  { name = "AS (MCS-48)", url = "http://john.ccac.rwth-aachen.de:8000/as/cpulist.html" },
+  { name = "AS (8048, 8041, 8021, 8022)", url = "http://john.ccac.rwth-aachen.de:8000/as/cpulist.html" },
 ]
 emulators = [
   { name = "MAME mcs48", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/mcs48" },
