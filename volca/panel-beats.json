@@ -1,6 +1,6 @@
 {
  "device": "volca beats",
- "source": "measured 30 Dec 2026 (photos of a unit; positions approximate); the step-9 and step-10 legends can't be read in the photos and are left out",
+ "source": "measured 30 Dec 2026 (photos of a unit; positions approximate); the part names of keys 9 and 10 (AGOGO, CRASH), too faint in the photos, reported by the unit's owner",
  "view": [
   60,
   135,
@@ -306,6 +306,18 @@
    "x": 852.6,
    "y": 674,
    "text": "GLOBAL",
+   "size": 8
+  },
+  {
+   "x": 615.4,
+   "y": 688,
+   "text": "AGOGO",
+   "size": 8
+  },
+  {
+   "x": 674.7,
+   "y": 688,
+   "text": "CRASH",
    "size": 8
   }
  ],
