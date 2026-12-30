@@ -207,6 +207,10 @@ dsp = { family = "Not identified", part = "", rows = ["H9"], chips = [] }
 cpu = { family = "Hitachi H8", part = "H8/3002, advanced mode, 16 MHz", rows = ["P1", "H1"], chips = ["h83002"] }
 dsp = { family = "Maker's custom chip", part = "Roland ESP (Toshiba TC170C140): five on the JP-8080, four on the JP-8000", rows = ["P2", "H2"], chips = ["roland-esp"] }
 
+[devices.juno-106]
+cpu = { family = "NEC 8-bit (µPD78xx)", part = "two µPD7810G (with 2764 EPROMs) or µPD7811G-101/-102, 12 MHz: master and slave", rows = ["P1", "H1", "H2"], chips = ["upd7811"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "six A1QH80017A VCF/VCA chips, three MC5534A wave generators, DCOs clocked by two 8253s", rows = ["H6", "H7", "K1"], chips = [] }
+
 [devices.jv-1080]
 cpu = { family = "Hitachi SuperH", part = "JV-1080: HD6437034 (SH-1), 64 KB inside; JV-880: HD6435328 (H8/532), 20 MHz", rows = ["P2", "J1", "P1", "H1"], chips = ["sh7034", "h8532"] }
 dsp = { family = "Maker's custom chip", part = "JV-1080: Roland XP (MBCS30109); JV-880: Roland GP4 (TC6116AF)", rows = ["P5", "J3", "H3"], chips = ["roland-xp", "roland-gp4"] }
