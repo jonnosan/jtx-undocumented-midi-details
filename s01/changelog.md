@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C8 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing added |
 | C7 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra kit: six SysEx parameter handlers added |
 | C6 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C5 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
