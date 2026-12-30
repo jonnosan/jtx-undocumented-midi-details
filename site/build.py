@@ -358,8 +358,12 @@ def panel_svg(slug, p):
     out = [f'<svg class="panel" viewBox="{x0} {y0} {w} {h}" role="img" aria-label="{esc(p["device"])} front panel">']
     for s in sorted(p.get("shapes", []), key=lambda s: s["look"] == "lamp"):  # lights on top of the keys they sit on
         out.append(f'<rect class="{esc(s["look"])}" x="{s["x"]}" y="{s["y"]}" width="{s["w"]}" height="{s["h"]}" rx="{s.get("r", 0)}"/>')
+    for ln in p.get("lines", []):  # printed lines that join things (a key to the lights it sets)
+        out.append(f'<line class="outline" x1="{ln["x1"]}" y1="{ln["y1"]}" x2="{ln["x2"]}" y2="{ln["y2"]}"/>')
     for t in p.get("texts", []):
-        out.append(f'<text x="{t["x"]}" y="{t["y"]}" font-size="{t.get("size", 14)}">{esc(t["text"])}</text>')
+        turn = f' transform="rotate({t["rotate"]} {t["x"]} {t["y"]})"' if t.get("rotate") else ""  # e.g. -90: reads bottom to top
+        line = ' class="online"' if t.get("on_line") else ""  # printed in a frame's line: the line breaks round it
+        out.append(f'<text x="{t["x"]}" y="{t["y"]}" font-size="{t.get("size", 14)}"{turn}{line}>{esc(t["text"])}</text>')
     lamps = [o for o in out if 'class="lamp"' in o]
     out = [o for o in out if o not in lamps]
     for c in p["controls"]:
@@ -373,6 +377,15 @@ def panel_svg(slug, p):
         size = c.get("size") or max(6.0, min(16.0, (c.get("h") or 2 * c["r"]) / 3.2,
                                          across * .9 / (.62 * max([len(x) for x in lines] or [1]))))
         top = cy + size * .35 - size * .55 * (len(lines) - 1)
+        at = c.get("text_at", p.get("key_text")) if c["kind"] == "key" else None
+        if at in ("below", "above"):  # printed beside the key (under it, or over the top row of a stack), not on it
+            size = c.get("size") or p.get("key_text_size", 7)  # one size for the whole panel
+            if len(lines) == 1 and " " in lines[0] and len(lines[0]) * .6 * size > across * 1.15:
+                words = lines[0].split(" ")  # too wide for its key: two lines, split near the middle
+                cut = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
+                lines = [" ".join(words[:cut]), " ".join(words[cut:])]
+            half = (c.get("h") or 2 * c["r"]) / 2
+            top = cy + half + size * 1.05 if at == "below" else cy - half - size * .35 - size * 1.1 * (len(lines) - 1)
         label = (f'<text x="{cx:.1f}" y="{top:.1f}" font-size="{size:.1f}">'
                  + "".join(f'<tspan x="{cx:.1f}" dy="{0 if i == 0 else size * 1.1:.1f}">{esc(x)}</tspan>' for i, x in enumerate(lines))
                  + "</text>") if lines else ""
@@ -428,7 +441,7 @@ th{background:var(--hi)}tr:has(:target){background:#ff03}[id]{scroll-margin-top:
 th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}th[aria-sort=ascending] button:after{content:" ▲"}th[aria-sort=descending] button:after{content:" ▼"}
 .grid>main:only-child{grid-column:1/-1}
 .hub dd a{white-space:nowrap}@media(max-width:480px){.hub{grid-template-columns:minmax(0,1fr)}.hub dd{margin-bottom:.4rem}}
-.panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}
+.panel{width:100%;height:auto;max-height:70vh;margin:.4rem 0}.panel .body{fill:var(--hi);stroke:var(--line);stroke-width:2}.panel .well{fill:var(--bg);stroke:var(--line)}.panel .outline{fill:none;stroke:var(--mut);stroke-width:1.5}.panel .lamp{fill:var(--mut)}.panel .c{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}.panel a:hover .c,.panel a:focus .c{fill:var(--line)}.panel .x{fill:var(--hi);stroke:var(--mut);stroke-dasharray:4 3}.panel text{fill:var(--fg);font-family:inherit;text-anchor:middle;pointer-events:none}.panel text.online{stroke:var(--hi);stroke-width:5;paint-order:stroke}
 .copied{position:fixed;bottom:1rem;right:1rem;background:var(--fg);color:var(--bg);padding:.3rem .7rem;border-radius:.3rem}pre.mermaid{background:none;text-align:center}#search{margin:.4rem 0;--pagefind-ui-text:var(--fg);--pagefind-ui-primary:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--hi);--pagefind-ui-font:inherit;--pagefind-ui-scale:.8}
 """
 

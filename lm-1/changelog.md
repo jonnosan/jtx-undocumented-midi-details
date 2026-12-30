@@ -4,7 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
-| C7 | 30 Dec 2026 | [menu-map.md](menu-map.md#panel), [panel.json](panel.json) | Front panel drawing from a public-domain photo |
+| C7 | 30 Dec 2026 | [menu-map.md](menu-map.md#panel), [panel.json](panel.json) | Front panel drawing from photos |
 | C6 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C5 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C4 | 28 Dec 2026 | [sources.md](sources.md) | More earlier projects credited |
