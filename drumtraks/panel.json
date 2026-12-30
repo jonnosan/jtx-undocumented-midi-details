@@ -221,7 +221,7 @@
   {
    "kind": "led",
    "id": "cass_save_led",
-   "label": "? light above SAVE",
+   "label": "light above CASSETTE SAVE (no printed legend)",
    "row": null,
    "cx": 192,
    "cy": 111,
