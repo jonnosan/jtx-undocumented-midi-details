@@ -506,7 +506,7 @@ tsr-24s = { note = "2.30 read: only documented messages; SysEx procedures banked
 jamman = { note = "One image read: control changes 0-11 acted on; no SysEx parser", file = "README.md", anchor = "S2" }
 dps-v55 = { note = "Documents and MAME only; Sony's MIDI guide not found", file = "README.md", anchor = "S2" }
 dsp1424p = { note = "Documents only; try the DSP1000P's undocumented SysEx set", file = "README.md", anchor = "S2" }
-dm-pro = { note = "2.00 read for text only: CPU not identified", file = "README.md", anchor = "S2" }
+dm-pro = { note = "2.00 read for text only; H8/510 code not disassembled", file = "README.md", anchor = "S2" }
 lxp-15 = { note = "2.00 read: only the documented 06 06 header is checked", file = "README.md", anchor = "S2" }
 morpheus = { note = "Documents only; program chips and versions not found", file = "README.md", anchor = "S2" }
 sg01 = { note = "Documents only; the manual's SysEx chapter not read", file = "README.md", anchor = "S2" }

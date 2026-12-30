@@ -68,8 +68,8 @@ cpu = { family = "Analog Devices Blackfin", part = "ADSP-BF531 (V1 hardware: an 
 dsp = { family = "Analog Devices SHARC", part = "2 × ADSP-21065L", rows = ["H3"], chips = ["sharc21065"] }
 
 [devices.dm-pro]
-cpu = { family = "Not identified", part = "main processor not named and not 68000-family (code); trigger processor not named", rows = ["P1", "H1"], chips = [] }
-dsp = { family = "Not identified", part = "64-voice sample playback, 16 MB ROM; effects from the Q20", rows = ["P3", "P4"], chips = [] }
+cpu = { family = "Hitachi H8/500", part = "Hitachi H8/510, 24 MHz crystal (service manual schematic); trigger processor not named", rows = ["P1", "H1"], chips = ["h8510"] }
+dsp = { family = "Maker's custom chip", part = "Alesis SG2 voice and effects ASIC, 64 voices, 16 MB sound ROM", rows = ["H6", "P3", "P4"], chips = [] }
 
 [devices.dmx]
 cpu = { family = "Zilog Z80", part = "Z80, 2.456 MHz", rows = ["H1", "P1"], chips = ["z80"] }
