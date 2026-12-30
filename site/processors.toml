@@ -176,8 +176,8 @@ cpu = { family = "Intel 8051 family", part = "Winbond W78C032", rows = ["H1", "H
 dsp = { family = "None (no audio)", part = "", rows = [], chips = [] }
 
 [devices.fx2000]
-cpu = { family = "Arm Cortex-M", part = "STM32F10x (Cortex-M3), probably STM32F103RCT6", rows = ["H1"], chips = ["cm3-stm32f1"] }
-dsp = { family = "Motorola DSP56k", part = "Freescale DSPB56364 (DSP56300 family)", rows = ["H2"], chips = ["dsp56300"] }
+cpu = { family = "Arm Cortex-M", part = "STM32F103RC (Cortex-M3), 256 KB flash; the 3 by marking, inferred", rows = ["H1"], chips = ["cm3-stm32f1"] }
+dsp = { family = "Motorola DSP56k", part = "Freescale DSPB56364 (DSP56300 family), loaded over SPI by the controller", rows = ["H2", "E1"], chips = ["dsp56300"] }
 
 [devices.fz-10m]
 cpu = { family = "x86", part = "NEC V50 (µPD70216), 16 MHz", rows = ["P1", "H1"], chips = ["v50"] }

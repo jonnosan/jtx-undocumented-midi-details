@@ -112,6 +112,7 @@ rows = [
   { device = "fcb1010", try = "Send F0 7E 7F 06 01 F7 in normal play and record MIDI OUT, with MERGE off.", learn = "Whether it answers any SysEx besides a dump", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "fcb1010", try = "Step through the global configuration pages without changing anything and note the display.", learn = "What digits each page shows", file = "menu-map.md", anchor = "Q1" },
   { device = "fcb1010", try = "Press UP on the last global page.", learn = "Whether the pages wrap to the first", file = "menu-map.md", anchor = "Q2" },
+  { device = "fx2000", try = "Run SETUP → MIDI → DUMP into a MIDI monitor and count the bytes.", learn = "Whether the dump is one 1,168-byte frame with one preset, as the code has it", file = "midi-documented.md", anchor = "D6" },
   { device = "fz-10m", try = "Hold DISPLAY (or the nearest key) while switching an FZ-10M on.", learn = "Whether the FZ-1's hidden System Tools menu exists on the rack", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "h3000", try = "With SysX on and device 0, send F0 1C 60 00 00 7C 46 45 34 36 42 43 and record MIDI OUT.", learn = "That the documented dump-edit request answers: the baseline for the 7C call reading", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "h3000", try = "In Expert MIDI open MIDI-mon and send a few notes and a clock.", learn = "The monitor's view of incoming bytes, for later probes", file = "midi-documented.md", anchor = "E3" },
