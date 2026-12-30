@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 31 Dec 2026 | [panel-rack.json](panel-rack.json) | Virus Rack front panel drawn from listing photos |
 | C12 | 31 Dec 2026 | [panel-a.json](panel-a.json) | Virus A desktop drawn from listing photos |
 | C11 | 31 Dec 2026 | [panel-b.json](panel-b.json) | b drawing renamed from panel.json; more models now drawn |
 | C10 | 31 Dec 2026 | [panel-b.json](panel-b.json) | Virus b desktop front panel drawn from a listing photo |
