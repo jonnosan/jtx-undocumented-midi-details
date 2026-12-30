@@ -143,6 +143,7 @@ studio-vocalist = { kind = "fx", form = "rack" }
 su200 = { kind = "sampler", form = "desktop" }
 tanzbar = { kind = "drum machine", form = "desktop" }
 tanzbar-2 = { kind = "drum machine", form = "desktop" }
+tanzmaus = { kind = "drum machine", form = "desktop" }
 tb-303 = { kind = "synth", form = "desktop" }
 td-3 = { kind = "synth", form = "desktop" }
 tg77 = { kind = "synth", form = "rack" }

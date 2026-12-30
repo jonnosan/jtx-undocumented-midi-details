@@ -271,6 +271,8 @@ rows = [
   { device = "tanzbar", message = "Any Tanzbär bank dump (SysEx)", effect = "Always accepted: replaces the current bank of 16 patterns", kind = "erases or overwrites", file = "midi-documented.md", anchor = "R5" },
   { device = "tanzbar-2", message = "Sample transfer `F0 00 21 0B 0A 00 02 …`", effect = "Replaces the sample in that slot", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "X2" },
   { device = "tanzbar-2", message = "OS `.syx` in the update loader", effect = "Rewrites the OS; a generic SysEx tool left one unit stuck in the loader", kind = "writes flash or memory", file = "boot-and-firmware.md", anchor = "U4" },
+  { device = "tanzmaus", message = "A Tanzmaus bank dump (SysEx), sequencer stopped", effect = "Replaces the selected bank of 16 patterns", kind = "erases or overwrites", file = "midi-documented.md", anchor = "R6" },
+  { device = "tanzmaus", message = "Sample upload `F0 00 21 0B 04 00 06 …`", effect = "Replaces a sample slot", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "X3" },
   { device = "td-3", message = "`F0 00 20 32 00 01 0A 58 F7`", effect = "Overwrites all 64 patterns with random ones, without confirmation", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "T10" },
   { device = "td-3", message = "`F0 00 20 32 00 01 0A 7D F7`", effect = "Puts the settings back to factory defaults; patterns are kept", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "T7" },
   { device = "td-3", message = "`F0 00 20 32 00 01 0A 78 <group> <pattern> …`", effect = "Writes that stored pattern", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "T9" },
