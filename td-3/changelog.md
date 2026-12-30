@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C14 | 30 Dec 2026 | [panel.json](panel.json) | Panel re-measured from photos of a unit; legends added |
 | C13 | 30 Dec 2026 | [panel.json](panel.json) | Top panel drawing, from the quick start guide |
 | C12 | 30 Dec 2026 | [file-formats.md](file-formats.md), [hardware.md](hardware.md) | Tag line on single-source tables |
 | C11 | 30 Dec 2026 | [compare-td-3-tb-303.md](compare-td-3-tb-303.md) | TB-303 loader named line-gated |
