@@ -551,6 +551,10 @@ dsp = { family = "Not identified", part = "under a soldered shield", rows = ["H7
 cpu = { family = "Not identified", part = "not identified; an Atmel USB driver used for updates suggests an Atmel part (inferred)", rows = ["H1"], chips = [] }
 dsp = { family = "None (analogue or discrete circuits)", part = "14 analogue drum voices and two simple synth voices", rows = ["K1", "K5"], chips = [] }
 
+[devices.tanzbar-2]
+cpu = { family = "Not identified", part = "not identified", rows = ["H1"], chips = [] }
+dsp = { family = "Not identified", part = "analogue drums and bass synth; sample voices from an unidentified source, with analogue filters", rows = ["K1", "K2", "K3"], chips = [] }
+
 [devices.tb-303]
 cpu = { family = "NEC 4-bit (µCOM-43)", part = "µPD650C-133", rows = ["H1"], chips = ["upd650"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H6"], chips = [] }

@@ -201,7 +201,7 @@ nord-rack-2 = { note = "2X: a magic value at reset enters a MIDI OS loader (code
 [capabilities.field-update]
 title = "Firmware updatable by the owner"
 about = "The maker issued updates an owner can install (by SysEx, USB, card, floppy, audio or a web page)."
-devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge", "bcr32", "mr-8", "mr-8mk2", "tt606", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000xl", "s5000", "z4", "mpc2000", "s-550", "s-700", "sp-404", "tx16w", "a5000", "asr-10", "k2000", "virus", "virus-ti", "microwave", "jp-8080", "voiceprism-plus", "eclipse", "tanzbar"]
+devices = ["e6400", "a-station", "td-3", "deq2496", "opsix", "tr-8", "minibrute-2s", "volca", "bass-station-2", "pyramid", "kp3plus", "rev2496", "vf-1", "bigsky", "iconnectivity", "motu-828mk3", "kordbot", "midigal", "electribe-2", "octatrack", "ave-100", "sr18", "studio-bridge", "bcr32", "mr-8", "mr-8mk2", "tt606", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-1200", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000xl", "s5000", "z4", "mpc2000", "s-550", "s-700", "sp-404", "tx16w", "a5000", "asr-10", "k2000", "virus", "virus-ti", "microwave", "jp-8080", "voiceprism-plus", "eclipse", "tanzbar", "tanzbar-2"]
 
 [capabilities.field-update.notes]
 eclipse = { note = "CompactFlash card or serial updater; Eventide publishes V4.01", file = "boot-and-firmware.md", anchor = "U1" }
@@ -258,6 +258,7 @@ microwave = { note = "Microwave II: OS as a MIDI file, any time; format decoded"
 jp-8080 = { note = "JP-8000: OS 1.05 as an SMF; SysEx updater in boot code", file = "boot-and-firmware.md", anchor = "U1" }
 voiceprism-plus = { note = "SysEx files over MIDI after a panel code; flash erased first", file = "boot-and-firmware.md", anchor = "U1" }
 tanzbar = { note = "Updates over a USB cable soldered to the board (reported)", file = "boot-and-firmware.md", anchor = "U1" }
+tanzbar-2 = { note = "OS .syx over DIN MIDI with MFB's Bootloader tool", file = "boot-and-firmware.md", anchor = "U1" }
 
 [capabilities.recoverable]
 title = "Protected boot loader (a bad update is recoverable)"
@@ -458,7 +459,7 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "juno-106", "juno-60", "dx7", "alpha-juno", "tanzbar"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "juno-106", "juno-60", "dx7", "alpha-juno", "tanzbar", "tanzbar-2"]
 
 
 [capabilities.not-yet-studied.notes]
@@ -519,6 +520,7 @@ xd-5 = { note = "Documents only; Kawai's dump layouts not published", file = "RE
 sds-9 = { note = "6.0 read: no SysEx handler found, though dumps are documented", file = "README.md", anchor = "F4" }
 alpha-juno = { note = "Documents only; no program read", file = "README.md", anchor = "S2" }
 tanzbar = { note = "Documents only; no update file is public", file = "README.md", anchor = "I3" }
+tanzbar-2 = { note = "Documents only; sample SysEx known from a third-party app", file = "README.md", anchor = "S2" }
 
 [aliases]
 sh-101 = ["SH101", "SH 101", "Roland SH-101"]
@@ -666,6 +668,7 @@ xd-5 = ["XD5", "XD 5", "Kawai XD-5", "Kawai XD5", "XD-5 Percussion Synthesizer"]
 sds-9 = ["SDS9", "SDS 9", "Simmons SDS9", "Simmons SDS 9", "Simmons SDS-9"]
 alpha-juno = ["Alpha Juno", "AlphaJuno", "αJuno", "Alpha Juno-1", "Alpha Juno-2", "Alpha Juno 1", "Alpha Juno 2", "JU-1", "JU-2", "JU1", "JU2", "Roland Alpha Juno", "HS-10", "HS-80", "SynthPlus 10", "SynthPlus 80"]
 tanzbar = ["Tanzbär", "Tanzbaer", "Tanzbar", "Tanzbär mk1", "Tanzbar mk1", "MFB Tanzbär"]
+tanzbar-2 = ["Tanzbär 2", "Tanzbaer 2", "Tanzbar 2", "Tanzbär2", "Tanzbar2", "MFB Tanzbär 2"]
 
 # Firmware written or patched for devices here: the wiki's "Patched firmware" page, in this order.
 [patched-firmware]
