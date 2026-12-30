@@ -11,7 +11,7 @@
 [capabilities.remote-panel]
 title = "Remote front panel"
 about = "Buttons can be pressed and/or the display read over MIDI, USB or SCSI: on stock firmware, by the maker's document, or by the code (see each page for which, and whether it was tried on a unit)."
-devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station", "pyramid", "kordbot", "electribe-2", "eos-ultra", "s3000xl", "s5000", "z4", "a5000", "asr-10", "k2000", "hr-16", "microwave", "tx81z", "tsr-24s", "emulator-iv", "procussion", "planet-phatt", "s-220", "xpander", "vf-1"]
+devices = ["e6400", "orbit-9090", "deq2496", "pcm80", "rev2496", "studio-bridge", "sr18", "qy70", "a-station", "drum-station", "pyramid", "kordbot", "electribe-2", "eos-ultra", "s3000xl", "s5000", "z4", "a5000", "asr-10", "k1000", "k2000", "hr-16", "microwave", "tx81z", "tsr-24s", "emulator-iv", "procussion", "planet-phatt", "s-220", "xpander", "vf-1"]
 
 [capabilities.remote-panel.notes]
 vf-1 = { note = "Screen read by RQ1 7F 00 00; no key press; untried", file = "midi-undocumented.md", anchor = "U6" }
@@ -38,6 +38,7 @@ s5000 = { note = "SysEx key presses (code); USB screen read reported, not in cod
 z4 = { note = "SysEx key presses and screen clicks reported; USB MIDI inject in code", file = "midi-documented.md", anchor = "P1" }
 a5000 = { note = "Documented switch-remote SysEx presses every key and knob; no screen read", file = "midi-documented.md", anchor = "Switch remote" }
 asr-10 = { note = "Documented virtual button press; reported unusable on OS 3.53", file = "midi-documented.md", anchor = "X10" }
+k1000 = { note = "Documented SysEx: any panel button, and the display text sent back", file = "midi-documented.md", anchor = "D6" }
 k2000 = { note = "Documented SysEx: any button, alpha wheel, text and graphics screen read", file = "midi-documented.md", anchor = "P1" }
 hr-16 = { note = "Service-manual SysEx presses RECORD, selects patterns, drives step edit", file = "midi-documented.md", anchor = "S2" }
 microwave = { note = "Microwave II: documented, handled in 2.33: buttons, encoders, LCD read", file = "midi-documented.md", anchor = "R2" }
@@ -156,7 +157,7 @@ jamman = { note = "RESET/BYPASS + FUNCTION at power-on: 16 diagnostics and tools
 lxp-15 = { note = "VIEW held at power-on: 33 diagnostics; Clear All RAM erases", file = "boot-and-firmware.md", anchor = "K1" }
 proteus = { note = "Power-on keys open 13-item diagnostics (code); XR 2.00 dormant serial monitor", file = "boot-and-firmware.md", anchor = "K1" }
 morpheus = { note = "Reported: both cursor keys at power-on open diagnostics (UltraProteus)", file = "boot-and-firmware.md", anchor = "K1" }
-k1000 = { note = "Both PROGRAM buttons at power-on start the Test Supervisor (code, untried)", file = "boot-and-firmware.md", anchor = "K1" }
+k1000 = { note = "Both PROGRAM buttons at power-on: Test Supervisor; in the service manual", file = "boot-and-firmware.md", anchor = "K1" }
 u-220 = { note = "Reported: test modes on both units, with battery check and Memory Initialize", file = "boot-and-firmware.md", anchor = "K2" }
 d-110 = { note = "Enter + Number − at power-on: service tests; RAM tests erase", file = "boot-and-firmware.md", anchor = "K1" }
 dpx-1 = { note = "Keys reading as D (0x44) at power-on: 16 service tests; untried", file = "boot-and-firmware.md", anchor = "B7" }
@@ -425,7 +426,7 @@ mc-50 = { note = "QUALEA-500, a third-party system disk (download to come); repo
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "k1000", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "fx2000", "atr-1a", "dsp1100p", "avp-1"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "fx2000", "atr-1a", "dsp1100p", "avp-1"]
 
 [capabilities.not-yet-studied.notes]
 avp-1 = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
@@ -474,7 +475,6 @@ dsp1424p = { note = "Documents only; try the DSP1000P's undocumented SysEx set",
 dm-pro = { note = "Documents only; Alesis's SysEx specification covers the card protocol", file = "README.md", anchor = "S2" }
 lxp-15 = { note = "Documents only; Lexicon documents all eight SysEx types", file = "README.md", anchor = "S2" }
 morpheus = { note = "Documents only; program chips and versions not found", file = "README.md", anchor = "S2" }
-k1000 = { note = "Documents only; no SysEx document found", file = "README.md", anchor = "S2" }
 sg01 = { note = "Documents only; the manual's SysEx chapter not read", file = "README.md", anchor = "S2" }
 m1r = { note = "Documents only; Korg's M1/M1R SysEx function list restated", file = "README.md", anchor = "S1" }
 tg77 = { note = "Documents only; Yamaha's TG77 MIDI data format summarised", file = "README.md", anchor = "S1" }
