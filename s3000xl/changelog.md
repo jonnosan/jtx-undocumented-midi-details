@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the operator's manual |
 | C6 | 30 Dec 2026 | All files | OS 2.00 ROM read; Ghidra kit; key 8255 also at 0x40 |
 | C5 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C4 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
