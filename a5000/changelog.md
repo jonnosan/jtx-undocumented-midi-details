@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the A5000/A4000 owner's manual |
 | C6 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C5 | 29 Dec 2026 | All files | OS 1.50 read: loader, Test Entry, update files, Ghidra kit |
 | C4 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
