@@ -456,7 +456,7 @@ fbq2496 = { note = "No firmware or unit; only the manual's controller map", file
 emulator = { note = "No MIDI as built; documents only, no firmware read", file = "README.md", anchor = "S2" }
 emulator-ii = { note = "Board ROMs read, no MIDI there; the disk OS not read", file = "README.md", anchor = "S2" }
 emulator-iii = { note = "Documents only; EIIIX librarian's MIDI control not described", file = "README.md", anchor = "S2" }
-emax = { note = "E-mu's SysEx document restated; no firmware read", file = "README.md", anchor = "S2" }
+emax = { note = "Boot ROM read, no MIDI there; the disk OS not read", file = "README.md", anchor = "S2" }
 emax-ii = { note = "Emax II SysEx document not found; Emax commands reported", file = "README.md", anchor = "S2" }
 sp-12 = { note = "SysEx path checks E-mu's 18; commands not traced (code)", file = "midi-undocumented.md", anchor = "U1" }
 s900 = { note = "No firmware read; peek, poke and call reported by others", file = "README.md", anchor = "S2" }

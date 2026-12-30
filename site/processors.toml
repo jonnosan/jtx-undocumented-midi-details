@@ -136,7 +136,7 @@ cpu = { family = "Arm (application class)", part = "TI AM1802 (ARM926EJ-S)", row
 dsp = { family = "Analog Devices Blackfin", part = "ADSP-BF523", rows = ["H2"], chips = ["bf"] }
 
 [devices.emax]
-cpu = { family = "National NS32000", part = "NS32008, 8 MHz, with NS32201 timing unit", rows = ["H1", "H2"], chips = ["ns32008"] }
+cpu = { family = "National NS32000", part = "NS32008D-8, 8 MHz, with NS32201 timing unit (MAME: NS32C201)", rows = ["H1", "H2"], chips = ["ns32008"] }
 dsp = { family = "Maker's custom chip", part = "E-mu E-chip (IM374): playback, expansion, volume; SSM2047 analogue filters", rows = ["H3", "H13"], chips = ["emu-echip"] }
 
 [devices.emax-ii]
@@ -1674,7 +1674,7 @@ emulators = [
 [toolchains."National NS32000"]
 id = "P10"
 ghidra = "Ghidra-Rare module"
-ghidra_how = "NS32016 (also NS32532), a community module"
+ghidra_how = "NS32016 (also NS32532), a community module; its NS32016 language also decodes the NS32008"
 ghidra_url = "https://github.com/aleph-void/AV-Ghidra-SLEIGH-NationalSemiconductor-NS32016/blob/ghidra-rare/GHIDRA-RARE.md"
 disassemblers = [
   { name = "MAME unidasm", url = "https://github.com/mamedev/mame/blob/master/src/tools/unidasm.cpp" },
