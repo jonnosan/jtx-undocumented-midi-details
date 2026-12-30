@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C5 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start) | OS 4.40 read: boot copy, test menu, SysEx send, Ghidra kit |
 | C4 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C3 | 28 Dec 2026 | [sources.md](sources.md) | Other projects credited |
 | C2 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
