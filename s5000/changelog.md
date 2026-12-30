@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [panel-s5000.json](panel-s5000.json) | S5000 front panel drawn from a listing photo |
 | C8 | 30 Dec 2026 | [README.md](README.md), [midi-documented.md](midi-documented.md#G13), [ghidra-labels.csv](ghidra-labels.csv) | SysEx key presses traced into the panel key queue |
 | C7 | 30 Dec 2026 | [midi-documented.md](midi-documented.md#X6), [boot-and-firmware.md](boot-and-firmware.md#L7), [midi-undocumented.md](midi-undocumented.md), [ghidra-labels.csv](ghidra-labels.csv) | Load base pinned; 5E values keyed; get and set |
 | C6 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
