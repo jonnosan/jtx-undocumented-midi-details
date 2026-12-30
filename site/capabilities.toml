@@ -79,7 +79,7 @@ proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "mpc60", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "jv-880", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300", "fx2000", "prophet-2002", "rx5"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "mpc60", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "jv-880", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300", "fx2000", "prophet-2002", "rx5", "ddd-1"]
 
 [capabilities.service-mode.notes]
 prophet-2002 = { note = "Model 879 diagnostic disk with a footswitch in AUX at power-on", file = "boot-and-firmware.md", anchor = "K1" }
@@ -174,6 +174,7 @@ mmt-8 = { note = "LOOP + QUANT at power-on: RAM, EPROM, LED, MIDI, tape tests (r
 dsx = { note = "Oberheim's diagnostic cassette loads a test program, tests 0–7", file = "boot-and-firmware.md", anchor = "B4" }
 d4 = { note = "MIDI + DRUMSET at power-on: self test; DM5: DRUMSET + GROUP", file = "boot-and-firmware.md", anchor = "K1" }
 jp-8080 = { note = "Factory test by two power-on key combinations; buttons not resolved (code)", file = "boot-and-firmware.md", anchor = "K1" }
+ddd-1 = { note = "DDD-5 code: TEST MODE banner on a power-on key state; keys unread", file = "boot-and-firmware.md", anchor = "K2" }
 
 [capabilities.reset-loader]
 title = "Hidden factory loader at reset"
@@ -348,7 +349,7 @@ r-8 = { note = "Program on one 128 KB EPROM; updates were chip swaps", file = "b
 hr-16 = { note = "Program on one EPROM; versions 1.01–2.03 were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 sr-16 = { note = "Program in ROM, no loader; updates were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 rx5 = { note = "Two banked EPROMs swapped through YM3802 P6; no update route", file = "boot-and-firmware.md", anchor = "U1" }
-ddd-1 = { note = "Program on a 27C256 EPROM; no loader", file = "boot-and-firmware.md", anchor = "U1" }
+ddd-1 = { note = "Program on a 27C256 EPROM; no loader, no ROM checksum", file = "boot-and-firmware.md", anchor = "U1" }
 rz-1 = { note = "Program in the CPU's mask ROM and a mask ROM beside it", file = "boot-and-firmware.md", anchor = "U1" }
 matrix-1000 = { note = "Socketed 27C256 system EPROM, swapped to update; no loader", file = "boot-and-firmware.md", anchor = "U1" }
 matrix-6r = { note = "One socketed 27256 at U5, swapped to update; no loader", file = "boot-and-firmware.md", anchor = "U1" }
@@ -469,7 +470,7 @@ tr-626 = { note = "Documents only; no program dump is public for either model", 
 r-8 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 hr-16 = { note = "Documents only; the service manual documents eleven SysEx commands", file = "README.md", anchor = "S2" }
 sr-16 = { note = "Documents only; the SysEx dump format is unpublished", file = "README.md", anchor = "S2" }
-ddd-1 = { note = "Documents only; Korg documents its SysEx in the owner's manual", file = "README.md", anchor = "S2" }
+ddd-1 = { note = "Program read: SysEx only on the MIDI page; no remote panel", file = "README.md", anchor = "F7" }
 mks-80 = { note = "Documents only; Roland's MIDI booklet not found", file = "README.md", anchor = "S2" }
 mks-70 = { note = "Documents only; Roland's program not studied, Vecoven's documented", file = "README.md", anchor = "S2" }
 tx81z = { note = "Documents only; others' 1.6 reading corrects PCED's group byte", file = "README.md", anchor = "S2" }
