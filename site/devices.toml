@@ -8,6 +8,7 @@
 
 a-station = { kind = "synth", form = "rack" }
 a5000 = { kind = "sampler", form = "rack" }
+alpha-juno = { kind = "synth", form = "keyboard" }
 asr-10 = { kind = "sampler", form = "keyboard-with-rack-family" }
 atr-1a = { kind = "fx", form = "rack" }
 ave-100 = { kind = "fx", form = "desktop" }

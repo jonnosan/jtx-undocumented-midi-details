@@ -15,6 +15,10 @@ dsp = { family = "Motorola DSP56k", part = "DSP56362", rows = ["H2"], chips = ["
 cpu = { family = "Hitachi SuperH", part = "SH7043A (SH-2); two on the A5000. A3000 not identified", rows = ["P1", "H1"], chips = ["sh7043a"] }
 dsp = { family = "Maker's custom chip", part = "Yamaha SWP30B (two on the A5000)", rows = ["H2"], chips = ["swp30"] }
 
+[devices.alpha-juno]
+cpu = { family = "Intel 8051 family", part = "P8032AH (8052-class, ROM-less), 12 MHz, with a 27128 EPROM", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "Maker's custom chip", part = "Roland MB87123 DCO; analogue IR3R05 filter and amplifier a voice", rows = ["H5", "H6", "K1"], chips = ["roland-mb87123"] }
+
 [devices.asr-10]
 cpu = { family = "Motorola 68k / ColdFire", part = "MC68302 (68000 core with peripherals)", rows = ["P1", "H1"], chips = ["m68302"] }
 dsp = { family = "Maker's custom chip", part = "Ensoniq ES5506 OTTO (voices), ES5510 ESP (effects)", rows = ["H2", "H3"], chips = ["es5506", "es5510"] }
@@ -1477,6 +1481,12 @@ found = []
 [emulators.tc23sc140]
 chip = "Toshiba TC23SC140AF (Roland 15239126, U-220 effects)"
 found = []
+
+[emulators.roland-mb87123]
+chip = "Roland MB87123 (Alpha Juno DCO)"
+found = [
+  { name = "alanmarcero/OpenAM-AlphaJuno2", url = "https://github.com/alanmarcero/OpenAM-AlphaJuno2", match = "exact part", status = "not stated", scope = "a behavioural model of the DCO's waveforms and tuning, run by the JU-2 EPROM on an emulated 8032" },
+]
 
 [emulators.roland-la32]
 chip = "Roland LA32 (MB87136A)"

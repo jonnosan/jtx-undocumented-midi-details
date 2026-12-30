@@ -16,6 +16,7 @@ columns = [
 rows = [
   { device = "a-station", sends = "option", follows = "option", start_stop = "yes", song_position = "no", note = "Start is the only transport message used; Stop and Continue are ignored", file = "midi-documented.md", anchor = "Y1" },
   { device = "a5000", sends = "not stated", follows = "yes", start_stop = "yes", song_position = "not stated", note = "Clock syncs the program LFO and sequencer; Start, Continue, Stop received", file = "midi-documented.md", anchor = "C4" },
+  { device = "alpha-juno", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "No sequencer or arpeggiator; Roland's chart lists no real-time messages", file = "midi-documented.md", anchor = "C14" },
   { device = "asr-10", sends = "not stated", follows = "option", start_stop = "option", song_position = "not stated", note = "Start and stop obeyed only when the clock source is MIDI (reported)", file = "midi-documented.md", anchor = "M2" },
   { device = "bass-station", sends = "no", follows = "option", start_stop = "yes", song_position = "not stated", note = "Rack and Super: the LFO can follow it; on the Super the arpeggiator too", file = "midi-documented.md", anchor = "Y1" },
   { device = "bass-station-2", sends = "yes", follows = "yes", start_stop = "yes", song_position = "no", note = "Sends clock and Start/Stop after FUNCTION + ARP ON; ignores received transport", file = "midi-documented.md", anchor = "W3" },

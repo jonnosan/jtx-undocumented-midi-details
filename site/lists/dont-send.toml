@@ -20,6 +20,7 @@ rows = [
   { device = "a5000", message = "`F0 43 10 58 7F 00 00 F7`", effect = "Undescribed Test Entry; may start a factory test mode (untried)", kind = "reboots or enters loader", file = "midi-undocumented.md", anchor = "U1" },
   { device = "a5000", message = "Bulk dumps, `F0 43 0n 7A …`, Bulk Protect off", effect = "Replace the program, bank, sample or system settings of that name", kind = "erases or overwrites", file = "midi-documented.md", anchor = "Bulk dump" },
   { device = "a5000", message = "Switch remote, `F0 43 1n 58 03 …`", effect = "Remote key presses and knob turns can reach FORMAT, DELETE or LOAD OS", kind = "erases or overwrites", file = "menu-map.md", anchor = "K5" },
+  { device = "alpha-juno", message = "`F0 41 37 0n 23 20 01 …` (BLD bulk dump), after BULK LOAD is armed", effect = "Overwrites the 64 memory tones", kind = "erases or overwrites", file = "midi-documented.md", anchor = "X4" },
   { device = "asr-10", message = "`F0 0F 03 0n 17|1A|1C …`", effect = "Deletes a layer, wavesample or instrument", kind = "erases or overwrites", file = "midi-documented.md", anchor = "X7" },
   { device = "asr-10", message = "`F0 0F 03 0n 14 …`", effect = "Saves an instrument to disk, over a file of the same name (reported)", kind = "erases or overwrites", file = "midi-documented.md", anchor = "X5" },
   { device = "asr-10", message = "`F0 0F 03 0n 1F`–`2F`, `41`–`43` …", effect = "Edits wave data in place (clear, scale, reverse, loops …)", kind = "erases or overwrites", file = "midi-documented.md", anchor = "X9" },

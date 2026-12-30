@@ -56,6 +56,7 @@ volca = [["Volca", "volca"]]
 [vintagesynth]
 # [label, path] pairs on https://www.vintagesynth.com/<path>; checked 29 Dec 2026.
 a5000 = [["Yamaha A3000", "yamaha/a3000"]]
+alpha-juno = [["Roland Alpha Juno-1", "roland/alpha-juno-1"], ["Roland Alpha Juno-2", "roland/alpha-juno-2"]]
 asr-10 = [["Ensoniq ASR-10", "ensoniq/asr-10"], ["Ensoniq EPS-16+", "ensoniq/eps-16"]]
 bass-station = [["Novation Bass Station", "novation/bass-station"]]
 bass-station-2 = [["Novation Bass Station II", "novation/bass_station2"]]
@@ -150,6 +151,7 @@ xpander = [["Oberheim Xpander", "oberheim/xpander"], ["Oberheim Matrix-12", "obe
 [wikipedia]
 # English Wikipedia article titles (a series article where the unit has none of its own); checked 29 Dec 2026.
 a5000 = ["Yamaha A3000"]
+alpha-juno = ["Roland Alpha Juno"]
 asr-10 = ["Ensoniq ASR-10", "Ensoniq EPS-16 Plus"]
 atr-1a = ["AutoTune"]
 avp-1 = ["AutoTune"]
