@@ -14,11 +14,17 @@ needed OCR.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | 2.21 (Revision F), U18 + U17 joined | 8,192 bytes | `129b799c…` | MAME's `obdmx` set; both EPROMs match its SHA-1s (`dmx_f0.u18` `74faf9c0…`, `dmx_f1.u17` `74e7ae87…`) |
+| R2 | 1.00 (Revision B), U18 + U17 joined | 8,192 bytes | `874002a6…` | MAME's `obdmx` set (`dmx_b0.u18` `29448b60…`, `dmx_b1.u17` `fffe4e65…`) |
+| R3 | diagnostic EPROM, `DMX TEST VER.E` | 4,096 bytes | `c362382d…` | MAME's `obdmx` set (`dmx_dbg.u18` `99a64b92…`) |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra), Z80 language | the reads above |
 
 ## Prior art
 

@@ -138,7 +138,7 @@ a5000 = { note = "Test Entry very probably restarts into the factory test progra
 asr-10 = { note = "COMMAND then ENV1: versions, analog inputs, MIDI loop, monitors, ESP tests", file = "boot-and-firmware.md", anchor = "K2" }
 fz-10m = { note = "DISPLAY held at power-on adds System Tools (FZ-1 service manual)", file = "boot-and-firmware.md", anchor = "K1" }
 dsm-1 = { note = "Factory TEST menu in the code; power-on keys not pinned", file = "boot-and-firmware.md", anchor = "Test menu" }
-dmx = { note = "Oberheim's diagnostic EPROM in U18: nine tests, 0 to 8", file = "boot-and-firmware.md", anchor = "K4" }
+dmx = { note = "Diagnostic EPROM in U18: nine tests, 0 to 8; image read", file = "boot-and-firmware.md", anchor = "K4" }
 drumtraks = { note = "ENTER+7 and ENTER+8: MIDI and clock loop-back service tests", file = "boot-and-firmware.md", anchor = "K9" }
 drumulator = { note = "E-mu's debug PROM set runs 14 tests; hidden RS-232 computer mode", file = "boot-and-firmware.md", anchor = "The debug package" }
 tr-626 = { note = "TR-505: CLEAR + INST/METRO at power-on, ten tests; one erases RAM", file = "boot-and-firmware.md", anchor = "K4" }
@@ -456,7 +456,7 @@ mpc2000 = { note = "No firmware read; none found in the documents", file = "READ
 tx16w = { note = "Yamaha's panel and bulk SysEx never published", file = "README.md", anchor = "S2" }
 prophet-2002 = { note = "Documents only; CPU and program not studied by anyone found", file = "README.md", anchor = "S2" }
 fz-10m = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
-dmx = { note = "Documents only; the Revision 4 dump SysEx is unpublished", file = "README.md", anchor = "S2" }
+dmx = { note = "Read builds are pre-MIDI; the Revision 4 dump SysEx is unpublished", file = "README.md", anchor = "F8" }
 drumtraks = { note = "None found; documents only, no firmware read", file = "README.md", anchor = "S2" }
 drumulator = { note = "No MIDI as built; retrofit MIDI known only from reports", file = "README.md", anchor = "S2" }
 tr-626 = { note = "Documents only; no program dump is public for either model", file = "README.md", anchor = "S2" }
