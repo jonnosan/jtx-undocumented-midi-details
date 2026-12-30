@@ -187,7 +187,7 @@ rows = [
   { device = "rev2496", keys = "SETUP", result = "Update mode; waits for the update file", kind = "update", erases = "no", file = "boot-and-firmware.md", anchor = "K2" },
   { device = "rx5", keys = "ACCENT 1", result = "Reloads preset patterns 00–54 and songs 00–02", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "rx5", keys = "-1/NO + +1/YES + START", result = "Initialises everything (reported)", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K2" },
-  { device = "rz-1", keys = "EDIT/RECORD + DELETE + INSERT/AUTO-COMPENSATE + CHAIN/BEAT", result = "RAM test (reported)", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "K1" },
+  { device = "rz-1", keys = "EDIT/RECORD + DELETE + INSERT/AUTO-COMPENSATE + CHAIN/BEAT", result = "RAM test (reported); key and RAM test screens in the program (code)", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "s-550", keys = "Ten-key 1, 2 or 3 (S-330: Left, Down or Right)", result = "Picks the controller: panel only, mouse or RC-100", kind = "option", erases = "no", file = "boot-and-firmware.md", anchor = "B1" },
   { device = "s-550", keys = "Ten-key 1, then a disk procedure", result = "Shows the boot ROM version", kind = "version or info", erases = "no", file = "boot-and-firmware.md", anchor = "B6" },
   { device = "s-700", keys = "F2, then a sample named Dragon and a right double-click in a Monitor page's corner", result = "S-770 Hacker Menu: EEPROM initialise, wave memory check, analog check", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "B3" },

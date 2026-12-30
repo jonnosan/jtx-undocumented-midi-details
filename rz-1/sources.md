@@ -4,19 +4,25 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | Casio, RZ-1 owner's manual (English), a typeset copy | 36 pages | [manuals.fdiskc.com](https://manuals.fdiskc.com/flat/Casio%20RZ-1%20owners%20Manualpdf.pdf) | modes, displays, MIDI, memory backup, specifications |
+| D1 | Casio, RZ-1 owner's manual (English), a typeset copy | 36 pages | [manuals.fdiskc.com](https://manuals.fdiskc.com/flat/Casio%20RZ-1%20owners%20Manualpdf.pdf) | modes, displays, MIDI and its implementation chart (last page), memory backup, specifications; the control-panel figure on page 6 for [panel.json](panel.json) |
 | D2 | Casio, RZ-1 service manual and parts list | — | [ManualsLib](https://www.manualslib.com/manual/984885/Casio-Rz-1.html) | not read; cited by [R-Massive](https://zine.r-massive.com/casio-rz-1-mt-jack/) for the tape format |
 
 Facts are paraphrased from these documents, not quoted; screen texts are quoted as the manual shows them.
 
 ## Firmware builds read
 
-None here. Images exist in the hands of [MAME](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp) and
-[R-Massive](https://zine.r-massive.com/casio-rz-1-firmware-hacking/); none is linked.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | µPD7811 internal mask ROM (`upd7811g-120`) | 4,096 bytes | not yet published here | the MAME `rz1` set, matching it byte for byte; not linked, as Casio never issued it |
+| R2 | program mask ROM (`program`), mapped at `4000` | 16,384 bytes | not yet published here | the MAME `rz1` set, matching it byte for byte; not linked |
+| R3 | sound ROMs `sound_a` (CM5) and `sound_b` (CM6) | 32,768 bytes each | not yet published here | the MAME `rz1` set, matching it byte for byte; identified only, not read |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | Ghidra with the UPD78XX module of [aleph-void/Ghidra-Rare](https://github.com/aleph-void/Ghidra-Rare), `upd78:LE:16:default` | reading R1 and R2 as one image ([quick start](boot-and-firmware.md#ghidra-quick-start)) |
+| T2 | [MAME rz1.cpp](https://github.com/mamedev/mame/blob/master/src/mame/casio/rz1.cpp) | the memory map used to set up the read; the ROM set the images were matched against |
 
 ## Prior art
 

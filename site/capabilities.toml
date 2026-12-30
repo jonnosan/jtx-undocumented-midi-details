@@ -145,7 +145,7 @@ drumulator = { note = "E-mu's debug PROM set runs 14 tests; hidden RS-232 comput
 tr-626 = { note = "TR-505: CLEAR + INST/METRO at power-on, ten tests; one erases RAM", file = "boot-and-firmware.md", anchor = "K4" }
 r-8 = { note = "R-8 MkII service test mode; entry keys not legible in copy found", file = "boot-and-firmware.md", anchor = "K3" }
 hr-16 = { note = "QUANT + MIDI/UTIL at power-on: self test; erases memory", file = "boot-and-firmware.md", anchor = "K1" }
-rz-1 = { note = "Four keys at power-on start a RAM test (reported by MAME)", file = "boot-and-firmware.md", anchor = "K1" }
+rz-1 = { note = "Four keys start a RAM test (MAME); test screens in code", file = "boot-and-firmware.md", anchor = "K1" }
 matrix-1000 = { note = "Extended Function 7: auto-calibrate, voice display, DAC zero", file = "boot-and-firmware.md", anchor = "Test mode" }
 matrix-6r = { note = "Master 52 key chords: DAC, HFO calibration; a power-on diagnostic path (code)", file = "boot-and-firmware.md", anchor = "Service modes" }
 mks-80 = { note = "CPU board DIP switch SW-1 to JIG after power-on: adjustment mode", file = "boot-and-firmware.md", anchor = "Test mode" }
