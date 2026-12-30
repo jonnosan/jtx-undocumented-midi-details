@@ -1,6 +1,6 @@
 {
  "device": "S1000",
- "source": "documented (S1000 owner's manual, version 2.0, \"Front panel controls\", p. 13; a small photograph, so positions are approximate and the key labels can't be read there)",
+ "source": "documented (S1000 owner's manual, version 2.0, \"Front panel controls\", p. 13; positions approximate, from a small photograph); printed key names reported ([eBay listing photo](https://www.ebay.com.au/itm/255231600928), an S1000HD, whose front differs only in its badge; seen 30 Dec 2026) and documented (the manual's key names, the REC IN pairs (an XLR and a 1/4\" socket per side), and MARK and JUMP to the right of the keypad); 8/R, 6/V, 3/Y and −/▷ inferred from the letter sequence and the manual's +/< and −/> pair",
  "view": [
   0,
   0,
@@ -74,12 +74,31 @@
    "r": 3
   }
  ],
- "texts": [],
+ "texts": [
+  {
+   "x": 116.0,
+   "y": 47.5,
+   "text": "DISPLAY CONTRAST",
+   "size": 6
+  },
+  {
+   "x": 531.0,
+   "y": 40.0,
+   "text": "CURSOR",
+   "size": 7
+  },
+  {
+   "x": 363,
+   "y": 140,
+   "text": "SCREEN FUNCTION",
+   "size": 6
+  }
+ ],
  "controls": [
   {
    "kind": "knob",
    "id": "contrast",
-   "label": "LCD contrast control",
+   "label": "DISPLAY CONTRAST",
    "cx": 116.0,
    "cy": 61.5,
    "r": 9.0,
@@ -115,178 +134,178 @@
   {
    "kind": "key",
    "id": "f1",
-   "label": "F1",
+   "label": "F1/A",
    "x": 247.5,
    "y": 148.0,
    "w": 22.0,
    "h": 13.5,
    "row": "C3",
-   "text": ""
+   "text": "F1/A"
   },
   {
    "kind": "key",
    "id": "f2",
-   "label": "F2",
+   "label": "F2/B",
    "x": 276.0,
    "y": 148.0,
    "w": 22.0,
    "h": 13.5,
    "row": "C3",
-   "text": ""
+   "text": "F2/B"
   },
   {
    "kind": "key",
    "id": "f3",
-   "label": "F3",
+   "label": "F3/C",
    "x": 305.0,
    "y": 148.0,
    "w": 22.0,
    "h": 13.5,
    "row": "C3",
-   "text": ""
+   "text": "F3/C"
   },
   {
    "kind": "key",
    "id": "f4",
-   "label": "F4",
+   "label": "F4/D",
    "x": 334.0,
    "y": 148.0,
    "w": 22.0,
    "h": 13.5,
    "row": "C3",
-   "text": ""
+   "text": "F4/D"
   },
   {
    "kind": "key",
    "id": "f5",
-   "label": "F5",
+   "label": "F5/E",
    "x": 363.0,
    "y": 148.0,
    "w": 22.0,
    "h": 13.5,
    "row": "C3",
-   "text": ""
+   "text": "F5/E"
   },
   {
    "kind": "key",
    "id": "f6",
-   "label": "F6",
+   "label": "F6/F",
    "x": 394.0,
    "y": 148.0,
    "w": 22.0,
    "h": 13.5,
    "row": "C3",
-   "text": ""
+   "text": "F6/F"
   },
   {
    "kind": "key",
    "id": "f7",
-   "label": "F7",
+   "label": "F7/G",
    "x": 425.0,
    "y": 148.0,
    "w": 22.0,
    "h": 13.5,
    "row": "C3",
-   "text": ""
+   "text": "F7/G"
   },
   {
    "kind": "key",
    "id": "f8",
-   "label": "F8",
+   "label": "F8/H",
    "x": 457.5,
    "y": 148.0,
    "w": 22.0,
    "h": 13.5,
    "row": "C3",
-   "text": ""
+   "text": "F8/H"
   },
   {
    "kind": "key",
    "id": "mode1",
-   "label": "? main selection button 1 (one of the mode keys or OPTION)",
+   "label": "SELECT PROG /I",
    "x": 248.5,
    "y": 193.0,
    "w": 20.0,
    "h": 12.0,
    "row": "C1",
-   "text": ""
+   "text": "SELECT PROG /I"
   },
   {
    "kind": "key",
    "id": "mode2",
-   "label": "? main selection button 2 (one of the mode keys or OPTION)",
+   "label": "EDIT SAMPLE /J",
    "x": 277.0,
    "y": 193.0,
    "w": 20.0,
    "h": 12.0,
    "row": "C1",
-   "text": ""
+   "text": "EDIT SAMPLE /J"
   },
   {
    "kind": "key",
    "id": "mode3",
-   "label": "? main selection button 3 (one of the mode keys or OPTION)",
+   "label": "EDIT PROG /K",
    "x": 306.0,
    "y": 193.0,
    "w": 20.0,
    "h": 12.0,
    "row": "C1",
-   "text": ""
+   "text": "EDIT PROG /K"
   },
   {
    "kind": "key",
    "id": "mode4",
-   "label": "? main selection button 4 (one of the mode keys or OPTION)",
+   "label": "MIDI /L",
    "x": 335.0,
    "y": 193.0,
    "w": 20.0,
    "h": 12.0,
    "row": "C1",
-   "text": ""
+   "text": "MIDI /L"
   },
   {
    "kind": "key",
    "id": "mode5",
-   "label": "? main selection button 5 (one of the mode keys or OPTION)",
+   "label": "DISK /M",
    "x": 364.0,
    "y": 193.0,
    "w": 20.0,
    "h": 12.0,
    "row": "C1",
-   "text": ""
+   "text": "DISK /M"
   },
   {
    "kind": "key",
    "id": "mode6",
-   "label": "? main selection button 6 (one of the mode keys or OPTION)",
+   "label": "MASTER TUNE /N",
    "x": 395.0,
    "y": 193.0,
    "w": 20.0,
    "h": 12.0,
    "row": "C1",
-   "text": ""
+   "text": "MASTER TUNE /N"
   },
   {
    "kind": "key",
    "id": "mode7",
-   "label": "? main selection button 7 (one of the mode keys or OPTION)",
+   "label": "DRUM /O",
    "x": 426.0,
    "y": 193.0,
    "w": 20.0,
    "h": 12.0,
    "row": "C1",
-   "text": ""
+   "text": "DRUM /O"
   },
   {
    "kind": "key",
    "id": "mode8",
-   "label": "? main selection button 8 (one of the mode keys or OPTION)",
+   "label": "OPTION /P",
    "x": 458.5,
    "y": 193.0,
    "w": 20.0,
    "h": 12.0,
-   "row": "C1",
-   "text": ""
+   "row": "C2",
+   "text": "OPTION /P"
   },
   {
    "kind": "knob",
@@ -311,40 +330,40 @@
   {
    "kind": "key",
    "id": "k00",
-   "label": "? keypad key, row 1, column 1 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "7/Q",
    "x": 522.5,
    "y": 124.5,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "7/Q"
   },
   {
    "kind": "key",
    "id": "k01",
-   "label": "? keypad key, row 1, column 2 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "8/R",
    "x": 554.0,
    "y": 124.5,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "8/R"
   },
   {
    "kind": "key",
    "id": "k02",
-   "label": "? keypad key, row 1, column 3 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "9/S",
    "x": 585.0,
    "y": 124.5,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "9/S"
   },
   {
    "kind": "key",
    "id": "k03",
-   "label": "? keypad key, row 1, column 4 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "? keypad key, column 4, row 1 (one of MARK/#, JUMP/., NAME, ENT/PLAY; order not seen)",
    "x": 620.0,
    "y": 124.5,
    "w": 22.0,
@@ -355,40 +374,40 @@
   {
    "kind": "key",
    "id": "k10",
-   "label": "? keypad key, row 2, column 1 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "4/T",
    "x": 522.5,
    "y": 152.0,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "4/T"
   },
   {
    "kind": "key",
    "id": "k11",
-   "label": "? keypad key, row 2, column 2 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "5/U",
    "x": 554.0,
    "y": 152.0,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "5/U"
   },
   {
    "kind": "key",
    "id": "k12",
-   "label": "? keypad key, row 2, column 3 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "6/V",
    "x": 585.0,
    "y": 152.0,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "6/V"
   },
   {
    "kind": "key",
    "id": "k13",
-   "label": "? keypad key, row 2, column 4 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "? keypad key, column 4, row 2 (one of MARK/#, JUMP/., NAME, ENT/PLAY; order not seen)",
    "x": 620.0,
    "y": 152.0,
    "w": 22.0,
@@ -399,40 +418,40 @@
   {
    "kind": "key",
    "id": "k20",
-   "label": "? keypad key, row 3, column 1 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "1/W",
    "x": 522.5,
    "y": 179.5,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "1/W"
   },
   {
    "kind": "key",
    "id": "k21",
-   "label": "? keypad key, row 3, column 2 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "2/X",
    "x": 554.0,
    "y": 179.5,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "2/X"
   },
   {
    "kind": "key",
    "id": "k22",
-   "label": "? keypad key, row 3, column 3 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "3/Y",
    "x": 585.0,
    "y": 179.5,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "3/Y"
   },
   {
    "kind": "key",
    "id": "k23",
-   "label": "? keypad key, row 3, column 4 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "? keypad key, column 4, row 3 (one of MARK/#, JUMP/., NAME, ENT/PLAY; order not seen)",
    "x": 620.0,
    "y": 179.5,
    "w": 22.0,
@@ -443,40 +462,40 @@
   {
    "kind": "key",
    "id": "k30",
-   "label": "? keypad key, row 4, column 1 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "0/Z",
    "x": 522.5,
    "y": 207.0,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "0/Z"
   },
   {
    "kind": "key",
    "id": "k31",
-   "label": "? keypad key, row 4, column 2 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "+/◁",
    "x": 554.0,
    "y": 207.0,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "+/◁"
   },
   {
    "kind": "key",
    "id": "k32",
-   "label": "? keypad key, row 4, column 3 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "−/▷",
    "x": 585.0,
    "y": 207.0,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "−/▷"
   },
   {
    "kind": "key",
    "id": "k33",
-   "label": "? keypad key, row 4, column 4 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "label": "? keypad key, column 4, row 4 (one of MARK/#, JUMP/., NAME, ENT/PLAY; order not seen)",
    "x": 620.0,
    "y": 207.0,
    "w": 22.0,
@@ -519,31 +538,31 @@
    "text": ""
   },
   {
-   "kind": "knob",
+   "kind": "socket",
    "id": "in_l_knob",
-   "label": "? small knob above the left recording input",
+   "label": "REC IN, left, upper (the XLR or the 1/4\" socket; which is which not seen)",
    "cx": 685.0,
    "cy": 149.0,
    "r": 9.0,
    "row": null,
-   "why": "no row in the Panel table",
+   "why": "a socket; the Panel table lists controls only",
    "text": ""
   },
   {
-   "kind": "knob",
+   "kind": "socket",
    "id": "in_r_knob",
-   "label": "? small knob above the right recording input",
+   "label": "REC IN, right, upper (the XLR or the 1/4\" socket; which is which not seen)",
    "cx": 738.5,
    "cy": 149.0,
    "r": 9.0,
    "row": null,
-   "why": "no row in the Panel table",
+   "why": "a socket; the Panel table lists controls only",
    "text": ""
   },
   {
    "kind": "socket",
    "id": "in_l",
-   "label": "recording input, left",
+   "label": "REC IN, left, lower (the XLR or the 1/4\" socket; which is which not seen)",
    "cx": 685.0,
    "cy": 191.5,
    "r": 20.0,
@@ -554,17 +573,104 @@
   {
    "kind": "socket",
    "id": "in_r",
-   "label": "recording input, right",
+   "label": "REC IN, right, lower (the XLR or the 1/4\" socket; which is which not seen)",
    "cx": 738.5,
    "cy": 191.5,
    "r": 20.0,
    "row": null,
    "why": "a socket; the Panel table lists controls only",
    "text": ""
+  },
+  {
+   "kind": "led",
+   "id": "mode1_led",
+   "label": "SELECT PROG light",
+   "text": "",
+   "row": null,
+   "why": "a light; the Panel table lists controls only",
+   "cx": 245.5,
+   "cy": 188.0,
+   "r": 1.8
+  },
+  {
+   "kind": "led",
+   "id": "mode2_led",
+   "label": "EDIT SAMPLE light",
+   "text": "",
+   "row": null,
+   "why": "a light; the Panel table lists controls only",
+   "cx": 274.0,
+   "cy": 188.0,
+   "r": 1.8
+  },
+  {
+   "kind": "led",
+   "id": "mode3_led",
+   "label": "EDIT PROG light",
+   "text": "",
+   "row": null,
+   "why": "a light; the Panel table lists controls only",
+   "cx": 303.0,
+   "cy": 188.0,
+   "r": 1.8
+  },
+  {
+   "kind": "led",
+   "id": "mode4_led",
+   "label": "MIDI light",
+   "text": "",
+   "row": null,
+   "why": "a light; the Panel table lists controls only",
+   "cx": 332.0,
+   "cy": 188.0,
+   "r": 1.8
+  },
+  {
+   "kind": "led",
+   "id": "mode5_led",
+   "label": "DISK light",
+   "text": "",
+   "row": null,
+   "why": "a light; the Panel table lists controls only",
+   "cx": 361.0,
+   "cy": 188.0,
+   "r": 1.8
+  },
+  {
+   "kind": "led",
+   "id": "mode6_led",
+   "label": "MASTER TUNE light",
+   "text": "",
+   "row": null,
+   "why": "a light; the Panel table lists controls only",
+   "cx": 392.0,
+   "cy": 188.0,
+   "r": 1.8
+  },
+  {
+   "kind": "led",
+   "id": "mode7_led",
+   "label": "DRUM light",
+   "text": "",
+   "row": null,
+   "why": "a light; the Panel table lists controls only",
+   "cx": 423.0,
+   "cy": 188.0,
+   "r": 1.8
+  },
+  {
+   "kind": "led",
+   "id": "mode8_led",
+   "label": "OPTION light",
+   "text": "",
+   "row": null,
+   "why": "a light; the Panel table lists controls only",
+   "cx": 455.5,
+   "cy": 188.0,
+   "r": 1.8
   }
  ],
  "not_drawn": {
-  "C2": "OPTION is one of the eight main selection buttons; which one can't be read in the manual's photograph",
   "C6": "the foot switch plugs in at the back"
  }
 }
