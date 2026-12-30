@@ -596,7 +596,7 @@ cpu = { family = "NEC 8-bit (µPD78xx)", part = "µPD7811G, run as a µPD7810", 
 dsp = { family = "None (analogue or discrete circuits)", part = "", rows = ["H1"], chips = [] }
 
 [devices.tsr-24s]
-cpu = { family = "Not identified", part = "host CPU not named; 10 MHz on the TSR-24, 20 MHz on the TSR-24S", rows = ["P1", "H1"], chips = [] }
+cpu = { family = "Zilog Z80", part = "Z180 / HD64180 family, from the code; 10 MHz on the TSR-24, 20 MHz on the TSR-24S", rows = ["P1", "H1"], chips = ["z180"] }
 dsp = { family = "Maker's custom chip", part = "DigiTech S-DISC (24-bit data, 48-bit accumulator)", rows = ["P2", "H2"], chips = [] }
 
 [devices.tt606]
