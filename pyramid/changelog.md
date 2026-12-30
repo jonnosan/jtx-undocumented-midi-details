@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C16 | 30 Dec 2026 | [panel.json](panel.json) | Top panel drawing, measured from a photo of a unit |
 | C15 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [file-formats.md](file-formats.md), [hardware.md](hardware.md) | Tag line on single-source tables |
 | C14 | 30 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md#F3) | Current build pyram0d (4.03-M6); boot-loader strings |
 | C13 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
