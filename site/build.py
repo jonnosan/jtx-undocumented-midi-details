@@ -349,7 +349,7 @@ def mermaid(body):
                   lambda m: f'<pre class="mermaid">{m.group(1)}</pre>', body, flags=re.S)
 
 
-def panel_svg(slug, p):
+def panel_svg(slug, p, links=True):
     """A device's panel.json as an inline SVG: plain boxes and the printed labels, each control a link to its row in
     the menu map's Panel table (check.py holds the rows to the table), then a line with the positions' source."""
     def esc(x):
@@ -392,10 +392,12 @@ def panel_svg(slug, p):
         name = c["label"].replace("\n", " ")
         tip = f'{name}: Panel {c["row"]}' if c.get("row") else f'{name} ({c.get("why", "")})'
         body = f"<title>{esc(tip)}</title>{shape}{label}"
-        out.append(f'<a href="#{esc(c["row"])}">{body}</a>' if c.get("row") else f"<g>{body}</g>")
+        out.append(f'<a href="#{esc(c["row"])}">{body}</a>' if c.get("row") and links else f"<g>{body}</g>")
     out += lamps + ["</svg>"]
+    tail = ("each control links to its row below." if links else
+            f'the <a href="/{slug}/menu-map/#panel">menu map</a> links each control to what it does.')
     return ("".join(out) + f'<p class="meta">Drawn from <a href="{REPO}/blob/main/{slug}/panel.json">panel.json</a>, positions '
-            + bracket_pills("(" + esc(p["source"]) + ")") + "; each control links to its row below.</p>")
+            + bracket_pills("(" + esc(p["source"]) + ")") + "; " + tail + "</p>")
 
 
 def render(md_text, anchor_prefix, demote, here_dir, page_map, heading_prefix=""):
@@ -642,6 +644,8 @@ def build():
                        + (f'Related: {rel}' if rel else "")
                        + (f'{"<br>" if rel else ""}<span class="meta">Also known as: {html.escape(", ".join(d["aliases"]))}</span>' if d["aliases"] else "")
                        + "</div>")
+                if (folder / "panel.json").exists():  # the front panel, as a plain drawing (the menu map's copy links)
+                    box += panel_svg(slug, json.loads((folder / "panel.json").read_text(encoding="utf-8")), links=False)
                 body = re.sub(r"(</h1>)", r"\1" + box.replace("\\", "\\\\"), body, count=1)
             page_title = page_title_of(title, name, i)
             write(url.lstrip("/") + "index.html", page(url, page_title, head + (filt if 'class="t t-' in body else "") + body + nav,
