@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing from photos of a unit |
 | C12 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [menu-map.md](menu-map.md) | Tag lines and sources for every table row |
 | C11 | 30 Dec 2026 | [hardware.md](hardware.md) | What service-manual drawing was held |
 | C10 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#P6), [ghidra-labels.csv](ghidra-labels.csv) | Bulk receive sends no reply; screen messages instead |

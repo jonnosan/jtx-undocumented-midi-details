@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C14 | 30 Dec 2026 | [panel-bass.json](panel-bass.json), [panel-beats.json](panel-beats.json) | Front panel drawings of both models, from photos |
 | C13 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [hardware.md](hardware.md), [menu-map.md](menu-map.md) | Tag lines and sources for every table row |
 | C12 | 30 Dec 2026 | [README.md](README.md) | Findings date |
 | C11 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels-bass.csv](ghidra-labels-bass.csv), [ghidra-labels-beats.csv](ghidra-labels-beats.csv) | Ghidra quick start and labels files |

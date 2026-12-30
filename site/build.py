@@ -349,7 +349,7 @@ def mermaid(body):
                   lambda m: f'<pre class="mermaid">{m.group(1)}</pre>', body, flags=re.S)
 
 
-def panel_svg(slug, p, links=True):
+def panel_svg(slug, p, links=True, fname="panel.json"):
     """A device's panel.json as an inline SVG: plain boxes and the printed labels, each control a link to its row in
     the menu map's Panel table (check.py holds the rows to the table), then a line with the positions' source."""
     def esc(x):
@@ -396,8 +396,24 @@ def panel_svg(slug, p, links=True):
     out += lamps + ["</svg>"]
     tail = ("each control links to its row below." if links else
             f'the <a href="/{slug}/menu-map/#panel">menu map</a> links each control to what it does.')
-    return ("".join(out) + f'<p class="meta">Drawn from <a href="{REPO}/blob/main/{slug}/panel.json">panel.json</a>, positions '
+    return ("".join(out) + f'<p class="meta">Drawn from <a href="{REPO}/blob/main/{slug}/{fname}">{fname}</a>, positions '
             + bracket_pills("(" + esc(p["source"]) + ")") + "; " + tail + "</p>")
+
+
+def panel_files(folder):
+    """A folder's panel drawings: panel.json, or one panel-PART.json per model when it covers more than one."""
+    return sorted(folder.glob("panel.json")) + sorted(folder.glob("panel-*.json"))
+
+
+def panels_html(slug, folder, links=True):
+    """Every panel drawing of a folder; with more than one, each under a small heading naming its model."""
+    files, out = panel_files(folder), []
+    for f in files:
+        p = json.loads(f.read_text(encoding="utf-8"))
+        if len(files) > 1:
+            out.append(f'<p class="meta"><b>{html.escape(p["device"])}</b></p>')
+        out.append(panel_svg(slug, p, links=links, fname=f.name))
+    return "".join(out)
 
 
 def render(md_text, anchor_prefix, demote, here_dir, page_map, heading_prefix=""):
@@ -627,8 +643,8 @@ def build():
                     + f' · <a id="cite" href="#" data-cite="{html.escape(cite(page_title_of(title, name, i), url, fmod, fcommit))}">Cite</a></p>'
                     + '<nav class="tabs" data-pagefind-ignore>' + re.sub(r'class="\{on([^}]*)\}"', lambda m: 'class="on"' if m.group(1) == url else "", tabs) + "</nav>")
             body = render(text, "", 0, folder, page_map)
-            if f.name == "menu-map.md" and (folder / "panel.json").exists():
-                svg = panel_svg(slug, json.loads((folder / "panel.json").read_text(encoding="utf-8")))
+            if f.name == "menu-map.md" and panel_files(folder):
+                svg = panels_html(slug, folder)
                 body = re.sub(r'(<h2 id="panel">.*?</h2>)', lambda m: m.group(1) + svg, body, count=1)
             if i == 0:
                 mk = f'/makers/{maker_slug(d["maker"])}/'  # the Maker row links to all of that maker's devices
@@ -647,8 +663,8 @@ def build():
                        + (f'Related: {rel}' if rel else "")
                        + (f'{"<br>" if rel else ""}<span class="meta">Also known as: {html.escape(", ".join(d["aliases"]))}</span>' if d["aliases"] else "")
                        + "</div>")
-                if (folder / "panel.json").exists():  # the front panel, as a plain drawing (the menu map's copy links)
-                    box += panel_svg(slug, json.loads((folder / "panel.json").read_text(encoding="utf-8")), links=False)
+                if panel_files(folder):  # the front panel, as a plain drawing (the menu map's copy links)
+                    box += panels_html(slug, folder, links=False)
                 body = re.sub(r"(</h1>)", r"\1" + box.replace("\\", "\\\\"), body, count=1)
             page_title = page_title_of(title, name, i)
             write(url.lstrip("/") + "index.html", page(url, page_title, head + (filt if 'class="t t-' in body else "") + body + nav,
@@ -658,8 +674,8 @@ def build():
         mm = folder / "menu-map.md"
         if mm.exists():
             mp = menumap.Map(mm)
-            if (ROOT / slug / "panel.json").exists():
-                write(f"data/{slug}/panel.json", (ROOT / slug / "panel.json").read_text(encoding="utf-8"))
+            for pf in panel_files(ROOT / slug):
+                write(f"data/{slug}/{pf.name}", pf.read_text(encoding="utf-8"))
             for f in sorted((ROOT / slug).glob("ghidra-labels*.csv")):
                 write(f"data/{slug}/{f.name}", f.read_text(encoding="utf-8"))
             write(f"data/{slug}/menu-map.json", json.dumps(
