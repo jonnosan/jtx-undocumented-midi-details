@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C6 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing from a photo of the rack front |
 | C5 | 28 Dec 2026 | [sources.md](sources.md), [boot-and-firmware.md](boot-and-firmware.md#V6), [README.md](README.md#I11) | Other projects credited; facts they report added |
 | C4 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
 | C3 | 28 Dec 2026 | [hardware.md](hardware.md), [boot-and-firmware.md](boot-and-firmware.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [menu-map.md](menu-map.md), [README.md](README.md), [sources.md](sources.md) | Technical, EIIIX and memory manuals read: chips, map, MIDI, dbmon |
