@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the owner's manual photo |
 | C6 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#U14) | 4.40 writes model byte 49, checked in the image |
 | C5 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start) | OS 4.40 read: boot copy, test menu, SysEx send, Ghidra kit |
 | C4 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |

@@ -1,0 +1,570 @@
+{
+ "device": "S1000",
+ "source": "documented (S1000 owner's manual, version 2.0, \"Front panel controls\", p. 13; a small photograph, so positions are approximate and the key labels can't be read there)",
+ "view": [
+  0,
+  0,
+  851.0,
+  230.0
+ ],
+ "key_text": "above",
+ "shapes": [
+  {
+   "look": "body",
+   "x": 0,
+   "y": 0,
+   "w": 851.0,
+   "h": 230.0,
+   "r": 4
+  },
+  {
+   "look": "outline",
+   "x": 56.0,
+   "y": 0,
+   "w": 0.1,
+   "h": 230.0,
+   "r": 0
+  },
+  {
+   "look": "outline",
+   "x": 793.5,
+   "y": 0,
+   "w": 0.1,
+   "h": 230.0,
+   "r": 0
+  },
+  {
+   "look": "outline",
+   "x": 148.5,
+   "y": 36.5,
+   "w": 45.0,
+   "h": 182.5,
+   "r": 3
+  },
+  {
+   "look": "outline",
+   "x": 227.5,
+   "y": 36.5,
+   "w": 261.0,
+   "h": 70.0,
+   "r": 3
+  },
+  {
+   "look": "outline",
+   "x": 228.5,
+   "y": 121.5,
+   "w": 270.0,
+   "h": 52.5,
+   "r": 3
+  },
+  {
+   "look": "outline",
+   "x": 513.5,
+   "y": 116.5,
+   "w": 135.0,
+   "h": 113.5,
+   "r": 3
+  },
+  {
+   "look": "outline",
+   "x": 658.5,
+   "y": 36.5,
+   "w": 110.0,
+   "h": 193.5,
+   "r": 3
+  }
+ ],
+ "texts": [],
+ "controls": [
+  {
+   "kind": "knob",
+   "id": "contrast",
+   "label": "LCD contrast control",
+   "cx": 116.0,
+   "cy": 61.5,
+   "r": 9.0,
+   "row": null,
+   "why": "no row in the Panel table",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "power",
+   "label": "power switch",
+   "x": 98.5,
+   "y": 170.0,
+   "w": 38.5,
+   "h": 49.0,
+   "row": null,
+   "why": "no row in the Panel table",
+   "text": "",
+   "text_at": "on"
+  },
+  {
+   "kind": "screen",
+   "id": "lcd",
+   "label": "LCD display",
+   "x": 286.0,
+   "y": 46.5,
+   "w": 190.0,
+   "h": 47.5,
+   "row": null,
+   "why": "a display; the Panel table lists controls only",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "f1",
+   "label": "F1",
+   "x": 247.5,
+   "y": 148.0,
+   "w": 22.0,
+   "h": 13.5,
+   "row": "C3",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "f2",
+   "label": "F2",
+   "x": 276.0,
+   "y": 148.0,
+   "w": 22.0,
+   "h": 13.5,
+   "row": "C3",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "f3",
+   "label": "F3",
+   "x": 305.0,
+   "y": 148.0,
+   "w": 22.0,
+   "h": 13.5,
+   "row": "C3",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "f4",
+   "label": "F4",
+   "x": 334.0,
+   "y": 148.0,
+   "w": 22.0,
+   "h": 13.5,
+   "row": "C3",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "f5",
+   "label": "F5",
+   "x": 363.0,
+   "y": 148.0,
+   "w": 22.0,
+   "h": 13.5,
+   "row": "C3",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "f6",
+   "label": "F6",
+   "x": 394.0,
+   "y": 148.0,
+   "w": 22.0,
+   "h": 13.5,
+   "row": "C3",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "f7",
+   "label": "F7",
+   "x": 425.0,
+   "y": 148.0,
+   "w": 22.0,
+   "h": 13.5,
+   "row": "C3",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "f8",
+   "label": "F8",
+   "x": 457.5,
+   "y": 148.0,
+   "w": 22.0,
+   "h": 13.5,
+   "row": "C3",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "mode1",
+   "label": "? main selection button 1 (one of the mode keys or OPTION)",
+   "x": 248.5,
+   "y": 193.0,
+   "w": 20.0,
+   "h": 12.0,
+   "row": "C1",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "mode2",
+   "label": "? main selection button 2 (one of the mode keys or OPTION)",
+   "x": 277.0,
+   "y": 193.0,
+   "w": 20.0,
+   "h": 12.0,
+   "row": "C1",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "mode3",
+   "label": "? main selection button 3 (one of the mode keys or OPTION)",
+   "x": 306.0,
+   "y": 193.0,
+   "w": 20.0,
+   "h": 12.0,
+   "row": "C1",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "mode4",
+   "label": "? main selection button 4 (one of the mode keys or OPTION)",
+   "x": 335.0,
+   "y": 193.0,
+   "w": 20.0,
+   "h": 12.0,
+   "row": "C1",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "mode5",
+   "label": "? main selection button 5 (one of the mode keys or OPTION)",
+   "x": 364.0,
+   "y": 193.0,
+   "w": 20.0,
+   "h": 12.0,
+   "row": "C1",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "mode6",
+   "label": "? main selection button 6 (one of the mode keys or OPTION)",
+   "x": 395.0,
+   "y": 193.0,
+   "w": 20.0,
+   "h": 12.0,
+   "row": "C1",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "mode7",
+   "label": "? main selection button 7 (one of the mode keys or OPTION)",
+   "x": 426.0,
+   "y": 193.0,
+   "w": 20.0,
+   "h": 12.0,
+   "row": "C1",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "mode8",
+   "label": "? main selection button 8 (one of the mode keys or OPTION)",
+   "x": 458.5,
+   "y": 193.0,
+   "w": 20.0,
+   "h": 12.0,
+   "row": "C1",
+   "text": ""
+  },
+  {
+   "kind": "knob",
+   "id": "cursor",
+   "label": "CURSOR knob",
+   "cx": 531.0,
+   "cy": 64.0,
+   "r": 27.5,
+   "row": "C5",
+   "text": ""
+  },
+  {
+   "kind": "knob",
+   "id": "data",
+   "label": "DATA knob",
+   "cx": 612.0,
+   "cy": 64.0,
+   "r": 27.5,
+   "row": "C5",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k00",
+   "label": "? keypad key, row 1, column 1 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 522.5,
+   "y": 124.5,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k01",
+   "label": "? keypad key, row 1, column 2 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 554.0,
+   "y": 124.5,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k02",
+   "label": "? keypad key, row 1, column 3 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 585.0,
+   "y": 124.5,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k03",
+   "label": "? keypad key, row 1, column 4 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 620.0,
+   "y": 124.5,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k10",
+   "label": "? keypad key, row 2, column 1 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 522.5,
+   "y": 152.0,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k11",
+   "label": "? keypad key, row 2, column 2 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 554.0,
+   "y": 152.0,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k12",
+   "label": "? keypad key, row 2, column 3 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 585.0,
+   "y": 152.0,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k13",
+   "label": "? keypad key, row 2, column 4 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 620.0,
+   "y": 152.0,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k20",
+   "label": "? keypad key, row 3, column 1 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 522.5,
+   "y": 179.5,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k21",
+   "label": "? keypad key, row 3, column 2 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 554.0,
+   "y": 179.5,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k22",
+   "label": "? keypad key, row 3, column 3 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 585.0,
+   "y": 179.5,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k23",
+   "label": "? keypad key, row 3, column 4 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 620.0,
+   "y": 179.5,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k30",
+   "label": "? keypad key, row 4, column 1 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 522.5,
+   "y": 207.0,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k31",
+   "label": "? keypad key, row 4, column 2 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 554.0,
+   "y": 207.0,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k32",
+   "label": "? keypad key, row 4, column 3 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 585.0,
+   "y": 207.0,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "key",
+   "id": "k33",
+   "label": "? keypad key, row 4, column 4 (0–9, MARK/#, JUMP/., NAME, ENTER/PLAY, +/<, −/>)",
+   "x": 620.0,
+   "y": 207.0,
+   "w": 22.0,
+   "h": 11.0,
+   "row": "C4",
+   "text": ""
+  },
+  {
+   "kind": "knob",
+   "id": "reclevel",
+   "label": "recording level knob",
+   "cx": 683.5,
+   "cy": 61.5,
+   "r": 15.0,
+   "row": null,
+   "why": "no row in the Panel table",
+   "text": ""
+  },
+  {
+   "kind": "knob",
+   "id": "mainvol",
+   "label": "main volume knob",
+   "cx": 739.5,
+   "cy": 61.5,
+   "r": 15.0,
+   "row": null,
+   "why": "no row in the Panel table",
+   "text": ""
+  },
+  {
+   "kind": "switch",
+   "id": "recgain",
+   "label": "recording gain switch",
+   "x": 711.0,
+   "y": 101.5,
+   "w": 37.5,
+   "h": 10.0,
+   "row": null,
+   "why": "no row in the Panel table",
+   "text": ""
+  },
+  {
+   "kind": "knob",
+   "id": "in_l_knob",
+   "label": "? small knob above the left recording input",
+   "cx": 685.0,
+   "cy": 149.0,
+   "r": 9.0,
+   "row": null,
+   "why": "no row in the Panel table",
+   "text": ""
+  },
+  {
+   "kind": "knob",
+   "id": "in_r_knob",
+   "label": "? small knob above the right recording input",
+   "cx": 738.5,
+   "cy": 149.0,
+   "r": 9.0,
+   "row": null,
+   "why": "no row in the Panel table",
+   "text": ""
+  },
+  {
+   "kind": "socket",
+   "id": "in_l",
+   "label": "recording input, left",
+   "cx": 685.0,
+   "cy": 191.5,
+   "r": 20.0,
+   "row": null,
+   "why": "a socket; the Panel table lists controls only",
+   "text": ""
+  },
+  {
+   "kind": "socket",
+   "id": "in_r",
+   "label": "recording input, right",
+   "cx": 738.5,
+   "cy": 191.5,
+   "r": 20.0,
+   "row": null,
+   "why": "a socket; the Panel table lists controls only",
+   "text": ""
+  }
+ ],
+ "not_drawn": {
+  "C2": "OPTION is one of the eight main selection buttons; which one can't be read in the manual's photograph",
+  "C6": "the foot switch plugs in at the back"
+ }
+}
