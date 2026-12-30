@@ -501,7 +501,7 @@ tx81z = { note = "Documents only; others' 1.6 reading corrects PCED's group byte
 h3000 = { note = "Documents only; dump requests look like ASCII-hex OS calls (inferred)", file = "README.md", anchor = "S2" }
 gt-pro = { note = "Documents only; no chip, image or update route known", file = "README.md", anchor = "S3" }
 tsr-24s = { note = "Documents only; DigiTech's S-DISC SysEx document restated in full", file = "README.md", anchor = "S2" }
-jamman = { note = "Documents only; the chart lists no SysEx at all", file = "README.md", anchor = "S2" }
+jamman = { note = "One image read: control changes 0-11 acted on; no SysEx parser", file = "README.md", anchor = "S2" }
 dps-v55 = { note = "Documents and MAME only; Sony's MIDI guide not found", file = "README.md", anchor = "S2" }
 dsp1424p = { note = "Documents only; try the DSP1000P's undocumented SysEx set", file = "README.md", anchor = "S2" }
 dm-pro = { note = "Documents only; Alesis's SysEx specification covers the card protocol", file = "README.md", anchor = "S2" }
