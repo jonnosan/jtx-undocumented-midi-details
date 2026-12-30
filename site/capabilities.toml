@@ -131,7 +131,7 @@ s900 = { note = "Reported: a machine fault opens a service engineer's memory mon
 s1000 = { note = "S1100 manual: MARK/# + NAME, then +/<, opens hardware tests", file = "boot-and-firmware.md", anchor = "K1" }
 s3000 = { note = "MARK/# + NAME, then +/<: wave memory test (MAME)", file = "boot-and-firmware.md", anchor = "K1" }
 s3000xl = { note = "S2000: PAGE UP held at power-on runs a wave memory test", file = "boot-and-firmware.md", anchor = "K1" }
-mpc2000 = { note = "Service manual test mode: SHIFT+MIXER, OPEN WINDOW, SHIFT+0", file = "boot-and-firmware.md", anchor = "B2" }
+mpc2000 = { note = "SHIFT+MIXER, OPEN WINDOW, SHIFT+0 (service manual); test menu in XL code", file = "boot-and-firmware.md", anchor = "B2" }
 s-700 = { note = "S-770 Hacker Menu; S-760 monitor Setup Menu, Self Check; OS Hacker Mode", file = "README.md", anchor = "F10" }
 sp-404 = { note = "SP-404: PITCH+VINYL SIM+HOLD at power-on, test mode, erases data", file = "boot-and-firmware.md", anchor = "B15" }
 a5000 = { note = "Test Entry very probably restarts into the factory test program", file = "midi-undocumented.md", anchor = "U1" }
@@ -429,7 +429,7 @@ mc-50 = { note = "QUALEA-500, a third-party system disk (download to come); repo
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "mpc2000", "tx16w", "prophet-2002", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "fx2000", "atr-1a", "dsp1100p", "avp-1"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "prophet-2002", "fz-10m", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "mks-80", "mks-70", "tx81z", "jv-1080", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "fx2000", "atr-1a", "dsp1100p", "avp-1"]
 
 [capabilities.not-yet-studied.notes]
 avp-1 = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
@@ -452,7 +452,6 @@ sp-12 = { note = "MIDI dumps used by a librarian; protocol unpublished", file = 
 s900 = { note = "No firmware read; peek, poke and call reported by others", file = "README.md", anchor = "S2" }
 s3000 = { note = "Only findings carried over from S1000 and XL models", file = "README.md", anchor = "S2" }
 mpc3000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
-mpc2000 = { note = "No firmware read; none found in the documents", file = "README.md", anchor = "S2" }
 tx16w = { note = "Yamaha's panel and bulk SysEx never published", file = "README.md", anchor = "S2" }
 prophet-2002 = { note = "Documents only; CPU and program not studied by anyone found", file = "README.md", anchor = "S2" }
 fz-10m = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
