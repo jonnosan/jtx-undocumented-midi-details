@@ -372,8 +372,8 @@ cpu = { family = "Motorola 68k / ColdFire", part = "MC68000P10, 10 MHz, with an 
 dsp = { family = "Maker's custom chip", part = "E-mu Proteus/1 sound chip, 32 voices, 4 MB sample ROM", rows = ["P4", "H4"], chips = ["emu-proteus1"] }
 
 [devices.prophet-2002]
-cpu = { family = "Not identified", part = "", rows = ["P1"], chips = [] }
-dsp = { family = "None (analogue or discrete circuits)", part = "8 × CEM3379 filter and amplifier; the playback logic not identified", rows = ["K4", "H1"], chips = [] }
+cpu = { family = "Motorola 6809", part = "68B09, 2 MHz bus from an 8 MHz clock (documented; 6809 code)", rows = ["P1", "H2"], chips = ["m6809"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "four Sequential custom chips play the samples; 8 × CEM3379 filter and amplifier", rows = ["H9", "K4", "H1"], chips = [] }
 
 [devices.proteus]
 cpu = { family = "Motorola 68k / ColdFire", part = "MC68000P10, 10 MHz, with a 68901-family MFP (MIDI on its USART); a 6850 debug serial port on the XR", rows = ["P1", "H1", "H3", "H10"], chips = ["m68000"] }
