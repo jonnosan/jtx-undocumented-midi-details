@@ -1,6 +1,6 @@
 {
  "device": "DEQ2496",
- "source": "documented (DEQ2496 quick start guide, the Controls drawing, p. 7; positions approximate); the names of the three keys left of the display (PAGE, A, B) are the panel's, where the drawing prints A, B, C",
+ "source": "measured 30 Dec 2026 (a photo of a unit, perspective-corrected; positions approximate); the layout follows the quick start guide's Controls drawing (p. 7), but the photo shows the three keys left of the display printed PAGE, A and B, as in the Panel table, not the guide's A, B, C",
  "view": [
   0,
   0,
@@ -20,7 +20,7 @@
   },
   {
    "look": "outline",
-   "x": 119,
+   "x": 150,
    "y": 0,
    "w": 0.5,
    "h": 195,
@@ -28,7 +28,7 @@
   },
   {
    "look": "outline",
-   "x": 2015,
+   "x": 1960,
    "y": 0,
    "w": 0.5,
    "h": 195,
@@ -36,148 +36,148 @@
   },
   {
    "look": "outline",
-   "x": 160,
-   "y": 7,
-   "w": 262,
-   "h": 182,
+   "x": 180,
+   "y": 8,
+   "w": 242,
+   "h": 180,
    "r": 10
   },
   {
    "look": "outline",
-   "x": 167,
+   "x": 210,
    "y": 17,
-   "w": 110,
-   "h": 108,
+   "w": 98,
+   "h": 105,
    "r": 8
   },
   {
    "look": "outline",
-   "x": 429,
-   "y": 7,
-   "w": 1128,
-   "h": 182,
+   "x": 430,
+   "y": 8,
+   "w": 1160,
+   "h": 180,
    "r": 10
   },
   {
    "look": "outline",
-   "x": 572,
-   "y": 17,
-   "w": 625,
-   "h": 165,
+   "x": 632,
+   "y": 20,
+   "w": 585,
+   "h": 160,
    "r": 10
   },
   {
    "look": "outline",
-   "x": 1564,
-   "y": 7,
-   "w": 298,
-   "h": 182,
+   "x": 1597,
+   "y": 8,
+   "w": 290,
+   "h": 180,
    "r": 10
   }
  ],
  "texts": [
   {
-   "x": 229,
+   "x": 268,
    "y": 32,
    "text": "CLIP",
    "size": 7
   },
   {
-   "x": 229,
+   "x": 268,
    "y": 46,
    "text": "-3",
    "size": 7
   },
   {
-   "x": 229,
-   "y": 60,
+   "x": 268,
+   "y": 59,
    "text": "-6",
    "size": 7
   },
   {
-   "x": 229,
-   "y": 74,
+   "x": 268,
+   "y": 73,
    "text": "-12",
    "size": 7
   },
   {
-   "x": 229,
-   "y": 88,
+   "x": 268,
+   "y": 87,
    "text": "-18",
    "size": 7
   },
   {
-   "x": 229,
-   "y": 102,
+   "x": 268,
+   "y": 101,
    "text": "-24",
    "size": 7
   },
   {
-   "x": 229,
-   "y": 116,
+   "x": 268,
+   "y": 115,
    "text": "-40",
    "size": 7
   },
   {
-   "x": 1319,
-   "y": 39,
+   "x": 1360,
+   "y": 40,
    "text": "PUSH",
    "size": 7
   },
   {
-   "x": 1319,
-   "y": 77,
+   "x": 1360,
+   "y": 75,
    "text": "TURN",
    "size": 7
   },
   {
-   "x": 1307,
-   "y": 126,
+   "x": 1345,
+   "y": 122,
    "text": "PUSH",
    "size": 7
   },
   {
-   "x": 1307,
-   "y": 164,
+   "x": 1345,
+   "y": 158,
    "text": "TURN",
    "size": 7
   },
   {
-   "x": 1523,
-   "y": 137,
+   "x": 1555,
+   "y": 130,
    "text": "PUSH",
    "size": 7
   },
   {
-   "x": 1520,
-   "y": 174,
+   "x": 1555,
+   "y": 165,
    "text": "TURN",
    "size": 7
   },
   {
-   "x": 1944,
-   "y": 174,
+   "x": 1945,
+   "y": 162,
    "text": "POWER",
    "size": 7
   }
  ],
  "lines": [
   {
-   "x1": 1172,
-   "y1": 57,
-   "x2": 1219,
-   "y2": 57
+   "x1": 1217,
+   "y1": 60,
+   "x2": 1265,
+   "y2": 60
   },
   {
-   "x1": 1172,
-   "y1": 99,
-   "x2": 1359,
-   "y2": 99
+   "x1": 1217,
+   "y1": 98,
+   "x2": 1407,
+   "y2": 98
   },
   {
-   "x1": 1172,
+   "x1": 1217,
    "y1": 137,
-   "x2": 1215,
+   "x2": 1250,
    "y2": 137
   }
  ],
@@ -189,9 +189,9 @@
    "text": "",
    "row": null,
    "why": "a display; the Panel table lists controls only",
-   "x": 635,
-   "y": 42,
-   "w": 410,
+   "x": 690,
+   "y": 40,
+   "w": 465,
    "h": 115
   },
   {
@@ -200,10 +200,10 @@
    "label": "RTA",
    "text": "RTA",
    "row": "C16",
-   "x": 332,
-   "y": 23,
-   "w": 61,
-   "h": 27
+   "x": 370,
+   "y": 22,
+   "w": 75,
+   "h": 28
   },
   {
    "kind": "key",
@@ -211,10 +211,10 @@
    "label": "COMPARE",
    "text": "COMPARE",
    "row": "C17",
-   "x": 320,
-   "y": 84,
-   "w": 60,
-   "h": 27
+   "x": 360,
+   "y": 83,
+   "w": 75,
+   "h": 28
   },
   {
    "kind": "key",
@@ -222,9 +222,9 @@
    "label": "METER",
    "text": "METER",
    "row": "C19",
-   "x": 177,
+   "x": 215,
    "y": 144,
-   "w": 60,
+   "w": 75,
    "h": 28
   },
   {
@@ -233,9 +233,9 @@
    "label": "MEMORY",
    "text": "MEMORY",
    "row": "C18",
-   "x": 310,
-   "y": 144,
-   "w": 61,
+   "x": 345,
+   "y": 145,
+   "w": 77,
    "h": 28
   },
   {
@@ -244,10 +244,10 @@
    "label": "PAGE",
    "text": "PAGE",
    "row": "C6",
-   "x": 465,
-   "y": 23,
-   "w": 62,
-   "h": 27
+   "x": 500,
+   "y": 25,
+   "w": 83,
+   "h": 28
   },
   {
    "kind": "key",
@@ -255,10 +255,10 @@
    "label": "A",
    "text": "A",
    "row": "C4",
-   "x": 457,
-   "y": 84,
-   "w": 60,
-   "h": 27
+   "x": 495,
+   "y": 85,
+   "w": 82,
+   "h": 28
   },
   {
    "kind": "key",
@@ -266,9 +266,9 @@
    "label": "B",
    "text": "B",
    "row": "C5",
-   "x": 445,
-   "y": 144,
-   "w": 62,
+   "x": 485,
+   "y": 145,
+   "w": 85,
    "h": 28
   },
   {
@@ -277,9 +277,9 @@
    "label": "UPPER wheel",
    "text": "",
    "row": "C1",
-   "cx": 1262,
-   "cy": 62,
-   "r": 38
+   "cx": 1307,
+   "cy": 52,
+   "r": 42
   },
   {
    "kind": "knob",
@@ -287,9 +287,9 @@
    "label": "LOWER wheel",
    "text": "",
    "row": "C3",
-   "cx": 1257,
-   "cy": 147,
-   "r": 38
+   "cx": 1292,
+   "cy": 137,
+   "r": 42
   },
   {
    "kind": "knob",
@@ -297,8 +297,8 @@
    "label": "LARGE wheel",
    "text": "",
    "row": "C2",
-   "cx": 1437,
-   "cy": 102,
+   "cx": 1482,
+   "cy": 97,
    "r": 75
   },
   {
@@ -307,10 +307,10 @@
    "label": "GEQ",
    "text": "GEQ",
    "row": "C7",
-   "x": 1589,
-   "y": 25,
-   "w": 61,
-   "h": 27
+   "x": 1640,
+   "y": 26,
+   "w": 75,
+   "h": 25
   },
   {
    "kind": "key",
@@ -318,10 +318,10 @@
    "label": "PEQ",
    "text": "PEQ",
    "row": "C8",
-   "x": 1670,
-   "y": 25,
-   "w": 62,
-   "h": 27
+   "x": 1720,
+   "y": 26,
+   "w": 75,
+   "h": 25
   },
   {
    "kind": "key",
@@ -329,10 +329,10 @@
    "label": "DEQ",
    "text": "DEQ",
    "row": "C9",
-   "x": 1752,
-   "y": 25,
-   "w": 60,
-   "h": 27
+   "x": 1800,
+   "y": 26,
+   "w": 68,
+   "h": 25
   },
   {
    "kind": "key",
@@ -340,10 +340,10 @@
    "label": "WIDTH",
    "text": "WIDTH",
    "row": "C10",
-   "x": 1602,
-   "y": 85,
-   "w": 62,
-   "h": 27
+   "x": 1625,
+   "y": 82,
+   "w": 75,
+   "h": 25
   },
   {
    "kind": "key",
@@ -351,10 +351,10 @@
    "label": "FBD",
    "text": "FBD",
    "row": "C12",
-   "x": 1683,
-   "y": 85,
-   "w": 62,
-   "h": 27
+   "x": 1705,
+   "y": 82,
+   "w": 75,
+   "h": 25
   },
   {
    "kind": "key",
@@ -362,10 +362,10 @@
    "label": "DYN",
    "text": "DYN",
    "row": "C11",
-   "x": 1765,
-   "y": 85,
-   "w": 60,
-   "h": 27
+   "x": 1785,
+   "y": 82,
+   "w": 70,
+   "h": 25
   },
   {
    "kind": "key",
@@ -373,10 +373,10 @@
    "label": "UTILITY",
    "text": "UTILITY",
    "row": "C15",
-   "x": 1592,
-   "y": 145,
-   "w": 62,
-   "h": 27
+   "x": 1615,
+   "y": 142,
+   "w": 73,
+   "h": 25
   },
   {
    "kind": "key",
@@ -384,10 +384,10 @@
    "label": "I/O",
    "text": "I/O",
    "row": "C13",
-   "x": 1672,
-   "y": 145,
-   "w": 62,
-   "h": 27
+   "x": 1692,
+   "y": 142,
+   "w": 73,
+   "h": 25
   },
   {
    "kind": "key",
@@ -395,10 +395,10 @@
    "label": "BYPASS",
    "text": "BYPASS",
    "row": "C14",
-   "x": 1755,
-   "y": 145,
-   "w": 62,
-   "h": 27
+   "x": 1770,
+   "y": 142,
+   "w": 70,
+   "h": 25
   },
   {
    "kind": "switch",
@@ -407,10 +407,10 @@
    "text": "",
    "row": null,
    "why": "the mains switch; not in the Panel table",
-   "x": 1897,
-   "y": 42,
-   "w": 95,
-   "h": 110
+   "x": 1912,
+   "y": 47,
+   "w": 68,
+   "h": 98
   }
  ]
 }
