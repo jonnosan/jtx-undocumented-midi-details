@@ -188,6 +188,7 @@ rows = [
   { device = "qy70", keys = "OCT DOWN + OCT UP + leftmost white key", result = "Turns on screen requests over MIDI; can damage stored songs", kind = "option", erases = "yes", file = "menu-map.md", anchor = "M171" },
   { device = "r-8", keys = "PAGE + SELECT (R-8, R-8 MkII)", result = "Initialise page; ENTER twice restores all factory data", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "r-8", keys = "CURSOR ▶ + ENTER (R-8M)", result = "INITIALIZE; ENTER twice restores the factory settings", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K2" },
+  { device = "r-8", keys = "Keys on port 2, which not traced (R-8, code)", result = "TEST MODE: RAM, tape sync, DAC, outputs, footswitch, MIDI THROUGH", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "K4" },
   { device = "rev2496", keys = "STORE", result = "Asks, then overwrites every user memory with the factory presets", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "rev2496", keys = "SETUP", result = "Update mode; waits for the update file", kind = "update", erases = "no", file = "boot-and-firmware.md", anchor = "K2" },
   { device = "rx5", keys = "ACCENT 1", result = "Reloads preset patterns 00–54 and songs 00–02", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },

@@ -61,7 +61,7 @@ minibrute-2s = { note = "Every MIDI Control Center setting set by one SysEx mess
 iconnectivity = { note = "Configuration protocol reads and writes every setting and the mode", file = "menu-map.md", anchor = "Remote navigation" }
 s3000xl = { note = "S3000XL: SysEx miscellaneous byte 91 sets the mode; 11 crashes", file = "midi-undocumented.md", anchor = "U1" }
 a5000 = { note = "Documented parameter change for every sample, program, system setting", file = "midi-documented.md", anchor = "Parameter change and request" }
-r-8 = { note = "Address-mapped SysEx sets every parameter; the R-8M answers requests", file = "midi-documented.md", anchor = "X4" }
+r-8 = { note = "Address-mapped SysEx sets every parameter; R-8M and R-8 (code) answer requests", file = "midi-documented.md", anchor = "W1" }
 matrix-1000 = { note = "SysEx and NRPN set every parameter, bus and store; no keys", file = "README.md", anchor = "F1" }
 virus = { note = "SysEx sets every parameter of pages A to C, per part", file = "midi-documented.md", anchor = "P1" }
 jp-8080 = { note = "Roland DT1 and RQ1 reach every patch, performance and system setting", file = "midi-documented.md", anchor = "A1" }
@@ -148,7 +148,7 @@ dmx = { note = "Diagnostic EPROM in U18: nine tests, 0 to 8; image read", file =
 drumtraks = { note = "ENTER+7 and ENTER+8: MIDI and clock loop-back service tests", file = "boot-and-firmware.md", anchor = "K9" }
 drumulator = { note = "E-mu's debug PROM set runs 14 tests; hidden RS-232 computer mode", file = "boot-and-firmware.md", anchor = "The debug package" }
 tr-626 = { note = "TR-505: CLEAR + INST/METRO at power-on, ten tests; one erases RAM", file = "boot-and-firmware.md", anchor = "K4" }
-r-8 = { note = "R-8 MkII service test mode; entry keys not legible in copy found", file = "boot-and-firmware.md", anchor = "K3" }
+r-8 = { note = "R-8 test mode in code (keys not traced); MkII service mode reported", file = "boot-and-firmware.md", anchor = "K4" }
 hr-16 = { note = "QUANT + MIDI/UTIL at power-on: self test; erases memory", file = "boot-and-firmware.md", anchor = "K1" }
 rz-1 = { note = "Four keys start a RAM test (MAME); test screens in code", file = "boot-and-firmware.md", anchor = "K1" }
 matrix-1000 = { note = "Extended Function 7: auto-calibrate, voice display, DAC zero", file = "boot-and-firmware.md", anchor = "Test mode" }
@@ -438,7 +438,7 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1"]
 
 
 [capabilities.not-yet-studied.notes]
@@ -467,7 +467,6 @@ fz-10m = { note = "ROM read; SysEx commands after the Casio ID not decoded", fil
 dmx = { note = "Read builds are pre-MIDI; the Revision 4 dump SysEx is unpublished", file = "README.md", anchor = "F8" }
 drumulator = { note = "No MIDI as built; OS 3.00 MIDI receive known from reports", file = "midi-undocumented.md", anchor = "U6" }
 tr-626 = { note = "Documents only; no program dump is public for either model", file = "README.md", anchor = "S2" }
-r-8 = { note = "Documents only; no firmware read", file = "README.md", anchor = "S2" }
 hr-16 = { note = "Documents only; the service manual documents eleven SysEx commands", file = "README.md", anchor = "S2" }
 sr-16 = { note = "Documents only; the SysEx dump format is unpublished", file = "README.md", anchor = "S2" }
 ddd-1 = { note = "Program read: SysEx only on the MIDI page; no remote panel", file = "README.md", anchor = "F7" }
