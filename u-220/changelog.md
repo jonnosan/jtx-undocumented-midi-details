@@ -4,5 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [midi-undocumented.md](midi-undocumented.md), [README.md](README.md) | U-220 1.02 firmware read; test-mode list; Ghidra quick start |
 | C2 | 30 Dec 2026 | [file-formats.md](file-formats.md), [hardware.md](hardware.md) | Tag line on single-source tables |
 | C1 | 28 Dec 2026 | All files | First published |

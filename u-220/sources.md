@@ -11,11 +11,15 @@ Facts are paraphrased, not quoted.
 
 ## Firmware builds read
 
-None.
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | U-220 1.02 (version text `U220 V1.02 90/02/16 1002` at `0x2845`) | 131,072 bytes | `e46221934f1cb7d194f9f496af71c94ce75971810a51c1b12f2ba8030eb35bac` | a dump shared by an owner; its SHA-1 `9d72b1688a173505b5e1c5ddac01efa78ee76c7f` matches MAME's `u220` 1.02 set ([roland_u20.cpp](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_u20.cpp)) |
 
 ## Tools
 
-None.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | Ghidra, `MCS96:LE:16` | the 1.02 read |
 
 ## Prior art
 
