@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [panel.json](panel.json) | Top-panel drawing from the operation manual |
 | C8 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C7 | 30 Dec 2026 | [README.md](README.md), [hardware.md](hardware.md) | Hazard tag; track 8 capacity |
 | C6 | 28 Dec 2026 | [sources.md](sources.md), [boot-and-firmware.md](boot-and-firmware.md#firmware-update), [README.md](README.md), [hardware.md](hardware.md) | More related projects credited; SuperOS-606, RE-CPU and TR-6oh6 boards |
