@@ -631,6 +631,9 @@ def build():
                 svg = panel_svg(slug, json.loads((folder / "panel.json").read_text(encoding="utf-8")))
                 body = re.sub(r'(<h2 id="panel">.*?</h2>)', lambda m: m.group(1) + svg, body, count=1)
             if i == 0:
+                mk = f'/makers/{maker_slug(d["maker"])}/'  # the Maker row links to all of that maker's devices
+                body = re.sub(r'(id="I1" href="#I1">I1</a></td>\s*<td>Maker</td>\s*<td>)([^<,(.]+?)(?=\s*[<,(.]|</td>)',
+                              lambda m: f'{m.group(1)}<a href="{mk}">{m.group(2)}</a>', body, count=1, flags=re.S)
                 key, first, last = d["study"]
                 mark, label = STATUS[key]
                 when = f" ({span(first, last)})" if first else ""
@@ -698,7 +701,7 @@ def build():
         f'<tr data-maker="{maker_slug(d["maker"])}" data-cpu="{slugify(cpu_family.get(d["slug"], ""))}" '
         f'data-caps="{" ".join(k for k, c in capmap.items() if d["slug"] in c["devices"])}" data-study="{d["study"][0]}" '
         f'data-kind="{tokens(d)[0]}" data-form="{tokens(d)[1]}" data-year="{d["year"] or ""}">'
-        f'<td><a href="/{d["slug"]}/">{html.escape(d["name"])}</a></td><td>{html.escape(d["maker"])}</td><td>{d["year"] or ""}</td>'
+        f'<td><a href="/{d["slug"]}/">{html.escape(d["name"])}</a></td><td><a href="/makers/{maker_slug(d["maker"])}/">{html.escape(d["maker"])}</a></td><td>{d["year"] or ""}</td>'
         f'<td style="white-space:nowrap" title="{STATUS[d["study"][0]][1]}">{STATUS[d["study"][0]][0]} {STATUS[d["study"][0]][1]}</td>'
         f'<td>{html.escape(clip(d["undocumented"], 160))}</td></tr>'
         for d in sorted(devices, key=lambda x: x["name"].lower()))
