@@ -4,5 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 30 Dec 2026 | All files | Firmware 1.02 read; SysEx header and types from code; Ghidra kit |
 | C2 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C1 | 28 Dec 2026 | All files | First published |

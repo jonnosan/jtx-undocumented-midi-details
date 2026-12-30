@@ -270,7 +270,6 @@ rows = [
   { device = "sq-1", try = "Change some step buttons, switch off and on, and look again.", learn = "Whether step settings survive power-off", file = "menu-map.md", anchor = "Q3" },
   { device = "sq-1", try = "In the global settings, note the resolution and sync ratio of each selector position.", learn = "Whether there are three or six positions", file = "menu-map.md", anchor = "Q4" },
   { device = "sq-1", try = "Clock it from SYNC IN, then from USB, and record its MIDI notes.", learn = "Whether it sends notes when following a clock", file = "midi-documented.md", anchor = "U1" },
-  { device = "sq-r", try = "With System Excl on, use Store Sounds to send one sound, and note the first eight bytes.", learn = "The SQ family's SysEx header and product byte", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "sq-r", try = "Send F0 7E 7F 06 01 F7 and record MIDI OUT.", learn = "Whether the SQ-R answers a Universal Identity Request", file = "midi-undocumented.md", anchor = "Q3" },
   { device = "sr-16", try = "Record MIDI OUT during BACKUP page 1, SEND OUT MIDI?, and note the bytes after F0.", learn = "The SR-16's maker and model bytes, which Alesis never published", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "sr-16", try = "In the Backup menu press FILL and note the version.", learn = "Which versions are in the field besides 1.00 and 1.04", file = "boot-and-firmware.md", anchor = "Q1" },
