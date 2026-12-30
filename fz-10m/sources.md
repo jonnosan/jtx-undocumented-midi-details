@@ -17,7 +17,7 @@ Facts are paraphrased from these documents, not quoted. Documents D1 to D3 are f
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | FZ-10M ROM version B: EPROMs `mz1b` (even bytes) and `mz2b` (odd bytes), interleaved | 65,536 bytes (2 × 32,768) | image: begins `f3e61f9a`; the EPROMs match MAME's SHA-1s, `mz1b` `d754b60901f848b43ee256c2d3f1dfeee031d943`, `mz2b` `01edf16839afdd78820d7a0f8a410882c54889a9` | the MAME `fz10m` set (a clone in the `fz1` set); not linked, as Casio never issued it |
+| R1 | FZ-10M ROM version B: EPROMs `mz1b` (even bytes) and `mz2b` (odd bytes), interleaved | 65,536 bytes (2 × 32,768) | image `f3e61f9ac42e6e036ab4d0759720ee0be83924d65748f26a7d4247a6afca1507`; the EPROMs match MAME's SHA-1s, `mz1b` `d754b60901f848b43ee256c2d3f1dfeee031d943`, `mz2b` `01edf16839afdd78820d7a0f8a410882c54889a9` | the MAME `fz10m` set (a clone in the `fz1` set); not linked, as Casio never issued it |
 
 ## Tools
 
