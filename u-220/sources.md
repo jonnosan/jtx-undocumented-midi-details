@@ -4,7 +4,7 @@
 
 | ID | Title | Version, date | Where from | Used for |
 |---|---|---|---|---|
-| D1 | Roland, U-220 owner's manual, with its MIDI implementation | undated | [manualslib.com](https://www.manualslib.com/manual/693258/Roland-U-220.html) | listed; the SysEx facts are cited through the editors that implement it |
+| D1 | Roland, U-220 owner's manual, with its MIDI implementation | 1989 | [Roland](https://static.roland.com/assets/media/pdf/U-220_OM.pdf); [manualslib.com](https://www.manualslib.com/manual/693258/Roland-U-220.html) | the front panel drawing (p. 8, for [panel.json](panel.json)), the ROM Play demo songs; the SysEx facts are cited through the editors that implement it |
 | D2 | Roland, U-220 service notes (89-10) and U-110 service notes (89-01) | 1989 | not linked; the U-220's initialise steps cited by [llamamusic](https://llamamusic.com/u20/u-20_battery_replacement.html), the U-110 map carried in [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_u20.cpp) | test modes; the U-110 memory map |
 
 Facts are paraphrased, not quoted.

@@ -79,4 +79,4 @@ All rows: code (screen text, 1.02); the keys that reach it are K2 (reported).
 | Q2 | Whether IC8 and IC9 are socketed on every board |
 | Q3 | The full list of test-mode items on the U-110 (the U-220's is T1–T10) |
 | Q4 | Where the 1.02 code tests the power-on keys that open the test mode (K2) |
-| Q5 | Where the 1.02 code shows the text "HIGHLANDER" (`0x10140`), "U MIGHT BE THE 1" (`0x13CA2`) and a developer credit stored with each byte one higher (`0x209E`) |
+| Q5 | Where the 1.02 code shows a developer credit stored with each byte one higher (`0x209E`); the titles "HIGHLANDER" (`0x10140`) and "U MIGHT BE THE 1" (`0x13CA2`) near it are the two ROM Play demo songs the owner's manual lists |
