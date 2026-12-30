@@ -50,4 +50,5 @@ listed at the top of [`site/devices.toml`](site/devices.toml).
 
 
 The labels file of a Ghidra kit (optional, CONTRIBUTING N13) is described in [ghidra/README.md](ghidra/README.md). A front-panel
-drawing (optional, N14) is a `panel.json` beside the menu map, like [sr18/panel.json](sr18/panel.json).
+drawing (highly desirable, N14) is a `panel.json` beside the menu map, like [sr18/panel.json](sr18/panel.json); for a device with a
+manual, its panel drawing gives the positions.
