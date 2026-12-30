@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#e-mus-debug-rom), [ghidra-labels-scanner.csv](ghidra-labels-scanner.csv), [ghidra-labels-diag.csv](ghidra-labels-diag.csv), [README.md](README.md) | Scanner monitor loop, commands and serial line; IP341 entry layout |
 | C11 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels-diag.csv](ghidra-labels-diag.csv), [ghidra-labels-scanner.csv](ghidra-labels-scanner.csv) | Quick start covers the scanner ROM; second labels file |
 | C10 | 30 Dec 2026 | [README.md](README.md), [midi-undocumented.md](midi-undocumented.md) | Board-ROM scope stated; chip-swap finding F11 |
 | C9 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [hardware.md](hardware.md), [sources.md](sources.md) | ROM contents per version; PROM dumps listed; monitor wording |
