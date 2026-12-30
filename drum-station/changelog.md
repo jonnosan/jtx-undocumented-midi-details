@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C23 | 30 Dec 2026 | [panel.json](panel.json) | Panel positions re-measured from a photo of a unit |
 | C22 | 30 Dec 2026 | [menu-map.md](menu-map.md#panel), [panel.json](panel.json) | Front panel drawing from our web panel's layout |
 | C21 | 30 Dec 2026 | [file-formats.md](file-formats.md), [hardware.md](hardware.md) | Tag line on single-source tables |
 | C20 | 30 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md) | Version display not seen on one unit |
