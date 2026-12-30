@@ -34,7 +34,7 @@ rows = [
   { device = "bass-station-2", message = "`33 … 4C nn` (v4.14 on)", effect = "Clears one overlay", kind = "erases or overwrites", file = "midi-documented.md", anchor = "S8" },
   { device = "bass-station-2", message = "`33 … 51` and `52` (v4.15)", effect = "Clear all, or one, of the overlay editor's records", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "D6" },
   { device = "bass-station-2", message = "Overlay SysEx `4B` to `4E`, with a slot above 24", effect = "Writes past the bank in memory; the number isn't checked", kind = "erases or overwrites", file = "menu-map.md", anchor = "H13" },
-  { device = "bcr32", message = "`F0 00 20 32 7F 64 77 F7`", effect = "Starts the boot loader; documented for the demo firmware only", kind = "reboots or enters loader", file = "boot-and-firmware.md", anchor = "U6" },
+  { device = "bcr32", message = "`F0 00 20 32 7F 64 77 F7`", effect = "Starts the boot loader (USB drops, then returns as 1397:12CE); documented for the demo firmware only", kind = "reboots or enters loader", file = "boot-and-firmware.md", anchor = "U6" },
   { device = "bcr32", message = "SysEx dump, on an import page", effect = "Overwrites the slots the dump came from", kind = "erases or overwrites", file = "menu-map.md", anchor = "K3" },
   { device = "bigsky", message = "`F0 00 01 55 12 03 1B F7`", effect = "Restarts the pedal", kind = "reboots or enters loader", file = "midi-undocumented.md", anchor = "U8" },
   { device = "bigsky", message = "`F0 00 01 55 42 11 F7`, within about 300 ms of a reset", effect = "Keeps the pedal in its boot loader", kind = "reboots or enters loader", file = "midi-undocumented.md", anchor = "U14" },

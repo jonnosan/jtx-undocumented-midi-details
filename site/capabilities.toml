@@ -443,7 +443,7 @@ motu-828mk3 = { note = "Not yet written up; Linux drivers are the protocol refer
 zillion = { note = "No firmware read yet", file = "README.md", anchor = "S2" }
 midigal = { note = "Not studied; MidiSizer firmware is closed", file = "README.md", anchor = "S2" }
 sq-1 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
-bcr32 = { note = "None found; no firmware read", file = "README.md", anchor = "S2" }
+bcr32 = { note = "Official firmware not read; maker's demo sources read", file = "README.md", anchor = "S2" }
 fbq2496 = { note = "No firmware or unit; only the manual's controller map", file = "README.md", anchor = "S2" }
 emulator = { note = "No MIDI as built; documents only, no firmware read", file = "README.md", anchor = "S2" }
 emulator-ii = { note = "Board ROMs read, no MIDI there; the disk OS not read", file = "README.md", anchor = "S2" }
