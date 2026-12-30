@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 30 Dec 2026 | [panel.json](panel.json) | Panel re-measured from photos of a unit; legends added |
 | C9 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the manual's panel drawing |
 | C8 | 30 Dec 2026 | [file-formats.md](file-formats.md), [hardware.md](hardware.md), [midi-documented.md](midi-documented.md) | Tag line on single-source tables |
 | C7 | 30 Dec 2026 | [README.md](README.md), [midi-undocumented.md](midi-undocumented.md#K1) | Firmware version; tags on the command tables |
