@@ -348,8 +348,8 @@ cpu = { family = "Motorola 68k / ColdFire", part = "MC68331, CPU32 core (Nord Le
 dsp = { family = "Motorola DSP56k", part = "2 × DSP56362 (2X: voice and output/mixer programs, code); DSP56002 on the Nord Lead 2, four reported", rows = ["P2", "H2", "H3", "D2", "D3"], chips = ["dsp56362", "dsp56002"] }
 
 [devices.octatrack]
-cpu = { family = "Motorola 68k / ColdFire", part = "ColdFire, likely MCF5445x", rows = ["H1"], chips = ["coldfire"] }
-dsp = { family = "Motorola DSP56k", part = "56300 family, part not identified", rows = ["H2"], chips = ["dsp56300"] }
+cpu = { family = "Motorola 68k / ColdFire", part = "ColdFire, likely MCF5445x (MCF54454 or MCF54455 in the prior art, reported)", rows = ["H1"], chips = ["coldfire"] }
+dsp = { family = "Motorola DSP56k", part = "56300 family; a dual-core DSP56721 in the prior art (reported)", rows = ["H2"], chips = ["dsp56300"] }
 
 [devices.opsix]
 cpu = { family = "Arm (application class)", part = "BCM2837 (Raspberry Pi Compute Module 3)", rows = ["H1"], chips = ["bcm2837"] }
