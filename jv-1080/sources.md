@@ -15,7 +15,7 @@ Facts are paraphrased from these documents, not quoted.
 
 | ID | Build | Part | Size | SHA-256 | Origin |
 |---|---|---|---|---|---|
-| W1 | JV-1080 1.02 (NU-10B, 1994/09/12) | program ROM | 1,048,576 bytes | `6101e1fd…4f56` | a dump shared by an owner |
+| W1 | JV-1080 1.02 (NU-10B, 1994/09/12) | program ROM | 1,048,576 bytes | `6101e1fd4c662419d0ee06dc160f72e60ced84d7294481a104be64c993254f56` | a dump shared by an owner |
 
 The CPU's internal ROM and the wave ROMs were not read. The JV-880's 1.01 builds are listed in
 [its own folder](../jv-880/sources.md). [MAME](https://github.com/mamedev/mame/blob/master/src/mame/roland/roland_jv80.cpp)
