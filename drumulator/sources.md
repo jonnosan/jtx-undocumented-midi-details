@@ -15,7 +15,7 @@ handwritten line of its software release notice is partly illegible.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | OS 3.00 program EPROM (file named 3.0, 840917), E-mu's 1984 copyright inside | 8,192 bytes | `bd9ae4d2…cd02` (first and last digits) | a dump shared in a public EPROM archive |
+| R1 | OS 3.00 program EPROM (file named 3.0, 840917), E-mu's 1984 copyright inside | 8,192 bytes | `bd9ae4d21ed562a07406c101a1cc14863acfacaf179f5d3994d6068c68e6cd02` | a dump shared in a public EPROM archive |
 
 The sound ROMs were not read.
 
