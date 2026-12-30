@@ -1,6 +1,6 @@
 {
  "device": "MOTU 828 (2024, USB-C)",
- "source": "reported ([MOTU's 828 product page](https://motu.com/en-us/products/828/), front panel image, seen 30 Dec 2026; positions approximate); the two unlabelled controls at the right are named by guess",
+ "source": "reported ([MOTU's 828 product page](https://motu.com/en-us/products/828/), front panel image, seen 30 Dec 2026; positions approximate); the two unlabelled controls at the right named from the [828 User Guide](https://cdn-data.motu.com/manuals/usb-c-audio/828_User_Guide.pdf) (documented)",
  "view": [
   0,
   0,
@@ -327,7 +327,7 @@
   {
    "kind": "knob",
    "id": "bigknob",
-   "label": "? large knob (monitor level)",
+   "label": "large monitor knob",
    "row": null,
    "cx": 2570,
    "cy": 136,
@@ -338,7 +338,7 @@
   {
    "kind": "key",
    "id": "power",
-   "label": "? round button (power)",
+   "label": "power",
    "row": "P1",
    "x": 2700,
    "y": 81,
