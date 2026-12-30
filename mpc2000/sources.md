@@ -13,7 +13,7 @@ Facts are paraphrased from these documents, not quoted.
 
 | ID | Build | Size | SHA-256 | Where from |
 |---|---|---|---|---|
-| R1 | MPC2000XL OS 1.20, the flash image, one flat file | 524,288 | `100e3375…` (first eight hex digits; identical to MAME's `mpc2000xl_120.bin`, CRC32 `c082f188`, SHA-1 `382be688972fe3d85caeca99abff4b6c391347fb`) | the MAME `mpc2000xl` set |
+| R1 | MPC2000XL OS 1.20, the flash image, one flat file | 524,288 | `100e3375b45072c209ffa2b1dbaecbf740c8c4ea29162827ac11cc6bf9cc7bab` (identical to MAME's `mpc2000xl_120.bin`, CRC32 `c082f188`, SHA-1 `382be688972fe3d85caeca99abff4b6c391347fb`) | the MAME `mpc2000xl` set |
 
 The set's other XL builds (1.07 to 1.14) and its panel ROM matched MAME's hashes and were not read. The Classic's boot ROM (MAME set
 `mpc2000`) was not obtained. Other versions, sizes and dates on these pages are those [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc2000.cpp) and the emulator projects give.
