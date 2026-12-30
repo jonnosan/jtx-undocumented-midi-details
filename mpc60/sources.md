@@ -15,12 +15,20 @@ Facts are paraphrased from these documents, not quoted.
 
 ## Firmware builds read
 
-None. Published hashes of other people's images are given, as reported, in
+| ID | Build | Size | SHA-256 | Where from |
+|---|---|---|---|---|
+| R1 | OS 2.14, the four 64 KB program EPROMs interleaved (each pair even and odd bytes; low pair, then high pair) | 262,144 | `b283eaf6fd13892c15bd2d2081d9520c0a94d3333218ebaf431e9e593ce1a165` | the chips of MAME's `mpc60scsi` set, each matching MAME's SHA-1; the same image hash [mpc60-dev-tools](https://github.com/gzproduction95-a11y/mpc60-dev-tools/blob/main/docs/research/systems.md) publishes |
+
+The 1.12 and 2.12 chips and the panel processor's two ROMs were checked against MAME's SHA-1 too, and not studied. The
+other versions and chip sizes on these pages are those [MAME](https://github.com/mamedev/mame/blob/master/src/mame/akai/mpc60.cpp)
+lists, with its hashes; the published hashes of other people's 3.10e and 3.15 images are in
 [boot-and-firmware.md](boot-and-firmware.md#firmware-images).
 
 ## Tools
 
-None used beyond reading the documents.
+| ID | Tool | Used for |
+|---|---|---|
+| T1 | Ghidra, built-in `x86:LE:16:Real Mode` | reading 2.14 ([Ghidra quick start](boot-and-firmware.md#ghidra-quick-start)) |
 
 ## Prior art
 
