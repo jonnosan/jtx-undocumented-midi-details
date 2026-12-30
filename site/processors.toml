@@ -488,7 +488,7 @@ cpu = { family = "Zilog Z80", part = "Z80A, 3.3 MHz, with Z80 CTC and SIO", rows
 dsp = { family = "None (analogue or discrete circuits)", part = "E-mu's discrete playback microcontroller (registers, adders, microcode PROM) driving one shared 12-bit DAC", rows = ["H10", "H9"], chips = [] }
 
 [devices.sp-1200]
-cpu = { family = "Zilog Z80", part = "Z80A, 3.3 MHz, with Z80 CTC and SIO", rows = ["H1", "H2", "H3"], chips = ["z80"] }
+cpu = { family = "Zilog Z80", part = "Z80A, 3.3 MHz, with Z80 CTC and SIO", rows = ["H1", "H2", "H3", "R5", "R6"], chips = ["z80"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "E-mu's discrete playback microcontroller (registers, adders, microcode PROM) driving one shared 12-bit DAC; SSM2044 filters", rows = ["H12", "H8", "H10"], chips = [] }
 
 [devices.sp-404]
