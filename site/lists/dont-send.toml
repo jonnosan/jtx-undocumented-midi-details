@@ -268,6 +268,7 @@ rows = [
   { device = "studio-bridge", message = "USB control id `3A`", effect = "Sets the stored serial number and writes flash", kind = "writes flash or memory", file = "midi-undocumented.md", anchor = "X6" },
   { device = "studio-bridge", message = "Long runs of USB probe messages", effect = "Can freeze the unit; a MIDI Start went out just before", kind = "hangs or crashes", file = "menu-map.md", anchor = "H14" },
   { device = "studio-bridge", message = "USB key press `1C`, ENTER, while a card box may be up", effect = "Can format the card or write to it", kind = "erases or overwrites", file = "menu-map.md", anchor = "N4" },
+  { device = "tanzbar", message = "Any Tanzbär bank dump (SysEx)", effect = "Always accepted: replaces the current bank of 16 patterns", kind = "erases or overwrites", file = "midi-documented.md", anchor = "R5" },
   { device = "td-3", message = "`F0 00 20 32 00 01 0A 58 F7`", effect = "Overwrites all 64 patterns with random ones, without confirmation", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "T10" },
   { device = "td-3", message = "`F0 00 20 32 00 01 0A 7D F7`", effect = "Puts the settings back to factory defaults; patterns are kept", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "T7" },
   { device = "td-3", message = "`F0 00 20 32 00 01 0A 78 <group> <pattern> …`", effect = "Writes that stored pattern", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "T9" },

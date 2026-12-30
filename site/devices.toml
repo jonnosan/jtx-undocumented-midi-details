@@ -141,6 +141,7 @@ sr18 = { kind = "drum machine", form = "desktop" }
 studio-bridge = { kind = "interface", form = "desktop" }
 studio-vocalist = { kind = "fx", form = "rack" }
 su200 = { kind = "sampler", form = "desktop" }
+tanzbar = { kind = "drum machine", form = "desktop" }
 tb-303 = { kind = "synth", form = "desktop" }
 td-3 = { kind = "synth", form = "desktop" }
 tg77 = { kind = "synth", form = "rack" }

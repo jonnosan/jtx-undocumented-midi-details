@@ -306,6 +306,7 @@ rows = [
   { device = "su200", try = "With EXT sync, send Start and clock, then Stop and Continue.", learn = "Whether Start lands on the downbeat, and what Continue does", file = "midi-undocumented.md", anchor = "Q3" },
   { device = "su200", try = "Press REC; at Which Pad? send the note of an empty pad, then press EXIT.", learn = "Whether MIDI can choose the pad", file = "menu-map.md", anchor = "Q2" },
   { device = "su200", try = "Open the MIDI job pages and note which key moves between Sync and Channel.", learn = "How the two MIDI pages are stepped", file = "menu-map.md", anchor = "Q3" },
+  { device = "tanzbar", try = "Back up a bank with Shift + Dump and note the bytes after F0 and how many messages arrive.", learn = "The dump's framing and whether it carries MFB's ID 00 21 0B", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "tb-303", try = "At PATTERN PLAY, start it from SYNC, then stop only the clock pulses.", learn = "Whether the LEDs stop flashing without tempo clock", file = "menu-map.md", anchor = "N2" },
   { device = "tb-303", try = "At PATTERN PLAY, stopped, pulse the TAP line of the SYNC socket.", learn = "Whether it does the same as the TAP button", file = "menu-map.md", anchor = "N3" },
   { device = "td-3", try = "Switch on holding FUNCTION and COPY, press every button, then switch off.", learn = "Whether the hidden panel test darkens each LED once pressed", file = "menu-map.md", anchor = "S19" },
