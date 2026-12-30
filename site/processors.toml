@@ -215,6 +215,10 @@ dsp = { family = "Maker's custom chip", part = "JV-1080: Roland XP (MBCS30109); 
 cpu = { family = "Zilog Z80", part = "Z80, clock not found", rows = ["P1", "H1"], chips = ["z80"] }
 dsp = { family = "Maker's custom chip", part = "Lexicon Lexichip with writable control store", rows = ["P2", "H2"], chips = ["lexichip-1"] }
 
+[devices.jv-880]
+cpu = { family = "Hitachi H8/500", part = "Hitachi HD6435328 (H8/532), Roland R15199810, 32 KB ROM inside, 20 MHz", rows = ["P1", "H1"], chips = ["h8532"] }
+dsp = { family = "Maker's custom chip", part = "Roland GP4 (TC6116AF)", rows = ["P4", "H3"], chips = ["roland-gp4"] }
+
 [devices.k1000]
 cpu = { family = "Motorola 68k / ColdFire", part = "MC68000P10 (10 MHz part)", rows = ["P1", "H1"], chips = ["m68000"] }
 dsp = { family = "Maker's custom chip", part = "Kurzweil Arnold × 2 (sample playback)", rows = ["P4", "H4"], chips = ["krz-arnold"] }

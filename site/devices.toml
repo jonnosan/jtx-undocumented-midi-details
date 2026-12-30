@@ -58,6 +58,7 @@ iconnectivity = { kind = "interface", form = "desktop" }
 jp-8080 = { kind = "synth", form = "rack" }
 jv-1080 = { kind = "synth", form = "rack" }
 jamman = { kind = "fx", form = "rack" }
+jv-880 = { kind = "synth", form = "rack" }
 k1000 = { kind = "synth", form = "rack" }
 k2000 = { kind = "synth", form = "rack" }
 kordbot = { kind = "sequencer", form = "desktop" }

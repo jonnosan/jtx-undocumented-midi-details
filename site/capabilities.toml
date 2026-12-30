@@ -49,7 +49,7 @@ procussion = { note = "Remote Edit: MIDI notes 0–5 press MASTER, EDIT, CURSOR,
 [capabilities.any-page-by-message]
 title = "Every page or parameter reachable by message"
 about = "No key presses, but messages set every page, parameter or preset."
-devices = ["quadraverb", "bass-station-2", "bigsky", "sr18", "minibrute-2s", "iconnectivity", "s3000xl", "a5000", "r-8", "matrix-1000", "virus", "jp-8080", "jv-1080", "h3000", "gt-pro", "dm-pro", "lxp-15", "u-220", "d4", "procussion", "proteus", "xpander"]
+devices = ["quadraverb", "bass-station-2", "bigsky", "sr18", "minibrute-2s", "iconnectivity", "s3000xl", "a5000", "r-8", "matrix-1000", "virus", "jp-8080", "jv-1080", "jv-880", "h3000", "gt-pro", "dm-pro", "lxp-15", "u-220", "d4", "procussion", "proteus", "xpander"]
 
 [capabilities.any-page-by-message.notes]
 xpander = { note = "Documented page select 0B and page edit 0A", file = "README.md", anchor = "F1" }
@@ -66,6 +66,7 @@ matrix-1000 = { note = "SysEx and NRPN set every parameter, bus and store; no ke
 virus = { note = "SysEx sets every parameter of pages A to C, per part", file = "midi-documented.md", anchor = "P1" }
 jp-8080 = { note = "Roland DT1 and RQ1 reach every patch, performance and system setting", file = "midi-documented.md", anchor = "A1" }
 jv-1080 = { note = "Address-mapped DT1 sets every parameter and memory; RQ1 reads back", file = "midi-documented.md", anchor = "E2" }
+jv-880 = { note = "Address-mapped DT1 sets every parameter; RQ1 reads back (1.01 code agrees)", file = "midi-documented.md", anchor = "E2" }
 h3000 = { note = "Parameters, levels and bypass by NRPN; programs by bank and number", file = "midi-documented.md", anchor = "N1" }
 gt-pro = { note = "Every parameter read and set by Roland RQ1 and DT1", file = "midi-documented.md", anchor = "Address map" }
 dm-pro = { note = "SysEx 10 edits any parameter and the display follows", file = "menu-map.md", anchor = "Remote navigation" }
@@ -78,7 +79,7 @@ proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "jv-880", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300"]
 
 [capabilities.service-mode.notes]
 spx990 = { note = "PAGE▲ + MEMORY + EDIT at power-on; code adds PORT, POWER tests", file = "boot-and-firmware.md", anchor = "K1" }
@@ -150,6 +151,7 @@ mks-80 = { note = "CPU board DIP switch SW-1 to JIG after power-on: adjustment m
 microwave = { note = "II: Frontpanel Test by key or SysEx; I: Mode, serial monitor", file = "boot-and-firmware.md", anchor = "K2" }
 tx81z = { note = "Service-manual test program at power-on; reloads factory data", file = "boot-and-firmware.md", anchor = "K2" }
 jv-1080 = { note = "Service-note test modes: JV-880 EDIT+COMPARE; JV-1080 through ROM Play", file = "boot-and-firmware.md", anchor = "K1" }
+jv-880 = { note = "EDIT + COMPARE at power-on: version and eleven tests", file = "boot-and-firmware.md", anchor = "K1" }
 h3000 = { note = "Eventide's SELFTEST EPROM in an effect socket runs diagnostics", file = "boot-and-firmware.md", anchor = "U3" }
 voiceprism-plus = { note = "Left, Preview and Store at power-on: built-in self test", file = "boot-and-firmware.md", anchor = "K1" }
 midiverb-4 = { note = "Two buttons at power-on: a seven-test menu; from code, keys not pinned", file = "boot-and-firmware.md", anchor = "K2" }
@@ -281,7 +283,7 @@ voiceprism-plus = { note = "Loader survives a flash erase; resend clear-flash an
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "fx2000", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5", "avp-1", "dsp1124p", "dsp1224p", "m300", "spx990"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "jv-880", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "fx2000", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5", "avp-1", "dsp1124p", "dsp1224p", "m300", "spx990"]
 
 [capabilities.rom-only.notes]
 dsp1124p = { note = "EPROM only; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "U1" }
@@ -348,6 +350,7 @@ mks-70 = { note = "Roland's ROMs A, B and C are chip swaps; no Roland loader", f
 nord-rack-2 = { note = "Rack 2: OS chip swap; 2X: a MIDI loader into RAM (code)", file = "boot-and-firmware.md", anchor = "U1" }
 tx81z = { note = "One 64 KB ROM at IC15; versions 1.0–1.6 were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 jv-1080 = { note = "CPU mask ROM plus socketed program ROM; a revision swaps both", file = "boot-and-firmware.md", anchor = "U2" }
+jv-880 = { note = "Core program in the CPU's mask ROM, data in socketed IC17", file = "boot-and-firmware.md", anchor = "U1" }
 h3000 = { note = "OS and effects on socketed EPROMs; upgrades were EPROM sets", file = "boot-and-firmware.md", anchor = "U1" }
 midiverb-4 = { note = "64 KB program EPROM; no loader or firmware command in the code", file = "boot-and-firmware.md", anchor = "U1" }
 planet-phatt = { note = "Two 27C2001 program EPROMs; no loader in the code, chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
@@ -597,7 +600,8 @@ microwave = ["Waldorf Microwave", "Microwave I", "Microwave 1", "MW1", "Microwav
 nord-rack-2 = ["Nord Rack 2", "Nord Lead 2", "Nord Rack 2X", "Nord Lead 2X", "NL2", "NL2X", "Clavia Nord Lead 2", "Clavia Nord Rack 2"]
 jp-8080 = ["JP8080", "JP 8080", "Roland JP-8080", "JP-8000", "JP8000", "JP 8000", "Roland JP-8000"]
 tx81z = ["TX-81Z", "TX 81Z", "TX81", "Yamaha TX81Z"]
-jv-1080 = ["JV1080", "JV 1080", "JV-880", "JV880", "JV 880", "JV-80", "SR-JV80"]
+jv-1080 = ["JV1080", "JV 1080", "SR-JV80"]
+jv-880 = ["JV880", "JV 880", "JV-80"]
 h3000 = ["H-3000", "H 3000", "Ultra-Harmonizer", "Ultra Harmonizer", "H3000S", "H3000-S", "H3000SE", "H3000-SE", "H3000B", "H3000-B", "H3000 B+", "H3000-B/LT", "H3000-D/SX", "H3000 D/SX", "H3000-D/SE", "H3500", "H3500-DFX", "H3500 dfx", "Eventide H3000"]
 voiceprism-plus = ["VoicePrism", "Voice Prism", "VoicePrism+", "VP+", "VPP", "Voiceprism Plus", "TC-Helicon VoicePrism"]
 midiverb-4 = ["MidiVerb IV", "MIDIVerb 4", "Midiverb4", "MV4", "Alesis MidiVerb 4"]
@@ -707,7 +711,8 @@ groups = [
   { why = "late-1990s synths on Motorola DSP56300 chips", devices = ["virus", "microwave", "nord-rack-2", "a-station"] },
   { why = "virtual analogue synths of 1996–98", devices = ["virus", "nord-rack-2", "jp-8080"] },
   { why = "same host CPU, a 68331, beside DSP56300-family chips", devices = ["microwave", "nord-rack-2"] },
-  { why = "Roland rack synths", devices = ["mks-80", "mks-70", "jp-8080", "jv-1080"] },
+  { why = "Roland rack synths", devices = ["mks-80", "mks-70", "jp-8080", "jv-1080", "jv-880"] },
+  { why = "same JV sound engine; the JV-880's firmware has been read", devices = ["jv-880", "jv-1080"] },
   { why = "same maker", devices = ["pcm80", "lxp-15", "jamman"] },
   { why = "Lexicon, 31.25 kHz", devices = ["jamman", "lxp-15"] },
   { why = "same MIDI menu and sample rate", devices = ["dsp1000p", "dsp1424p"] },
