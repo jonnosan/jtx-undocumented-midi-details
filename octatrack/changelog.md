@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C15 | 31 Dec 2026 | [panel-mkii.json](panel-mkii.json) | MKII top panel drawn from a product photo |
 | C14 | 31 Dec 2026 | [panel-mki.json](panel-mki.json) | MKI front panel drawn from the manual |
 | C13 | 31 Dec 2026 | [sources.md](sources.md) | More projects credited; Elektron's download page |
 | C12 | 31 Dec 2026 | [midi-undocumented.md](midi-undocumented.md) | No remote panel found in the decompiled OS |
