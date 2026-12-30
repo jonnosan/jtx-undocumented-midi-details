@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 30 Dec 2026 | [panel.json](panel.json) | Panel positions re-measured from a photo of a unit |
 | C9 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the owner's manual's panel drawing |
 | C8 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C7 | 30 Dec 2026 | [midi-documented.md](midi-documented.md) | Open points heading |
