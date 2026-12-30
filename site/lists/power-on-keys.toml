@@ -114,6 +114,7 @@ rows = [
   { device = "kp3plus", keys = "PROGRAM MEMORY 2", result = "Runs a DSP program that shows \"thru\"; only power-off ends it", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "P10" },
   { device = "kp3plus", keys = "HOLD + SAMPLE BANK A + B", result = "Shows LED patterns", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "P11" },
   { device = "linn-9000", keys = "RECORD + ERASE", result = "Clears all memory; also the cure for a frozen unit", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },
+  { device = "lm-1", keys = "none; CHAIN ON-OFF, then RECORD held + LAST ENTRY", result = "Memory test: blinks the number of a bad RAM chip (1-16), steady if all good", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "matrix-1000", keys = "ENTER", result = "Reinitialises the globals (channel 1 omni, units off, protect off); patch 000 plays a test tone", kind = "reset", erases = "settings, not patches", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "matrix-1000", keys = "+ (GliGli 1.23 r2 only)", result = "Turbo: envelopes and LFOs run twice as fast", kind = "option", erases = "no", file = "boot-and-firmware.md", anchor = "K4" },
   { device = "matrix-1000", keys = "none; Ext. Funct. 7 (tst), ENTER, then a test", result = "Test 0 auto-calibrates; 1 voice display; 2 DAC zero", kind = "test or service", erases = "no", file = "boot-and-firmware.md", anchor = "Test mode" },
