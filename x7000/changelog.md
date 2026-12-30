@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [panel-x7000.json](panel-x7000.json) | X7000 top panel drawn from a listing photo |
 | C8 | 30 Dec 2026 | [hardware.md](hardware.md) | Sources and tags for the remaining rows |
 | C7 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#U1), [README.md](README.md) | Handler build named; pre-standard dump wording |
 | C6 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
