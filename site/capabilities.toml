@@ -30,7 +30,7 @@ a-station = { note = "Unofficial OS 3.0.05 only: display read and keys injected;
 drum-station = { note = "Unofficial 1.4p2 only: display read and keys pressed; stock has neither", file = "firmware-1.4p2.md", anchor = "O6" }
 pyramid = { note = "Unofficial 4.03-M6 only: remote panel; stock has none", file = "pyraos-4.03-m6.md", anchor = "The SysEx protocol" }
 kordbot = { note = "With our disk0rd addition only: screen, keys, knobs", file = "README.md", anchor = "F7" }
-electribe-2 = { note = "BLECH-patched units only: buttons, knobs, display read; reported", file = "midi-undocumented.md", anchor = "U1" }
+electribe-2 = { note = "With BLECH custom firmware only (E2 Fernsteuerung); stock has none", file = "midi-undocumented.md", anchor = "U1" }
 eos-ultra = { note = "Reported on Ultras: keys, wheel, screen reads; 4.70 handler 0x348E8", file = "midi-undocumented.md", anchor = "R2" }
 emulator-iv = { note = "EOS 3.00b code: keys, wheel, LEDs, LCD drawing; no screen read; untried", file = "midi-undocumented.md", anchor = "X1" }
 s3000xl = { note = "Stock S2000 OS: SCSI command 20 presses keys, wheel, mode; reported", file = "midi-undocumented.md", anchor = "R5" }
@@ -79,9 +79,10 @@ proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "mpc60", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "jv-880", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300", "fx2000", "prophet-2002", "rx5", "ddd-1"]
+devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "mpc60", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "jv-880", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300", "fx2000", "prophet-2002", "rx5", "ddd-1", "electribe-2"]
 
 [capabilities.service-mode.notes]
+electribe-2 = { note = "Power-on keys open Korg's factory tests; page names in 2.02", file = "boot-and-firmware.md", anchor = "K4" }
 prophet-2002 = { note = "Model 879 diagnostic disk with a footswitch in AUX at power-on", file = "boot-and-firmware.md", anchor = "K1" }
 
 
@@ -397,6 +398,9 @@ e6400 = { note = "Our patched EOS 4.63 adds a SysEx monitor and hooks", file = "
 sr18 = { note = "Our unofficial V2.07 adds a SysEx ping/peek/poke/call monitor", file = "firmware-v2.07.md", anchor = "SR-18 / XR20 \"V2.07\": an unofficial firmware with a SysEx monitor" }
 electribe-2 = { note = "Hacktribe, Freetribe and other community firmware are listed", file = "boot-and-firmware.md", anchor = "AF2" }
 octatrack = { note = "octabam, elekloader and about 35 community OS mods are listed", file = "boot-and-firmware.md", anchor = "AF1" }
+
+electribe-2 = { note = "Unsigned OS: Hacktribe, Freetribe, BLECH and more are listed", file = "boot-and-firmware.md", anchor = "Alternative firmware and tools" }
+octatrack = { note = "octabam and other community OS mods are listed", file = "boot-and-firmware.md", anchor = "AF1" }
 fcb1010 = { note = "UnO, UnO2 and other replacement firmwares, sold as PROMs", file = "boot-and-firmware.md", anchor = "B4" }
 midigal = { note = "Runs the open-source MIDIpal firmware; custom builds possible", file = "boot-and-firmware.md", anchor = "B4" }
 pyramid = { note = "Our pyram0d 4.03-M6: monitor, card fixes, SysEx send and receive", file = "pyraos-4.03-m6.md", anchor = "PyraOS 4.03-M6 (pyram0d): a patched PyraOS with a SysEx monitor, a mended card driver, and SysEx send and receive" }
