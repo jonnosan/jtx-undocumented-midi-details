@@ -1105,7 +1105,7 @@
   {
    "kind": "switch",
    "id": "power",
-   "label": "?power (red switch)",
+   "label": "red switch (no printed legend; very probably power)",
    "row": null,
    "why": "not in the Panel table; read as the power switch from the photo only",
    "x": 1535,
