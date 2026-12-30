@@ -1,6 +1,6 @@
 {
  "device": "MOTU 828es",
- "source": "reported ([Reverb listing 99076397](https://reverb.com/item/99076397), seen 30 Dec 2026, with a close-up from [Reverb listing 99798361](https://reverb.com/item/99798361); positions approximate); the photo is small: the PAD and 48V names of the two key pairs and the round button at the right are named by guess",
+ "source": "reported ([Reverb listing 99076397](https://reverb.com/item/99076397), seen 30 Dec 2026, with a close-up from [Reverb listing 99798361](https://reverb.com/item/99798361); positions approximate); the photo is small: the PAD and 48V key pairs and the power button were named in review by Jonno Downes",
  "view": [
   0,
   0,
@@ -132,7 +132,7 @@
   {
    "kind": "key",
    "id": "pad1",
-   "label": "? PAD 1 (blue key)",
+   "label": "PAD (input 1)",
    "row": null,
    "x": 310,
    "y": 142,
@@ -144,7 +144,7 @@
   {
    "kind": "key",
    "id": "p48_1",
-   "label": "? 48V 1 (red key)",
+   "label": "48V (input 1)",
    "row": null,
    "x": 347,
    "y": 142,
@@ -167,7 +167,7 @@
   {
    "kind": "key",
    "id": "pad2",
-   "label": "? PAD 2 (blue key)",
+   "label": "PAD (input 2)",
    "row": null,
    "x": 393,
    "y": 142,
@@ -179,7 +179,7 @@
   {
    "kind": "key",
    "id": "p48_2",
-   "label": "? 48V 2 (red key)",
+   "label": "48V (input 2)",
    "row": null,
    "x": 430,
    "y": 142,
@@ -360,7 +360,7 @@
   {
    "kind": "key",
    "id": "power",
-   "label": "? round button at the right (power)",
+   "label": "power",
    "row": "P1",
    "x": 1640,
    "y": 60,
