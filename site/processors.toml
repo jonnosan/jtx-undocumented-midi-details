@@ -280,7 +280,7 @@ cpu = { family = "Motorola 68k / ColdFire", part = "MC68000 (Microwave I; from t
 dsp = { family = "Motorola DSP56k", part = "DSP56303, one or three on HDI08 host ports: the main DSP at 0xFFFFE000, the two expansion DSPs at 0xFFFFD000, 0xFFFFC000 (Microwave II); the Microwave I has a Waldorf ASIC and CEM analogue filters instead", rows = ["P2", "H7", "A5", "H4"], chips = ["dsp56303", "waldorf-mw1-asic"] }
 
 [devices.lxp-15]
-cpu = { family = "Not identified", part = "control processor not named; the diagnostics test a base ROM and banks A and B", rows = ["P1", "H1"], chips = [] }
+cpu = { family = "Zilog Z80", part = "Z80, one 64 KB EPROM as two 32 KB banks at 0x0000, RAM above", rows = ["P1", "H1"], chips = ["z80"] }
 dsp = { family = "Not identified", part = "master and slave audio processors with writable control stores (very probably Lexicon's own)", rows = ["P2", "H2"], chips = [] }
 
 [devices.m1r]

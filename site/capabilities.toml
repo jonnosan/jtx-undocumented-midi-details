@@ -382,7 +382,7 @@ jamman = { note = "Program ROM on a Z80; Lexicon issued no update", file = "boot
 dps-v55 = { note = "One 27C1000 EPROM at IC704; Sony issued no update", file = "boot-and-firmware.md", anchor = "U1" }
 dsp1424p = { note = "No update documented; relatives use socketed EPROMs", file = "boot-and-firmware.md", anchor = "U1" }
 dm-pro = { note = "No update file or loader published; route not known", file = "boot-and-firmware.md", anchor = "U1" }
-lxp-15 = { note = "Banked program ROM; the II upgrade went through dealers", file = "boot-and-firmware.md", anchor = "U1" }
+lxp-15 = { note = "One EPROM, two 32 KB banks; the II upgrade via dealers", file = "boot-and-firmware.md", anchor = "U1" }
 proteus = { note = "Two program EPROMs; 2.05 has no firmware-download command (code)", file = "boot-and-firmware.md", anchor = "U1" }
 k1000 = { note = "OS, SETUP and wave ROMs are socketed EPROMs; upgrades are chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 u-220 = { note = "One program EPROM or mask ROM; no loader known", file = "boot-and-firmware.md", anchor = "U1" }
@@ -505,7 +505,7 @@ jamman = { note = "Documents only; the chart lists no SysEx at all", file = "REA
 dps-v55 = { note = "Documents and MAME only; Sony's MIDI guide not found", file = "README.md", anchor = "S2" }
 dsp1424p = { note = "Documents only; try the DSP1000P's undocumented SysEx set", file = "README.md", anchor = "S2" }
 dm-pro = { note = "Documents only; Alesis's SysEx specification covers the card protocol", file = "README.md", anchor = "S2" }
-lxp-15 = { note = "Documents only; Lexicon documents all eight SysEx types", file = "README.md", anchor = "S2" }
+lxp-15 = { note = "2.00 read: only the documented 06 06 header is checked", file = "README.md", anchor = "S2" }
 morpheus = { note = "Documents only; program chips and versions not found", file = "README.md", anchor = "S2" }
 sg01 = { note = "Documents only; the manual's SysEx chapter not read", file = "README.md", anchor = "S2" }
 m1r = { note = "Documents only; Korg's M1/M1R SysEx function list restated", file = "README.md", anchor = "S1" }
