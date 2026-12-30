@@ -125,6 +125,7 @@ s950 = { kind = "sampler", form = "rack" }
 schaltwerk = { kind = "sequencer", form = "rack" }
 sds-9 = { kind = "drum machine", form = "desktop" }
 sg01 = { kind = "synth", form = "rack" }
+sh-101 = { kind = "synth", form = "keyboard" }
 sp-12 = { kind = "drum machine", form = "desktop" }
 sp-1200 = { kind = "drum machine", form = "desktop" }
 sp-404 = { kind = "sampler", form = "desktop" }

@@ -483,6 +483,10 @@ dsp = { family = "None (analogue or discrete circuits)", part = "software bass t
 cpu = { family = "x86", part = "NEC µPD70236 (V53), clock not stated", rows = ["P1", "H1"], chips = ["v53"] }
 dsp = { family = "Maker's custom chip", part = "Akai L7A1045 voice DSP, with an L7A0986 ASIC", rows = ["P4", "H2", "H3"], chips = ["l7a1045"] }
 
+[devices.sh-101]
+cpu = { family = "Intel MCS-48", part = "Toshiba TMP80C49P-6-7301 (80C49, mask ROM), 6 MHz", rows = ["P1", "H1"], chips = ["mcs48"] }
+dsp = { family = "None (analogue or discrete circuits)", part = "CEM3340 VCO, IR3109 VCF, BA662A VCA", rows = ["H2", "H3", "H4"], chips = [] }
+
 [devices.sp-12]
 cpu = { family = "Zilog Z80", part = "Z80A, 3.3 MHz, with Z80 CTC and SIO", rows = ["H1", "H4", "H5"], chips = ["z80"] }
 dsp = { family = "None (analogue or discrete circuits)", part = "E-mu's discrete playback microcontroller (registers, adders, microcode PROM) driving one shared 12-bit DAC", rows = ["H10", "H9"], chips = [] }
@@ -1502,6 +1506,12 @@ found = [
   { name = "MAME es5506 (ES5505)", url = "https://github.com/mamedev/mame/blob/master/src/devices/sound/es5506.cpp", match = "exact part", status = "working", scope = "ES5505 sample playback with filters, as used by MAME's VFX and SD-1 drivers" },
 ]
 
+[emulators.mcs48]
+chip = "MCS-48 (8048/8049/80C49)"
+found = [
+  { name = "MAME mcs48", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/mcs48", match = "same family", status = "working", scope = "8035/8039/8048/8049/8050 and CMOS variants, with timer, ports and bus" },
+]
+
 # ---------- Toolchains: what to read, build and run code with, per CPU family ----------
 # [toolchains."FAMILY"], one per cpu.family above ("Not identified" excepted), in the order the Processors page shows them:
 #   id          the row ID on the page (P1, P2…)
@@ -1969,4 +1979,19 @@ disassemblers = [
 compilers = []
 emulators = [
   { name = "dsp56300/dsp56300", url = "https://github.com/dsp56300/dsp56300" },
+]
+
+[toolchains."Intel MCS-48"]
+id = "P31"
+ghidra = "built in"
+ghidra_how = "8048 (the MCS-48 family, the 80C49 included)"
+ghidra_url = "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors/8048"
+disassemblers = [
+  { name = "MAME unidasm", url = "https://github.com/mamedev/mame/blob/master/src/tools/unidasm.cpp" },
+]
+compilers = [
+  { name = "AS (MCS-48)", url = "http://john.ccac.rwth-aachen.de:8000/as/cpulist.html" },
+]
+emulators = [
+  { name = "MAME mcs48", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/mcs48" },
 ]
