@@ -170,7 +170,7 @@ u-220 = { note = "Reported: test modes on both units, with battery check and Mem
 d-110 = { note = "Enter + Number − at power-on: service tests; RAM tests erase", file = "boot-and-firmware.md", anchor = "K1" }
 dpx-1 = { note = "Keys reading as D (0x44) at power-on: 16 service tests; untried", file = "boot-and-firmware.md", anchor = "B7" }
 mc-50 = { note = "Nine-test service program: test disk at power-on (mkII: two keys, in ROM)", file = "boot-and-firmware.md", anchor = "Test program" }
-mmt-8 = { note = "LOOP + QUANT at power-on: RAM, EPROM, LED, MIDI, tape tests (reported)", file = "boot-and-firmware.md", anchor = "K2" }
+mmt-8 = { note = "LOOP + QUANT at power-on: five tests, then memory erased (code)", file = "boot-and-firmware.md", anchor = "K2" }
 dsx = { note = "Oberheim's diagnostic cassette loads a test program, tests 0–7", file = "boot-and-firmware.md", anchor = "B4" }
 d4 = { note = "MIDI + DRUMSET at power-on: self test; DM5: DRUMSET + GROUP", file = "boot-and-firmware.md", anchor = "K1" }
 jp-8080 = { note = "Factory test by two power-on key combinations; buttons not resolved (code)", file = "boot-and-firmware.md", anchor = "K1" }
@@ -438,7 +438,7 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "mmt-8", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1"]
+devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1"]
 
 
 [capabilities.not-yet-studied.notes]
@@ -489,7 +489,6 @@ tg77 = { note = "Documents only; Yamaha's TG77 MIDI data format summarised", fil
 qsr = { note = "Documents only; QS SysEx opcodes as implemented by others", file = "README.md", anchor = "S1" }
 sq-r = { note = "Documents only; Ensoniq's external MIDI specification not found", file = "README.md", anchor = "S1" }
 mc-50 = { note = "ROMs 0017 and 0060 read: no SysEx headers, no remote panel", file = "README.md", anchor = "F10" }
-mmt-8 = { note = "Documents only; stock software has no SysEx beyond the dump", file = "README.md", anchor = "S2" }
 q-80 = { note = "Documents only; no firmware read, CPU not identified", file = "README.md", anchor = "S2" }
 dsx = { note = "3.04 read: no MIDI, no remote panel; bus takeover documented", file = "README.md", anchor = "F8" }
 d4 = { note = "Documents only; Alesis's service manual documents every SysEx opcode", file = "README.md", anchor = "S2" }
