@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C16 | 31 Dec 2026 | [panel.json](panel.json) | Front-panel drawing from the owner's manual |
 | C15 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C14 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md), [boot-and-firmware.md](boot-and-firmware.md) | Screen copy address; empty table removed |
 | C13 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [midi-undocumented.md](midi-undocumented.md) | Deeper read: SysEx surface, loader, test modes, Ghidra kit |
