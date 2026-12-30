@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 30 Dec 2026 | [hardware.md](hardware.md), [midi-documented.md](midi-documented.md) | UART addresses added; dump nibble packing stated |
 | C10 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#remote-navigation) | Panel drawing from a listing photo; remote navigation checked in code |
 | C9 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [ghidra-labels.csv](ghidra-labels.csv) | Image read, reset sequence, Ghidra quick start and labels |
 | C8 | 30 Dec 2026 | [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents), [midi-undocumented.md](midi-undocumented.md) | Firmware read confirms the documented MIDI; bit order, note table |

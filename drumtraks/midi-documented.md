@@ -100,7 +100,7 @@ code agrees with the implementation, and adds the details below.
 | W7 | `F0 01 00 F7` in | interrupts off, then RAM `0x2200`–`0x3FFF` goes out as `F0 01 06`, nibble pairs and `F7`: 15,360 nibbles, as documented ([P1](#P1), [P2](#P2)) | code |
 | W8 | `F0 01 06 …` in | the nibbles are written back into `0x2200`–`0x3FFF`, then the program jumps to its reset routine: the unit restarts with the new memory | code |
 | W9 | `F0 01 7F F7` out | built by a routine at `0x0465`; taken to be the documented pattern marker ([S8](#S8)) | code (the message); inferred (that it is S8) |
-| W10 | the dump's packing | the nibble routine at `0x0DC2` and the receive loop reorder the bits inside each nibble; the order has not been written out, and how it squares with the documented right-justified nibbles ([N7](#N7)) is open | code |
+| W10 | the dump's packing | the nibble routine at `0x0DC2` masks each byte with `0x0F` and sends the low nibble first, right-justified, as documented ([N7](#N7)) | code |
 | W11 | dump and request | neither carries a channel or device number, as documented | code |
 
 Within Sequential's own manual the specification page lists Song Position Pointer,

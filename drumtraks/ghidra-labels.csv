@@ -6,7 +6,7 @@ address,name,kind,note
 0x0af3,midi_dispatch,function,MIDI parser: 9n note on; 8n; Bn; F0 SysEx; F3 song select
 0x0d87,midi_rx_byte,function,next byte from the receive ring at 0x2080; skips real-time bytes
 0x0db0,midi_tx_byte,function,queue a byte in the transmit ring at 0x20C0
-0x0dc2,midi_tx_nibble,function,queue a nibble of the dump (bits reordered inside the nibble)
+0x0dc2,midi_tx_nibble,function,queue a dump nibble: low nibble first right-justified
 0x1f00,note_drum_table,table,MIDI key to drum; keys 0x23-0x54 (35-84)
 0x00e4,io_init_latch,io,latch written 0x0F first at reset
 0x00f4,io_panel_mux,io,busiest port: panel; LED and key multiplex (role inferred)

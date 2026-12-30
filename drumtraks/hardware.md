@@ -144,7 +144,7 @@ None known.
 | A2 | `0x2000`–`0x21FF` | not in the dump; working variables: the MIDI receive ring at `0x2080`, the transmit ring at `0x20C0`, the stack below `0x21FC`, the basic channel at `0x21FD` | code |
 | A3 | `0x2200`–`0x2391` | song and pattern pointer tables (dump offsets `0x000`–`0x191`) | documented (offsets); code (the dump starts at `0x2200`) |
 | A4 | `0x2392`–`0x3FFF` | songs from the bottom, patterns from the top, free space between | documented |
-| A5 | top of memory | the UART's two registers | documented; their addresses not identified in the code |
+| A5 | top of memory | the UART: control written at `0xC000` and transmit at `0xC001`; status read at `0xE000` and receive at `0xE001` | documented; the addresses code |
 | A6 | `0x1D00`–`0x1FFF` | tables: the MIDI note-to-drum table near `0x1F00`, and data the read takes for envelope or level tables | code; the latter's use inferred |
 
 The dump's first song pointer is fixed at `0x2392` and songs and patterns fill `0x2392`–`0x3FFF` (documented); the

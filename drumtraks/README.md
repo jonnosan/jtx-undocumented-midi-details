@@ -21,7 +21,7 @@
 | ID | Part | Status | File |
 |---|---|---|---|
 | S1 | Documented MIDI | complete: Sequential's implementation with byte tables: notes, song select, clock, Start, Stop, omni, a SysEx pattern marker and the program dump and its request, with the dump's memory layout | [midi-documented.md](midi-documented.md) |
-| S2 | Undocumented MIDI | none found: the firmware read finds only the documented messages, no remote panel; it adds the dump's nibble bit order (not yet written out) and a note table reaching key 84. The specification page and the implementation disagree on Song Position, Continue and System Reset | [midi-undocumented.md](midi-undocumented.md) |
+| S2 | Undocumented MIDI | none found: the firmware read finds only the documented messages, no remote panel; it adds a note table reaching key 84. The specification page and the implementation disagree on Song Position, Continue and System Reset | [midi-undocumented.md](midi-undocumented.md) |
 | S3 | Hardware and memory map | block level from the service data: Z80A, 8253 timer, MIDI UART, per-channel converters; RAM use, interrupts and I/O ports from the firmware read | [hardware.md](hardware.md) |
 | S4 | Boot and firmware update | one EPROM, swapped to update; **the manual's "hidden functions": MIDI and clock loop-back tests, clear-all-memory, dump request**; the reset sequence and a Ghidra quick start from the firmware read | [boot-and-firmware.md](boot-and-firmware.md) |
 | S5 | File and filesystem formats | the program dump's layout (pointers, songs, patterns, events), from Sequential's implementation | [file-formats.md](file-formats.md) |

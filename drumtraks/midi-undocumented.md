@@ -17,7 +17,6 @@ manual doesn't give, listed below; how the code handles the documented messages 
 | U2 | Omni Off, Omni On | the sheet prints their status as `Fn`, not `Bn`; the program's parser has a `Bn` branch ([W4](midi-documented.md#W4)), so `Bn` is the likely one | documented (the sheet); code (the branch); which one works inferred |
 | U3 | `F0 01 06 …` from anything | a dump request needs no channel or device number, so any device that sends `F0 01 00 F7` fetches the memory, and any `F0 01 06` message replaces it and restarts the unit ([W8](midi-documented.md#W8)) | documented; the restart code; the risk inferred |
 | U4 | OS 0.4 and 0.5 | 0.4 said to bring omni and poly over 16 channels, pad-out MIDI and MIDI velocity, and 0.5 said to be the last; all of these are in the December 1983 manual | unverified: a seller of copied EPROMs claims it; no Sequential document found |
-| U5 | the dump's bit order | the program reorders the bits inside each nibble when it packs and unpacks the dump ([W10](midi-documented.md#W10)); the manual describes plain right-justified nibbles | code; the order not yet written out |
 | U6 | keys 59–84 | the note-to-drum table runs to key 84, past the manual's last key, 58 ([W2](midi-documented.md#W2)) | code; what those keys play not known |
 
 ## How it was found
@@ -32,5 +31,4 @@ image of the OS EPROM in Ghidra ([quick start](boot-and-firmware.md#ghidra-quick
 | Q1 | Whether a later EPROM added Song Position, Continue or System Reset |
 | Q2 | Which software version the December 1983 implementation describes, and how the unit shows its version |
 | Q3 | Whether a dump of a different length is rejected, or written in part |
-| Q4 | The exact bit order inside each nibble of the dump, and whether a dump packed as the manual describes loads correctly |
 | Q5 | What keys 59–84 and Control Change numbers other than the mode messages do |
