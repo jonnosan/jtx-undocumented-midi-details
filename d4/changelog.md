@@ -4,5 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from listing photos |
 | C2 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start) | 1.04 image read: start, test screens, Ghidra quick start |
 | C1 | 28 Dec 2026 | All files | First published |
