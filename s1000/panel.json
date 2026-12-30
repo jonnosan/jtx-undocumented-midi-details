@@ -1,6 +1,6 @@
 {
  "device": "S1000",
- "source": "documented (S1000 owner's manual, version 2.0, \"Front panel controls\", p. 13; positions approximate, from a small photograph); printed key names reported ([eBay listing photo](https://www.ebay.com.au/itm/255231600928), an S1000HD, whose front differs only in its badge; seen 30 Dec 2026) and documented (the manual's key names, the REC IN pairs (an XLR and a 1/4\" socket per side), and MARK and JUMP to the right of the keypad); 8/R, 6/V, 3/Y and −/▷ inferred from the letter sequence and the manual's +/< and −/> pair",
+ "source": "documented (S1000 owner's manual, version 2.0, \"Front panel controls\", p. 13; positions approximate, from a small photograph); printed key names reported ([eBay listing photo](https://www.ebay.com.au/itm/255231600928), an S1000HD, whose front differs only in its badge; seen 30 Dec 2026) and documented (the manual's key names, the REC IN pairs (an XLR and a 1/4\" socket per side), and MARK and JUMP to the right of the keypad); 8/R, 6/V, 3/Y and −/▷ inferred from the letter sequence and the manual's +/< and −/> pair; the right keypad column (MARK/#, JUMP, NAME, ENT/PLAY) read from the Equipboard S1000 photo (https://equipboard.com/items/akai-s1000), 30 Dec 2026",
  "view": [
   0,
   0,
@@ -363,13 +363,13 @@
   {
    "kind": "key",
    "id": "k03",
-   "label": "? keypad key, column 4, row 1 (one of MARK/#, JUMP/., NAME, ENT/PLAY; order not seen)",
+   "label": "MARK/#",
    "x": 620.0,
    "y": 124.5,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "MARK/#"
   },
   {
    "kind": "key",
@@ -407,13 +407,13 @@
   {
    "kind": "key",
    "id": "k13",
-   "label": "? keypad key, column 4, row 2 (one of MARK/#, JUMP/., NAME, ENT/PLAY; order not seen)",
+   "label": "JUMP",
    "x": 620.0,
    "y": 152.0,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "JUMP"
   },
   {
    "kind": "key",
@@ -451,13 +451,13 @@
   {
    "kind": "key",
    "id": "k23",
-   "label": "? keypad key, column 4, row 3 (one of MARK/#, JUMP/., NAME, ENT/PLAY; order not seen)",
+   "label": "NAME",
    "x": 620.0,
    "y": 179.5,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "NAME"
   },
   {
    "kind": "key",
@@ -495,13 +495,13 @@
   {
    "kind": "key",
    "id": "k33",
-   "label": "? keypad key, column 4, row 4 (one of MARK/#, JUMP/., NAME, ENT/PLAY; order not seen)",
+   "label": "ENT/PLAY",
    "x": 620.0,
    "y": 207.0,
    "w": 22.0,
    "h": 11.0,
    "row": "C4",
-   "text": ""
+   "text": "ENT/PLAY"
   },
   {
    "kind": "knob",
