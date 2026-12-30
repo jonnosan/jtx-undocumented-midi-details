@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C33 | 30 Dec 2026 | [menu-map.md](menu-map.md#panel), [panel.json](panel.json) | Front panel drawing from a photo of a unit |
 | C32 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C31 | 30 Dec 2026 | [README.md](README.md), [hardware.md](hardware.md), [midi-undocumented.md](midi-undocumented.md), [menu-map.md](menu-map.md) | Study level, flash map, DSP load, MIDI thru, states |
 | C30 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |
