@@ -4,5 +4,6 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#from-the-108-code), [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start) | ROM A 1.08 read: SysEx parser, cartridge hook, Ghidra kit |
 | C2 | 29 Dec 2026 | [sources.md](sources.md) | More related projects credited |
 | C1 | 28 Dec 2026 | All files | First published |
