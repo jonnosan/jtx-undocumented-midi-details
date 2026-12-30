@@ -494,7 +494,7 @@ dsx = { note = "3.04 read: no MIDI, no remote panel; bus takeover documented", f
 d4 = { note = "Documents only; Alesis's service manual documents every SysEx opcode", file = "README.md", anchor = "S2" }
 xe8 = { note = "Documents only; Akai never published the SysEx format", file = "README.md", anchor = "S2" }
 xd-5 = { note = "Documents only; Kawai's dump layouts not published", file = "README.md", anchor = "S2" }
-sds-9 = { note = "Documents only; the MIDI chapter's byte detail not found", file = "README.md", anchor = "S2" }
+sds-9 = { note = "6.0 read: no SysEx handler found, though dumps are documented", file = "README.md", anchor = "F4" }
 
 [aliases]
 dsp1124p = ["DSP 1124P", "DSP-1124P", "DSP1124"]

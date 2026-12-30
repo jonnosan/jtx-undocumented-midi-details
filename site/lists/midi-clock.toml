@@ -95,7 +95,7 @@ rows = [
   { device = "s612", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "From the chart, which is hard to read; untried", file = "midi-documented.md", anchor = "C7" },
   { device = "s900", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "From the chart; untried", file = "midi-documented.md", anchor = "C9" },
   { device = "s950", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "From the chart; untried", file = "midi-documented.md", anchor = "C8" },
-  { device = "sds-9", sends = "not stated", follows = "not stated", start_stop = "not stated", song_position = "not stated", note = "Reviews say it plays from and to sequencers by notes; clock not mentioned", file = "midi-documented.md", anchor = "M2" },
+  { device = "sds-9", sends = "not stated", follows = "no", start_stop = "no", song_position = "not stated", note = "The 6.0 program drops real-time bytes F8–FF on input (code); sending not read", file = "midi-documented.md", anchor = "W2" },
   { device = "sp-12", sends = "not stated", follows = "option", start_stop = "not stated", song_position = "not stated", note = "SYNC 2 runs the sequencer from MIDI clock", file = "midi-documented.md", anchor = "D4" },
   { device = "sp-1200", sends = "yes", follows = "option", start_stop = "yes", song_position = "yes", note = "Follows clock and SPP with MIDI sync; sends SPP when chasing SMPTE", file = "midi-documented.md", anchor = "D5" },
   { device = "sp-404", sends = "option", follows = "option", start_stop = "yes", song_position = "no", note = "MKII; out only with MIDI Sync Out on and no external tempo. SX: follows clock and SPP, sends nothing", file = "midi-documented.md", anchor = "O2" },
