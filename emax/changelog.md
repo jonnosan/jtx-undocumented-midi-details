@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [panel.json](panel.json) | Keypad dots drawn as painted marks; light named |
 | C9 | 30 Dec 2026 | [panel.json](panel.json) | Rack front panel drawn from a listing photo |
 | C8 | 30 Dec 2026 | [ghidra-labels.csv](ghidra-labels.csv) | Ghidra labels for boot ROM v2 |
 | C7 | 30 Dec 2026 | [hardware.md](hardware.md#memory-map), [midi-undocumented.md](midi-undocumented.md) | Boot ROM's accesses; no MIDI in the boot ROM |

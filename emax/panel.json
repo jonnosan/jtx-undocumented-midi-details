@@ -1,6 +1,6 @@
 {
  "device": "Emax rack",
- "source": "reported ([Reverb listing photo](https://reverb.com/item/106333832-e-mu-systems-emax-se-rackmount-sampler-workstation) of an Emax SE rack, seen 30 Dec 2026; positions approximate); names from the folder's documented Panel table and the owner's manual 2.0. The rack's panel: the keyboard model adds the wheels and keys",
+ "source": "reported ([Reverb listing photo](https://reverb.com/item/106333832-e-mu-systems-emax-se-rackmount-sampler-workstation) of an Emax SE rack, seen 30 Dec 2026; positions approximate); names from the folder's documented Panel table and the owner's manual 2.0. The rack's panel: the keyboard model adds the wheels and keys; the round marks beside the keypad keys are painted dots, drawn as marks, and the small mark right of the DATA slider is a light (both read by Jonno Downes from the photo)",
  "view": [
   40,
   48,
@@ -23,6 +23,94 @@
    "w": 234,
    "h": 114,
    "r": 3
+  },
+  {
+   "x": 408,
+   "y": 303,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 375,
+   "y": 340,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 424,
+   "y": 341,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 312,
+   "y": 375,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 369,
+   "y": 377,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 417,
+   "y": 379,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 305,
+   "y": 412,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 361,
+   "y": 414,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 409,
+   "y": 416,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 353,
+   "y": 451,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
+  },
+  {
+   "x": 403,
+   "y": 453,
+   "w": 8,
+   "h": 8,
+   "r": 4,
+   "look": "outline"
   }
  ],
  "texts": [
@@ -577,129 +665,8 @@
   },
   {
    "kind": "led",
-   "id": "dot_lr",
-   "label": "? round mark between the two cursor keys (no printed legend)",
-   "cx": 412,
-   "cy": 307,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_12",
-   "label": "? round mark between keys 1 and 2 (no printed legend)",
-   "cx": 379,
-   "cy": 344,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_23",
-   "label": "? round mark between keys 2 and 3 (no printed legend)",
-   "cx": 428,
-   "cy": 345,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_y4",
-   "label": "? round mark between YES and key 4 (no printed legend)",
-   "cx": 316,
-   "cy": 379,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_45",
-   "label": "? round mark between keys 4 and 5 (no printed legend)",
-   "cx": 373,
-   "cy": 381,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_56",
-   "label": "? round mark between keys 5 and 6 (no printed legend)",
-   "cx": 421,
-   "cy": 383,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_n7",
-   "label": "? round mark between NO and key 7 (no printed legend)",
-   "cx": 309,
-   "cy": 416,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_78",
-   "label": "? round mark between keys 7 and 8 (no printed legend)",
-   "cx": 365,
-   "cy": 418,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_89",
-   "label": "? round mark between keys 8 and 9 (no printed legend)",
-   "cx": 413,
-   "cy": 420,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_0l",
-   "label": "? round mark left of key 0 (no printed legend)",
-   "cx": 357,
-   "cy": 455,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
-   "id": "dot_0r",
-   "label": "? round mark right of key 0 (no printed legend)",
-   "cx": 407,
-   "cy": 457,
-   "r": 4,
-   "text": "",
-   "row": null,
-   "why": "a pale round mark beside a keypad key; the photo does not show whether it is a light or a printed dot"
-  },
-  {
-   "kind": "led",
    "id": "hole",
-   "label": "? small hole right of the DATA slider (no printed legend)",
+   "label": "light right of the DATA slider (no printed legend)",
    "cx": 267,
    "cy": 451,
    "r": 3,
