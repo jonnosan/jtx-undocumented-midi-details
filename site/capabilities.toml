@@ -169,7 +169,7 @@ k1000 = { note = "Both PROGRAM buttons at power-on: Test Supervisor; in the serv
 u-220 = { note = "Reported: test modes on both units, with battery check and Memory Initialize", file = "boot-and-firmware.md", anchor = "K2" }
 d-110 = { note = "Enter + Number − at power-on: service tests; RAM tests erase", file = "boot-and-firmware.md", anchor = "K1" }
 dpx-1 = { note = "Keys reading as D (0x44) at power-on: 16 service tests; untried", file = "boot-and-firmware.md", anchor = "B7" }
-mc-50 = { note = "Nine-test service program: test disk at power-on (mkII: two keys)", file = "boot-and-firmware.md", anchor = "Test program" }
+mc-50 = { note = "Nine-test service program: test disk at power-on (mkII: two keys, in ROM)", file = "boot-and-firmware.md", anchor = "Test program" }
 mmt-8 = { note = "LOOP + QUANT at power-on: RAM, EPROM, LED, MIDI, tape tests (reported)", file = "boot-and-firmware.md", anchor = "K2" }
 dsx = { note = "Oberheim's diagnostic cassette loads a test program, tests 0–7", file = "boot-and-firmware.md", anchor = "B4" }
 d4 = { note = "MIDI + DRUMSET at power-on: self test; DM5: DRUMSET + GROUP", file = "boot-and-firmware.md", anchor = "K1" }
@@ -375,7 +375,7 @@ m1r = { note = "Program in two 27C512 EPROMs; no loader documented", file = "boo
 tg77 = { note = "Program in 27C010 EPROMs or a mask ROM; no loader documented", file = "boot-and-firmware.md", anchor = "U1" }
 qsr = { note = "Program in one EPROM (as on the QS7); no loader documented", file = "boot-and-firmware.md", anchor = "U1" }
 sq-r = { note = "Program in two 64 KB EPROMs; no loader documented", file = "boot-and-firmware.md", anchor = "U1" }
-mc-50 = { note = "System in a mask ROM; one service ROM change, no owner update", file = "boot-and-firmware.md", anchor = "U1" }
+mc-50 = { note = "Soldered mask ROM; one service ROM change, no owner update", file = "boot-and-firmware.md", anchor = "U1" }
 mmt-8 = { note = "Program on one 27C256; versions 1.02–1.11 were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 q-80 = { note = "Updates were a replacement ROM from Kawai, part P130B", file = "boot-and-firmware.md", anchor = "U1" }
 dsx = { note = "Three socketed program EPROMs, swapped to update; no loader", file = "boot-and-firmware.md", anchor = "U1" }
@@ -487,7 +487,7 @@ m1r = { note = "Documents only; Korg's M1/M1R SysEx function list restated", fil
 tg77 = { note = "Documents only; Yamaha's TG77 MIDI data format summarised", file = "README.md", anchor = "S1" }
 qsr = { note = "Documents only; QS SysEx opcodes as implemented by others", file = "README.md", anchor = "S1" }
 sq-r = { note = "Documents only; Ensoniq's external MIDI specification not found", file = "README.md", anchor = "S1" }
-mc-50 = { note = "Documents only; no SysEx of its own, no firmware read", file = "README.md", anchor = "S2" }
+mc-50 = { note = "ROMs 0017 and 0060 read: no SysEx headers, no remote panel", file = "README.md", anchor = "F10" }
 mmt-8 = { note = "Documents only; stock software has no SysEx beyond the dump", file = "README.md", anchor = "S2" }
 q-80 = { note = "Documents only; no firmware read, CPU not identified", file = "README.md", anchor = "S2" }
 dsx = { note = "3.04 read: no MIDI, no remote panel; bus takeover documented", file = "README.md", anchor = "F8" }
