@@ -462,7 +462,7 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "fcb1010", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "juno-106", "juno-60", "dx7", "alpha-juno", "tanzbar", "tanzbar-2", "tanzmaus"]
+devices = ["rev2496", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "juno-106", "juno-60", "dx7", "alpha-juno", "tanzbar", "tanzbar-2", "tanzmaus"]
 
 
 [capabilities.not-yet-studied.notes]
@@ -473,7 +473,6 @@ avp-1 = { note = "Documents only; no firmware dump is public", file = "README.md
 dsp1100p = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
 atr-1a = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
 rev2496 = { note = "Not yet written up; the documents already cover a remote panel", file = "README.md", anchor = "S2" }
-fcb1010 = { note = "No firmware read; what to look for is listed", file = "README.md", anchor = "S2" }
 motu-828mk3 = { note = "Not yet written up; Linux drivers are the protocol reference", file = "README.md", anchor = "S2" }
 zillion = { note = "No firmware read yet", file = "README.md", anchor = "S2" }
 midigal = { note = "Not studied; MidiSizer firmware is closed", file = "README.md", anchor = "S2" }

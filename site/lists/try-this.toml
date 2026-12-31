@@ -113,7 +113,7 @@ rows = [
   { device = "fbq2496", try = "Send a Behringer identify request with the any-model byte 7F and record MIDI OUT.", learn = "Whether it answers, and with which model byte", file = "midi-undocumented.md", anchor = "L1" },
   { device = "fbq2496", try = "Record MIDI OUT while pressing keys and changing filters.", learn = "What the unit sends, and when", file = "midi-undocumented.md", anchor = "Q3" },
   { device = "fbq2496", try = "Enter bypass as the manual says, then try the same key again.", learn = "How bypass is left", file = "menu-map.md", anchor = "Q2" },
-  { device = "fcb1010", try = "Send F0 7E 7F 06 01 F7 in normal play and record MIDI OUT, with MERGE off.", learn = "Whether it answers any SysEx besides a dump", file = "midi-undocumented.md", anchor = "Q1" },
+  { device = "fcb1010", try = "On stock firmware, send F0 00 20 32 01 0C 4F F7 and record MIDI OUT.", learn = "That the unit answers with its whole memory as a dump", file = "midi-undocumented.md", anchor = "X2" },
   { device = "fcb1010", try = "Step through the global configuration pages without changing anything and note the display.", learn = "What digits each page shows", file = "menu-map.md", anchor = "Q1" },
   { device = "fcb1010", try = "Press UP on the last global page.", learn = "Whether the pages wrap to the first", file = "menu-map.md", anchor = "Q2" },
   { device = "fx2000", try = "Run SETUP → MIDI → DUMP into a MIDI monitor and count the bytes.", learn = "Whether the dump is one 1,168-byte frame with one preset, as the code has it", file = "midi-documented.md", anchor = "D6" },
