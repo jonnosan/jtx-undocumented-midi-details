@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#B2) | DEBUGMODE is a built-in T-Kernel setting, its routine uncalled |
 | C12 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C11 | 31 Dec 2026 | [panel-hd.json](panel-hd.json) | MR-8HD top panel drawn from a listing photo |
 | C10 | 31 Dec 2026 | [panel-mk2.json](panel-mk2.json) | MR-8mkII top panel drawn from a listing photo |

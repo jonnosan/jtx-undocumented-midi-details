@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [README.md](README.md#F9) | Unreachable Debug Functions screen in 3.12 |
 | C8 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C7 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the operator's manual |
 | C6 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#C2), [ghidra-labels.csv](ghidra-labels.csv) | Letter dispatcher: no path from MIDI found; labels renamed |
