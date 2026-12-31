@@ -116,8 +116,8 @@ cpu = { family = "Intel 8051 family", part = "Intel 8032", rows = ["P1", "H1"], 
 dsp = { family = "TI TMS57002", part = "TMS57002", rows = ["P2", "H2"], chips = ["tms57002"] }
 
 [devices.dsp1424p]
-cpu = { family = "Not identified", part = "not named; very probably an 8051-family part as in the DSP1000P", rows = ["P1", "H1"], chips = [] }
-dsp = { family = "Not identified", part = "a 24-bit DSP, not named; 46.875 kHz, the DSP1000P's TMS57002 rate", rows = ["P2", "H2"], chips = [] }
+cpu = { family = "Intel 8051 family", part = "Philips 80C32", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "TI TMS57002", part = "TMS57002", rows = ["P2", "H2"], chips = ["tms57002"] }
 
 [devices.dsp2024p]
 cpu = { family = "Intel 8051 family", part = "8032 class (Philips)", rows = ["H1"], chips = ["mcs51"] }

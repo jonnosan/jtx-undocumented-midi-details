@@ -384,7 +384,7 @@ planet-phatt = { note = "Two 27C2001 program EPROMs; no loader in the code, chip
 tsr-24s = { note = "Program on EPROMs; 2.00 with the PPC-200, 2.30 on one chip", file = "boot-and-firmware.md", anchor = "V1" }
 jamman = { note = "Program ROM on a Z80; Lexicon issued no update", file = "boot-and-firmware.md", anchor = "U1" }
 dps-v55 = { note = "One 27C1000 EPROM at IC704; Sony issued no update", file = "boot-and-firmware.md", anchor = "U1" }
-dsp1424p = { note = "No update documented; relatives use socketed EPROMs", file = "boot-and-firmware.md", anchor = "U1" }
+dsp1424p = { note = "Socketed EPROM only; no loader or update path in the code", file = "boot-and-firmware.md", anchor = "U1" }
 dm-pro = { note = "Two socketed EPROMs; 2.00 of 1999 is the latest found", file = "boot-and-firmware.md", anchor = "V1" }
 lxp-15 = { note = "One EPROM, two 32 KB banks; the II upgrade via dealers", file = "boot-and-firmware.md", anchor = "U1" }
 proteus = { note = "Two program EPROMs; 2.05 has no firmware-download command (code)", file = "boot-and-firmware.md", anchor = "U1" }
@@ -464,7 +464,7 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "dx7", "tanzbar", "tanzbar-2"]
+devices = ["rev2496", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "tsr-24s", "jamman", "dps-v55", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "dx7", "tanzbar", "tanzbar-2"]
 
 
 [capabilities.not-yet-studied.notes]
@@ -503,7 +503,6 @@ h3000 = { note = "Documents only; dump requests look like ASCII-hex OS calls (in
 tsr-24s = { note = "2.30 read: only documented messages; SysEx procedures banked, not traced", file = "README.md", anchor = "S2" }
 jamman = { note = "One image read: control changes 0-11 acted on; no SysEx parser", file = "README.md", anchor = "S2" }
 dps-v55 = { note = "Documents and MAME only; Sony's MIDI guide not found", file = "README.md", anchor = "S2" }
-dsp1424p = { note = "Documents only; try the DSP1000P's undocumented SysEx set", file = "README.md", anchor = "S2" }
 dm-pro = { note = "2.00 read for text only; H8/510 code not disassembled", file = "README.md", anchor = "S2" }
 lxp-15 = { note = "2.00 read: only the documented 06 06 header is checked", file = "README.md", anchor = "S2" }
 morpheus = { note = "Documents only; program chips and versions not found", file = "README.md", anchor = "S2" }
