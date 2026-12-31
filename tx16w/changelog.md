@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C9 | 31 Dec 2026 | [panel.json](panel.json) | Front panel drawn from listing photos |
 | C8 | 30 Dec 2026 | [hardware.md](hardware.md) | Sources and tags for the remaining rows |
 | C7 | 30 Dec 2026 | [hardware.md](hardware.md#memory-map), [ghidra-labels.csv](ghidra-labels.csv) | Status register 0x0D0001; wave-memory base; labels |

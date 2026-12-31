@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C10 | 31 Dec 2026 | [panel-s700.json](panel-s700.json) | S700 front panel drawn from listing photos |
 | C9 | 31 Dec 2026 | [panel-x7000.json](panel-x7000.json) | X7000 top panel drawn from a listing photo |
 | C8 | 30 Dec 2026 | [hardware.md](hardware.md) | Sources and tags for the remaining rows |
