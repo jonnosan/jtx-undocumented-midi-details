@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C10 | 30 Dec 2026 | [panel.json](panel.json) | Panel drawing added, from a listing photo |
 | C9 | 30 Dec 2026 | [ghidra-labels.csv](ghidra-labels.csv) | Ghidra labels for 2.14 added |
 | C8 | 30 Dec 2026 | [sources.md](sources.md#firmware-builds-read) | 2.14 image and Ghidra listed |
