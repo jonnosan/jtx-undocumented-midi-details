@@ -279,6 +279,7 @@ rows = [
   { device = "u-220", keys = "DEC + INC (U-110)", result = "Test mode; shows the ROM version, then the tests in turn", kind = "test or service", erases = "not stated", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "u-220", keys = "JUMP + VALUE ▲, then MARK + JUMP + ENTER (U-220; not at power-on)", result = "Test mode; shows the ROM version", kind = "test or service", erases = "soft reset", file = "boot-and-firmware.md", anchor = "K2" },
   { device = "u-220", keys = "PART + EDIT (U-110)", result = "Reloads the factory sounds", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K4" },
+  { device = "v-amp-pro", keys = "D + E", result = "CL shows; then both arrow keys restore the factory presets", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "vf-1", keys = "WRITE + PARAMETER ◄", result = "Update mode; waits for update files on MIDI IN", kind = "update", erases = "not stated", file = "boot-and-firmware.md", anchor = "K2" },
   { device = "vf-1", keys = "EFFECTS/ENTER", result = "Shows the version for about five seconds", kind = "version or info", erases = "no", file = "boot-and-firmware.md", anchor = "K3" },
   { device = "vf-1", keys = "CATEGORY", result = "Recalled by one owner as a blank-screen cure; unconfirmed", kind = "other", erases = "not stated", file = "boot-and-firmware.md", anchor = "K4" },

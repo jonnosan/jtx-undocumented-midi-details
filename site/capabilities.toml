@@ -305,7 +305,7 @@ voiceprism-plus = { note = "Loader survives a flash erase; resend clear-flash an
 [capabilities.rom-only]
 title = "No owner update route (ROM, EPROM or closed flash)"
 about = "Changing the firmware means changing a chip."
-devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "jv-880", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5", "avp-1", "dsp1124p", "dsp1224p", "m300", "spx990", "sh-101", "juno-106", "juno-60", "dx7", "alpha-juno"]
+devices = ["orbit-9090", "qy70", "pcm80", "quadraverb", "tr-707", "tr-808", "tr-909", "tr-606", "tb-303", "dsp2024p", "dsp1000p", "drum-station", "bass-station", "fcb1010", "zillion", "su200", "hd1000", "lm-1", "linndrum", "linn-9000", "sp-12", "s612", "x7000", "s950", "mpc60", "mpc3000", "prophet-2002", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "sr-16", "rx5", "ddd-1", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "mks-70", "nord-rack-2", "tx81z", "jv-1080", "jv-880", "h3000", "midiverb-4", "planet-phatt", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "proteus", "k1000", "u-220", "d-110", "m1r", "tg77", "qsr", "sq-r", "s01", "esi", "mc-50", "mmt-8", "q-80", "dsx", "d4", "procussion", "xd-5", "sds-9", "regelwerk", "schaltwerk", "mp-44", "s-220", "xpander", "rave-o-lution-309", "atr-1a", "vt-5", "studio-vocalist", "vhm5", "avp-1", "dsp1124p", "dsp1224p", "v-amp-pro", "m300", "spx990", "sh-101", "juno-106", "juno-60", "dx7", "alpha-juno"]
 
 [capabilities.rom-only.notes]
 sh-101 = { note = "Mask ROM in the 80C49; no loader or update path", file = "boot-and-firmware.md", anchor = "U1" }
@@ -314,6 +314,7 @@ juno-60 = { note = "Two mask-ROM 8049s; Roland changed IC56 by chip swap", file 
 dx7 = { note = "One 16 KB ROM at IC14; updates were chip swaps", file = "boot-and-firmware.md", anchor = "U1" }
 dsp1124p = { note = "EPROM only; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "U1" }
 dsp1224p = { note = "One-time-programmable EPROM; no flash, loader or update file", file = "boot-and-firmware.md", anchor = "U1" }
+v-amp-pro = { note = "One-time-programmable EPROM; no SysEx writes code memory", file = "boot-and-firmware.md", anchor = "U1" }
 m300 = { note = "ROM swap at U22, U23; 3.5 also needs a custom GAL", file = "boot-and-firmware.md", anchor = "U2" }
 spx990 = { note = "EPROM swap only: no loader, no SysEx download", file = "boot-and-firmware.md", anchor = "U1" }
 avp-1 = { note = "No update route documented; how upgrades shipped is not known", file = "README.md", anchor = "I10" }
@@ -527,6 +528,7 @@ sh-101 = ["SH101", "SH 101", "Roland SH-101"]
 juno-106 = ["Juno 106", "Juno106", "JU-106", "Roland Juno-106", "Juno-106S", "HS-60", "HS60"]
 juno-60 = ["Juno 60", "Juno60", "JU-60", "Roland Juno-60"]
 dsp1124p = ["DSP 1124P", "DSP-1124P", "DSP1124"]
+v-amp-pro = ["V-AMP-PRO", "VAMP PRO", "V-Amp Pro", "LX1PRO", "BASS V-AMP PRO", "Bass V-Amp Pro", "LX1B PRO", "LX1BPRO"]
 dsp1224p = ["DSP 1224P", "DSP-1224P", "DSP1224", "Modulizer Pro", "Behringer Modulizer Pro"]
 m300 = ["Lexicon 300", "Lexicon Model 300", "Model 300", "300L", "Lexicon 300L"]
 spx990 = ["SPX-990", "SPX 990", "Yamaha SPX990"]
@@ -696,6 +698,7 @@ projects = [
 groups = [
   { why = "same design: an 8051 loading a TMS57002 from a scrambled EPROM", devices = ["dsp1000p", "dsp2024p", "dsp1124p", "dsp1224p"] },
   { why = "same product line, another design", devices = ["dsp2024p", "fx2000"] },
+  { why = "the same DSP56364, another design", devices = ["fx2000", "v-amp-pro"] },
   { why = "same product line", devices = ["mr-8", "mr-8mk2"] },
   { why = "same CPU family and design", devices = ["tr-808", "tr-606", "tb-303"] },
   { why = "Roland analogue mono synths and bass lines of the early 1980s", devices = ["sh-101", "tb-303"] },

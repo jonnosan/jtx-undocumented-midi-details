@@ -615,6 +615,10 @@ dsp = { family = "Maker's custom chip", part = "Yamaha YM2414 (OPZ) FM, YM3012 D
 cpu = { family = "Intel MCS-96", part = "P8098, 12 MHz (U-220); N8097BH, 12 MHz (U-110)", rows = ["P1", "H1"], chips = ["i8095"] }
 dsp = { family = "Maker's custom chip", part = "Roland LP: MB87419 + MB87420, 32 voices; U-220 effects on a Toshiba TC23SC140AF", rows = ["P4", "H4", "H6"], chips = ["roland-lp", "tc23sc140"] }
 
+[devices.v-amp-pro]
+cpu = { family = "Intel 8051 family", part = "80C32 (Intel on the V-AMP PRO, Philips P80C32SBAA on the BASS), running from an external OTP EPROM", rows = ["P1", "H1"], chips = ["mcs51"] }
+dsp = { family = "Motorola DSP56k", part = "Freescale DSP56364 (DSP56300 family), driven over a bit-banged serial bus", rows = ["P2", "H3"], chips = ["dsp56300"] }
+
 [devices.vf-1]
 cpu = { family = "Hitachi H8", part = "H8/300H family, part not identified", rows = ["C2"], chips = [] }
 dsp = { family = "Maker's custom chip", part = "Roland ESP (inferred)", rows = ["C1", "H2"], chips = [] }

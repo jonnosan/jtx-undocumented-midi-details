@@ -301,6 +301,8 @@ rows = [
   { device = "tx81z", message = "`F0 43 0n 04 20 00 …` (VMEM, 32 voices)", effect = "Replaces bank I when memory protect is off", kind = "erases or overwrites", file = "midi-documented.md", anchor = "B3" },
   { device = "tx81z", message = "`F0 43 0n 7E 13 0A LM  8976PM …` (PMEM)", effect = "Replaces PF01–PF24 when memory protect is off", kind = "erases or overwrites", file = "midi-documented.md", anchor = "B5" },
   { device = "u-220", message = "DT1 (`F0 41 dd 2B 12 …`, U-110 `… 23 12 …`) to a patch or setup address", effect = "Overwrites that memory", kind = "erases or overwrites", file = "midi-documented.md", anchor = "D3" },
+  { device = "v-amp-pro", message = "All presets, `F0 00 20 32 <ch> 0D 21 7D …`", effect = "Stores 125 presets over the user presets, without asking", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "X6" },
+  { device = "v-amp-pro", message = "One preset, `F0 00 20 32 <ch> 0D 20 pp 30 …`", effect = "Stores it over preset pp, without asking", kind = "erases or overwrites", file = "midi-undocumented.md", anchor = "X5" },
   { device = "vf-1", message = "Bulk data with a write request, on the MIDI BULK LOAD page", effect = "Replaces user patches and the PC MAP without asking", kind = "erases or overwrites", file = "menu-map.md", anchor = "H3" },
   { device = "vf-1", message = "Update files, in Flash Update mode", effect = "Rewrite the system; after a bad file the unit may not start", kind = "writes flash or memory", file = "menu-map.md", anchor = "H5" },
   { device = "virus", message = "Bank and total dumps `F0 00 20 33 01 dd 10`/`11` … to RAM banks", effect = "Replace the RAM banks they name without asking", kind = "erases or overwrites", file = "midi-documented.md", anchor = "D7" },

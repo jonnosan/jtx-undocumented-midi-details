@@ -347,6 +347,7 @@ rows = [
   { device = "tx81z", try = "With Exclusive on and channel 1, send F0 43 10 13 4B 7F F7 then F0 43 10 13 4B 00 F7.", learn = "Whether the remote switch moves the cursor, as Yamaha documents", file = "midi-documented.md", anchor = "P4" },
   { device = "tx81z", try = "In performance edit, send a volume change for instrument 1 with group byte 10, then with 13.", learn = "Which group byte the ROM takes for PCED", file = "midi-undocumented.md", anchor = "Q1" },
   { device = "u-220", try = "Send an Identity Request, F0 7E 7F 06 01 F7, and record MIDI OUT.", learn = "Whether the U-220 or U-110 answers it", file = "midi-undocumented.md", anchor = "Q2" },
+  { device = "v-amp-pro", try = "Send F0 00 20 32 7F 11 60 7F F7 and record MIDI OUT.", learn = "Whether the edit buffer comes back as one 48-byte preset (56 on the BASS)", file = "midi-undocumented.md", anchor = "X4" },
   { device = "vf-1", try = "Write one parameter to the edit buffer at 10 xx xx, without a screen message, and listen.", learn = "Whether the sound changes at once", file = "midi-undocumented.md", anchor = "Q5" },
   { device = "vf-1", try = "Press the left PARAMETER button in Play mode.", learn = "Whether it does anything there", file = "menu-map.md", anchor = "Q5" },
   { device = "vf-1", try = "Switch the tuner on by footswitch or CC and compare it with the one from UTILITY.", learn = "Whether both show the same page", file = "menu-map.md", anchor = "Q7" },

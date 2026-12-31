@@ -120,6 +120,7 @@ rows = [
   { device = "tsr-24s", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "From the chart; untried", file = "midi-documented.md", anchor = "M7" },
   { device = "tt606", sends = "yes", follows = "yes", start_stop = "yes", song_position = "no", note = "Sends its own clock when none arrives, even while stopped", file = "midi-documented.md", anchor = "O1" },
   { device = "tx16w", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "Yamaha's chart lists no real-time messages; untried", file = "midi-documented.md", anchor = "D7" },
+  { device = "v-amp-pro", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "The charts list no real-time messages; tempo by TAP or CC 64", file = "midi-documented.md", anchor = "N4" },
   { device = "vf-1", sends = "no", follows = "option", start_stop = "no", song_position = "no", note = "Clock sets tempo only; transport not recognised, by the maker's chart", file = "midi-documented.md", anchor = "M5" },
   { device = "virus", sends = "not stated", follows = "option", start_stop = "not stated", song_position = "not stated", note = "CLOCK RX syncs arpeggiators, LFOs and delay; else 63–190 BPM", file = "midi-documented.md", anchor = "C4" },
   { device = "voiceprism-plus", sends = "no", follows = "no", start_stop = "no", song_position = "no", note = "From the chart; untried", file = "midi-documented.md", anchor = "Channel messages received" },

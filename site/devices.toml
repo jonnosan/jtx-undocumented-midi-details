@@ -158,6 +158,7 @@ tt606 = { kind = "drum machine", form = "desktop" }
 tx16w = { kind = "sampler", form = "rack" }
 tx81z = { kind = "synth", form = "rack" }
 u-220 = { kind = "synth", form = "rack" }
+v-amp-pro = { kind = "fx", form = "rack" }
 vf-1 = { kind = "fx", form = "rack" }
 vhm5 = { kind = "fx", form = "desktop" }
 virus = { kind = "synth", form = "desktop" }
