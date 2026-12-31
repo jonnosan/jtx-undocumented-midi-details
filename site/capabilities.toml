@@ -262,7 +262,7 @@ jp-8080 = { note = "JP-8000: OS 1.05 as an SMF; SysEx updater in boot code", fil
 voiceprism-plus = { note = "SysEx files over MIDI after a panel code; flash erased first", file = "boot-and-firmware.md", anchor = "U1" }
 tanzbar = { note = "Updates over a USB cable soldered to the board (reported)", file = "boot-and-firmware.md", anchor = "U1" }
 tanzbar-2 = { note = "OS .syx over DIN MIDI with MFB's Bootloader tool", file = "boot-and-firmware.md", anchor = "U1" }
-tanzmaus = { note = "OS .syx over MIDI from MFB's update package; frame decoded by others", file = "boot-and-firmware.md", anchor = "U1" }
+tanzmaus = { note = "OS .syx over MIDI after steps 1+16 at power-on; frame decoded", file = "boot-and-firmware.md", anchor = "U1" }
 
 [capabilities.recoverable]
 title = "Protected boot loader (a bad update is recoverable)"
@@ -463,7 +463,7 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "dx7", "tanzbar", "tanzbar-2", "tanzmaus"]
+devices = ["rev2496", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "dx7", "tanzbar", "tanzbar-2"]
 
 
 [capabilities.not-yet-studied.notes]
@@ -521,7 +521,6 @@ sds-9 = { note = "6.0 read: no SysEx handler found, though dumps are documented"
 sh-101 = { note = "Documents only; no MIDI, mask-ROM program not read", file = "README.md", anchor = "I3" }
 tanzbar = { note = "Documents only; no update file is public", file = "README.md", anchor = "I3" }
 tanzbar-2 = { note = "Documents only; sample SysEx known from a third-party app", file = "README.md", anchor = "S2" }
-tanzmaus = { note = "Documents only here; dump, sample and OS SysEx decoded by others", file = "README.md", anchor = "S2" }
 
 [aliases]
 sh-101 = ["SH101", "SH 101", "Roland SH-101"]

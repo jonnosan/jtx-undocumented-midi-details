@@ -253,6 +253,7 @@ rows = [
   { device = "studio-bridge", keys = "STOP + REC + REW", result = "Firmware downgrade from the SD card", kind = "update", erases = "not stated", file = "boot-and-firmware.md", anchor = "K3" },
   { device = "su200", keys = "BANK A + B + C", result = "Initialises the internal memory", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "B3" },
   { device = "tanzbar-2", keys = "DATA3 + DATA4 (EN manual); DATA1 + DATA2 encoders pressed (DE manual)", result = "Update loader: waits for the OS .syx at MIDI In", kind = "update", erases = "not stated", file = "boot-and-firmware.md", anchor = "K1" },
+  { device = "tanzmaus", keys = "Sequencer steps 1 + 16", result = "Update loader: waits for the OS .syx at MIDI In, then restarts", kind = "update", erases = "not stated", file = "boot-and-firmware.md", anchor = "K1" },
   { device = "td-3", keys = "FUNCTION + 6", result = "Plays a repeating tuning tone", kind = "test or service", erases = "not stated", file = "menu-map.md", anchor = "S18" },
   { device = "td-3", keys = "FUNCTION + COPY", result = "Panel test: each button's LED goes dark once pressed", kind = "test or service", erases = "not stated", file = "menu-map.md", anchor = "S19" },
   { device = "tr-626", keys = "MODE + PATTERN GROUP A", result = "Initialises everything to the factory state (TR-626 and TR-505)", kind = "reset", erases = "yes", file = "boot-and-firmware.md", anchor = "K1" },
