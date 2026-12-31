@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#J5) | Self-test banner address |
 | C10 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [panel.json](panel.json) | SHIFT named; three unlabelled lights described |
 | C8 | 30 Dec 2026 | [panel.json](panel.json) | Top panel drawing added |

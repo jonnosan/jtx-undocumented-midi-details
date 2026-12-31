@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [README.md](README.md#F2) | TESTING/QUALITY dropped as a test hint: a credits heading |
 | C8 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C7 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing, same layout as the E6400 |
 | C6 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
