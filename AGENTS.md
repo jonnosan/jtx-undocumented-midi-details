@@ -46,9 +46,11 @@ listed at the top of [`site/devices.toml`](site/devices.toml).
 | Q2 | My user remembers something but has no source or date | ask for one; otherwise it is an open question, not a fact. `inferred` is for a conclusion drawn from tagged facts |
 | Q3 | The device was read *and* tried. What goes in row I6? | the highest that applies: tried on a unit, then firmware read, then documents only |
 | Q4 | The manual has no public copy | name it in `sources.md` with its version and "printed copy; no public copy known", and link facts to that row |
-| Q5 | A template section doesn't apply (Traps for a script, a second DSP) | keep the heading and say so in one line ("None: no script can drive the panel."): check.py wants every heading |
+| Q5 | A template section doesn't apply (Traps for a script, a second DSP) | keep the heading and say so in one line ("None: no script can drive the panel."): check.py wants every heading but Interesting strings |
 
 
 The labels file of a Ghidra kit (optional, CONTRIBUTING N13) is described in [ghidra/README.md](ghidra/README.md). A front-panel
 drawing (highly desirable, N14) is a `panel.json` beside the menu map, like [sr18/panel.json](sr18/panel.json); for a device with a
 manual, its panel drawing gives the positions.
+When a firmware image has been read, add `## Interesting strings` to `boot-and-firmware.md` (CONTRIBUTING N15; the
+one template section a folder may leave out): curated, with addresses, like [fx2000](fx2000/boot-and-firmware.md#interesting-strings).

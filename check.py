@@ -65,6 +65,10 @@ FORMS = ("rack", "desktop", "pedal", "keyboard", "keyboard-with-rack-family", "o
 GHIDRA = ("built in", "Ghidra-Rare module", "none")
 
 
+# Template sections a folder may leave out: Interesting strings is only for a folder whose firmware was read.
+OPTIONAL_HEADINGS = {"Interesting strings"}
+
+
 def headings(path: Path) -> list[str]:
     in_code = False
     found = []
@@ -576,7 +580,7 @@ def main(argv: list[str]) -> int:
             if not f.exists():
                 problems.append(f"{dev.name}/{name}: missing")
                 continue
-            want = headings(TEMPLATE / name)
+            want = [h for h in headings(TEMPLATE / name) if h not in OPTIONAL_HEADINGS]
             if name == "hardware.md" and "```mermaid" not in f.read_text(encoding="utf-8").partition("\n## Block diagrams\n")[2].partition("\n## ")[0]:
                 problems.append(f"{f.relative_to(ROOT)}: no Mermaid diagram under Block diagrams")
             if not in_order(want, headings(f)):

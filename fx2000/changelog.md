@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [ghidra-labels.csv](ghidra-labels.csv), [sources.md](sources.md#firmware-builds-read) | Labels file and the flash image read |
 | C8 | 30 Dec 2026 | [file-formats.md](file-formats.md) | Dump frame and the preset pages decoded |
 | C7 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md), [menu-map.md](menu-map.md#remote-navigation) | No SysEx command set; no remote panel |
