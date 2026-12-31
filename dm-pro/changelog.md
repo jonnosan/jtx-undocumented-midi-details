@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 31 Dec 2026 | [midi-undocumented.md](midi-undocumented.md) | SysEx receive read: no extra opcodes, note chase `18` |
 | C6 | 31 Dec 2026 | [hardware.md](hardware.md#memory-map) | Serial port, MIDI buffer and vectors from the code |
 | C5 | 31 Dec 2026 | [hardware.md](hardware.md) | CPU H8/510, SG2 voice chip, SRAM from the schematic |
 | C4 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
