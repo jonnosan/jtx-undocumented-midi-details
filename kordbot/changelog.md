@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C25 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C24 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing, measured from photos of a unit |
 | C23 | 30 Dec 2026 | [hardware.md](hardware.md) | Sources and tags for the remaining rows |
 | C22 | 30 Dec 2026 | [README.md](README.md), [boot-and-firmware.md](boot-and-firmware.md#U7) | Half-written unit recovery; restore checked; disk0rd v1.0 |

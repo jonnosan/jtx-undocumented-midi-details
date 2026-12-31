@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C6 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the instruction manual |
 | C5 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#the-address-scramble), [README.md](README.md), [sources.md](sources.md) | 1.07 read: the address scramble, Ghidra kit, credits, SysEx menu |
 | C4 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [hardware.md](hardware.md) | Tag line on single-source tables |
