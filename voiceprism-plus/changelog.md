@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C6 | 31 Dec 2026 | [menu-map.md](menu-map.md#C3) | Four soft knobs, not three |
 | C5 | 31 Dec 2026 | [panel.json](panel.json) | Front panel drawn from a listing photo |
 | C4 | 30 Dec 2026 | [sources.md](sources.md) | Dead links replaced |

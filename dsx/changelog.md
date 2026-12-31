@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C8 | 30 Dec 2026 | [hardware.md](hardware.md#memory-map), [boot-and-firmware.md](boot-and-firmware.md), [README.md](README.md), [ghidra-labels.csv](ghidra-labels.csv) | Memory map: EPROM-2 at 6000, strobes, I/O to synth bus |
 | C7 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing from a listing photo |
 | C6 | 30 Dec 2026 | [ghidra-labels.csv](ghidra-labels.csv) | Ghidra labels for 3.04 |

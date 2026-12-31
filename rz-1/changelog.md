@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C11 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C10 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md) | Program's Casio header bytes located; routine 5D04 relabelled |
 | C9 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md) | Panel drawn from the manual; test screens from code |
 | C8 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [ghidra-labels.csv](ghidra-labels.csv) | Reset and vectors; Ghidra quick start and labels |
