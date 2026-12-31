@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C18 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C17 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#an-unofficial-firmware-deqonstruct0r) | Our own firmware 2.5-M8 and its web page |
 | C16 | 30 Dec 2026 | [panel.json](panel.json) | Panel positions re-measured from a photo of a unit |
 | C15 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing, to scale from the quick start guide |

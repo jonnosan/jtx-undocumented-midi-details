@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C24 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C23 | 30 Dec 2026 | [menu-map.md](menu-map.md#panel), [panel.json](panel.json) | Front panel drawing from our web panel's layout |
 | C22 | 30 Dec 2026 | [hardware.md](hardware.md) | Dead links replaced |
 | C21 | 30 Dec 2026 | [hardware.md](hardware.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md) | Tag line on single-source tables |

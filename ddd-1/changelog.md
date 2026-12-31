@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing from the owner's manual |
 | C8 | 30 Dec 2026 | [ghidra-labels.csv](ghidra-labels.csv) | Ghidra labels for the DDD-1 program |
 | C7 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md) | Builds read, start-up, reset keys in code, Ghidra quick start |
