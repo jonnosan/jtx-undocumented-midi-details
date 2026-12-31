@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C12 | 31 Dec 2026 | [panel.json](panel.json) | Panel drawing, from the parts list and E6400 layout |
 | C11 | 31 Dec 2026 | [menu-map.md](menu-map.md#panel) | Panel rows for page keys, volume, floppy |
 | C10 | 31 Dec 2026 | [ghidra-labels.csv](ghidra-labels.csv) | Labels file for EOS 4.70 |

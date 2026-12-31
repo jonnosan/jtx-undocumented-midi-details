@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C11 | 31 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Panel drawing for both models; more Panel rows |
 | C10 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [README.md](README.md), [sources.md](sources.md) | 2.02 header checked on its bytes; factory test mode |
 | C9 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |

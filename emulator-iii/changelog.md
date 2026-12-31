@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C7 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C6 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing from a photo of the rack front |
 | C5 | 28 Dec 2026 | [sources.md](sources.md), [boot-and-firmware.md](boot-and-firmware.md#V6), [README.md](README.md#I11) | Other projects credited; facts they report added |
 | C4 | 28 Dec 2026 | [README.md](README.md) | Firmware-starter rows I9 to I13 |
