@@ -29,7 +29,7 @@ All rows: code (the text in the image), unless a row says otherwise.
 
 | ID | Address | Kind | Text | What it is |
 |---|---|---|---|---|
-| W1 | 0x3F055 | version | Model 300 V3.00 | the version text at the end of U22 ([V1](#V1), [J5](#J5)) |
+| W1 | 0x3F058 | version | Model 300 V3.00 | the version text at the end of U22 ([V1](#V1), [J5](#J5)) |
 | W2 | 0x054AD | credit | Copyright 1990 Lexicon IncV#X1.20 | the copyright in U23 ([V1](#V1)); the bytes just before it decode as Z80 instructions, so this may be the program behind the `z80code` label ([J6](#J6)), version X1.20 (inferred) |
 | W3 | 0x2D8D0 | debug | REGISTERS, DOWNLOAD, RESET, REBOOT, POKE, PEEK, DEBUG>, Breakpoint, User Break at 0x%05.5X, FILL START END VALUE, awaiting .bin, boot @0x%X | the serial debug monitor's commands and prompt ([debug monitor](#debug-monitor)) |
 | W4 | 0x2D86A | debug | Reset, Bus Error, Illegal Adr, Illegal Inst, Div by 0, TRAPV, Priv Error, Trace, A line, F line, Exception %03.3X @ 0x%05.5X | the 68000 exceptions the monitor names |
@@ -83,7 +83,7 @@ labels file is [ghidra-labels.csv](ghidra-labels.csv), a first-pass file naming 
 | J2 | Language | `68000:BE:32:default`, raw binary loader, base 0. The CPU is a 68008 (8-bit bus, 1 MB address space); Ghidra's 68000 decodes it. About 1,330 functions come out of auto-analysis | code |
 | J3 | Memory blocks | the joined image at `0x00000`–`0x3FFFF` (U23 low, U22 high); add RAM for the low addresses the code uses after boot (MIDI receive state at `0x3138`–`0x3144`, the DSP command registers near `0x3D3A`, the stack below `0x8000`) and from `0x50000` (data tables) | code; inferred (the blocks) |
 | J4 | Entry points | the reset vector at `0x00000`; the stub at `0x00008`; the main entry `0x20008` | code |
-| J5 | Where to start | the MIDI receiver `0x170BE`, its SysEx end at `0x1720A` and the manufacturer dispatch `0x1780C`; the DSP control routine `0x1E924` and the loader's names near `0x2D6C3`; the version text at `0x3F055`; the source file names (`paramtask.c`, `effect.c`, `panel_in_task.c`) and the `DEBUG>` strings name the rest | code |
+| J5 | Where to start | the MIDI receiver `0x170BE`, its SysEx end at `0x1720A` and the manufacturer dispatch `0x1780C`; the DSP control routine `0x1E924` and the loader's names near `0x2D6C3`; the version text at `0x3F058`; the source file names (`paramtask.c`, `effect.c`, `panel_in_task.c`) and the `DEBUG>` strings name the rest | code |
 | J6 | Traps | low addresses are ROM at reset and RAM later, so the RAM addresses in J3 overlap the U23 bank in the listing; read a reference below `0x8000` as RAM unless it is in the reset path. A label `z80code` in the image is unexplained | code; inferred (the overlap) |
 
 ## Open questions
