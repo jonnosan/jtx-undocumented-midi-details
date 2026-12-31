@@ -4,6 +4,9 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 31 Dec 2026 | [README.md](README.md) | DSP mapped; custom code runs on both processors |
+| C12 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#firmware-update) | DSP disassembled; modified app and live overlay run |
+| C11 | 31 Dec 2026 | [hardware.md](hardware.md#the-dsp-and-its-load-path) | DSP memory map, audio I/O, overlay call ABI, live load |
 | C10 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [ghidra-labels.csv](ghidra-labels.csv), [sources.md](sources.md#firmware-builds-read) | Labels file and the flash image read |
 | C8 | 30 Dec 2026 | [file-formats.md](file-formats.md) | Dump frame and the preset pages decoded |
