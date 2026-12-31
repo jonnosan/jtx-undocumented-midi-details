@@ -80,11 +80,12 @@ proteus = { note = "SysEx 02 and 03 read and write any parameter (2.05, code)", 
 [capabilities.service-mode]
 title = "Hidden test, service or factory mode"
 about = "A test, diagnostics or factory mode not offered in the owner's manual, or offered only in service documents."
-devices = ["studio-bridge", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "mpc60", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "jv-880", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300", "fx2000", "prophet-2002", "rx5", "ddd-1", "electribe-2", "sh-101", "juno-106", "juno-60", "dx7", "alpha-juno", "tsr-24s", "dm-pro"]
+devices = ["studio-bridge", "gt-pro", "sr18", "deq2496", "opsix", "qy70", "tr-707", "tr-8", "pyramid", "bigsky", "iconnectivity", "ave-100", "bass-station-2", "volca", "orbit-9090", "mr-8", "mr-8mk2", "td-3", "minibrute-2s", "quadraverb", "pcm80", "kp3plus", "lm-1", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "sp-1200", "esi", "emulator-iv", "eos-ultra", "s900", "s1000", "s3000", "s3000xl", "mpc2000", "mpc60", "s-700", "sp-404", "a5000", "asr-10", "dpx-1", "fz-10m", "dsm-1", "dmx", "drumtraks", "drumulator", "tr-626", "r-8", "hr-16", "rz-1", "matrix-1000", "matrix-6r", "mks-80", "microwave", "tx81z", "jv-1080", "jv-880", "h3000", "voiceprism-plus", "midiverb-4", "jamman", "lxp-15", "proteus", "morpheus", "k1000", "u-220", "d-110", "mc-50", "mmt-8", "dsx", "d4", "jp-8080", "planet-phatt", "procussion", "s-550", "regelwerk", "schaltwerk", "s-220", "xpander", "virus", "qx5fd", "rave-o-lution-309", "eclipse", "vf-1", "spx990", "m300", "fx2000", "prophet-2002", "rx5", "ddd-1", "electribe-2", "sh-101", "juno-106", "juno-60", "dx7", "alpha-juno", "tsr-24s", "dm-pro"]
 
 [capabilities.service-mode.notes]
 dm-pro = { note = "9-item test menu in the firmware; how to open it not found", file = "boot-and-firmware.md", anchor = "Test menu" }
 tsr-24s = { note = "19-item test menu in the firmware; how to open it not found", file = "boot-and-firmware.md", anchor = "Test menu" }
+gt-pro = { note = "20-item test menu in the firmware; how to open it not found", file = "boot-and-firmware.md", anchor = "Test menu" }
 sh-101 = { note = "LOAD + KEY TRANSPOSE at power-on: test levels for adjustment", file = "boot-and-firmware.md", anchor = "K2" }
 juno-106 = { note = "KEY TRANSPOSE at power-on: the service notes' test mode", file = "boot-and-firmware.md", anchor = "K1" }
 juno-60 = { note = "Service notes: assigner, panel and RAM tests from keys and a plug", file = "boot-and-firmware.md", anchor = "K1" }
@@ -462,7 +463,7 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "dx7", "tanzbar", "tanzbar-2", "tanzmaus"]
+devices = ["rev2496", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "dx7", "tanzbar", "tanzbar-2", "tanzmaus"]
 
 
 [capabilities.not-yet-studied.notes]
@@ -498,7 +499,6 @@ mks-80 = { note = "Documents only; Roland's MIDI booklet not found", file = "REA
 mks-70 = { note = "Documents only; Roland's program not studied, Vecoven's documented", file = "README.md", anchor = "S2" }
 tx81z = { note = "Documents only; others' 1.6 reading corrects PCED's group byte", file = "README.md", anchor = "S2" }
 h3000 = { note = "Documents only; dump requests look like ASCII-hex OS calls (inferred)", file = "README.md", anchor = "S2" }
-gt-pro = { note = "Documents only; no chip, image or update route known", file = "README.md", anchor = "S3" }
 tsr-24s = { note = "2.30 read: only documented messages; SysEx procedures banked, not traced", file = "README.md", anchor = "S2" }
 jamman = { note = "One image read: control changes 0-11 acted on; no SysEx parser", file = "README.md", anchor = "S2" }
 dps-v55 = { note = "Documents and MAME only; Sony's MIDI guide not found", file = "README.md", anchor = "S2" }

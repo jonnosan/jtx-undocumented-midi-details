@@ -196,8 +196,8 @@ cpu = { family = "Motorola 6809", part = "68A09, about 4.5 MHz oscillator (1.14 
 dsp = { family = "TI TMS320", part = "3 × TMS32010 (or TMS320C10), 18.35 MHz, the PELs", rows = ["P4", "H11"], chips = ["tms32010"] }
 
 [devices.gt-pro]
-cpu = { family = "Not identified", part = "", rows = ["P1", "H1"], chips = [] }
-dsp = { family = "Not identified", part = "twin COSM engines; chips not named in any source found", rows = ["P2"], chips = [] }
+cpu = { family = "Hitachi H8", part = "H8S/2312, advanced mode", rows = ["P1", "H1"], chips = [] }
+dsp = { family = "Maker's custom chip", part = "Toshiba TC223C080AF × 2, Roland-marked: the twin COSM engines", rows = ["P2", "H3"], chips = [] }
 
 [devices.hd1000]
 cpu = { family = "NEC 4-bit (µPD7500)", part = "µPD7502", rows = ["H1"], chips = ["upd7502"] }
