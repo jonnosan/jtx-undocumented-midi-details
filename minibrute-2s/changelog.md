@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C11 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Top panel drawing measured from photos of a unit |
 | C10 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C9 | 30 Dec 2026 | [hardware.md](hardware.md) | Where the I/O facts come from |
