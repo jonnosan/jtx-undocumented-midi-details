@@ -462,12 +462,11 @@ sp-1200 = { note = "mod_pr4x1s: a mod of the reissue's 1.04, run from memory onl
 [capabilities.not-yet-studied]
 title = "Undocumented MIDI not yet studied"
 about = "Folders with the documents restated but undocumented behaviour not yet studied or written up."
-devices = ["rev2496", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "juno-106", "juno-60", "dx7", "alpha-juno", "tanzbar", "tanzbar-2", "tanzmaus"]
+devices = ["rev2496", "motu-828mk3", "zillion", "midigal", "sq-1", "bcr32", "fbq2496", "emulator", "emulator-ii", "emulator-iii", "emax", "emax-ii", "sp-12", "s900", "s3000", "mpc3000", "tx16w", "fz-10m", "dmx", "drumulator", "tr-626", "hr-16", "sr-16", "ddd-1", "mks-80", "mks-70", "tx81z", "h3000", "gt-pro", "tsr-24s", "jamman", "dps-v55", "dsp1424p", "dm-pro", "lxp-15", "morpheus", "sg01", "m1r", "tg77", "qsr", "sq-r", "mc-50", "q-80", "dsx", "d4", "xe8", "xd-5", "sds-9", "atr-1a", "dsp1100p", "avp-1", "sh-101", "juno-106", "dx7", "alpha-juno", "tanzbar", "tanzbar-2", "tanzmaus"]
 
 
 [capabilities.not-yet-studied.notes]
 juno-106 = { note = "Documents only; MAME's set names both 8 KB programs", file = "README.md", anchor = "I3" }
-juno-60 = { note = "Documents only; the -238 assigner image is in MAME", file = "README.md", anchor = "I3" }
 dx7 = { note = "Documents only; others' V1.8 reading gives SysEx key presses", file = "README.md", anchor = "S2" }
 avp-1 = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
 dsp1100p = { note = "Documents only; no firmware dump is public", file = "README.md", anchor = "I3" }
