@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [panel.json](panel.json) | Panel drawing from the owner's manual |
 | C8 | 30 Dec 2026 | [ghidra-labels-ic21.csv](ghidra-labels-ic21.csv), [ghidra-labels-ic77.csv](ghidra-labels-ic77.csv) | Labels files for both EPROMs |
 | C7 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md), [midi-documented.md](midi-documented.md#where-the-unit-differs-from-the-documents), [file-formats.md](file-formats.md) | Bulk dump header and factory test from the code |

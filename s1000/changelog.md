@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C8 | 30 Dec 2026 | [panel.json](panel.json) | Key names from a listing photo and the manual |
 | C7 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the owner's manual photo |
 | C6 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#U14) | 4.40 writes model byte 49, checked in the image |

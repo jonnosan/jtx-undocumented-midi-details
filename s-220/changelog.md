@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C5 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C4 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing added from the owner's manual |
 | C3 | 30 Dec 2026 | [hardware.md](hardware.md) | Tag line on single-source tables |
 | C2 | 29 Dec 2026 | All files | Firmware read: receiver, accepted addresses, test mode, Ghidra kit |
