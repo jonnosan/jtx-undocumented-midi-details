@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#W6) | CPU debugger: same as the S1000's, entry open |
 | C8 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C7 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the operator's manual |
 | C6 | 30 Dec 2026 | All files | OS 2.00 ROM read; Ghidra kit; key 8255 also at 0x40 |

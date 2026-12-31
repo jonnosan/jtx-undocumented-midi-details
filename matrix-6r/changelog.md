@@ -4,7 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
-| C7 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#W5) | DUMP ROM 1: very likely taken out of the menu |
+| C7 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#W5) | DUMP ROM 1: an unreachable ROM dump over MIDI |
 | C6 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C5 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing added |
 | C4 | 29 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra quick start and labels file |

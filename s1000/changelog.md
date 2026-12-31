@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#W5) | CPU debugger: same as the S3000XL's, entry open |
 | C9 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C8 | 30 Dec 2026 | [panel.json](panel.json) | Key names from a listing photo and the manual |
 | C7 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Front panel drawing from the owner's manual photo |
