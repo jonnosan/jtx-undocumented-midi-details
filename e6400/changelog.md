@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C14 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C13 | 30 Dec 2026 | [menu-map.md](menu-map.md#panel), [panel.json](panel.json) | Front panel drawing from photos of a unit |
 | C12 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md), [file-formats.md](file-formats.md), [hardware.md](hardware.md), [midi-documented.md](midi-documented.md), [midi-undocumented.md](midi-undocumented.md), [scsi-smdi.md](scsi-smdi.md) | Tag lines and sources for every table row |
 | C11 | 30 Dec 2026 | [README.md](README.md), [midi-undocumented.md](midi-undocumented.md#X1) | Event forwarding named, not panel lockout |
