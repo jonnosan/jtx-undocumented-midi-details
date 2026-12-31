@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C17 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Reading of the test pattern as an address dropped |
 | C16 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings section; the test-mode string named |
 | C15 | 31 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#test-mode-50-01) | Test mode: self-test pattern and byte-flip method |
 | C14 | 30 Dec 2026 | [panel.json](panel.json) | Panel re-measured from photos of a unit; legends added |
