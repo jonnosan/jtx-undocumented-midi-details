@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C12 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C11 | 30 Dec 2026 | [panel.json](panel.json), [menu-map.md](menu-map.md#panel) | Panel drawing added; Panel rows C11–C15 |
 | C10 | 30 Dec 2026 | [ghidra-labels.csv](ghidra-labels.csv) | Labels for the R-8 2.02 image |
 | C9 | 30 Dec 2026 | [sources.md](sources.md) | Builds read, tools, manual page numbers |

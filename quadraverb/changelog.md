@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C16 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C15 | 30 Dec 2026 | [menu-map.md](menu-map.md#panel), [panel.json](panel.json) | Front panel drawing from the manual, names checked on a unit |
 | C14 | 30 Dec 2026 | [sound-chip.md](sound-chip.md) | Tag lines and sources for every table row |
 | C13 | 30 Dec 2026 | [midi-undocumented.md](midi-undocumented.md#N9) | THRU row matches the documented-MIDI page |

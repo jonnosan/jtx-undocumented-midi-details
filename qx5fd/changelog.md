@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C10 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C9 | 30 Dec 2026 | [panel.json](panel.json) | SHIFT named; three unlabelled lights described |
 | C8 | 30 Dec 2026 | [panel.json](panel.json) | Top panel drawing added |
 | C7 | 30 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start), [ghidra-labels.csv](ghidra-labels.csv) | Ghidra kit: more labels (bank, LCD, vectors, service menu) |
