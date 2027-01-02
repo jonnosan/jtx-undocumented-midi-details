@@ -20,6 +20,7 @@ bigsky = { kind = "fx", form = "pedal" }
 d-110 = { kind = "synth", form = "rack" }
 d4 = { kind = "drum machine", form = "rack" }
 ddd-1 = { kind = "drum machine", form = "desktop" }
+deq1024 = { kind = "fx", form = "rack" }
 deq2496 = { kind = "fx", form = "rack" }
 dm-pro = { kind = "drum machine", form = "rack" }
 dmx = { kind = "drum machine", form = "desktop" }

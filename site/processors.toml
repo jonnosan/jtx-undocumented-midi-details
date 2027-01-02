@@ -63,6 +63,10 @@ dsp = { family = "Maker's custom chip", part = "Alesis DM3 sound ASIC (DM3ET0, t
 cpu = { family = "NEC 8-bit (µPD78xx)", part = "µPD78C10, 12 MHz (some sources call it Zilog)", rows = ["P1", "H1"], chips = ["upd7811"] }
 dsp = { family = "Maker's custom chip", part = "Korg MB661107 gate array, µPD624C multiplying DAC", rows = ["P3", "H2", "H6"], chips = [] }
 
+[devices.deq1024]
+cpu = { family = "Microchip PIC18", part = "PIC18LF6621 (8-bit, 64 KB flash), read off the board; holds the application and the DSP boot image", rows = ["H1"], chips = ["pic18"] }
+dsp = { family = "Motorola DSP56k", part = "Freescale DSP56364 (DSP563xx family), ROM-less, loaded at reset by the PIC controller", rows = ["H2"], chips = ["dsp56300"] }
+
 [devices.deq2496]
 cpu = { family = "Analog Devices Blackfin", part = "ADSP-BF531 (V1 hardware: an Arm core)", rows = ["H1", "H2"], chips = ["bf"] }
 dsp = { family = "Analog Devices SHARC", part = "2 × ADSP-21065L", rows = ["H3"], chips = ["sharc21065"] }
@@ -892,6 +896,12 @@ found = [
   { name = "octabam ot_emu", url = "https://github.com/sambanks/octabam/tree/main/tools/emu", match = "exact part", status = "working", scope = "Octatrack: extended Musashi as MCF54454, with board peripherals and both DSP cores" },
   { name = "QEMU cfv4e", url = "https://github.com/qemu/qemu/blob/master/target/m68k/cpu.c", match = "core only", status = "partial", scope = "Generic ColdFire V4e CPU core only; no MCF5445x peripherals or board" },
   { name = "gearmulator coldfire", url = "https://github.com/dsp56300/gearmulator/tree/main/source/cpu/coldfire", match = "same family", status = "not stated", scope = "MCF5206e: older ColdFire V2 core with UART and timer modules; not the V4e core" },
+]
+
+[emulators.pic18]
+chip = "Microchip PIC18"
+found = [
+  { name = "gpsim", url = "https://gpsim.sourceforge.net/", match = "same family", status = "working", scope = "PIC10/12/16/18 simulator with peripheral models; no DEQ1024-specific support" },
 ]
 
 [emulators.dsp56300]
@@ -2051,4 +2061,20 @@ compilers = [
 ]
 emulators = [
   { name = "MAME mcs48", url = "https://github.com/mamedev/mame/tree/master/src/devices/cpu/mcs48" },
+]
+
+[toolchains."Microchip PIC18"]
+id = "P32"
+ghidra = "built in"
+ghidra_how = "PIC-18"
+ghidra_url = "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors/PIC"
+disassemblers = [
+  { name = "gputils (gpdasm)", url = "https://gputils.sourceforge.io/" },
+]
+compilers = [
+  { name = "SDCC (PIC16 port, covers PIC18)", url = "https://sdcc.sourceforge.net/" },
+  { name = "Microchip XC8", url = "https://www.microchip.com/en-us/tools-resources/develop/mplab-xc-compilers" },
+]
+emulators = [
+  { name = "gpsim", url = "https://gpsim.sourceforge.net/" },
 ]
