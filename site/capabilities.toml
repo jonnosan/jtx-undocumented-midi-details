@@ -695,7 +695,7 @@ projects = [
 # Devices worth reading together: each overview links the others in its groups, with the reason (the first group wins).
 [related]
 groups = [
-  { why = "same design: an 8051 loading a TMS57002 from a scrambled EPROM", devices = ["dsp1000p", "dsp2024p", "dsp1124p", "dsp1224p"] },
+  { why = "same design: an 8051 loading a TMS57002 from a scrambled EPROM", devices = ["dsp1000p", "dsp2024p", "dsp1124p", "dsp1224p", "dsp1424p"] },
   { why = "same product line, another design", devices = ["dsp2024p", "fx2000"] },
   { why = "the same DSP56364, another design", devices = ["fx2000", "v-amp-pro"] },
   { why = "same product line", devices = ["mr-8", "mr-8mk2"] },
