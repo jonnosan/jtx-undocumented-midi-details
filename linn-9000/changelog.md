@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C9 | 2 Jan 2027 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start) | Ghidra labels and quick start |
 | C8 | 31 Dec 2026 | [boot-and-firmware.md](boot-and-firmware.md#interesting-strings) | Interesting strings from the image |
 | C7 | 30 Dec 2026 | [panel.json](panel.json) | Front panel drawing from a top-view scan |
 | C6 | 30 Dec 2026 | [hardware.md](hardware.md), [midi-documented.md](midi-documented.md) | Tag line on single-source tables |

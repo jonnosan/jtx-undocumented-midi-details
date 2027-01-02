@@ -4,6 +4,7 @@ What changed in this folder, newest first. GitHub's history has the detail.
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C13 | 2 Jan 2027 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start) | Ghidra labels and quick start |
 | C12 | 31 Dec 2026 | [panel.json](panel.json) | Front panel drawn from the manual |
 | C11 | 31 Dec 2026 | All files | Stock 2.4.1B read: SysEx requests, panel addresses |
 | C10 | 30 Dec 2026 | [sources.md](sources.md) | Dead links replaced |

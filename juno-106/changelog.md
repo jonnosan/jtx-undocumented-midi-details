@@ -7,5 +7,6 @@ One row per change: the date, the file (a link, with `#section` if it is one par
 
 | ID | Date | File / section | Change |
 |---|---|---|---|
+| C3 | 2 Jan 2027 | [boot-and-firmware.md](boot-and-firmware.md#ghidra-quick-start) | Ghidra labels and quick start |
 | C2 | 31 Dec 2026 | [midi-undocumented.md](midi-undocumented.md) | v5 MIDI receive read: only documented SysEx |
 | C1 | 31 Dec 2026 | All files | First published |

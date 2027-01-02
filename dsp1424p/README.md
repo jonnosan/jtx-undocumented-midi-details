@@ -12,7 +12,7 @@
 | I8 | Latest official firmware | not found |
 | I9 | Program storage | a socketed 32 KB HT27C256 EPROM with data bits 3 and 4 crossed, as on the DSP1000P ([V1](boot-and-firmware.md#V1)) (code; reported: the chip and socket); presets in a 1 KB serial EEPROM (code) |
 | I10 | Update path | none: a chip change ([U1](boot-and-firmware.md#U1)) (code) |
-| I11 | Tools to start with | swap bits 3 and 4 of every byte, then Ghidra's 8051 processor on the result (code); a TMS57002 core for the DSP side, as in the [DSP1000P folder](../dsp1000p/README.md#I11) (inferred) |
+| I11 | Tools to start with | swap bits 3 and 4 of every byte, then Ghidra's 8051 processor on the result (code); a TMS57002 core for the DSP side, as in the [DSP1000P folder](../dsp1000p/README.md#I11) (inferred); labels for Ghidra in the [quick start](boot-and-firmware.md#ghidra-quick-start) |
 | I12 | Hazards | Store enable lets CC 86 overwrite presets (documented); a received bulk dump replaces memory ([M8](midi-documented.md#M8), [K1](menu-map.md#K1)) |
 | I13 | How a custom build gets in | a replacement program EPROM, scrambled the same way; keep the original; see [U2](boot-and-firmware.md#U2) (code; inferred: that no checksum is checked) |
 
